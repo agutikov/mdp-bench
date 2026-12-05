@@ -1,0 +1,10 @@
+option('mdp_build', type : 'string', value : '',
+    description : 'Meson build folder of the mdp library to build against (absolute, or relative to this source tree); empty: an installed mdp, found as dependency(\'mdp\')')
+option('mdp_source', type : 'string', value : '',
+    description : 'Source tree of mdp, for the tests and tools that read it; empty: the one mdp_build was configured from')
+option('mutations', type : 'boolean', value : false,
+    description : 'Test build: compile the mutations of the verification tests (tests/mutation) into mdp_peer; mdp_build must have been configured with -Dmutations=true')
+option('count_allocs', type : 'boolean', value : false,
+    description : 'Test build: also build the preloadable allocation counter (tests/collect)')
+option('src_warnings', type : 'combo', choices : ['off', 'gate', 'review'], value : 'off',
+    description : 'Extra warnings for the targets of src/: gate = the flags both g++ and clang++ are clean with, as errors; review = the whole set, reported and not errors')

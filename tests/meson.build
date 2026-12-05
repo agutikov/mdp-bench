@@ -1,0 +1,174 @@
+# What the tests read of mdp: its source tree (shared test headers, the schema of the statistics, the library's own
+# headers for the one test that measures a structure of it) and its public headers and library.
+mdp_tests_dep = declare_dependency(compile_args : ['-I' + mdp_source / 'tests'])
+mdp_internal_dep = declare_dependency(compile_args : ['-I' + mdp_source / 'src' / 'mdp'])
+tests_inc = include_directories('.', '../src/peer')
+stats_schema = mdp_source / 'docs' / 'stats-schema.json'
+
+# every test script finds the library the same way (tools/mdp_tree.py)
+test_env = environment()
+test_env.set('MDP_SOURCE', mdp_source)
+if mdp_build != ''
+    test_env.set('MDP_BUILD', mdp_build)
+endif
+add_test_setup('default', env : test_env, is_default : true)
+
+# Peer used by the invariance harness (see tools/invariance/run.py).
+executable('helper_peer', 'helper_peer.cc',
+    include_directories : tests_inc,
+    cpp_args : werror_args,
+    dependencies : external_deps + [mdp_dep, mdp_tests_dep])
+
+# What a confirmation entry costs in memory, the number the bounded-memory verdict of mdp_peer explains the receiver's
+# memory with (this executable replaces operator new with a counting one).
+test('confirmation_cost', executable('test_confirmation_cost', 'test_confirmation_cost.cc',
+        include_directories : tests_inc,
+        cpp_args : werror_args,
+        dependencies : external_deps + [mdp_dep, mdp_tests_dep, mdp_internal_dep, peer_common_dep]),
+    timeout : 60)
+
+# mdp_peer: its pieces, and its scenarios on loopback (run_peer_tests.py runs
+# processes and checks their JSON and CSV against the generated schemas).
+peer_units = executable('test_peer_units', 'peer/test_peer_units.cc',
+    include_directories : tests_inc,
+    cpp_args : werror_args,
+    link_with : [peer_core],
+    dependencies : external_deps + [mdp_dep, mdp_tests_dep])
+test('peer_units', peer_units, timeout : 60)
+# The run-level verdicts: every rule, the memory and clock series, the JSON round trip, and the receiver's accounting
+# against the oracle.
+test('verdicts', executable('test_verdicts', 'peer/test_verdicts.cc',
+        include_directories : tests_inc,
+        cpp_args : werror_args,
+        link_with : [peer_core],
+        dependencies : external_deps + [mdp_dep, mdp_tests_dep]),
+    timeout : 120)
+test('peer', find_program('python3'), timeout : 900,
+    args : [files('peer/run_peer_tests.py'), mdp_peer_exe,
+            files('../docs/peer-summary-schema.json'), stats_schema],
+    depends : [mdp_peer_exe])
+
+# The baselines of tools/bench (udp_mmsg, tcp_framed, iperf2): both profiles, one-way and request/response, every flag, a
+# corrupted byte caught, the run record of each, the iperf2 parser and its absence. Counts and verdicts only, no timing.
+test('bench', find_program('python3'), timeout : 600,
+    args : [files('bench/run_bench_tests.py'), udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe],
+    depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
+
+# The benchmark runner (tools/bench/run.py): orchestration with a stand-in peer of known behaviour (order, pinning, refusals, power
+# state, dirty flag, cleanup, resume) and a tiny loopback run of each program whose record is validated. Structure only.
+test('bench_runner', find_program('python3'), timeout : 600,
+    args : [files('bench/test_runner.py'), mdp_peer_exe, tcp_framed_exe, udp_mmsg_exe],
+    depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
+
+# The profile tools (tools/profile): the flame graph's stamp and byte-for-byte rendering, perf script text read into stacks, the
+# per-thread arithmetic, the configurations against the sweeps, a battery or low-power host setting a job aside, and one real
+# configuration with short windows (files left, command line kept; not with a sanitizer build). Counts and files only.
+test('profile_tools', find_program('python3'), timeout : 300,
+    args : [files('profile/test_profile_tools.py'), mdp_peer_exe],
+    depends : [mdp_peer_exe])
+
+# The loss matrix at the peer with 3000 messages and 12 seeds: meson test -C build --suite heavy
+test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy'],
+    args : [files('peer/run_peer_tests.py'), mdp_peer_exe,
+            files('../docs/peer-summary-schema.json'), stats_schema, '--only', 'loss_matrix_heavy'],
+    depends : [mdp_peer_exe])
+
+# A one-way flood of 64-byte messages: the receiver's memory verdict passes: meson test -C build --suite heavy
+test('peer_flood_heavy', find_program('python3'), timeout : 3600, suite : ['heavy'],
+    args : [files('peer/run_peer_tests.py'), mdp_peer_exe,
+            files('../docs/peer-summary-schema.json'), stats_schema, '--only', 'oneway_flood_memory'],
+    depends : [mdp_peer_exe])
+
+# Metric catalogue (docs/metrics/): the invariant checks. metrics_selftest breaks counters of
+# recorded runs and demands that every check notices; metrics_runs applies the checks to fresh
+# loopback runs of mdp_peer; metrics_histogram holds the percentile estimate against an exact
+# reference.
+test('metrics_selftest', find_program('python3'), timeout : 120,
+    args : [files('metrics/selftest.py')])
+# -Dcount_allocs=true: a preloadable operator new that counts (tests/count_new.h), for the allocation collector.
+# Nothing in the library or in a release build refers to it.
+count_allocs_args = []
+if get_option('count_allocs')
+    count_allocs_lib = shared_library('mdp_count_allocs', 'collect/count_allocs_preload.cc',
+        cpp_args : werror_args,
+        dependencies : mdp_tests_dep)
+    count_allocs_args = ['--alloc-lib', count_allocs_lib]
+endif
+test('metrics_runs', find_program('python3'), timeout : 600,
+    args : [files('metrics/run_metrics.py'), mdp_peer_exe] + count_allocs_args,
+    depends : [mdp_peer_exe])
+test('metrics_histogram', executable('test_histogram_reference', 'metrics/test_histogram_reference.cc',
+        include_directories : tests_inc,
+        cpp_args : werror_args,
+        link_with : [peer_core],
+        dependencies : external_deps + [mdp_dep, mdp_tests_dep]),
+    timeout : 120)
+
+# Collectors of tools/collect: per-thread CPU against a pinned busy thread, kernel counters against a socket overrun,
+# the fingerprint, the derived figures, and a real pair of mdp_peer on loopback. collect_allocs runs only in a
+# -Dcount_allocs=true build.
+collect_python = find_program('python3')
+foreach t : ['threads', 'kernel', 'fingerprint', 'figures']
+    test('collect_' + t, collect_python, timeout : 120,
+        args : [files('collect/test_' + t + '.py')])
+endforeach
+test('collect_pair', collect_python, timeout : 300,
+    args : [files('collect/test_pair.py'), mdp_peer_exe],
+    depends : [mdp_peer_exe])
+if get_option('count_allocs')
+    test('collect_allocs', collect_python, timeout : 300,
+        args : [files('collect/test_allocs.py'), mdp_peer_exe, count_allocs_lib],
+        depends : [mdp_peer_exe])
+endif
+
+# The run record (run.json and series.csv): the committed example of a real run validates, every kind of damage fails, the
+# generated field documentation holds what its sources say. The scenarios of the `peer` test put their runs through the same
+# validator.
+test('run_schema', find_program('python3'), timeout : 120,
+    args : [files('run/test_validate_run.py')])
+
+# The verdicts on recorded runs and on those runs changed in the ways a defect would change them (slower, a clock step, a
+# series cut short, a limit broken); tools/verify_run.py on files. No timing is asserted.
+test('verdict_fixtures', find_program('python3'), timeout : 120,
+    args : [files('mutation/check_fixtures.py'), mdp_peer_exe],
+    depends : [mdp_peer_exe])
+
+# -Dmutations=true: each mutation of the library and of mdp_peer is caught by the verdict meant for it, and the run is
+# ineligible for goodput claims (tests/mutation/run_mutations.py). The default build has no mutation to run.
+if get_option('mutations')
+    test('mutation', find_program('python3'), timeout : 900,
+        args : [files('mutation/run_mutations.py'), mdp_peer_exe],
+        depends : [mdp_peer_exe], suite : ['mutation'])
+endif
+
+# Tools and sweeps: counts, verdicts and text only, nothing reads a clock.
+python = find_program('python3')
+foreach t : [
+    # sweep files: parser rejections, every file expands to run plans, plans against the programs' flags and the environment
+    # scripts' --dry-run, every row of the matrix covered or out
+    'sweep',
+    # the report: statistics by hand, every exclusion reason, orientation labels, damaged records, byte-identical reruns
+    'report',
+    # the noise bound, the calibration and ceiling tables, the extra runs
+    'noise',
+    # the readers of the loss, overload, scaling and recovery runs, each on synthetic records by hand
+    'loss_tools', 'overload_tools', 'scaling_tools', 'recovery_tools',
+    # harness validation, the deterministic part only: the runs that read the clock are by name (tools/bench/validate)
+    'validate', 'baseline_builds',
+    # the suite: its manifest and the states of its items, collection, report and compare, the guide's marked commands
+    'suite_manifest', 'suite', 'suite_report', 'suite_guide',
+    ]
+    test(t, python, timeout : 900, args : [files('bench/test_' + t + '.py')])
+endforeach
+
+# the environment scripts (tools/env): bash -n, shellcheck (loud skip when absent), --dry-run listings against goldens
+test('env_scripts', python, timeout : 300, args : [files('env/test_env_scripts.py')])
+# the userspace loss shim: drop probability 0 changes nothing
+test('udp_shim', python, timeout : 300, args : [files('../tools/udp_shim.py'), '--selftest'])
+# the baselines use nothing of the library
+test('baselines_independent', find_program('bash'), timeout : 120,
+    args : [files('../tools/check_baselines.sh'), meson.project_build_root()])
+
+# every generated file is what its inputs give: tools/generators.list, one command per line
+test('generators', find_program('bash'), timeout : 900,
+    args : [files('../tools/check_generators.sh')])

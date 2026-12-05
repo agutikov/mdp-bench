@@ -1,0 +1,16 @@
+# Documentation
+
+Pages marked *generated* are produced from the source by a generator whose `--check` the tests run
+(`tools/check_generators.sh`); edit the generator, not the page. The library's own pages (protocol, API,
+configuration keys, statistics) are in [mdp](https://github.com/agutikov/mdp/blob/master/docs/README.md).
+
+| # | Page | For | Content |
+| --- | --- | --- | --- |
+| 1 | [peer.md](peer.md) | user of `mdp_peer` | roles, load, verification, draining, exit status, what the numbers mean |
+| 2 | [peer-summary.md](peer-summary.md) | user of `mdp_peer` | fields of the summary (*generated* by `tools/gen_peer_schema.py`) |
+| 3 | [peer-summary-schema.json](peer-summary-schema.json) | tools | schema of the summary (*generated*) |
+| 4 | [run-record.md](run-record.md) | user of `mdp_peer` | the record of a run, `run.json` and `series.csv`: every field with its unit, the metric that defines it and whether it is valid on one host only (*generated* by `tools/gen_run_schema.py`) |
+| 5 | [run-schema.json](run-schema.json) | tools | schema of the run record (*generated*); `tools/validate_run.py` checks a run against it |
+| 6 | [metrics/README.md](metrics/README.md) | user of the library or of `mdp_peer` | the metric catalogue: every metric's definition, unit, source, cost and invariant check, one page per category (index *generated* by `tools/gen_metrics_index.py`) |
+| 7 | [metrics/13-verdicts.md](metrics/13-verdicts.md) | user of `mdp_peer` | the seven run verdicts: what each checks, when a run is eligible for goodput claims; fields in [metrics/verdict-fields.md](metrics/verdict-fields.md) and [verdict-schema.json](verdict-schema.json) (*generated* by `tools/gen_verdict_docs.py`) |
+| 8 | [../tools/bench/README.md](../tools/bench/README.md) | whoever measures | from nothing to a sweep's table; the benchmark suite |

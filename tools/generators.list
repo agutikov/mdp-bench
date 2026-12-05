@@ -1,0 +1,12 @@
+# One generator command per line; tools/check_generators.sh runs each with --check.
+tools/gen_peer_schema.py
+tools/gen_verdict_docs.py
+tools/gen_run_schema.py
+tools/gen_metrics_index.py
+tools/gen_baseline_stats.py
+tools/bench/coverage.py
+tools/bench/plan.py --all
+tests/bench/make_report_fixtures.py
+tools/bench/report.py tests/bench/fixtures/runs --out tests/bench/fixtures/results --orientation
+tools/profile/flamegraph.py results/profiles
+tools/baseline_builds.py

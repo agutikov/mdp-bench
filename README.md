@@ -1,2 +1,54 @@
 # mdp-bench
-Benchmarks and MDP protocol
+
+Benchmarks of MDP, the message delivery protocol over UDP
+([mdp](https://github.com/agutikov/mdp)), and of what it is compared with:
+
+- `mdp_peer` (`src/peer/`): the load generator, receiver and verifier built on the library's public API;
+- the baselines (`tools/bench/udp_mmsg.cc`, `tcp_framed.cc`, iperf2 through `tools/bench/iperf.py`);
+- the harness: sweeps, runner, collectors, controlled network and CPU conditions, validation of the harness itself;
+- the analysis: reports, plots, noise bound, scaling and recovery readings, profiles with flame graphs;
+- the benchmark suite (`./run_benchmarks.sh`) and the committed results (`results/`).
+
+## Build
+
+The library is built on its own; this tree is told where that build is.
+
+```
+meson setup ../mdp/build ../mdp && ninja -C ../mdp/build
+meson setup build -Dmdp_build=../mdp/build && ninja -C build     # a relative mdp_build is relative to this tree
+meson test -C build --no-suite heavy
+```
+
+Without `-Dmdp_build` an installed mdp is used (`dependency('mdp')`). The benchmark scripts build both trees themselves
+(`tools/bench_build.sh`: the library in `build/mdp-release`, this tree in `build/bench-release`), taking the library's
+sources from the mdp source tree.
+
+## What is taken from mdp
+
+| What | From | Used by |
+| --- | --- | --- |
+| `libmdp.so`, the public headers | the mdp build folder | `mdp_peer`, the tests; the baselines take the headers only and link none of it |
+| the source tree (read from the build folder's record; `-Dmdp_source` overrides) | the checkout the build was configured from | the tests (shared test headers, `tests/oracle/`), `docs/stats-schema.json`, `include/mdp/stats.h`, `docs/config-keys.md` (generators and tests), one test that measures an internal structure, the microbenchmarks of internal functions (`tools/bench_timing`, `tools/bench_checksum`) |
+| the git history and tags | the same checkout | the commit a run records, the build of the original (`tools/build_original.sh`, tag `mdp-original`), `tools/baseline_builds.py` |
+
+A tool run by hand finds the library the same way (`tools/mdp_tree.py`): the build folder it is given, `MDP_SOURCE` and
+`MDP_BUILD`, `build/` here, a checkout named `mdp` beside this one. A sanitizer or mutation build (`-Db_sanitize`,
+`-Dmutations=true`) needs an mdp build configured the same way.
+
+## Dependencies
+
+C++23, Meson and Ninja, spdlog, Glaze, CLI11; Python 3.11 or later; matplotlib at the version of
+`tools/requirements.txt` for the plots. Optional, each reported as unavailable when absent: `perf`, iperf2, `shellcheck`.
+
+## Documentation
+
+[docs/README.md](docs/README.md) lists the pages; [tools/bench/README.md](tools/bench/README.md) is the guide from
+nothing to a table and describes the suite. Generated files carry their generator's name; `tools/check_generators.sh`
+runs every generator of `tools/generators.list` with `--check`.
+
+Nothing here needs root. What does (network namespaces, netem, offloads, sysctls, the governor) is a script of
+`tools/env/` that the owner of the host runs ([tools/env/README.md](tools/env/README.md)).
+
+## License
+
+LGPL-3.0-or-later, see [LICENSE](LICENSE).

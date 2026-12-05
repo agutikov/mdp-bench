@@ -1,0 +1,11 @@
+#!/bin/sh
+# Builds and runs the timing microbenchmark at release flags (-O2).
+# usage: tools/bench_timing/run.sh [cpu]    (default cpu 2; output also in the build dir)
+set -eu
+root=$(cd "$(dirname "$0")/../.." && pwd)
+mdp=$("$root/tools/mdp_tree.py" source)   # the sources of mdp: this builds library internals
+out=${BENCH_OUT:-$root/build/bench_timing}
+mkdir -p "$out"
+${CXX:-c++} -std=c++23 -O2 -DNDEBUG -I"$mdp/include" -I"$mdp/src/mdp" \
+    "$root/tools/bench_timing/bench_timing.cc" "$mdp/src/mdp/timing.cc" -o "$out/bench_timing" -pthread
+"$out/bench_timing" "${1:-2}" | tee "$out/result.txt"
