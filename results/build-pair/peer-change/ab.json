@@ -1,0 +1,673 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "3c08667c8b4cf565bfd490758259bdd0f5406f8e",
+  "bench": "429a6f3c9538a1080f470dd365e391b7618c8753",
+  "dirty": false,
+  "address": "3c08667c8b4cf565bfd490758259bdd0f5406f8e/429a6f3c9538a1080f470dd365e391b7618c8753"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "3c08667c8b4cf565bfd490758259bdd0f5406f8e",
+  "bench": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+  "dirty": false,
+  "address": "3c08667c8b4cf565bfd490758259bdd0f5406f8e/aef5362c5f4d12b038ddcd0996ae6aac55ebbf22"
+ },
+ "schema": 1,
+ "takes": [
+  {
+   "command": [
+    "tools/bench/run.py",
+    "reqresp_outstanding_mtu9000",
+    "--only",
+    "value=1,64,1024",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     5.37,
+     15.09,
+     9.32
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     1.76,
+     5.94,
+     6.95
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r1.0c517419b1",
+     "b": "unoptimized.outstanding=1.r1.e6e9867f01"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r1.c5118a2a90",
+     "b": "unoptimized.outstanding=64.r1.343fa2b799"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r1.6d3f853553",
+     "b": "unoptimized.outstanding=1024.r1.35c39cc4f7"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1.r2.b02871f552",
+     "b": "unoptimized.outstanding=1.r2.09cdd2f9ef"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=64.r2.5de1b3d93b",
+     "b": "unoptimized.outstanding=64.r2.46c2ca7a61"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r2.ef98de9357",
+     "b": "unoptimized.outstanding=1024.r2.f49256dc9e"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r3.2cb38d14cc",
+     "b": "unoptimized.outstanding=1.r3.aa4244b31f"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r3.5760aeab82",
+     "b": "unoptimized.outstanding=64.r3.b3d54bad10"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r3.08fac8472a",
+     "b": "unoptimized.outstanding=1024.r3.770089adad"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1.r4.62e0fa3ba9",
+     "b": "unoptimized.outstanding=1.r4.dd68ddfa11"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=64.r4.2febb97bc8",
+     "b": "unoptimized.outstanding=64.r4.c44c9a08e7"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r4.a0401ae6fc",
+     "b": "unoptimized.outstanding=1024.r4.cefedab4aa"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r5.fc77c838fc",
+     "b": "unoptimized.outstanding=1.r5.f623164ffa"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r5.112b40116d",
+     "b": "unoptimized.outstanding=64.r5.60a93fb3ba"
+    },
+    {
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r5.cc089940b4",
+     "b": "unoptimized.outstanding=1024.r5.c7ab78f840"
+    }
+   ]
+  },
+  {
+   "command": [
+    "tools/bench/run.py",
+    "msgsize_iops",
+    "--only",
+    "value=64B,1KiB",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     1.76,
+     5.94,
+     6.95
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     2.75,
+     4.31,
+     6.06
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "msgsize_iops",
+     "value": 64,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.size=64.r1.c587ba1ac9",
+     "b": "unoptimized.size=64.r1.c96847287c"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r1.9e0a408fa0",
+     "b": "unoptimized.size=1024.r1.faf50aee2c"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 64,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.size=64.r2.558374e971",
+     "b": "unoptimized.size=64.r2.c58085bb17"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r2.942c2f6c9f",
+     "b": "unoptimized.size=1024.r2.7dec17d8aa"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 64,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.size=64.r3.32c7588b02",
+     "b": "unoptimized.size=64.r3.95bcd092ed"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r3.8dadcec9a5",
+     "b": "unoptimized.size=1024.r3.ae863bb402"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 64,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.size=64.r4.cc08903e20",
+     "b": "unoptimized.size=64.r4.a83912d153"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r4.c350c4b67a",
+     "b": "unoptimized.size=1024.r4.cd3d4f6213"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 64,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.size=64.r5.02cb1ca895",
+     "b": "unoptimized.size=64.r5.e61143c2ac"
+    },
+    {
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r5.06597f8ac4",
+     "b": "unoptimized.size=1024.r5.2716a1e64d"
+    }
+   ]
+  },
+  {
+   "command": [
+    "tools/bench/run.py",
+    "msgsize_bulk",
+    "--only",
+    "value=1MiB",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     2.75,
+     4.31,
+     6.06
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     2.54,
+     3.38,
+     5.22
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r1.9d897ae908",
+     "b": "unoptimized.size=1048576.r1.99762f3c85"
+    },
+    {
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.size=1048576.r2.b95cb4a164",
+     "b": "unoptimized.size=1048576.r2.9b138a38bf"
+    },
+    {
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r3.2b3a66fec0",
+     "b": "unoptimized.size=1048576.r3.a6c11e22ae"
+    },
+    {
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.size=1048576.r4.a9a9b1c9c1",
+     "b": "unoptimized.size=1048576.r4.7011cc18ec"
+    },
+    {
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r5.741e1965fc",
+     "b": "unoptimized.size=1048576.r5.6b0feacecd"
+    }
+   ]
+  },
+  {
+   "command": [
+    "tools/bench/run.py",
+    "peers_iops",
+    "--only",
+    "value=64",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 8
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     2.54,
+     3.38,
+     5.22
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 8
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     28.44,
+     22.06,
+     13.14
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "peers_iops",
+     "value": 64,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.peers=64.r1.7542ff3d27",
+     "b": "unoptimized.peers=64.r1.4eb254554d"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 64,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.peers=64.r2.9efa07ffa7",
+     "b": "unoptimized.peers=64.r2.1902b45dbb"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 64,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.peers=64.r3.cf8b3454a5",
+     "b": "unoptimized.peers=64.r3.7206344300"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 64,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.peers=64.r4.abb63fd2b2",
+     "b": "unoptimized.peers=64.r4.e5a380d0bf"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 64,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.peers=64.r5.738b0b516a",
+     "b": "unoptimized.peers=64.r5.2dad6895be"
+    }
+   ]
+  },
+  {
+   "command": [
+    "tools/bench/run.py",
+    "reqresp_loss",
+    "--only",
+    "value=1",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     28.44,
+     22.06,
+     13.14
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 4
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     5.6,
+     15.57,
+     11.81
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r1.7db913a013",
+     "b": "unoptimized.loss=1.0.r1.b9dc62bf9e"
+    },
+    {
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.loss=1.0.r2.8f1af85045",
+     "b": "unoptimized.loss=1.0.r2.33f0f278ed"
+    },
+    {
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r3.502e9289ea",
+     "b": "unoptimized.loss=1.0.r3.2720f1303b"
+    },
+    {
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.loss=1.0.r4.656e7a782c",
+     "b": "unoptimized.loss=1.0.r4.7dbf4605ef"
+    },
+    {
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r5.092fd182d8",
+     "b": "unoptimized.loss=1.0.r5.9d060f4ce4"
+    }
+   ]
+  },
+  {
+   "command": [
+    "tools/bench/run.py",
+    "peers_iops",
+    "--only",
+    "value=16",
+    "--ab",
+    "build/sides/old-peer/mdp-bench/build/bench-release",
+    "build/sides/reference/mdp-bench/build/bench-release",
+    "--runs-dir",
+    "runs/ab-peer-change",
+    "--no-build"
+   ],
+   "tools": "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 8
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     6.5,
+     13.63,
+     13.4
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "powersave": 8
+    },
+    "orientation_only": true,
+    "reasons": [
+     "governor is powersave on the run's CPUs, not performance"
+    ],
+    "load_average": [
+     5.83,
+     10.04,
+     12.03
+    ]
+   },
+   "pairs": [
+    {
+     "sweep": "peers_iops",
+     "value": 16,
+     "repeat": 1,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r1.8f40bed2b2",
+     "b": "unoptimized.peers=16.r1.b698bdf1cb"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 16,
+     "repeat": 2,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r2.edf96ceb43",
+     "b": "unoptimized.peers=16.r2.da82328acf"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 16,
+     "repeat": 3,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r3.a333be3137",
+     "b": "unoptimized.peers=16.r3.656fad8699"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 16,
+     "repeat": 4,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r4.e536f1f22e",
+     "b": "unoptimized.peers=16.r4.fa786f24d9"
+    },
+    {
+     "sweep": "peers_iops",
+     "value": 16,
+     "repeat": 5,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r5.55891326ed",
+     "b": "unoptimized.peers=16.r5.e1f8ee1dd4"
+    }
+   ]
+  }
+ ]
+}
