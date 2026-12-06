@@ -121,6 +121,23 @@ Integers are little endian.
 `send_ts` is meaningful across processes on one host only (one steady clock):
 `oneway_*` and `rtt_*` are valid there and nowhere else.
 
+### Consume only
+
+`--consume-only` (off by default; implies `--no-verify`) is for measuring the library's own work bounded by the kernel's transport, without the peer's work on the
+payload: the sender hands the library its buffer **as it is** (zeroed once, never written per message), and the receiver takes a message **without reading a
+byte of it**: it counts it by the size the library reports. Nothing else of the peer changes: the pacing, `--outstanding`, the tracking of what is in flight, the
+statistics, the series of the memory verdict.
+
+* A message must be **larger than the 56-byte header** (`--size` and `--answer-size` are refused otherwise): a message of exactly 56 bytes is the end-of-stream
+  marker, the one message of the mode whose bytes are written and read (once per source, with the number of messages sent).
+* The roles stand for what a header would say. A peer with destinations (`--dest`) receives the responses of a request/response run, a peer without receives the
+  requests; the n-th response from a destination closes request number n to it. One process is not both.
+* **Not checked:** the bytes (`integrity`: unavailable) and the sequence numbers (`unique_delivery`: unavailable); the run is not eligible for goodput claims and its
+  rate is a wire rate. **Checked:** every identity of `loss_accounting`, and the drain waits until the messages counted equal the number the end markers announced
+  (`eventual_completion`). A message carries no timestamp, so there are no `oneway_*` and no `rtt_*` samples (`rtt_count` is 0).
+* The summary has no field of the mode (that would be a new version of every record written since); the verdict document says `verify` false, and the command line of the
+  process is in the run's record. The scenarios of `tests/peer/` check the mode (`consume_only`); the invariance comparison stays on the writing peer.
+
 ## Draining, exit status
 
 When generation ends the peer sends the end markers and **drains**: it waits

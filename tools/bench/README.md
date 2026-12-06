@@ -489,7 +489,7 @@ Parameters (`sweep.py` `PARAMS`: unit, range and default of each): `pattern`, `s
 `outstanding`, `offered_load` (percent of the closed-loop maximum the runner calibrates for the same point, `max`, or
 `overload` = 150 % of it), `offload`, `tcp_buffer`, `transfer` (a large transfer to the same responder, one message at a
 time), `duplication`, `reorder`, `burst_loss` (`"PCT:LEN"`), `outage`, `burst_drop` (datagrams dropped once in a burst),
-`peer_restart` (seconds a killed responder stays down), `hold` (seconds one chosen request is held back: every transmission of it is dropped by `tools/udp_shim.py`, which is then on the path; `0s` holds nothing and is the reference), `heterogeneous` (named per-peer recipes).
+`peer_restart` (seconds a killed responder stays down), `consume_only` (`on`: the MDP peers neither write nor read the payload, `mdp_peer --consume-only`; the quick set's consume-only points), `hold` (seconds one chosen request is held back: every transmission of it is dropped by `tools/udp_shim.py`, which is then on the path; `0s` holds nothing and is the reference), `heterogeneous` (named per-peer recipes).
 
 ## Classes
 
@@ -676,7 +676,7 @@ bound; 1 one is outside; 2 not an A/B directory, damaged, or a point without a c
 
 ## The quick set
 
-`./run_benchmarks.sh quick BUILD [BUILD_B] [--rounds N]`: ten points of existing sweeps, each with a short window of its own, one pass of one
+`./run_benchmarks.sh quick BUILD [BUILD_B] [--rounds N]`: eleven points of existing sweeps (and one that `--only` names), each with a short window of its own, one pass of one
 build or the two builds interleaved point by point. The points, their windows, the reductions against their sweeps and a worked
 example are in [../../docs/quick-set.md](../../docs/quick-set.md); the set is `tools/bench/quick.toml`, the keep thresholds
 `tools/bench/quick_thresholds.toml`, the code `tools/bench/lib/quickset.py`. Orientation only, never results; it is a second reading of

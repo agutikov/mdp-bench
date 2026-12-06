@@ -254,6 +254,70 @@ def answer_size():
     check(64 * 200 < s.summary["rx_verified_bytes"] < 1024 * 200, "mixed answers: both sizes were used")
 
 
+def unclaimed(p, label):
+    """A consume-only peer: it exits 0 and drains, every verdict that can be judged passes, and the two that need the bytes are unavailable
+    (so a peer that received messages makes no goodput claim)."""
+    validate(p, label)
+    check(p.rc == 0, "%s: exit status %s: %s" % (label, p.rc, p.summary and p.summary["failure"]))
+    if p.summary:
+        check(p.summary["drain_completed"] and p.summary["tx_timed_out"] == 0, "%s: drain, timeouts" % label)
+        check(not p.summary["verify"] and p.summary["primary_label"] == "wire rate", "%s: not verified, a wire rate" % label)
+        doc = json.load(open(p.verdicts))
+        check(not doc["failed"], "%s: no verdict failed: %s" % (label, doc["failed"]))
+        check(doc["eligible"] == (p.summary["rx_messages"] == 0), "%s: a peer that received messages makes no goodput claim" % label)
+        check(set(doc["unavailable"]) <= {"integrity", "unique_delivery", "bounded_memory", "clock_sane"}, "%s: unavailable %s" % (label, doc["unavailable"]))
+        want = {"loss_accounting", "eventual_completion", "no_library_failure"}
+        passing = {n for n in want if doc["verdicts"][n]["status"] in ("pass", "not_applicable")}
+        check(passing == want, "%s: the verdicts that need no bytes hold: %s" % (label, doc["verdicts"]))
+        check(p.summary["oneway_count"] == 0 and p.summary["rtt_count"] == 0, "%s: no latency samples" % label)
+
+
+@scenario
+def consume_only():
+    """Neither peer writes or reads the payload: the messages are counted, the end marker is the one message that is read, the drain waits for
+    the announced count, and the refusals of the mode."""
+    cfg = ["--config", FAST, "--consume-only"]
+    r = receiver("co_r", 1, cfg)
+    s = run_peer("co_s", cfg + ["--dest", r.dest(), "--count", "400", "--size", "100-3000", "--seed", "5"])
+    r.wait()
+    unclaimed(s, "consume-only sender")
+    unclaimed(r, "consume-only receiver")
+    S, R = s.summary, r.summary
+    check(S["tx_messages"] == 400 and S["tx_confirmed"] == 400, "consume-only: sender counts")
+    check(R["rx_verified"] == 400 and R["rx_verified_bytes"] == S["tx_payload_bytes"], "consume-only: the receiver counted the messages and their bytes")
+    check(R["rx_messages"] == 401 and R["rx_sources_ended"] == 1 and R["rx_missing"] == 0 and R["rx_mismatches"] == 0, "consume-only: one end marker, nothing else")
+    check(R["stats"]["counters"]["messages_delivered"] == 401, "consume-only: the library delivered the messages and the marker")
+    # faults: the library repeats what was lost, the receiver counts each message once, the drain waited for all 500
+    faulty = cfg + ["--drop-rate", "0.1", "--dup-rate", "0.1", "--reorder-rate", "0.1", "--seed", "3", "--linger", "600ms"]
+    r = receiver("co_fr", 1, faulty)
+    s = run_peer("co_fs", faulty + ["--dest", r.dest(), "--count", "500", "--size", "64-3000"])
+    r.wait()
+    unclaimed(s, "consume-only faults sender")
+    unclaimed(r, "consume-only faults receiver")
+    check(r.summary["rx_verified"] == 500 and s.summary["tx_confirmed"] == 500, "consume-only faults: every message counted once")
+    # request/response: the n-th response closes request n; the answer is as large as the request
+    r = receiver("co_rr_r", 1, cfg + ["--pattern", "reqresp"])
+    s = run_peer("co_rr_s", cfg + ["--pattern", "reqresp", "--dest", r.dest(), "--count", "300", "--size", "100-3000", "--outstanding", "8"])
+    r.wait()
+    unclaimed(s, "consume-only requester")
+    unclaimed(r, "consume-only responder")
+    S, R = s.summary, r.summary
+    check(S["requests_sent"] == 300 and S["responses_received"] == 300 and S["late_responses"] == 0 and S["requests_timed_out"] == 0, "consume-only reqresp: requester counts")
+    check(R["responses_sent"] == 300 and R["rx_verified"] == 300, "consume-only reqresp: responder counts")
+    check(S["rx_verified_bytes"] == R["rx_verified_bytes"] == S["tx_payload_bytes"], "consume-only reqresp: an answer is as large as its request")
+    # an answer size of its own
+    r = receiver("co_as_r", 1, cfg + ["--pattern", "reqresp", "--answer-size", "2KiB"])
+    s = run_peer("co_as_s", cfg + ["--pattern", "reqresp", "--dest", r.dest(), "--count", "100", "--size", "64B,4KiB", "--outstanding", "8"])
+    r.wait()
+    unclaimed(s, "consume-only answers requester")
+    unclaimed(r, "consume-only answers responder")
+    check(s.summary["rx_verified_bytes"] == 100 * 2048, "consume-only answers: 100 answers of 2 KiB")
+    # a message of the size of the header would be taken for the end marker
+    for flags in (["--size", "56"], ["--size", "4KiB", "--answer-size", "56"]):
+        p = run_peer("co_bad", ["--consume-only", "--dest", "%s:9" % LOCAL, "--count", "1"] + flags)
+        check(p.rc == 2 and "--consume-only" in p.out and "larger than the 56-byte" in p.out, "consume-only %s is refused: %s %s" % (flags, p.rc, p.out[-200:]))
+
+
 @scenario
 def many_to_one():
     r = receiver("n1_r", 4)

@@ -18,7 +18,7 @@
                         two result sets (a data directory with a report, or a committed results/ folder) point by point against the noise bound; a quick-scale set
                         or one taken in parallel is compared with a set taken another way only under --across-scales
   all                   preflight, run and report, in that order, in one new data directory (the options of run)
-  quick BUILD [BUILD_B] the quick set (tools/bench/quick.toml, docs/quick-set.md): ten points of existing sweeps with short windows, one pass of one build, or the two builds
+  quick BUILD [BUILD_B] the quick set (tools/bench/quick.toml, docs/quick-set.md): eleven points of existing sweeps with short windows, one pass of one build, or the two builds
                         interleaved point by point; --rounds N, --out DIR (default runs/quick-<n>), --target POINT[:METRIC] (the keep rule), --report DIR, --derive DIR...
 
 run options: --profile full|smoke (smoke: the items that have a `smoke` entry, the runner's --smoke override, never results), --scale full|quick

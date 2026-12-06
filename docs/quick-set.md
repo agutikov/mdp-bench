@@ -1,6 +1,6 @@
 # The quick set
 
-Ten points of existing sweeps, each with its own short window, taken in one pass of about a minute and a half, for the days when
+Eleven points of existing sweeps (and a twelfth that is taken by name), each with its own short window, taken in one pass of about a minute and three quarters, for the days when
 the full suite is more than a question needs. Its numbers are **orientation only**: short windows, one repeat per round, never
 results; what is to be quoted is re-taken by the full suite (`./run_benchmarks.sh all`).
 
@@ -10,9 +10,9 @@ request is one datagram, the primary workload). The three points whose purpose i
 ## The command
 
 ```
-./run_benchmarks.sh quick BUILD                  # one build: one pass over the ten points, a table of ten rows
+./run_benchmarks.sh quick BUILD                  # one build: one pass over the eleven points, a table of eleven rows
 ./run_benchmarks.sh quick BUILD_A BUILD_B        # two builds, interleaved point by point: delta and spread per row
-        [--rounds N] [--out DIR] [--target POINT[:METRIC]] [--thresholds FILE]
+        [--rounds N] [--out DIR] [--only IDS] [--target POINT[:METRIC]] [--thresholds FILE]
 ./run_benchmarks.sh quick --report DIR           # the page of a directory again
 ./run_benchmarks.sh quick --derive DIR... --out FILE   # the keep thresholds from takes of a build against itself
 ```
@@ -45,6 +45,27 @@ shown (the sweep's is 10 s with 2 s of warm-up, 20 s with 4 s for `msgsize_bulk`
 | `mixed` | `reqresp_mixed_transfer_64mib`, 64 open beside one 64 MiB transfer | 7 s | requests/s, CPU per request, round trip percentiles | small messages between the blocks of a large one | window |
 | `rr-16k` | `reqresp_size`, 16 KiB (four blocks each way), 64 open | 7 s | the same | a message of several blocks both ways (another size by purpose) | window |
 | `bulk-1m` | `msgsize_bulk`, 1 MiB, 64 open | 6 s | payload GB/s, CPU per message | reassembly, large messages (another size by purpose) | window; 4 KiB blocks (the sweep has 1 KiB); 64 open: the sweep's 4096 messages open fill 4 GiB of the sender's queue and a short run ends inside that fill (`bounded_memory` fails and the drain alone takes seconds) |
+| `oneway-4k-consume` | `msgsize_iops`, 4 KiB | 5 s | messages/s, CPU per message | the library's machinery bounded by the kernel transport: neither peer writes or reads the payload | as `oneway-4k`; both peers run `--consume-only`; window |
+| `rr-1024-consume` | `reqresp_outstanding_mtu9000`, 1024 open; **optional**: not in the pass, taken by `--only rr-1024-consume` | 5 s | requests/s, CPU per request | the primary workload without the peers' work on the payload | both peers run `--consume-only`; window |
+
+### The consume-only points
+
+The two points `oneway-4k-consume` and `rr-1024-consume` take the same sweep points as `oneway-4k` and `rr-1024` with the sweep parameter `consume_only = "on"`, which
+gives both peers `mdp_peer --consume-only` ([peer.md](peer.md)): the sender hands the library a buffer it does not write, the receiver counts the messages the library
+delivers and does not read a byte of them, so what is measured is the library's own work bounded by the kernel's transport. The other points keep the writing and
+verifying peer, and so does `tools/invariance/equal.py`.
+
+What these points do **not** check, and what they do:
+
+| | At a consume-only point |
+| --- | --- |
+| integrity of the bytes, unique delivery by sequence number | not checked (`integrity` and `unique_delivery` are `unavailable`; the run's rate is a "wire rate", never a goodput) |
+| the messages | counted: sent = confirmed by the receiver's library, received = counted + end markers, the drain waits until the receiver has counted as many messages as the sender's end marker announced |
+| round trip percentiles | none (a message carries no timestamp); the point reads rate and CPU |
+| memory, clock, library failure | judged as everywhere |
+
+The request/response point is the optional one because the pass of the eleven points is at the budget: a twelfth window of 5 s and its run's overhead
+would be another 7.3 s.
 
 `CPU per request` (or per message) is the CPU of every process of the run, user and system, over the units sent: the quantity of
 the sweeps' `cpu_ns_per_unit`. A round-trip percentile has the width of a histogram bucket, 12.5 %.

@@ -213,6 +213,9 @@ private:
     void event_loop();
     // handling
     void on_message(const mdp::received_message& m);
+    void take_unread(const mdp::received_message& m, int64_t now);
+    void take_unread_response(const mdp::received_message& m);
+    bool sources_complete() const;
     void on_event(const mdp::event& e);
     void flush_jobs();
     bool send_one(mdp::peer_id peer,
@@ -263,6 +266,7 @@ private:
     bool have_count_ = false;
     int64_t warmup_ns_ = 0;
     bool verify_ = true;
+    bool consume_only_ = false; // load messages are neither written nor read (options::consume_only)
     uint32_t id_ = 0;
     mdp::config cfg_;
     std::unique_ptr<mdp::loss_filter> filter_;
@@ -303,6 +307,10 @@ private:
     std::atomic<uint64_t> requests_sent_{ 0 }, responses_received_{ 0 }, requests_timed_out_{ 0 }, late_responses_{ 0 },
         responses_sent_{ 0 }, response_bytes_{ 0 }, eos_sent_{ 0 };
     std::atomic<uint64_t> rx_messages_{ 0 }, rx_ok_{ 0 }, rx_bytes_{ 0 };
+    // consume-only: the end markers' sources and the load messages they announced (written by the receive thread), and the
+    // responses taken from each destination (the receive thread only)
+    std::atomic<uint64_t> consume_ended_{ 0 }, consume_announced_{ 0 };
+    std::unordered_map<mdp::peer_id, uint64_t> consume_answered_;
     std::atomic<int64_t> last_rx_ns_{ 0 }, last_tx_conf_ns_{ 0 }, first_rx_ns_{ 0 };
     std::atomic<uint64_t> reassembly_peak_{ 0 };
     // What the verdicts rest on: every message the application sent and every confirmation it saw, the largest
@@ -417,6 +425,10 @@ void runner::derive_answer_sizes()
     const size_t message_limit = cfg_.message_size_limit();
     answer_sizes_ = size_spec::parse(opt_.answer_size_text);
     answer_rng_.seed(opt_.seed ^ answer_seed_salt);
+    if (consume_only_ && answer_sizes_->min() <= payload::header_size) {
+        throw std::invalid_argument("--consume-only: --answer-size must be larger than the " + std::to_string(payload::header_size) +
+                                    "-byte test header");
+    }
     if (answer_sizes_->min() < payload::header_size) {
         throw std::invalid_argument("--answer-size: a message carries a " + std::to_string(payload::header_size) +
                                     "-byte test header, so the smallest size is " + std::to_string(payload::header_size));
@@ -464,6 +476,12 @@ void runner::setup()
                                     "-byte test header, so the smallest size is " + std::to_string(payload::header_size));
     }
     verify_ = opt_.verify;
+    consume_only_ = opt_.consume_only;
+    if (consume_only_ && sizes_.min() <= payload::header_size) {
+        // a message of exactly the header's size is the end marker, the one message whose bytes are read
+        throw std::invalid_argument("--consume-only: --size must be larger than the " + std::to_string(payload::header_size) +
+                                    "-byte test header");
+    }
     const int64_t default_interval_ns = bulk ? bulk_stats_interval_ns : iops_stats_interval_ns;
     stats_interval_ns_ = (opt_.stats_interval_ns != 0) ? opt_.stats_interval_ns : default_interval_ns;
 
@@ -691,8 +709,9 @@ bool runner::send_one(mdp::peer_id peer,
 {
     h.src = id_;
     h.send_ts = static_cast<uint64_t>(now_ns());
-    const auto span = scratch.span().first(size);
-    payload::build(span, h, verify_);
+    if (!(consume_only_ && is_load)) {
+        payload::build(scratch.span().first(size), h, verify_); // consume-only: a load message goes as the buffer is
+    }
     record r;
     r.sent_ns = static_cast<int64_t>(h.send_ts);
     r.intended_ns = intended_ns;
@@ -836,6 +855,9 @@ void runner::generate()
     name_this_thread("peer-gen");
     std::mt19937_64 rng(opt_.seed);
     mdp::buffer scratch(sizes_.max());
+    if (consume_only_) {
+        std::ranges::fill(scratch.span(), std::byte{ 0 }); // once: the messages are sent as they are
+    }
     const double total_weight =
         std::ranges::fold_left(dests_, 0.0, [](double sum, const destination_state& d) { return sum + d.weight; });
     const double interval_ns = rate_msgs_ > 0 ? ns_per_s_d / rate_msgs_ : 0;
@@ -892,6 +914,9 @@ void runner::flush_jobs()
         }
         if (answer_scratch_.size() < job.size) {
             answer_scratch_ = mdp::buffer(job.size);
+            if (consume_only_) {
+                std::ranges::fill(answer_scratch_.span(), std::byte{ 0 }); // only when it grows: the answers go as the buffer is
+            }
         }
         payload::header h;
         h.k = payload::kind::response;
@@ -900,7 +925,9 @@ void runner::flush_jobs()
         h.ref_seq = job.ref_seq;
         h.ref_ts = job.ref_ts;
         h.send_ts = static_cast<uint64_t>(now_ns());
-        payload::build(answer_scratch_.span().first(job.size), h, verify_);
+        if (!consume_only_) {
+            payload::build(answer_scratch_.span().first(job.size), h, verify_);
+        }
         const mdp::sent_message sm = ctx_->send(job.peer, answer_scratch_.cspan().first(job.size));
         if (sm.status == mdp::send_status::queue_full) {
             return; // tried again at the next round
@@ -931,6 +958,10 @@ void runner::on_message(const mdp::received_message& m)
     rx_messages_++;
     note_size(m.payload.size());
     sample_series(false);
+    if (consume_only_ && m.payload.size() != payload::header_size) {
+        take_unread(m, now); // a load message: counted, its bytes not read
+        return;
+    }
     payload::header h;
     const verdict v = verifier_.check(m.peer, m.payload.cspan(), h);
     if (v == verdict::mismatch) {
@@ -938,6 +969,10 @@ void runner::on_message(const mdp::received_message& m)
             log_->warn("verification failed: message {} from peer {} ({} bytes)", m.id, m.peer, m.payload.size());
         }
         return;
+    }
+    if (v == verdict::control && consume_only_) {
+        consume_announced_ += h.ref_seq;
+        consume_ended_++;
     }
     if (v != verdict::ok) {
         return;
@@ -976,6 +1011,50 @@ void runner::on_message(const mdp::received_message& m)
         const size_t answer = answer_sizes_ ? static_cast<size_t>(answer_sizes_->sample(answer_rng_)) : m.payload.size();
         jobs_.push_back({ .peer = m.peer, .ref_seq = h.seq, .ref_ts = h.send_ts, .size = answer });
     }
+}
+
+// consume-only: one load message handed to the application. Only its size is looked at (the library's count, not a byte of the
+// payload). A peer with destinations is a requester and receives responses, a peer without receives requests.
+void runner::take_unread(const mdp::received_message& m, int64_t now)
+{
+    const size_t size = m.payload.size();
+    int64_t expected = 0;
+    first_rx_ns_.compare_exchange_strong(expected, now);
+    last_rx_ns_ = now;
+    maybe_begin_window(now);
+    rx_ok_++;
+    rx_bytes_ += size;
+    if (opt_.pat != pattern::reqresp) {
+        return;
+    }
+    if (dests_.empty()) {
+        std::scoped_lock lock(jobs_m_);
+        const size_t answer = answer_sizes_ ? static_cast<size_t>(answer_sizes_->sample(answer_rng_)) : size;
+        jobs_.push_back({ .peer = m.peer, .ref_seq = 0, .ref_ts = 0, .size = answer });
+        return;
+    }
+    take_unread_response(m);
+}
+
+// consume-only, requester: the n-th response from a destination closes the request numbered n to it (the order of arrival stands for
+// what a header would say; no round trip is measured).
+void runner::take_unread_response(const mdp::received_message& m)
+{
+    responses_received_++;
+    const uint64_t n = ++consume_answered_[m.peer];
+    std::scoped_lock lock(tm_);
+    if (req_open_[m.peer].take(n)) {
+        req_open_count_--;
+        room_.release();
+    } else {
+        late_responses_++;
+    }
+}
+
+// Every expected source announced its end and, in consume-only, as many messages were counted as the markers announced.
+bool runner::sources_complete() const
+{
+    return verifier_.complete(static_cast<uint64_t>(opt_.expect_sources)) && (!consume_only_ || rx_ok_ >= consume_announced_);
 }
 
 void runner::receive_loop()
@@ -1239,7 +1318,7 @@ run_evidence runner::gather_evidence(const summary& s,
     ev.receives_load = s.role != "sender";
     ev.completion_defined = !dests_.empty() || opt_.expect_sources > 0;
     ev.expect_sources = static_cast<uint64_t>(std::max(0, opt_.expect_sources));
-    ev.expected_sources_met = opt_.expect_sources == 0 || verifier_.complete(static_cast<uint64_t>(opt_.expect_sources));
+    ev.expected_sources_met = opt_.expect_sources == 0 || sources_complete();
     ev.rx_messages = rx_messages_;
     ev.rx_verified = vt.ok;
     ev.rx_mismatches = vt.mismatches;
@@ -1300,7 +1379,13 @@ run_evidence runner::gather_evidence(const summary& s,
 summary runner::build_summary(const mdp::stats& st, std::vector<source_row>& rows, verdict_document& verdicts)
 {
     summary s;
-    const auto vt = verifier_.totals();
+    auto vt = verifier_.totals();
+    if (consume_only_) {
+        // the load messages never went through the verifier: the receive thread counted them (it has been joined)
+        vt.messages = rx_messages_;
+        vt.ok = rx_ok_;
+        vt.ok_bytes = rx_bytes_;
+    }
     const stream_counts n = describe_streams(vt, rows);
     describe_run(s);
     count_messages(s, vt, n);
@@ -1392,7 +1477,7 @@ void runner::announce_start() const
             opt_.profile,
             dests_.empty() ? "receive only" : loop,
             sizes_.text(),
-            verify_ ? "" : ", verification off");
+            verify_ ? "" : (consume_only_ ? ", consume only" : ", verification off"));
         (void)std::fflush(stdout); // a failed write is let go, see say.h
     }
 }
@@ -1414,7 +1499,7 @@ void runner::await_load_end()
                 break;
             }
         } else if (g_interrupted || ((listen_end != 0) && now >= listen_end) ||
-                   (opt_.expect_sources > 0 && verifier_.complete(static_cast<uint64_t>(opt_.expect_sources)))) {
+                   (opt_.expect_sources > 0 && sources_complete())) {
             break;
         }
         std::this_thread::sleep_for(tick_wait);
@@ -1440,7 +1525,7 @@ void runner::drain()
             std::scoped_lock lock(jobs_m_);
             jobs_empty = jobs_.empty();
         }
-        const bool streams_done = opt_.expect_sources == 0 || verifier_.complete(static_cast<uint64_t>(opt_.expect_sources));
+        const bool streams_done = opt_.expect_sources == 0 || sources_complete();
         if (pending() == 0 && jobs_empty && streams_done) {
             drain_completed_ = true;
             break;

@@ -573,6 +573,11 @@ std::unique_ptr<CLI::App> make_app(options& o, raw_args& r)
     app->add_flag(
            "--verify,!--no-verify", o.verify, "Payload check on receipt (default on); --verify=off or --no-verify turns it off")
         ->group(verification);
+    app->add_flag("--consume-only",
+                  o.consume_only,
+                  "Neither write the payload of a message nor read it: the sender hands over its buffer as it is, the receiver "
+                  "counts what the library delivers (implies --no-verify; the sizes must exceed the 56-byte header)")
+        ->group(verification);
     app->add_option(
            "--expect-sources", o.expect_sources, "A receiver finishes once N sources announced their end and all arrived")
         ->group(verification)
@@ -683,6 +688,9 @@ options parse_options(int argc, const char* const argv[], bool& help)
         o.dests.push_back(parse_destination(d));
     }
     o.pat = pattern_of(r.pattern);
+    if (o.consume_only) {
+        o.verify = false; // there are no bytes to check
+    }
     if (!r.cpu_app.empty()) {
         o.cpu_app = parse_cpu_list(r.cpu_app);
     }

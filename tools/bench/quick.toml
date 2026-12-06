@@ -1,10 +1,13 @@
-# The quick set: ten points of existing sweeps, each taken once with its own short window, in the order of the table.
+# The quick set: eleven points of existing sweeps, each taken once with its own short window, in the order of the table, and one optional point that
+# `quick --only rr-1024-consume` takes by name (`optional = true`: not in a pass, not in its bound).
 # `run_benchmarks.sh quick` takes them (tools/bench/lib/quickset.py); docs/quick-set.md defines the set.
 # A point is the point `value` of the sweep `sweep` with `pinned` overrides of what the sweep pins (the same parameters, the same
 # traffic generator: the peer's); `warmup` is inside `duration`, as in a sweep file.
 # Every point whose purpose is not another size has 4 KiB messages and 4 KiB blocks.
+# A point with `consume_only = "on"` is taken with a peer that neither writes nor reads the payload (`mdp_peer --consume-only`): rate and CPU only.
 
-budget_s = 100.0              # one pass of one build, every run's start and end included; tests/bench/test_quick.py holds the computed bound to it
+# The budget is about 100 s: the ten points of the first set come to 96.2 s by the bound below, the eleventh adds 5 s and its run's overhead.
+budget_s = 105.0              # one pass of one build, every run's start and end included; tests/bench/test_quick.py holds the computed bound to it
 run_overhead_s = 2.3          # the part of a run beyond its window: the neighbour reading, the start of the processes, the drain, the collectors, the record
 process_overhead_s = 0.2      # each process beyond the two
 
@@ -90,3 +93,22 @@ pinned = { outstanding = 64, block_size = "4KiB" }
 warmup = "1s"
 duration = "6s"
 what = "one-way 1 MiB, 64 open"
+
+[[point]]
+id = "oneway-4k-consume"
+sweep = "msgsize_iops"
+value = "4KiB"
+pinned = { block_size = "4KiB", outstanding = 1024, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 4 KiB, one sender, the peers neither write nor read the payload"
+
+[[point]]
+id = "rr-1024-consume"
+sweep = "reqresp_outstanding_mtu9000"
+value = 1024
+pinned = { consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+optional = true
+what = "request/response, 4 KiB, 1024 open, the peers neither write nor read the payload"

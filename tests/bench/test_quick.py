@@ -4,7 +4,7 @@
 The quick set (tools/bench/quick.toml, tools/bench/lib/quickset.py, `run_benchmarks.sh quick`, docs/quick-set.md). No assertion reads a clock or
 the speed of the machine.
 
-  * the set: ten points, each of a sweep that exists with the library's variant, its value and pinned parameters valid, its warm-up inside its
+  * the set: eleven points and a twelfth that is optional (taken by name, not in a pass or its bound), each of a sweep that exists with the library's variant, its value and pinned parameters valid, its warm-up inside its
     window, 4 KiB messages and 4 KiB blocks everywhere but the three points whose purpose is another size, and the bound of a pass computed from
     the windows and the cost constants inside the budget of the file; the page docs/quick-set.md names every point with its window;
   * the report on synthetic records with numbers computed by hand: one build (median, least and largest, spread), two builds (ratio of the
@@ -40,7 +40,9 @@ check = tab.check
 
 def test_set():
     doc, points = q.load_set()
-    check(len(points) == 10, "the set has ten points, got %d" % len(points))
+    check(len(q.pass_of(points)) == 11 and len(points) == 12, "the set has eleven points and one optional, got %d and %d" % (len(q.pass_of(points)), len(points)))
+    check([p.id for p in points if p.optional] == ["rr-1024-consume"] and "rr-1024-consume" not in [p.id for p in q.pass_of(points)] and
+          [p.id for p in q.pass_of(points, ["rr-1024-consume"])] == ["rr-1024-consume"], "the optional point is taken only when named")
     for p in points:
         s = p.sweep_of(run_tool.load_sweep)
         run = next(r for r in __import__("plan").expand(s) if r["variant"] == q.VARIANT)
@@ -48,6 +50,11 @@ def test_set():
         want = OTHER_SIZE.get(p.id, (4096, 4096))
         check((prm["size"], prm["block_size"]) == want, "%s: message and block size %s, wanted %s" % (p.id, (prm["size"], prm["block_size"]), want))
         check(p.warmup_s < p.duration_s, "%s: the warm-up is inside the window" % p.id)
+        # the consume-only points, and only they, take the mode: every MDP peer of the run gets the flag, nothing else does
+        mdp_argv = [pr["argv"] for pr in run["processes"] if pr["argv"][0] == "{mdp_peer}"]
+        check(bool(mdp_argv) and all(("--consume-only" in a) == p.id.endswith("-consume") for a in mdp_argv),
+              "%s: --consume-only on the peers of the consume-only points only: %s" % (p.id, [("--consume-only" in a) for a in mdp_argv]))
+        check((prm["consume_only"] == "on") == p.id.endswith("-consume"), "%s: the parameter consume_only is %s" % (p.id, prm["consume_only"]))
     bound = q.planned_bound(doc, points, run_tool.load_sweep)
     check(bound <= doc["budget_s"], "the bound of a pass, %.1f s, is inside the budget of %g s" % (bound, doc["budget_s"]))
     with open(PAGE) as f:
@@ -182,6 +189,12 @@ def test_dry_run(tmp):
     lines = [l.split(" order ")[1][:2] for l in r.stdout.splitlines() if " order " in l]
     check(r.returncode == 0 and lines == ["ab", "ba", "ba", "ab"], "--dry-run: the order flips with the round plus the point: %s %s" % (lines, r.stderr[-300:]))
     check(not os.path.exists(os.path.join(lab.root, "q", q.FILE)), "--dry-run writes nothing")
+    for only, want in ((None, 11), ("rr-1024-consume", 1)):
+        r = subprocess.run([sys.executable, SUITE_PY, "quick", a, "--no-build", "--dry-run", "--out", os.path.join(lab.root, "q3")] + (["--only", only] if only else []),
+                           capture_output=True, text=True, timeout=120)
+        ids = [l.split()[2] for l in r.stdout.splitlines() if l.startswith("round 1 ")]
+        check(r.returncode == 0 and len(ids) == want and ("oneway-4k-consume" in ids) == (only is None) and ("rr-1024-consume" in ids) == (only is not None),
+              "--dry-run %s: the points taken are %s (%s)" % (only or "the pass", ids, r.stderr[-200:]))
     r = subprocess.run([sys.executable, SUITE_PY, "quick", a, b, "--no-build", "--only", "nope", "--out", os.path.join(lab.root, "q2")], capture_output=True, text=True)
     check(r.returncode == 2 and "no such point" in r.stderr, "an unknown point is refused: %s" % r.stderr)
     r = subprocess.run([sys.executable, SUITE_PY, "quick", "--no-build"], capture_output=True, text=True)

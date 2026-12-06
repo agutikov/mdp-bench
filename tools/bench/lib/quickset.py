@@ -1,4 +1,4 @@
-"""`run_benchmarks.sh quick BUILD [BUILD_B]`: the quick set, ten points of existing sweeps taken in one short pass (tools/bench/quick.toml,
+"""`run_benchmarks.sh quick BUILD [BUILD_B]`: the quick set, points of existing sweeps taken in one short pass (tools/bench/quick.toml,
 docs/quick-set.md).
 
 One build: a pass takes every point once (a round), in the order of the file; `--rounds N` takes N passes. Two builds (A and B): every point of a
@@ -59,6 +59,7 @@ class Point:
                 raise QuickError("%s: %s is required" % (where, k))
         self.id, self.sweep, self.value, self.what = raw["id"], raw["sweep"], raw["value"], raw["what"]
         self.pinned = dict(raw.get("pinned", {}))
+        self.optional = bool(raw.get("optional", False))   # taken only when named (`--points`): not in the pass, not in its bound
         try:
             self.warmup_s, self.duration_s = sw.parse_seconds(raw["warmup"]), sw.parse_seconds(raw["duration"])
         except ValueError as e:
@@ -101,9 +102,16 @@ def load_set(path=SET):
     return doc, points
 
 
+def pass_of(points, wanted=None):
+    """The points a take runs: the ones named, else every point that is not optional."""
+    if wanted:
+        return [p for p in points if p.id in wanted]
+    return [p for p in points if not p.optional]
+
+
 def planned_bound(doc, points, load_sweep):
-    """Seconds one pass of one build takes at most: the windows plus the overhead of each run (no clock is read)."""
-    return sum(p.duration_s + doc["run_overhead_s"] + max(0, p.processes_of(load_sweep) - 2) * doc["process_overhead_s"] for p in points)
+    """Seconds one pass of one build takes at most: the windows plus the overhead of each run (no clock is read); optional points are not in the pass."""
+    return sum(p.duration_s + doc["run_overhead_s"] + max(0, p.processes_of(load_sweep) - 2) * doc["process_overhead_s"] for p in pass_of(points))
 
 
 # ----------------------------------------------------------------------------------------------------------------- the take
@@ -163,12 +171,11 @@ def take(args, load_sweep, banner):
     """Takes the rounds and writes the page; the exit status."""
     try:
         doc, points = load_set(args.set)
-        if args.points:
-            wanted = [x for x in args.points.split(",") if x]
-            unknown = [x for x in wanted if x not in [p.id for p in points]]
-            if unknown:
-                raise QuickError("no such point: %s" % ", ".join(unknown))
-            points = [p for p in points if p.id in wanted]
+        wanted = [x for x in (args.points or "").split(",") if x]
+        unknown = [x for x in wanted if x not in [p.id for p in points]]
+        if unknown:
+            raise QuickError("no such point: %s" % ", ".join(unknown))
+        points = pass_of(points, wanted)
         builds = [sides.Side(d) for d in args.builds]
         if not args.no_build and not args.dry_run:
             for b in builds:
@@ -437,7 +444,7 @@ def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()
                 lines.append("| %s | %s | %s | %s | %+.1f %% | %s | %g %% (%s) | %s |" % (row["point"].id, m["metric"], number_text(m["a"]), number_text(m["b"]), m["delta"],
                                                                                           pairs, m["threshold"], m["threshold_from"], m["judgement"]))
     else:
-        lines += ["## The ten points", "", "| point | what | window | metric | median | least .. largest | spread | rounds |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        lines += ["## The points", "", "| point | what | window | metric | median | least .. largest | spread | rounds |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for row in rows:
             p = row["point"]
             for m in row["metrics"]:
