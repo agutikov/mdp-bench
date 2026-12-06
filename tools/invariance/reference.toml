@@ -1,6 +1,6 @@
 # The reference build of tools/invariance/equal.py when --reference is not given: the library before any optimization and
-# the revision of this repository whose peer and driver it is compared with. Made once under build/sides/<name>/
-# (tools/builds.py). A change of what the driver or a scenario prints needs a new pin.
+# the revision of this repository whose peer and driver it is compared with. Made once under
+# build/sides/<name>-<mdp>-<bench>/ (tools/builds.py). A change of what the driver or a scenario prints needs a new pin.
 name = "reference"
 mdp = "3c08667c8b4cf565bfd490758259bdd0f5406f8e"
 bench = "3e769c5c6f1234259cbf7d66942aa11fb46692a5"

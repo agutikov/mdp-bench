@@ -389,12 +389,13 @@ def api(builds, envs, out, only, quick):
 
 # ------------------------------------------------------------------------------------------------------------------- main
 def reference_build():
-    """The folder of the unoptimized build of reference.toml, made when it is not there."""
+    """The folder of the unoptimized build of reference.toml, made when it is not there. The folder is named by the pinned
+    revisions: a pin that moves gets a build of its own."""
     import builds as maker
     with open(REFERENCE, "rb") as f:
         pin = tomllib.load(f)
     try:
-        return maker.make(pin["name"], pin["mdp"], pin["bench"])
+        return maker.make("%s-%s-%s" % (pin["name"], pin["mdp"][:12], pin["bench"][:12]), pin["mdp"], pin["bench"])
     except maker.BuildError as e:
         raise CannotRun("the reference build: %s" % e)
 

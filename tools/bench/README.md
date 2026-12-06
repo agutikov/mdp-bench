@@ -642,7 +642,8 @@ python3 tools/invariance/equal.py TEST_BUILD [--reference BUILD] [--part wire,pe
 
 The same seeded scenarios on both builds; the exit status is the answer: 0 `invariance: equal`, 1 a difference or a
 condition that did not hold (a line `part  scenario  DIFFERS  what`), 2 it could not run. Without `--reference` the build
-pinned in `tools/invariance/reference.toml` is made once under `build/sides/reference/`. No timing is judged.
+pinned in `tools/invariance/reference.toml` is made once under `build/sides/`, in a folder named by the pinned revisions.
+No timing is judged.
 
 | Part | Runs | Compared |
 | --- | --- | --- |
