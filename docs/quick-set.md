@@ -75,7 +75,7 @@ largest spread of the pair ratios (largest minus least, in percent) seen when a 
 (`quick BUILD BUILD --rounds N`, then `quick --derive DIR... --out FILE`), and never below the noise bound of the point's class in
 `results/noise.json` (a round-trip percentile: not below 12.5 %, the width of a histogram bucket). A point and metric the file does not
 list is judged against that floor and the page says so. The file in the tree is made from six rounds of one build against itself, the
-take kept in `results/quick-set/unoptimized-peer/` (its `quick.md` is also the table of the medians of that build: the "A median"
+take kept in `results/build-pair/quick-set/unoptimized-peer/` (its `quick.md` is also the table of the medians of that build: the "A median"
 column). Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
 way of the requests) move by tens of percent between runs, so only a large effect shows there.
 
