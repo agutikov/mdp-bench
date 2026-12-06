@@ -128,11 +128,17 @@ public:
         }
         return r;
     }
-    // A digest of the delivered set: tag, size and payload of every message, in the order of the tags.
-    std::string digest() const
+    size_t count_above(uint64_t tag) const
+    {
+        std::scoped_lock l(m_);
+        return static_cast<size_t>(std::ranges::count_if(got_, [&](const auto& e) { return std::get<0>(e) > tag; }));
+    }
+    // A digest of the delivered set above a tag: tag, size and payload of every message, in the order of the tags.
+    std::string digest(uint64_t above = 0) const
     {
         std::scoped_lock l(m_);
         auto sorted = got_;
+        std::erase_if(sorted, [&](const auto& e) { return std::get<0>(e) <= above; });
         std::ranges::sort(sorted);
         std::string text;
         for (const auto& [tag, size, hash] : sorted) {
@@ -369,7 +375,9 @@ uint16_t free_port()
 }
 
 // The receiver runs twice on one address. With `pending`: the first run stops taking data and then falls silent while the
-// sender has messages without confirmation; they end as peer_restarted and reach neither run.
+// sender has messages without confirmation; they end as peer_restarted (outcome unknown). The first run never has them;
+// the second may get some of them, by a retransmission that goes out before the sender hears of the restart, as the
+// moment has it: what is compared of the second run is what was sent after the restart was seen.
 void restart(const lossy::test_case& tc, bool pending, report& r)
 {
     const uint16_t port = free_port();
@@ -432,9 +440,9 @@ void restart(const lossy::test_case& tc, bool pending, report& r)
     r.need(wait_progress([&] { return restarts.load() == 1; }, [&] { return a.stats_snapshot().counters.rx_packets; }),
            "the restart was not seen");
     send_tags(a, pb, o, tc, n + m + 1, n + m + n, 1, accepted, halt);
-    r.need(
-        wait_progress([&] { return got.count() >= n && out.ended() >= n + m + n; }, [&] { return got.count() + out.ended(); }),
-        std::format("the second run did not take its messages: {} received, {} outcomes", got.count(), out.ended()));
+    r.need(wait_progress([&] { return got.count_above(n + m) >= n && out.ended() >= n + m + n; },
+                         [&] { return got.count() + out.ended(); }),
+           std::format("the second run did not take its messages: {} received, {} outcomes", got.count(), out.ended()));
     std::this_thread::sleep_for(100ms);
     r.need(a.stop(5s) && b2.stop(5s), "a stop did not complete");
     got.finish();
@@ -448,8 +456,11 @@ void restart(const lossy::test_case& tc, bool pending, report& r)
     r.need(out.of(mdp::event_type::peer_restarted) == unconfirmed, "what ended as restarted is not what was pending");
     r.keep("accepted", accepted.load());
     r.keep("restarts_reported", restarts.load());
-    r.keep("second_delivered", got.count());
-    r.keep("second_digest", got.digest());
+    const std::set<uint64_t> second = got.tags();
+    r.need(second.empty() || *second.begin() > n, "a message of the first run reached the second");
+    r.keep("second_delivered_new", got.count_above(n + m));
+    r.keep("second_new_digest", got.digest(n + m));
+    r.note("second_delivered_pending", got.count() - got.count_above(n + m));
     out.keep(r);
 }
 
