@@ -134,9 +134,10 @@ public:
             return false;
         }
         items_[t % N] = v;
-        tail_.store(t + 1, std::memory_order_release);
-        std::atomic_thread_fence(std::memory_order_seq_cst);
-        if (sleeping_.load(std::memory_order_relaxed) != 0) {
+        // seq_cst on the publish and on the sleeping flag: the two sides of the store-load handshake
+        // (no standalone fence, which the sanitizer build rejects)
+        tail_.store(t + 1, std::memory_order_seq_cst);
+        if (sleeping_.load(std::memory_order_seq_cst) != 0) {
             wake_word_.fetch_add(1, std::memory_order_relaxed);
             futex(&wake_word_, FUTEX_WAKE, 1);
             wakes_.fetch_add(1, std::memory_order_relaxed);
@@ -163,9 +164,8 @@ public:
                 continue;
             }
             const uint32_t seen = wake_word_.load(std::memory_order_relaxed);
-            sleeping_.store(1, std::memory_order_relaxed);
-            std::atomic_thread_fence(std::memory_order_seq_cst);
-            if (tail_.load(std::memory_order_acquire) == head_.load(std::memory_order_relaxed) &&
+            sleeping_.store(1, std::memory_order_seq_cst);
+            if (tail_.load(std::memory_order_seq_cst) == head_.load(std::memory_order_relaxed) &&
                 !stop.load(std::memory_order_acquire)) {
                 futex(&wake_word_, FUTEX_WAIT, seen);
                 sleeps_.fetch_add(1, std::memory_order_relaxed);
@@ -668,19 +668,21 @@ int mode_drain(const options& o)
         pin(cpus[1]);
         cpu_time base;
         int seen = 0;
+        batch_ref b{};
+        bool have = false; // a batch kept across a failed call: the free ring has one producer, the handler
         while (!stop.load(std::memory_order_acquire)) {
             if (two) {
                 take_snapshots(seen, base, ds);
-                batch_ref b;
-                if (!freed.pop(b, stop, true)) {
+                if (!have && !freed.pop(b, stop, true)) {
                     break;
                 }
+                have = true;
                 recv_batch& rb = *batches[b.index];
                 const int n = recvmmsg(rx, rb.messages.data(), static_cast<unsigned>(slots), MSG_WAITFORONE, nullptr);
                 if (n <= 0) {
-                    freed.push(b);
                     continue;
                 }
+                have = false;
                 ds.calls++;
                 ds.datagrams += static_cast<uint64_t>(n);
                 b.count = static_cast<uint32_t>(n);
