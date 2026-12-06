@@ -693,6 +693,7 @@ behind one interface, fed with traces of the datagrams of benchmark points:
 | `peers` | address to peer | `std::map` by address |
 | `confirm` | which ids and blocks were received | `std::set` of ids, `std::map` of partial messages |
 | `queue` | deadlines of retransmission | `std::set` of (due, id) |
+| `window` | the receiver window as a whole: ids accepted, entries due, watermarks | `std::map` of ids and `std::set` of (due, id); the other candidate is the library's own window (`library`) |
 | `alloc` | storage of a payload | a shared `mdp::buffer` from the heap |
 | `copy` | header and block of a datagram | copied into a send slot |
 | `sync` | counters and clock reads of a datagram | ten atomic additions and a clock read each |

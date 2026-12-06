@@ -58,6 +58,22 @@ value = "1"
 what = "one-way 1 KiB messages, 1 CPU for both processes (the CPU budget saturates at 0.91)"
 issues = []
 
+[oneway_4k_consume]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "4KiB"
+what = "one-way 4 KiB in 4 KiB blocks, 1024 open, the peers neither write nor read the payload (the point oneway-4k-consume of the quick set): the library's own cost with the least cost of the peer"
+issues = []
+pinned = { block_size = '"4KiB"', outstanding = '1024', consume_only = '"on"' }
+
+[reqresp_open1024_consume]
+sweep = "reqresp_outstanding_mtu9000"
+variant = "unoptimized"
+value = "1024"
+what = "4 KiB request/response, 1024 open, the peers neither write nor read the payload (the point rr-1024-consume)"
+issues = []
+pinned = { consume_only = '"on"' }
+
 [oneway_cores4]
 sweep = "cores_iops"
 variant = "unoptimized"

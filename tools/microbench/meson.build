@@ -18,3 +18,11 @@ endforeach
 # The probes of what a handoff between threads costs (handoff.cc): no candidates, no traces; they do not link the harness, whose
 # counting operator new would be a lock between the threads.
 microbench_exes += executable('handoff', 'handoff.cc', cpp_args : werror_args, dependencies : [thread_dep])
+
+# The receiver window as a whole (window.cc): it takes the library's window, an internal class, so it is built where the library's
+# source tree is known.
+if mdp_source != ''
+    microbench_exes += executable('window', 'window.cc',
+        cpp_args : werror_args + ['-I' + mdp_source / 'src' / 'mdp'],
+        dependencies : [microbench_dep, mdp_dep])
+endif

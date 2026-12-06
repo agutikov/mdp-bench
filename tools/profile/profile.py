@@ -40,6 +40,7 @@ import subprocess
 import sys
 import threading
 import time
+import tomllib
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +72,6 @@ class JobError(Exception):
 # ---------------------------------------------------------------------------------------------------------- configurations
 
 def load_configs(path=CONFIGS):
-    import tomllib
     with open(path, "rb") as f:
         return tomllib.load(f)
 
@@ -105,7 +105,12 @@ def edited_sweep(path, edits, cfg, directory=None):
             done.add(k.group(1))
         out.append(line)
     if done != set(edits):
-        raise JobError("%s pins no %s" % (os.path.basename(path), ", ".join(sorted(set(edits) - done))))
+        missing = sorted(set(edits) - done)
+        unknown = [k for k in missing if k not in sw.PARAMS]
+        if unknown:
+            raise JobError("%s pins no %s and no sweep has such a parameter" % (os.path.basename(path), ", ".join(unknown)))
+        # the pins the file lacks are put on the loaded sweep by pick_run, as the quick set does; the copy says so
+        out += ["", "# the profile configuration also sets, on the loaded sweep: " + ", ".join("%s = %s" % (k, edits[k]) for k in missing)]
     d = directory or tempfile.mkdtemp(prefix="profile_sweep_")
     os.makedirs(d, exist_ok=True)
     target = os.path.join(d, os.path.basename(path))
@@ -121,6 +126,19 @@ def pick_run(cfg, name_dir=None):
     if cfg.get("pinned"):
         path = edited_sweep(path, cfg["pinned"], cfg, name_dir)
     sweep = sw.load(path)
+    extra = {k: v for k, v in (cfg.get("pinned") or {}).items() if k not in sweep.pinned and k in sw.PARAMS}
+    if extra:
+        # as the quick set does (tools/bench/lib/quickset.py): the point alone, the pins the file lacks put on the loaded sweep
+        try:
+            value = cfg["value"]
+            if isinstance(value, str) and re.fullmatch(r"\d+", value):
+                value = int(value)
+            sweep.vary_values = [sw.PARAMS[sweep.vary_param][0](value)]
+            for k, v in extra.items():
+                sweep.pinned[k] = sw.PARAMS[k][0](tomllib.loads("v = %s" % v)["v"])
+        except (KeyError, ValueError, tomllib.TOMLDecodeError) as e:
+            raise JobError("%s: %s" % (cfg["sweep"], e))
+        sweep.variants = [cfg["variant"]]
     runs = [r for r in planner.expand(sweep) if r["repeat"] == 1 and r["variant"] == cfg["variant"]
             and value_matches(cfg["value"], list(r["vary"].values())[0])]
     if len(runs) != 1:

@@ -21,7 +21,7 @@ import test_runner as tr  # noqa: E402  (the fake /sys and environment of the ru
 
 TOOLS = os.path.join(ROOT, "tools", "microbench")
 INPUTS = os.path.join(TOOLS, "inputs")
-AREAS = ("lookup", "peers", "confirm", "queue", "alloc", "copy", "sync")
+AREAS = ("lookup", "peers", "confirm", "queue", "window", "alloc", "copy", "sync")
 
 failures = []
 
