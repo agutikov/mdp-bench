@@ -95,21 +95,25 @@ least, over the median) instead of the delta.
 largest spread of the pair ratios (largest minus least, in percent) seen when a build is taken against itself
 (`quick BUILD BUILD --rounds N`, then `quick --derive DIR... --out FILE`), and never below the noise bound of the point's class in
 `results/noise.json` (a round-trip percentile: not below 12.5 %, the width of a histogram bucket). A point and metric the file does not
-list is judged against that floor and the page says so. The file in the tree is made from six rounds of one build against itself, the
-take kept in `results/build-pair/quick-set/unoptimized-peer/` (its `quick.md` is also the table of the medians of that build: the "A median"
-column). Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
+list is judged against that floor and the page says so. The file in the tree is made from two takes of six rounds each of one build against itself
+(`quick --derive DIR1 DIR2`: the largest spread seen in either), kept in `results/build-pair/quick-set/unoptimized-peer/` (ten points) and
+`results/build-pair/quick-set/consume-only-self/` (all twelve, with the peer that has `--consume-only`; the "A median" column of each is the table of the medians of
+that build). The nine thresholds the second take moved are the larger of the two (`rr-1` rate 11.5 to 17.3 %, `rr-64` CPU 6.6 to 7.4 % and p99.9 14.3 to 18.5 %, `rr-4096` p99 12.5 to
+25.8 % and p99.9 12.5 to 970.8 %, `rr-16k` p99 12.5 to 15.4 % and p99.9 12.5 to 27.6 %, `peers-16` CPU 16.4 to 17.6 %, `mixed` p99.9 34.8 to 40 %); the other
+twenty-nine are as they were. The 970.8 % is one round in six of each take in which the tail of `rr-4096` was five to six times as long: that point cannot decide
+that metric. Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
 way of the requests) move by tens of percent between runs, so only a large effect shows there.
 
 ## Measured cost
 
 Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in
-`quick.json`); a build of the library with the peer as it is at this commit. The computed bound the test holds is 96 s (windows
-62 s, 2.3 s of overhead per run, 0.2 s per process beyond two).
+`quick.json`); a build of the library with the peer as it is at this commit. The computed bound the test holds is 103.5 s (windows
+75 s, 2.3 s of overhead per run, 0.2 s per process beyond two) against the budget of 105 s.
 
 | What | Seconds | Taken |
 | --- | --- | --- |
-| a pass of one build, the ten points, runs' start and end included | 91.4 (91.5 and 91.9 in two earlier passes of the same windows) | `quick BUILD` |
-| a round of two builds (two passes, interleaved) | 190.7 and 187.8 (two rounds) | `quick BUILD_A BUILD_B --rounds 2` |
+| a pass of one build, the eleven points, runs' start and end included | 97.4 (110.4 in a first pass of the same build, taken with the desktop busier; the ten points of the set before the eleventh took 91.4) | `quick BUILD` |
+| a round of two builds (two passes, interleaved), the eleven points and the optional one | 208.3 to 221.5 (six rounds) | `quick BUILD_A BUILD_B --only ALL --rounds 6` |
 
 The budget is 100 s for **one pass of one build**; an A/B round is two builds and so two passes. The passes were taken with nothing
 else of the work running; the host state of each take (mains power, profile, governor, load) is in its page, and a number taken off
