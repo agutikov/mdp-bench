@@ -262,6 +262,19 @@ def observed(peers):
     return out
 
 
+def eligibility(verify_run, builds, peers):
+    """Problems of the run's eligibility. The tool re-evaluates the verdicts' evidence with a build of mdp_peer and reads the
+    documents by the layout it knows: a run of one build is judged by that build; the documents of a build that wrote an older
+    layout cannot be read by it, and its own word (stored eligibility, no verdict failed) stands."""
+    sides = {p.side for p in peers}
+    current = verify_run.load_schema()["x-schema-version"]
+    if len(sides) == 1 and all(p.doc.get("verdict_schema") == current for p in peers):
+        judge = os.path.join(builds[sides.pop()], "src", "peer", "mdp_peer")
+        report, ok = verify_run.check_run([p.verdicts for p in peers], judge, [p.json for p in peers])
+        return [] if ok and report["eligible"] else ["the run is not eligible: %s" % "; ".join(report["errors"])[:300]]
+    return ["%s: the run is not eligible by its own verdicts" % p.name for p in peers if not p.doc["eligible"]]
+
+
 def run_pairing(builds, envs, scenario, senders, receivers):
     """(observed, problems) of one run of a scenario with the senders of one build and the receivers of another."""
     import verify_run  # needs the mdp source tree (tools/mdp_tree.py)
@@ -272,6 +285,7 @@ def run_pairing(builds, envs, scenario, senders, receivers):
             side = senders if end == "send" else receivers
             slack = SANITIZER_SLACK if sanitized(builds[side]) else []
             p = Peer(work, os.path.join(builds[side], "src", "peer", "mdp_peer"), name, args + slack, listen, dict(os.environ, **envs[side]))
+            p.side = side
             started.append(p)
             return p
         try:
@@ -286,10 +300,7 @@ def run_pairing(builds, envs, scenario, senders, receivers):
         problems += ["%s: no summary" % p.name for p in peers if p.summary is None]
         if all(p.summary is not None for p in peers):
             problems += ["%s: verdict %s fails" % (p.name, n) for p in peers for n, v in sorted(p.doc["verdicts"].items()) if v["status"] == "fail"]
-            judge = os.path.join(builds["reference"], "src", "peer", "mdp_peer")
-            report, ok = verify_run.check_run([p.verdicts for p in peers], judge, [p.json for p in peers])
-            if not (ok and report["eligible"]):
-                problems.append("the run is not eligible: %s" % "; ".join(report["errors"])[:300])
+            problems += eligibility(verify_run, builds, peers)
     return got, problems
 
 
@@ -316,6 +327,12 @@ def peer(builds, envs, out, only, quick, cross):
 
 
 # -------------------------------------------------------------------------------------------------------------------- api
+# What the driver of an older build called its lines: the reference may be such a build, and the same quantity is compared
+# under one name.
+DRIVER_NAMES = {"delivered": "received", "second_delivered_new": "second_run_received_new",
+                "second_delivered_pending": "second_run_received_pending", "delivered_equals_confirmed": "received_equals_confirmed"}
+
+
 def parse_driver(text):
     """{scenario: {"same": {key: value}, "info": {...}, "problems": [...], "end": ok|failed|None}} of the driver's output."""
     out, current = {}, None
@@ -327,7 +344,7 @@ def parse_driver(text):
             continue
         elif word in ("same", "info"):
             key, _, value = rest.partition(" ")
-            current[word][key] = value
+            current[word][DRIVER_NAMES.get(key, key)] = value
         elif word == "problem":
             current["problems"].append(rest)
         elif word == "end":

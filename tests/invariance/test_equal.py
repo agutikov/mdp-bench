@@ -50,6 +50,9 @@ def test_reading():
     check(got["one"] == {"same": {"received": "10", "delivered_digest": "abc"}, "info": {"retransmissions_data": "3"}, "problems": [], "end": "ok"}, "the lines of a scenario: %s" % got["one"])
     check(got["two"]["end"] == "failed" and got["two"]["problems"] == ["1 of 10 confirmed"] and got["three"]["end"] is None, "a failed and an unfinished scenario: %s" % got)
     check(equal.compare_api(got["one"], got["one"]) == [], "a scenario equals itself")
+    older = equal.parse_driver("begin one\nsame delivered 10\nsame delivered_digest abc\nsame delivered_equals_confirmed 1\ninfo second_delivered_pending 2\nend one ok\n")
+    check(older["one"]["same"] == {"received": "10", "delivered_digest": "abc", "received_equals_confirmed": "1"} and older["one"]["info"] == {"second_run_received_pending": "2"},
+          "the names of an older driver are read as the current ones: %s" % older)
     other = dict(got["one"], same={"received": "10", "delivered_digest": "abd"}, info={"retransmissions_data": "900"})
     check(equal.compare_api(got["one"], other) == ["delivered_digest: reference abc, test abd"], "a digest that differs is a line, a count that depends on timing none: %s" %
           equal.compare_api(got["one"], other))
