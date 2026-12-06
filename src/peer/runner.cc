@@ -1,6 +1,7 @@
 #include "runner.h"
 
 #include "cpu.h"
+#include "id_table.h"
 #include "mdp/buffer.h"
 #include "mdp/config.h"
 #include "mdp/context.h"
@@ -10,6 +11,7 @@
 #include "mdp/stats.h"
 #include "options.h"
 #include "payload.h"
+#include "room_gate.h"
 #include "say.h"
 #include "series.h"
 #include "state_printer.h"
@@ -24,7 +26,6 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
-#include <condition_variable>
 #include <csignal>
 #include <cstdint>
 #include <cstdio>
@@ -63,11 +64,12 @@ constexpr int iops_outstanding = 4096;
 // The threads of the application.
 constexpr size_t events_per_poll = 4096;
 constexpr size_t messages_per_receive = 256;
-constexpr std::chrono::milliseconds idle_wait{ 2 };      // a turn of a loop that found nothing to do
-constexpr std::chrono::milliseconds linger_step{ 5 };    // a turn of the wait after the drain
-constexpr std::chrono::milliseconds stop_budget{ 2000 }; // each part of the library's stop sequence
-constexpr int64_t interrupted_drain_ns = 2 * ns_per_s;   // what is left of a drain once the user interrupts
-constexpr int64_t gauge_sample_ns = 20 * ns_per_ms;      // between two looks at the gauges that have a peak
+constexpr std::chrono::milliseconds tick_wait{ 2 };       // between two looks of the main thread at the run
+constexpr std::chrono::milliseconds notified_wait{ 100 }; // a wait that a notification ends: a safety net only
+constexpr std::chrono::milliseconds linger_step{ 5 };     // a turn of the wait after the drain
+constexpr std::chrono::milliseconds stop_budget{ 2000 };  // each part of the library's stop sequence
+constexpr int64_t interrupted_drain_ns = 2 * ns_per_s;    // what is left of a drain once the user interrupts
+constexpr int64_t gauge_sample_ns = 20 * ns_per_ms;       // between two looks at the gauges that have a peak
 
 // Open loop: a wait longer than this is slept, but for a margin; a message that leaves this late is counted.
 constexpr int64_t shortest_sleep_ns = 300 * ns_per_us;
@@ -221,7 +223,6 @@ private:
                   int64_t intended_ns = 0);
     void track(mdp::peer_id peer, mdp::msg_id id, const record& r);
     void handle_terminal(mdp::peer_id peer, const record& r, mdp::event_type type);
-    void complete_one();
     size_t pending() const;
     // bookkeeping
     snap take_snapshot();
@@ -279,15 +280,17 @@ private:
     std::vector<std::string> failures_;
 
     // in flight
-    std::atomic<int64_t> inflight_{ 0 };
-    std::mutex inflight_m_;
-    std::condition_variable inflight_cv_;
+    room_gate room_{ notified_wait }; // what --outstanding bounds
     mutable std::mutex tm_;
-    std::map<mdp::peer_id, std::unordered_map<mdp::msg_id, record>> pending_;
-    std::map<mdp::peer_id, std::unordered_map<mdp::msg_id, mdp::event_type>> early_;
+    // Messages sent that await their final event, and final events that came before send() returned, per peer by
+    // message id.
+    std::unordered_map<mdp::peer_id, id_table<record>> pending_;
+    std::unordered_map<mdp::peer_id, id_table<mdp::event_type>> early_;
     size_t pending_count_ = 0;
-    // Requests sent and not answered, with their intended send time (0 in a closed loop).
-    std::map<std::pair<mdp::peer_id, uint64_t>, int64_t> req_open_;
+    // Requests sent and not answered, per destination by request number, with their intended send time (0 in a closed
+    // loop).
+    std::unordered_map<mdp::peer_id, id_table<int64_t>> req_open_;
+    size_t req_open_count_ = 0;
     std::deque<response_job> jobs_;
     mutable std::mutex jobs_m_;
     std::map<mdp::peer_id, uint64_t> resp_seq_;
@@ -336,9 +339,12 @@ private:
 
 void runner::fail(const std::string& why)
 {
-    std::scoped_lock lock(fail_m_);
-    failures_.push_back(why);
-    failed_ = true;
+    {
+        std::scoped_lock lock(fail_m_);
+        failures_.push_back(why);
+        failed_ = true;
+    }
+    room_.wake();
 }
 
 // How fast the load goes: the rate, or the bound on what is in flight.
@@ -590,13 +596,7 @@ void runner::tick(int64_t now, bool force)
 size_t runner::pending() const
 {
     std::scoped_lock lock(tm_);
-    return pending_count_ + req_open_.size();
-}
-
-void runner::complete_one()
-{
-    inflight_--;
-    inflight_cv_.notify_one();
+    return pending_count_ + req_open_count_;
 }
 
 // A message reached its final outcome at the library (confirmed or given up).
@@ -616,7 +616,7 @@ void runner::handle_terminal(mdp::peer_id peer, const record& r, mdp::event_type
             }
         }
         if (r.k == payload::kind::data) {
-            complete_one();
+            room_.release();
         }
         return;
     }
@@ -630,11 +630,12 @@ void runner::handle_terminal(mdp::peer_id peer, const record& r, mdp::event_type
         tx_timed_out_++;
     }
     if (r.k == payload::kind::data) {
-        complete_one();
+        room_.release();
     } else if (r.k == payload::kind::request) {
         requests_timed_out_++;
-        if (req_open_.erase({ peer, r.seq }) != 0) {
-            complete_one();
+        if (req_open_[peer].take(r.seq)) {
+            req_open_count_--;
+            room_.release();
         }
     }
 }
@@ -644,16 +645,14 @@ void runner::track(mdp::peer_id peer, mdp::msg_id id, const record& r)
     std::scoped_lock lock(tm_);
     const auto early = early_.find(peer);
     if (early != early_.end()) {
-        const auto e = early->second.find(id);
-        if (e != early->second.end()) {
-            const mdp::event_type type = e->second;
-            early->second.erase(e);
-            handle_terminal(peer, r, type);
+        if (const auto type = early->second.take(id)) {
+            handle_terminal(peer, r, *type);
             return;
         }
     }
-    pending_[peer].emplace(id, r);
-    pending_count_++;
+    if (pending_[peer].insert(id, r)) {
+        pending_count_++;
+    }
 }
 
 void runner::on_event(const mdp::event& e)
@@ -669,16 +668,13 @@ void runner::on_event(const mdp::event& e)
             break;
     }
     std::scoped_lock lock(tm_);
-    auto& map = pending_[e.peer];
-    const auto it = map.find(e.id);
-    if (it == map.end()) {
-        early_[e.peer].emplace(e.id, e.type); // the event came before send() returned to the sender
+    const std::optional<record> r = pending_[e.peer].take(e.id);
+    if (!r) {
+        early_[e.peer].insert(e.id, e.type); // the event came before send() returned to the sender
         return;
     }
-    const record r = it->second;
-    map.erase(it);
     pending_count_--;
-    handle_terminal(e.peer, r, e.type);
+    handle_terminal(e.peer, *r, e.type);
 }
 
 void runner::event_loop()
@@ -687,7 +683,7 @@ void runner::event_loop()
     std::vector<mdp::event> ev;
     for (;;) {
         ev.clear();
-        ctx_->poll_events(ev, events_per_poll, idle_wait);
+        ctx_->poll_events(ev, events_per_poll, notified_wait);
         for (const auto& e : ev) {
             on_event(e);
         }
@@ -766,17 +762,12 @@ std::optional<int64_t> runner::await_due(int64_t t0, int64_t now, int64_t n, dou
 // Under a bound on what is in flight, waits for room; false when there is none yet.
 bool runner::await_room(int64_t t0)
 {
-    if (outstanding_ <= 0 || inflight_ < outstanding_) {
+    if (outstanding_ <= 0 || room_.count() < outstanding_) {
         return true;
     }
-    std::unique_lock<std::mutex> lock(inflight_m_);
-    while (inflight_ >= outstanding_ && !stop_gen_ && !failed_) {
-        inflight_cv_.wait_for(lock, std::chrono::milliseconds(1));
-        if (have_duration_ && now_ns() - t0 >= duration_ns_ && rate_msgs_ <= 0) {
-            break;
-        }
-    }
-    return inflight_ < outstanding_;
+    // a closed loop of a given duration waits no longer than it generates
+    const int64_t until = have_duration_ && rate_msgs_ <= 0 ? t0 + duration_ns_ : 0;
+    return room_.await(outstanding_, until, [this] { return stop_gen_ || failed_; });
 }
 
 // The destination of the next message: smooth weighted round robin, deterministic.
@@ -801,10 +792,12 @@ bool runner::send_load(destination_state& d, size_t size, int64_t intended, mdp:
     payload::header h;
     h.k = request ? payload::kind::request : payload::kind::data;
     h.seq = d.seq + 1;
-    inflight_++;
+    room_.take();
     if (request) {
         std::scoped_lock lock(tm_);
-        req_open_.emplace(std::make_pair(d.peer, h.seq), intended);
+        if (req_open_[d.peer].insert(h.seq, intended)) {
+            req_open_count_++;
+        }
     }
     if (open) {
         const int64_t lag = now_ns() - intended;
@@ -816,10 +809,12 @@ bool runner::send_load(destination_state& d, size_t size, int64_t intended, mdp:
         }
     }
     if (!send_one(d.peer, h, size, scratch, true, intended)) {
-        inflight_--;
+        room_.release();
         if (request) {
             std::scoped_lock lock(tm_);
-            req_open_.erase({ d.peer, h.seq });
+            if (req_open_[d.peer].take(h.seq)) {
+                req_open_count_--;
+            }
         }
         return false;
     }
@@ -976,13 +971,12 @@ void runner::on_message(const mdp::received_message& m)
             }
         }
         std::scoped_lock lock(tm_);
-        const auto open_request = req_open_.find({ m.peer, h.ref_seq });
-        if (open_request != req_open_.end()) {
-            if (open_request->second != 0) {
-                rtt_intended_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - open_request->second)));
+        if (const std::optional<int64_t> intended = req_open_[m.peer].take(h.ref_seq)) {
+            if (*intended != 0) {
+                rtt_intended_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - *intended)));
             }
-            req_open_.erase(open_request);
-            complete_one();
+            req_open_count_--;
+            room_.release();
         } else {
             late_responses_++;
         }
@@ -1007,7 +1001,7 @@ void runner::receive_loop()
             idle = jobs_.empty();
         }
         batch.clear();
-        ctx_->receive(batch, messages_per_receive, idle ? idle_wait : std::chrono::milliseconds(0));
+        ctx_->receive(batch, messages_per_receive, idle ? notified_wait : std::chrono::milliseconds(0));
         for (const auto& m : batch) {
             on_message(m);
         }
@@ -1426,8 +1420,8 @@ void runner::await_load_end()
     while (!failed_ && !ctx_->failed()) {
         const int64_t now = now_ns();
         tick(now, false);
-        if (g_interrupted) {
-            stop_gen_ = true;
+        if (g_interrupted && !stop_gen_.exchange(true)) {
+            room_.wake();
         }
         if (!dests_.empty()) {
             if (gen_done_) {
@@ -1437,7 +1431,7 @@ void runner::await_load_end()
                    (opt_.expect_sources > 0 && verifier_.complete(static_cast<uint64_t>(opt_.expect_sources)))) {
             break;
         }
-        std::this_thread::sleep_for(idle_wait);
+        std::this_thread::sleep_for(tick_wait);
     }
     if (gen_thread_.joinable()) {
         gen_thread_.join();
@@ -1468,7 +1462,7 @@ void runner::drain()
         if (now >= drain_deadline || (g_interrupted && now >= drain_deadline - opt_.drain_timeout_ns + interrupted_drain_ns)) {
             break;
         }
-        std::this_thread::sleep_for(idle_wait);
+        std::this_thread::sleep_for(tick_wait);
     }
     if (const auto e = ctx_->last_error()) {
         fail("library stopped: " + e->message);
