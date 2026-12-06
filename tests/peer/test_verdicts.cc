@@ -149,9 +149,7 @@ void each_rule_fails_alone()
           } },
         { "a message outstanding after the drain",
           "loss_accounting",
-          [](run_evidence& e) {
-              e.app_sent = 10, e.app_confirmed = 9, e.outstanding_at_stop = 1, e.lib_confirmed = 9;
-          } },
+          [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 9, e.outstanding_at_stop = 1, e.lib_confirmed = 9; } },
         { "an outcome the application did not count",
           "loss_accounting",
           [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 10, e.lib_confirmed = 11; } },
