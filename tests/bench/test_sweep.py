@@ -220,7 +220,7 @@ def rejections():
     r(lambda d: d.update(variants=["unoptimized", "unoptimized"]), "variant twice", "listed twice")
     r(lambda d: d.update(variants=[]), "no variant", "variants: required")
     r(lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized cannot be built yet", "'optimized' cannot be built")
-    r(lambda d: d.update(variants=["unoptimized", "opt-sched-1"]), "a change without its tag", "'opt-sched-1' cannot be built: mdp has no git tag mdp-opt-sched-1")
+    r(lambda d: d.update(variants=["unoptimized", "opt-absent-9"]), "a change without its tag", "'opt-absent-9' cannot be built: mdp has no git tag mdp-opt-absent-9")
     for name in ("opt-sched", "opt-1", "opt-sched-0", "opt-Sched-1"):
         r(lambda d, n=name: d.update(variants=["unoptimized", n]), "not the name of a change: " + name, "unknown variant %r" % name)
     # one varied parameter
