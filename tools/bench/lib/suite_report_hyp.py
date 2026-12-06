@@ -276,22 +276,6 @@ def hypotheses_report(m, runs_dir, noise_file=None, orientation=True, profiles=N
                     ", ".join(ahead_classes), ", ".join(k for k in tested if k not in ahead_classes) or "no other class tested", ", ".join(tested))
             else:
                 verdict = "not ahead of framed TCP at any point of the classes tested (%s)" % ", ".join(tested)
-        elif hid == "H3":
-            lines += ["Test: the cost of the separate delivered confirmation (a probe that repeats it once) against the default, and the confirmation state a row holds; the benefit (resource control with and without) has no counterfactual row.", ""]
-            body += ["| row | what | evidence | against the test |", "| --- | --- | --- | --- |"]
-            seen = False
-            for job in jobs:
-                rows = [r for r in rk.pair_rows(m, profiles) if r["probe"] == job and r["ratio"] is not None] if profiles else []
-                if rows:
-                    seen = True
-                    r = rows[0]
-                    body.append("| `profile-%s` | the probe of %s against `%s` | %s %s -> %s (%s) | cost measured: %s the rate" % (job, r["bottleneck"], r["base"], r["metric"], rk.fmt(r["base_value"]), rk.fmt(r["probe_value"]), rk.ratio_text(r),
-                                                                                                                 "raises" if r["ratio"] > 1 else "does not raise"))
-                else:
-                    body.append("| `profile-%s` | profile job | not run | not tested |" % job)
-            for sw in sweeps:
-                body.append("| `%s` | %s | %s | %s |" % (sw, "the pending confirmations the responder holds (`scaling.py --state`, `derived/scaling-state.md`)", "run" if ctx.ran(sw) else "not run", "state measured, no counterfactual" if ctx.ran(sw) else "not tested"))
-            verdict = "partly: the cost of the second confirmation is measured, the benefit is not tested (no row without it)" if seen else "not tested: the probe rows were not run"
         elif hid == "H4":
             lines += ["Test: with a large transfer beside the requests, the requests' rate stays within the noise bound and their median round trip within one histogram step (about 12 %) of the requests alone at the same loss.", ""]
             body += ["| row | what | evidence | against the test |", "| --- | --- | --- | --- |"]

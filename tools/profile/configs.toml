@@ -153,15 +153,6 @@ issues = []
 pictures = false
 config = "latency_histograms=false;recovery_histograms=false"
 
-[reqresp_open1024_delivered1]
-sweep = "reqresp_outstanding_mtu9000"
-variant = "unoptimized"
-value = "1024"
-what = "the 1024-open point with a delivered confirmation sent again once instead of five times"
-issues = []
-pictures = false
-config = "delivered_repeats=1"
-
 [oneway_cores4_nohist]
 sweep = "cores_iops"
 variant = "unoptimized"
@@ -171,15 +162,6 @@ issues = []
 pictures = false
 config = "latency_histograms=false;recovery_histograms=false"
 
-[oneway_cores4_delivered1]
-sweep = "cores_iops"
-variant = "unoptimized"
-value = "4"
-what = "one-way 1 KiB, 4 CPUs, a delivered confirmation sent again once instead of five times"
-issues = []
-pictures = false
-config = "delivered_repeats=1"
-
 [oneway_senders16_nohist]
 sweep = "peers_iops"
 variant = "unoptimized"
@@ -188,15 +170,6 @@ what = "16 senders, histograms off"
 issues = ["oneway-many-senders-unfair-drops"]
 pictures = false
 config = "latency_histograms=false;recovery_histograms=false"
-
-[oneway_senders16_delivered1]
-sweep = "peers_iops"
-variant = "unoptimized"
-value = "16"
-what = "16 senders, a delivered confirmation sent again once instead of five times"
-issues = ["oneway-many-senders-unfair-drops"]
-pictures = false
-config = "delivered_repeats=1"
 
 [oneway_cores4_window1k]
 sweep = "cores_iops"

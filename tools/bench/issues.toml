@@ -150,7 +150,7 @@ title = "`tools/udp_shim.py` reads the original little-endian format in its trac
 [[issue]]
 id = "confirmation-schedule-cost"
 status = "open"
-title = "The responder's send thread spends its time in the ordered containers of the confirmation schedule (96 % of its samples in `receiver_window::poll`); `delivered_repeats` 1 gives 1.6 times the one-way rate"
+title = "The responder's send thread spends its time in the ordered containers of the confirmation schedule (96 % of its samples in `receiver_window::poll`)"
 
 [[issue]]
 id = "report-reads-profile-folder"

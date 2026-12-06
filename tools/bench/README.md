@@ -55,7 +55,7 @@ build and the tree, then the label of every number of the run: **`results`** onl
 **`orientation only, profile=<p>, governor=<g>`** in every file the suite writes. Decide the state before you start; it cannot change during a run (a run that
 sees it change is set aside and taken once more). Exit 0 whatever the state is.
 
-`plan` prints a line of totals under its table. On the host of the first baseline it reads `102 items: 79 to run (2212 sweep runs), 11 not run (environment not confirmed), 4 not run (issue), 8 not run (off by default), 0 not selected`;
+`plan` prints a line of totals under its table. On the host of the first baseline it reads `99 items: 76 to run (2212 sweep runs), 11 not run (environment not confirmed), 4 not run (issue), 8 not run (off by default), 0 not selected`;
 re-take it with `./run_benchmarks.sh plan` (the numbers follow the host: the 11 become runs once the namespace steps of section 7 are done; the 8 are off by default: the seven validation checks, taken with `--with-validate` (section 4a, and
 with it `86 to run` and `1 not run (off by default)`), and the runs of the original implementation, taken with `--with-original` (section 4b)). The runs are those of the sweep files the items select (`python3 tools/bench/plan.py --all --summary` counts each file whole); the items are the manifest `tools/bench/suite.toml`, in run order.
 

@@ -44,7 +44,7 @@ Label of every number: **orientation only, profile=balanced, governor=powersave*
 | validation of the harness | **not taken**: none of the 7 checks ran in this directory (not selected) |
 | host at the start | mains power yes, platform profile balanced, governor powersave, turbo on |
 
-Items: 93 not selected, 9 ran.
+Items: 90 not selected, 9 ran.
 
 ### The state of the runs of each sweep
 
@@ -137,19 +137,16 @@ profile-reqresp_open1                  not selected
 profile-reqresp_open64                 not selected
 profile-reqresp_open1024               not selected
 profile-reqresp_open1024_nohist        not selected
-profile-reqresp_open1024_delivered1    not selected
 profile-reqresp_mtu1500_open2048       not selected
 profile-reqresp_cores1                 not selected
 profile-reqresp_cores4                 not selected
 profile-oneway_cores1                  not selected
 profile-oneway_cores4                  not selected
 profile-oneway_cores4_nohist           not selected
-profile-oneway_cores4_delivered1       not selected
 profile-oneway_cores4_window1k         not selected
 profile-oneway_cores4_window16k        not selected
 profile-oneway_senders16               not selected
 profile-oneway_senders16_nohist        not selected
-profile-oneway_senders16_delivered1    not selected
 profile-oneway_load100                 not selected
 profile-oneway_overload                not selected
 profile-oneway_overload.cpus8          not selected
@@ -167,7 +164,7 @@ profile-loss_reqresp_1pct              not selected
 profile-loss_reqresp_1pct_timeout20ms  not selected
 drift-end                              ran           0
 
-102 items: 93 not selected, 9 ran
+99 items: 90 not selected, 9 ran
 check: ok, exit 0
 ```
 
@@ -765,18 +762,6 @@ Test: none stated by the suite: no row compares the mechanism with a counterfact
 | `reqresp_incast` | the mechanism's cost in this row | not run | not tested (no counterfactual) |
 
 **Verdict by the rule: not tested: the mechanism's cost is measured where the rows ran, there is no row without it.**
-
-##### H3: separating reception from delivery controls retransmission and resources better
-
-Test: the cost of the separate delivered confirmation (a probe that repeats it once) against the default, and the confirmation state a row holds; the benefit (resource control with and without) has no counterfactual row.
-
-| row | what | evidence | against the test |
-| --- | --- | --- | --- |
-| `profile-oneway_cores4_delivered1` | profile job | not run | not tested |
-| `profile-reqresp_open1024_delivered1` | profile job | not run | not tested |
-| `reqresp_incast` | the pending confirmations the responder holds (`scaling.py --state`, `derived/scaling-state.md`) | not run | not tested |
-
-**Verdict by the rule: not tested: the probe rows were not run.**
 
 ##### H4: no inter-message head-of-line blocking improves the tail
 

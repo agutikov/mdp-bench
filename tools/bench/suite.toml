@@ -805,16 +805,6 @@ needs = ["perf"]
 sections = ["profiles"]
 
 [[item]]
-id = "profile-reqresp_open1024_delivered1"
-group = "profile"
-kind = "profile"
-job = "reqresp_open1024_delivered1"
-takes = 3
-take_s = { full = 45, short = 20 }
-needs = ["perf"]
-sections = ["profiles"]
-
-[[item]]
 id = "profile-reqresp_mtu1500_open2048"
 group = "profile"
 kind = "profile"
@@ -878,16 +868,6 @@ needs = ["perf"]
 sections = ["profiles"]
 
 [[item]]
-id = "profile-oneway_cores4_delivered1"
-group = "profile"
-kind = "profile"
-job = "oneway_cores4_delivered1"
-takes = 3
-take_s = { full = 45, short = 20 }
-needs = ["perf"]
-sections = ["profiles"]
-
-[[item]]
 id = "profile-oneway_cores4_window1k"
 group = "profile"
 kind = "profile"
@@ -922,16 +902,6 @@ id = "profile-oneway_senders16_nohist"
 group = "profile"
 kind = "profile"
 job = "oneway_senders16_nohist"
-takes = 3
-take_s = { full = 165, short = 30 }
-needs = ["perf"]
-sections = ["profiles"]
-
-[[item]]
-id = "profile-oneway_senders16_delivered1"
-group = "profile"
-kind = "profile"
-job = "oneway_senders16_delivered1"
 takes = 3
 take_s = { full = 165, short = 30 }
 needs = ["perf"]
@@ -1415,12 +1385,6 @@ bottleneck = "B-2"
 
 [[probe_pair]]
 base = "oneway_cores4"
-probe = "oneway_cores4_delivered1"
-metric = "data datagrams per second of the counter window"
-bottleneck = "B-4"
-
-[[probe_pair]]
-base = "oneway_cores4"
 probe = "oneway_cores4_window1k"
 metric = "data datagrams per second of the counter window"
 bottleneck = "B-4"
@@ -1428,18 +1392,6 @@ bottleneck = "B-4"
 [[probe_pair]]
 base = "oneway_cores4"
 probe = "oneway_cores4_window16k"
-metric = "data datagrams per second of the counter window"
-bottleneck = "B-4"
-
-[[probe_pair]]
-base = "oneway_senders16"
-probe = "oneway_senders16_delivered1"
-metric = "data datagrams per second of the counter window"
-bottleneck = "B-4"
-
-[[probe_pair]]
-base = "reqresp_open1024"
-probe = "reqresp_open1024_delivered1"
 metric = "data datagrams per second of the counter window"
 bottleneck = "B-4"
 
@@ -1493,11 +1445,6 @@ not_tested_without = ["reqresp_rtt", "reqresp_loss_netns", "loss_wide_netns"]
 id = "H2"
 statement = "cumulative ACK-of-ACK frees state at low overhead"
 items = ["reqresp_outstanding_mtu9000", "reqresp_incast"]
-
-[[hypothesis]]
-id = "H3"
-statement = "separating reception from delivery controls retransmission and resources better"
-items = ["profile-oneway_cores4_delivered1", "profile-reqresp_open1024_delivered1", "reqresp_incast"]
 
 [[hypothesis]]
 id = "H4"

@@ -884,7 +884,7 @@ def test_quick_budget(tmp):
     prof = [i["id"] for i in running if i["kind"] == "profile"]
     check(len(prof) == 8 and all(sm.item_status(m, m.item(j), st, scale="quick")[0] == sm.RAN for j in prof)
           and sm.item_status(m, m.item("profile-reqresp_open1024_nohist"), st, scale="quick")[1] == "not selected (quick)", "the quick selection of the profile jobs is named: %s" % prof)
-    check("only 8 of the 32 jobs are in the quick selection" in text, "plan names the profile jobs the quick scale does not take")
+    check("only 8 of the 29 jobs are in the quick selection" in text, "plan names the profile jobs the quick scale does not take")
     # the arithmetic of the bound, by hand
     c = m.cost
     check(abs(suite_budget.sweep_item_seconds(m, m.item("msgsize_iops"), None, "quick")[0] - 6 * (1.0 + c["run_overhead_s"])) < 1e-9
@@ -1173,11 +1173,11 @@ def test_parallel_run(tmp):
     check(open(os.path.join(d, "items", "cores_iops", "command.txt")).read().startswith("taskset") and not open(os.path.join(d, "items", "drift-start", "command.txt")).read().startswith("taskset"),
           "an item wider than a lane is pinned to its lane, an item that runs alone is not")
     # the lines of the run: the format of a sequential run, the lane on the start line
-    check(re.search(r"\[\d+/102\] msgsize_iops +start \(runs \d+, quick; lane [AB], CPUs [\d,]+\)", out) and re.search(r"\[\d+/102\] drift-start +start \(runs \d+, quick; alone\)", out),
+    check(re.search(r"\[\d+/99\] msgsize_iops +start \(runs \d+, quick; lane [AB], CPUs [\d,]+\)", out) and re.search(r"\[\d+/99\] drift-start +start \(runs \d+, quick; alone\)", out),
           "the start lines say the lane or `alone`")
     for line in out.splitlines():
         if line.startswith("["):
-            check(re.match(r"\[\d+/102\] \S+ +(start \(|ran|failed|not selected|ran before|not run)", line) is not None, "every line of the run is whole: %s" % line)
+            check(re.match(r"\[\d+/99\] \S+ +(start \(|ran|failed|not selected|ran before|not run)", line) is not None, "every line of the run is whole: %s" % line)
     rc2, text = fx.check_cmd(d)
     check(rc2 == 0 and text.rstrip().endswith("check: ok, exit 0") and "jobs 2" in text.splitlines()[0], "check accepts the directory and names the jobs: %s" % text.splitlines()[0][:160])
     with open(os.path.join(d, "preflight.txt")) as f:

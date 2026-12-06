@@ -38,18 +38,6 @@ Test: none stated by the suite: no row compares the mechanism with a counterfact
 
 **Verdict by the rule: not tested: the mechanism's cost is measured where the rows ran, there is no row without it.**
 
-#### H3: separating reception from delivery controls retransmission and resources better
-
-Test: the cost of the separate delivered confirmation (a probe that repeats it once) against the default, and the confirmation state a row holds; the benefit (resource control with and without) has no counterfactual row.
-
-| row | what | evidence | against the test |
-| --- | --- | --- | --- |
-| `profile-oneway_cores4_delivered1` | profile job | not run | not tested |
-| `profile-reqresp_open1024_delivered1` | profile job | not run | not tested |
-| `reqresp_incast` | the pending confirmations the responder holds (`scaling.py --state`, `derived/scaling-state.md`) | not run | not tested |
-
-**Verdict by the rule: not tested: the probe rows were not run.**
-
 #### H4: no inter-message head-of-line blocking improves the tail
 
 Test: with a large transfer beside the requests, the requests' rate stays within the noise bound and their median round trip within one histogram step (about 12 %) of the requests alone at the same loss.
