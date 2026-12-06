@@ -152,7 +152,7 @@
   ]
  },
  "parallel": 1,
- "peer": "/home/user/work/mdp-dev/mdp-bench/build/bench-release-g/src/peer/mdp_peer",
+ "peer": "<mdp-bench>/build/bench-release-g/src/peer/mdp_peer",
  "perf": {
   "hybrid": true,
   "kernel": false,

@@ -1,6 +1,6 @@
 profile bulk_1mib_1k: one-way 1 MiB messages in 1 KiB blocks: 0.41 of framed TCP
 label: results, profile=performance, governor=performance
-build: /home/user/work/mdp-dev/mdp-bench/build/bench-release-g/src/peer/mdp_peer; CPUs 2,4,6,8; perf: ok (user space only)
+build: <mdp-bench>/build/bench-release-g/src/peer/mdp_peer; CPUs 2,4,6,8; perf: ok (user space only)
 
 threads over the counter window (no sampling running; a role with several processes: the mean and the largest of its threads):
 busy share of one CPU, user + system, context switches per second

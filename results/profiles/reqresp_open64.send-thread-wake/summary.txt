@@ -1,6 +1,6 @@
 profile reqresp_open64: 4 KiB request/response, 64 open: the primary workload's plateau (28.7 thousand requests/s)
 label: results, profile=performance, governor=performance
-build: /home/user/work/mdp-dev/mdp-bench/build/bench-release-g/src/peer/mdp_peer; CPUs 2,4,6,8; perf: ok (user space only)
+build: <mdp-bench>/build/bench-release-g/src/peer/mdp_peer; CPUs 2,4,6,8; perf: ok (user space only)
 
 threads over the counter window (no sampling running; a role with several processes: the mean and the largest of its threads):
 busy share of one CPU, user + system, context switches per second
