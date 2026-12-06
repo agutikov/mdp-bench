@@ -14,3 +14,7 @@ foreach area : ['lookup', 'peers', 'confirm', 'queue', 'alloc', 'copy', 'sync']
         cpp_args : werror_args,
         dependencies : [microbench_dep])
 endforeach
+
+# The probes of what a handoff between threads costs (handoff.cc): no candidates, no traces; they do not link the harness, whose
+# counting operator new would be a lock between the threads.
+microbench_exes += executable('handoff', 'handoff.cc', cpp_args : werror_args, dependencies : [thread_dep])

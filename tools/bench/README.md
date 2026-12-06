@@ -711,6 +711,19 @@ number is not an end-to-end effect**. The inputs, `tools/microbench/inputs/`, na
 process and the build in their header; the format is in `tools/microbench/harness.h`. A new candidate is a function and a
 line in its area's file.
 
+`<build>/tools/microbench/handoff` is not an area: it measures what handing work from one thread to another costs, on its own
+threads and sockets, and touches no library code. Modes: `ring` (a single-producer single-consumer ring of batches of 4 KiB slots, by
+batch size), `paced` (a batch every N microseconds, so the consumer sleeps and the wake-up shows), `drain` (a sender thread offers
+datagrams to a UDP socket on the loopback; one thread drains with `recvmmsg` and handles, or a drain thread and a handler thread with a
+ring between them; `--work-ns 0 --copy 0` is a receive-only loop). `handoff --check` is the answer: every batch and every datagram
+arrives once and in order. Output is one JSON record per run with the power state; orientation only.
+
+```
+<build>/tools/microbench/handoff ring  --batch 16 --fill full --touch full --cpus 2,4 --seconds 2
+<build>/tools/microbench/handoff paced --batch 1 --period-us 100 --wait sleep --spin-us 0 --cpus 2,4
+<build>/tools/microbench/handoff drain --layout two --rate 190000 --work-ns 550 --cpus 2,4,6 --seconds 3
+```
+
 # Report
 
 `tools/bench/report.py RUNS_DIR --out DIR` turns the raw runs of the runner (`runs/<sweep>/<run-id>/`, git-ignored) into tables and

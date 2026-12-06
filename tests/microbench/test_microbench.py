@@ -4,7 +4,8 @@
 Every area: its candidates with the reference first, every candidate on every committed input gives the reference's answer
 (and the same counts of allocations in a second run), one candidate measured prints records of the schema with the power
 state as the fake /sys says it. record.py records a quick point of the build's mdp_peer into a trace the areas take (left
-out in a sanitizer build: the tap is preloaded). No time is judged.
+out in a sanitizer build: the tap is preloaded). The probes of `handoff` (threads, a ring, a socket): their own answers and one record of
+each mode. No time is judged.
 """
 import json
 import os
@@ -71,6 +72,28 @@ def test_area(build, area, env):
         check(d["host"] == {"ac_online": True, "platform_profile": "performance", "governor": "performance", "label": "result"}, "%s: the power state: %s" % (area, d["host"]))
 
 
+def test_handoff(build, env):
+    """The probes of what a handoff between threads costs: their own answers, and the record each mode prints. No time is judged."""
+    exe = os.path.join(build, "tools", "microbench", "handoff")
+    r = run([exe, "--check"], env)
+    rows = [l for l in r.stdout.splitlines() if l.rstrip().endswith(("ok", "FAILED"))]
+    check(r.returncode == 0 and len(rows) >= 14 and all(l.rstrip().endswith("ok") for l in rows), "handoff --check (exit %d): %s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
+    runs = {"ring": ["ring", "--batch", "4", "--seconds", "1"],
+            "paced": ["paced", "--batch", "2", "--period-us", "200", "--seconds", "1"],
+            "drain": ["drain", "--layout", "two", "--rate", "20000", "--payload", "1024", "--seconds", "1", "--slots", "64"]}
+    for mode, argv in runs.items():
+        one = run([exe, *argv], env)
+        check(one.returncode == 0, "handoff %s: %s" % (mode, one.stderr))
+        if one.returncode == 0:
+            d = json.loads(one.stdout)
+            check(d["schema"] == "handoff/1" and d["mode"] == mode and "not an end-to-end effect" in d["note"], "handoff %s: the record: %s" % (mode, one.stdout))
+            check(d["host"] == {"ac_online": True, "platform_profile": "performance", "governor": "performance", "label": "result"}, "handoff %s: the power state: %s" % (mode, d["host"]))
+            if mode == "drain":
+                check(d["gaps_lost"] == 0 and d["out_of_order"] == 0 and d["handled"] > 0 and d["latency"]["samples"] > 0, "handoff drain: nothing lost at a low rate: %s" % one.stdout)
+            else:
+                check(d["in_order"] is True and d["items"] > 0 and d["push_to_pop"]["samples"] > 0, "handoff %s: the items arrived in order: %s" % (mode, one.stdout))
+
+
 def fake_sys(tmp):
     root = os.path.join(tmp, "sys")
     files = {"class/power_supply/AC/type": "Mains", "class/power_supply/AC/online": "1", "firmware/acpi/platform_profile": "performance"}
@@ -116,6 +139,7 @@ def main():
         test_inputs()
         for area in AREAS:
             test_area(build, area, env)
+        test_handoff(build, env)
         if not sanitized(build) and len(os.sched_getaffinity(0)) >= 3:
             test_record(build, tmp)
     failures.extend(tr.failures)
