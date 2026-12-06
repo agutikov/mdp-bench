@@ -426,8 +426,8 @@ void runner::derive_answer_sizes()
     answer_sizes_ = size_spec::parse(opt_.answer_size_text);
     answer_rng_.seed(opt_.seed ^ answer_seed_salt);
     if (consume_only_ && answer_sizes_->min() <= payload::header_size) {
-        throw std::invalid_argument("--consume-only: --answer-size must be larger than the " + std::to_string(payload::header_size) +
-                                    "-byte test header");
+        throw std::invalid_argument("--consume-only: --answer-size must be larger than the " +
+                                    std::to_string(payload::header_size) + "-byte test header");
     }
     if (answer_sizes_->min() < payload::header_size) {
         throw std::invalid_argument("--answer-size: a message carries a " + std::to_string(payload::header_size) +
@@ -915,7 +915,8 @@ void runner::flush_jobs()
         if (answer_scratch_.size() < job.size) {
             answer_scratch_ = mdp::buffer(job.size);
             if (consume_only_) {
-                std::ranges::fill(answer_scratch_.span(), std::byte{ 0 }); // only when it grows: the answers go as the buffer is
+                std::ranges::fill(answer_scratch_.span(),
+                                  std::byte{ 0 }); // only when it grows: the answers go as the buffer is
             }
         }
         payload::header h;
@@ -1036,8 +1037,8 @@ void runner::take_unread(const mdp::received_message& m, int64_t now)
     take_unread_response(m);
 }
 
-// consume-only, requester: the n-th response from a destination closes the request numbered n to it (the order of arrival stands for
-// what a header would say; no round trip is measured).
+// consume-only, requester: the n-th response from a destination closes the request numbered n to it (the order of arrival
+// stands for what a header would say; no round trip is measured).
 void runner::take_unread_response(const mdp::received_message& m)
 {
     responses_received_++;
