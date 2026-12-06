@@ -1,0 +1,207 @@
+# The keep thresholds of the quick set: 2 times the largest spread of the pair ratios of a build against itself, per point and metric.
+# Taken by `run_benchmarks.sh quick --derive DIR...`; read with a floor (the class's noise bound, a histogram bucket for a round-trip percentile).
+# Host state of the takes: AC on, profile performance, governor performance x8, load 0.67/1.25/2.39; AC on, profile performance, governor performance x8, load 3.01/3.31/3.16
+
+[[threshold]]
+point = "rr-1"
+metric = "cpu_ns_per_unit"
+percent = 10.9
+spread = 5.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1"
+metric = "messages_per_s"
+percent = 11.5
+spread = 5.8              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1"
+metric = "rtt_p999_us"
+percent = 42.9
+spread = 21.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-64"
+metric = "cpu_ns_per_unit"
+percent = 6.6
+spread = 3.3              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-64"
+metric = "messages_per_s"
+percent = 5.0
+spread = 2.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-64"
+metric = "rtt_p999_us"
+percent = 14.3
+spread = 7.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-64"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1024"
+metric = "cpu_ns_per_unit"
+percent = 2.1
+spread = 1.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1024"
+metric = "messages_per_s"
+percent = 6.5
+spread = 3.3              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1024"
+metric = "rtt_p999_us"
+percent = 35.4
+spread = 17.7              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1024"
+metric = "rtt_p99_us"
+percent = 42.2
+spread = 21.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-4096"
+metric = "cpu_ns_per_unit"
+percent = 2.9
+spread = 1.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-4096"
+metric = "messages_per_s"
+percent = 4.3
+spread = 2.2              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-4096"
+metric = "rtt_p999_us"
+percent = 4.0
+spread = 2.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-4096"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "loss-1"
+metric = "cpu_ns_per_unit"
+percent = 23.1
+spread = 11.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "loss-1"
+metric = "messages_per_s"
+percent = 5.0
+spread = 2.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "loss-1"
+metric = "rtt_p999_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "loss-1"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-4k"
+metric = "cpu_ns_per_unit"
+percent = 2.4
+spread = 1.2              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-4k"
+metric = "messages_per_s"
+percent = 5.0
+spread = 2.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "peers-16"
+metric = "cpu_ns_per_unit"
+percent = 16.4
+spread = 8.2              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "peers-16"
+metric = "messages_per_s"
+percent = 62.1
+spread = 31.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "mixed"
+metric = "cpu_ns_per_unit"
+percent = 40.9
+spread = 20.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "mixed"
+metric = "messages_per_s"
+percent = 43.5
+spread = 21.8              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "mixed"
+metric = "rtt_p999_us"
+percent = 34.8
+spread = 17.4              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "mixed"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-16k"
+metric = "cpu_ns_per_unit"
+percent = 4.9
+spread = 2.4              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-16k"
+metric = "messages_per_s"
+percent = 5.9
+spread = 2.9              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-16k"
+metric = "rtt_p999_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-16k"
+metric = "rtt_p99_us"
+percent = 0.0
+spread = 0.0              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "bulk-1m"
+metric = "cpu_ns_per_unit"
+percent = 3.5
+spread = 1.8              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "bulk-1m"
+metric = "payload_gbytes_per_s"
+percent = 3.1
+spread = 1.5              # the largest spread seen, in 6 pairs of 1 take

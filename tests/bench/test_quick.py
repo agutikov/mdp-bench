@@ -56,6 +56,11 @@ def test_set():
         check("| `%s` |" % p.id in text and ("%g s" % p.duration_s) in next((l for l in text.splitlines() if l.startswith("| `%s` |" % p.id)), ""),
               "docs/quick-set.md has the row of %s with its window of %g s" % (p.id, p.duration_s))
     check("4 KiB" in text and "mandatory" in text, "the page says the 4 KiB rule")
+    got = q.read_thresholds(q.THRESHOLDS)
+    ids = {p.id for p in points}
+    metrics = set(q.LOWER_IS_BETTER) | {"messages_per_s", "payload_gbytes_per_s"}
+    check(got and all(pid in ids and m in metrics and v >= 0 for (pid, m), v in got.items()),
+          "every threshold of tools/bench/quick_thresholds.toml names a point of the set and a metric the page judges")
 
 
 # ------------------------------------------------------------------------------------------------------------------ report

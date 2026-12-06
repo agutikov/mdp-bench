@@ -68,6 +68,17 @@ round (A, B): (147 000, 151 000), (146 000, 150 000), (148 000, 149 000), (147 5
 A pass of one build prints the same rows with the median of the rounds, the least and largest, and the spread (largest minus
 least, over the median) instead of the delta.
 
+## Thresholds
+
+`tools/bench/quick_thresholds.toml` holds, per point and metric, the keep threshold the page judges a delta against: twice the
+largest spread of the pair ratios (largest minus least, in percent) seen when a build is taken against itself
+(`quick BUILD BUILD --rounds N`, then `quick --derive DIR... --out FILE`), and never below the noise bound of the point's class in
+`results/noise.json` (a round-trip percentile: not below 12.5 %, the width of a histogram bucket). A point and metric the file does not
+list is judged against that floor and the page says so. The file in the tree is made from six rounds of one build against itself, the
+take kept in `results/quick-set/unoptimized-peer/` (its `quick.md` is also the table of the medians of that build: the "A median"
+column). Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
+way of the requests) move by tens of percent between runs, so only a large effect shows there.
+
 ## Measured cost
 
 Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in
