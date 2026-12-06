@@ -27,6 +27,7 @@ for _p in (BENCH, os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "coll
 import fingerprint  # noqa: E402
 import mdp_tree  # noqa: E402
 import plan as planner  # noqa: E402
+import previous_layout  # noqa: E402
 import run_record  # noqa: E402
 import sweep as sw  # noqa: E402
 import validate_run  # noqa: E402
@@ -459,7 +460,8 @@ class Runner:
             with open(csv_path) as f:
                 rows = list(csv.DictReader(f))
             doc = c.attached.finish(summary, rows, ex.host)
-            peers.append({"name": name, "json": base, "csv": csv_path, "verdicts": ver, "collectors": doc})
+            peers.append({"name": name, "json": base, "csv": csv_path, "verdicts": ver, "collectors": doc,
+                          "previous_layout": os.path.exists(base + previous_layout.SUFFIX)})
         bd = execute.build_dir_of(self, run["params"]["buildtype"])
         fp = fingerprint.fingerprint(bd if os.path.isdir(bd) else None, repo=self.repo)
         if self.harness:

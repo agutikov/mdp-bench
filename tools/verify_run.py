@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdp_tree  # noqa: E402
+import previous_layout  # noqa: E402
 sys.path.insert(0, mdp_tree.require_source("tests"))
 import check_stats_output  # noqa: E402  (the schema checker of mdp's statistics tests)
 
@@ -174,9 +175,10 @@ def pair_check(docs, summaries):
     return bad
 
 
-def check_run(paths, peer, summaries=None, collectors=None):
+def check_run(paths, peer, summaries=None, collectors=None, older=()):
     """Returns (report, ok): the run's verdicts, `ok` False when the documents or the tools disagree. `collectors` is the
-    collectors' document of each peer (or None), in the order of `paths`."""
+    collectors' document of each peer (or None), in the order of `paths`. `older` lists the indexes of the documents upgraded from the
+    layout before this one (tools/previous_layout.py): `peer` is a build of that layout and evaluates them as it knows them."""
     schema = load_schema()
     errors = []
     docs, sums = [], []
@@ -193,7 +195,7 @@ def check_run(paths, peer, summaries=None, collectors=None):
         return {"errors": errors}, False
     for i, (path, doc) in enumerate(zip(paths, docs)):
         label = os.path.basename(path)
-        for e in disagreements(doc, evaluate_again(doc, peer)):
+        for e in disagreements(doc, evaluate_again(previous_layout.downgrade_verdicts(doc) if i in older else doc, peer)):
             errors.append("%s: the rules say otherwise: %s" % (label, e))
         spath = summaries[i] if summaries and i < len(summaries) else None
         if spath is None and path.endswith(".verdicts.json"):

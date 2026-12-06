@@ -1,0 +1,20 @@
+# compare_original confirm-1-after
+  date: 2026-12-06 19:46:42
+  kernel: 7.3.4-3-MANJARO
+  cpu: Intel(R) Core(TM) i9-14900HX
+  governor: performance  driver: intel_pstate  epp: performance  no_turbo: 0
+  power: ac online 1 0 0  platform profile performance
+  loopback qdisc: qdisc noqueue 0: root refcnt 2
+  net.core rmem_max/wmem_max: 4194304 / 4194304
+  load average: 3.24 3.45 3.37 1/2066 87068
+  build type: release (original: ['release', '3']; current: ['release', '3'])
+  original peer: build/original/build-release/src/peer/mdp_peer
+  current peer: build/sides/confirm-1-after/mdp-bench/build/bench-release/src/peer/mdp_peer
+  pinning: original receiver 2,4, sender 6,8; current receiver lib 2,4 app 10, sender lib 6,8 app 12
+  current extra args: sender [] receiver []
+
+current  #1: sender confirmed 0.538 M msg/s, tx 0.539 Mpkt/s | receiver goodput 0.535 M msg/s, rx 0.535 Mpkt/s | retransmitted 0.09% udp rcvbuf drops 4030 rx_queue_full 0 conf_ignored 1028050 conf p50 4719us p99 117441us | rss receiver 29 sender 14 MiB | exit (0, 0) | cpu2  57% 1.06us cpu4  19% 0.36us cpu10  53% 0.99us cpu6  15% 0.28us cpu8  73% 1.36us cpu12  51% 0.96us
+current  #2: sender confirmed 0.568 M msg/s, tx 0.568 Mpkt/s | receiver goodput 0.545 M msg/s, rx 0.545 Mpkt/s | retransmitted 0.10% udp rcvbuf drops 4586 rx_queue_full 0 conf_ignored 1119957 conf p50 4719us p99 117441us | rss receiver 29 sender 14 MiB | exit (0, 0) | cpu2  60% 1.09us cpu4  19% 0.36us cpu10  54% 1.00us cpu6  15% 0.28us cpu8  75% 1.37us cpu12  54% 0.98us
+current  #3: sender confirmed 0.545 M msg/s, tx 0.545 Mpkt/s | receiver goodput 0.562 M msg/s, rx 0.562 Mpkt/s | retransmitted 0.09% udp rcvbuf drops 4265 rx_queue_full 0 conf_ignored 1076408 conf p50 4719us p99 125829us | rss receiver 29 sender 14 MiB | exit (0, 0) | cpu2  57% 1.01us cpu4  21% 0.37us cpu10  50% 0.88us cpu6  15% 0.26us cpu8  72% 1.29us cpu12  52% 0.93us
+
+current mean:  sender confirmed 0.550 M msg/s, tx 0.551 Mpkt/s, receiver goodput 0.548 M msg/s (n=3)

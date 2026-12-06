@@ -52,7 +52,8 @@ def build(peers, fingerprint, mdp_peer, schema=None):
     if len(set(names)) != len(names):
         raise RunRecordError("peer names are not unique: %s" % names)
     report, ok = verify_run.check_run([p["verdicts"] for p in peers], mdp_peer, [p["json"] for p in peers],
-                                      [p.get("collectors") for p in peers])
+                                      [p.get("collectors") for p in peers],
+                                      older=[i for i, p in enumerate(peers) if p.get("previous_layout")])
     if not ok:
         raise RunRecordError("the verdicts of the run disagree with the rules or the summaries: " + "; ".join(report["errors"]))
     entries = []

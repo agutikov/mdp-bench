@@ -160,6 +160,8 @@ endif
 # validator.
 test('run_schema', find_program('python3'), timeout : 120,
     args : [files('run/test_validate_run.py')])
+test('previous_layout', find_program('python3'), timeout : 60,
+    args : [files('run/test_previous_layout.py')])
 
 # The verdicts on recorded runs and on those runs changed in the ways a defect would change them (slower, a clock step, a
 # series cut short, a limit broken); tools/verify_run.py on files. No timing is asserted.

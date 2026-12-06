@@ -24,6 +24,7 @@ for p in (BENCH, os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "colle
 import collect  # noqa: E402
 import fingerprint  # noqa: E402
 import kernelnet  # noqa: E402
+import previous_layout  # noqa: E402
 import run_record  # noqa: E402
 import sweep as sw  # noqa: E402
 import validate_run  # noqa: E402
@@ -338,6 +339,8 @@ class Execution:
             if code is None:
                 raise RunError("%s did not exit after its output was written" % name)
             self.exit_codes[name] = code
+            if c.has_output:  # a build kept from before the layout of this tree writes the layout of its time
+                previous_layout.upgrade_files(*(c.argv[c.argv.index(f) + 1] for f in ("--json", "--csv", "--verdicts")))
         if self.window is not None:
             self.host = self.window.stop()
 

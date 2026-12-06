@@ -187,6 +187,8 @@ def uni_1_1():
     clean(r, "uni receiver")
     S, R = s.summary, r.summary
     check(S["tx_messages"] == 400 and S["tx_confirmed"] == 400, "uni: sender counts")
+    # one confirmation of each message: the summary has no count of a second kind (the end marker is no load message)
+    check(not [k for k in S if "delivered_confirmed" in k or "delivery_timed_out" in k], "uni: no field of a second confirmation")
     check(R["rx_verified"] == 400, "uni: receiver verified")
     check(R["rx_sources"] == 1 and R["rx_sources_ended"] == 1, "uni: sources")
     src = R["sources"][0]
