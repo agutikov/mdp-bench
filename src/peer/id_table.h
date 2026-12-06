@@ -71,16 +71,16 @@ public:
         if (overflow_.empty()) {
             return std::nullopt;
         }
-        auto node = overflow_.extract(id);
+        const auto node = overflow_.extract(id);
         if (node.empty()) {
             return std::nullopt;
         }
-        return std::move(node.mapped());
+        return std::optional<T>{ std::move(node.mapped()) };
     }
 
-    size_t size() const { return in_slots_ + overflow_.size(); }
-    size_t capacity() const { return slots_.size(); }
-    size_t overflow_size() const { return overflow_.size(); }
+    [[nodiscard]] size_t size() const { return in_slots_ + overflow_.size(); }
+    [[nodiscard]] size_t capacity() const { return slots_.size(); }
+    [[nodiscard]] size_t overflow_size() const { return overflow_.size(); }
 
 private:
     struct slot

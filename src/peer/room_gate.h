@@ -41,7 +41,7 @@ public:
         cv_.notify_all();
     }
 
-    int64_t count() const { return count_.load(); }
+    [[nodiscard]] int64_t count() const { return count_.load(); }
 
     // Waits until the count is below `limit`, until `give_up()` is true or until the steady clock reads `until_ns`
     // nanoseconds (0: no such end). True when there is room.
