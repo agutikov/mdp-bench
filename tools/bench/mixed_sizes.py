@@ -8,7 +8,11 @@ both senders have a large message and small ones to the same peer queued togethe
 round trip percentiles are of all requests, the large ones are far below 0.1 % of them, so p99 and p99.9 are those of
 the 4 KiB requests that waited for a large message or did not.
 
-  tools/bench/mixed_sizes.py BUILD_A [BUILD_B] [--rounds 5] [--seconds 8] [--ratio 16000] [--large 64MiB]
+  tools/bench/mixed_sizes.py BUILD_A [BUILD_B] [--rounds 5] [--seconds 8] [--ratio 16000] [--large 64MiB] [--transfer-process]
+
+With --transfer-process the large messages are the quick set's shape instead: the requester sends 4 KiB requests only and a third
+process sends one large message after another (one open) to the same responder, so the two meet in the responder's socket and
+receive thread and never in a sender's queue.
 
 A build is a folder made by tools/builds.py (or any folder holding build/bench-release/src/peer/mdp_peer, or the path of an
 mdp_peer). With two builds the rounds are interleaved, A then B. Orientation only: one repeat per round, the host state
@@ -32,6 +36,7 @@ CPUS = "2,4,6,8"
 BLOCK = "4KiB"
 CONFIG = "checksum=off;latency_histograms=true;recovery_histograms=true;log_level=warn"
 BLOCKS_OF_LARGE = {"64MiB": 64 * 1024 * 1024 // 4096}
+BYTES_OF_LARGE = {"64MiB": 64 * 1024 * 1024}
 
 
 def read(path, default="?"):
@@ -66,31 +71,43 @@ def free_port():
         return s.getsockname()[1]
 
 
-def one_run(peer, seconds, ratio, large, seed, extra_config, workdir, peer_args=()):
+def one_run(peer, seconds, ratio, large, seed, extra_config, workdir, peer_args=(), transfer_process=False):
     port = free_port()
-    common = ["setpriv", "--pdeathsig", "KILL", "taskset", "-c", CPUS, peer, "--log-level", "warn", "--quiet", "--block-size", BLOCK,
-              "--config", CONFIG + extra_config, "--pattern", "reqresp", *peer_args]
-    resp = common + ["--listen", "127.0.0.1:%d" % port, "--json", os.path.join(workdir, "resp.json"), "--expect-sources", "1",
+    base = ["setpriv", "--pdeathsig", "KILL", "taskset", "-c", CPUS, peer, "--log-level", "warn", "--quiet", "--block-size", BLOCK,
+            "--config", CONFIG + extra_config]
+    common = base + ["--pattern", "reqresp", *peer_args]
+    resp = common + ["--listen", "127.0.0.1:%d" % port, "--json", os.path.join(workdir, "resp.json"), "--expect-sources", "2" if transfer_process else "1",
                      "--verdicts", os.path.join(workdir, "resp.verdicts.json")]
+    size = "4096" if transfer_process else "4096:%d,%s:1" % (ratio, large)
     req = common + ["--listen", "127.0.0.1:0", "--json", os.path.join(workdir, "req.json"), "--dest", "127.0.0.1:%d" % port,
                     "--verdicts", os.path.join(workdir, "req.verdicts.json"),
-                    "--size", "4096:%d,%s:1" % (ratio, large), "--duration", "%ds" % seconds, "--warmup", "1s", "--seed",
+                    "--size", size, "--duration", "%ds" % seconds, "--warmup", "1s", "--seed",
                     str(seed), "--outstanding", "64"]
-    pr = subprocess.Popen(resp, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    procs = [subprocess.Popen(resp, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)]
     time.sleep(0.5)
+    if transfer_process:
+        xfer = base + ["--pattern", "uni", *peer_args, "--listen", "127.0.0.1:0", "--json", os.path.join(workdir, "xfer.json"),
+                              "--verdicts", os.path.join(workdir, "xfer.verdicts.json"), "--size", str(BYTES_OF_LARGE[large]),
+                              "--duration", "%ds" % seconds, "--outstanding", "1", "--seed", str(seed), "--dest", "127.0.0.1:%d" % port]
+        procs.append(subprocess.Popen(xfer, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     pq = subprocess.Popen(req, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         pq.wait(timeout=seconds + 120)
-        pr.wait(timeout=60)
+        for p in procs:
+            p.wait(timeout=60)
     finally:
-        for p in (pq, pr):
+        for p in [pq, *procs]:
             if p.poll() is None:
                 p.kill()
     with open(os.path.join(workdir, "req.json")) as f:
         r = json.load(f)
     window = r["window_s"]
     counters = r["stats"]["counters"]
-    large_done = counters["blocks_sent"] / BLOCKS_OF_LARGE.get(large, 1)
+    if transfer_process:
+        with open(os.path.join(workdir, "xfer.json")) as f:
+            large_done = json.load(f)["stats"]["counters"]["blocks_sent"] / BLOCKS_OF_LARGE.get(large, 1)
+    else:
+        large_done = counters["blocks_sent"] / BLOCKS_OF_LARGE.get(large, 1)
     return {"requests_per_s": r["msgs_per_s"], "rtt_p50_us": r["rtt_us_p50"], "rtt_p99_us": r["rtt_us_p99"],
             "rtt_p999_us": r["rtt_us_p999"], "rtt_max_us": r["rtt_us_max"], "payload_gbytes_per_s": r["payload_gbytes_per_s"],
             "large_requests_sent": round(large_done, 1), "window_s": window, "exit_status": r["exit_status"],
@@ -108,6 +125,7 @@ def main():
     ap.add_argument("--config-a", default="")
     ap.add_argument("--config-b", default="")
     ap.add_argument("--peer-args", default="", help="more flags of both peers, e.g. --no-verify")
+    ap.add_argument("--transfer-process", action="store_true", help="the large messages come from a third process, as in the quick set's mixed point")
     ap.add_argument("--out", help="a JSON file for the rows")
     a = ap.parse_args()
     if len(a.builds) > 2:
@@ -125,7 +143,7 @@ def main():
             for i, (peer, extra) in enumerate(zip(peers, configs)):
                 wd = os.path.join(scratch, "r%d_%d" % (rnd, i))
                 os.makedirs(wd)
-                row = one_run(peer, a.seconds, a.ratio, a.large, rnd + 1, extra, wd, a.peer_args.split())
+                row = one_run(peer, a.seconds, a.ratio, a.large, rnd + 1, extra, wd, a.peer_args.split(), a.transfer_process)
                 rows[i].append(row)
                 print("round %d %s: %s" % (rnd + 1, "AB"[i], json.dumps(row)), flush=True)
     finally:
