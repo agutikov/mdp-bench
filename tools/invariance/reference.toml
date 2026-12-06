@@ -3,4 +3,4 @@
 # (tools/builds.py). A change of what the driver or a scenario prints needs a new pin.
 name = "reference"
 mdp = "3c08667c8b4cf565bfd490758259bdd0f5406f8e"
-bench = "aef5362c5f4d12b038ddcd0996ae6aac55ebbf22"
+bench = "3e769c5c6f1234259cbf7d66942aa11fb46692a5"
