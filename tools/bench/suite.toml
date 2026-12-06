@@ -805,6 +805,28 @@ needs = ["perf"]
 sections = ["profiles"]
 
 [[item]]
+id = "profile-oneway_4k_consume"
+group = "profile"
+kind = "profile"
+job = "oneway_4k_consume"
+takes = 1
+take_s = { full = 45 }
+quick = { seconds = 30 }
+needs = ["perf"]
+sections = ["profiles"]
+
+[[item]]
+id = "profile-reqresp_open1024_consume"
+group = "profile"
+kind = "profile"
+job = "reqresp_open1024_consume"
+takes = 1
+take_s = { full = 45 }
+quick = { seconds = 30 }
+needs = ["perf"]
+sections = ["profiles"]
+
+[[item]]
 id = "profile-reqresp_mtu1500_open2048"
 group = "profile"
 kind = "profile"
