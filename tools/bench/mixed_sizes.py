@@ -66,10 +66,10 @@ def free_port():
         return s.getsockname()[1]
 
 
-def one_run(peer, seconds, ratio, large, seed, extra_config, workdir):
+def one_run(peer, seconds, ratio, large, seed, extra_config, workdir, peer_args=()):
     port = free_port()
     common = ["setpriv", "--pdeathsig", "KILL", "taskset", "-c", CPUS, peer, "--log-level", "warn", "--quiet", "--block-size", BLOCK,
-              "--config", CONFIG + extra_config, "--pattern", "reqresp"]
+              "--config", CONFIG + extra_config, "--pattern", "reqresp", *peer_args]
     resp = common + ["--listen", "127.0.0.1:%d" % port, "--json", os.path.join(workdir, "resp.json"), "--expect-sources", "1",
                      "--verdicts", os.path.join(workdir, "resp.verdicts.json")]
     req = common + ["--listen", "127.0.0.1:0", "--json", os.path.join(workdir, "req.json"), "--dest", "127.0.0.1:%d" % port,
@@ -107,6 +107,7 @@ def main():
     ap.add_argument("--config", default="", help="library keys added to both peers, ';' first (for a build of one side only: --config-a/--config-b)")
     ap.add_argument("--config-a", default="")
     ap.add_argument("--config-b", default="")
+    ap.add_argument("--peer-args", default="", help="more flags of both peers, e.g. --no-verify")
     ap.add_argument("--out", help="a JSON file for the rows")
     a = ap.parse_args()
     if len(a.builds) > 2:
@@ -124,7 +125,7 @@ def main():
             for i, (peer, extra) in enumerate(zip(peers, configs)):
                 wd = os.path.join(scratch, "r%d_%d" % (rnd, i))
                 os.makedirs(wd)
-                row = one_run(peer, a.seconds, a.ratio, a.large, rnd + 1, extra, wd)
+                row = one_run(peer, a.seconds, a.ratio, a.large, rnd + 1, extra, wd, a.peer_args.split())
                 rows[i].append(row)
                 print("round %d %s: %s" % (rnd + 1, "AB"[i], json.dumps(row)), flush=True)
     finally:
