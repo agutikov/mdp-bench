@@ -19,10 +19,10 @@ endforeach
 # counting operator new would be a lock between the threads.
 microbench_exes += executable('handoff', 'handoff.cc', cpp_args : werror_args, dependencies : [thread_dep])
 
-# The receiver window as a whole (window.cc): it takes the library's window and the reference of the library's test of it, so
-# it is built where the library's source tree is known.
+# The receiver window as a whole (window.cc): it takes the library's window, an internal class, so it is built where the library's
+# source tree is known.
 if mdp_source != ''
     microbench_exes += executable('window', 'window.cc',
-        cpp_args : werror_args + ['-I' + mdp_source / 'src' / 'mdp', '-I' + mdp_source / 'tests'],
+        cpp_args : werror_args + ['-I' + mdp_source / 'src' / 'mdp'],
         dependencies : [microbench_dep, mdp_dep])
 endif

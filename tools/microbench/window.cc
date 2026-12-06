@@ -4,12 +4,12 @@
 // base of the back-off is 64 of them. The watermark is what the sender has learned from the confirmations: the ids
 // received without a hole, 16 ticks late, and for three batches of ten 192 late (those messages are confirmed again).
 //
-// `node_set` is the form of the window before its records were a ring and its due ids lists (a std::map of the ids and a
-// std::set of (due, id); the reference of the differential test of the library); `ring_lists` is the library's window.
+// `node_set` is a std::map of the ids and a std::set of (due, id): two nodes a message (the reference); `library` is the
+// library's window as the library has it.
 #include "harness.h"
 
 #include "receiver_window.h"
-#include "reference_receiver_window.h"
+#include "wire.h"
 
 #include <deque>
 #include <map>
@@ -30,6 +30,90 @@ constexpr uint64_t poll_words = 1024;
 constexpr int64_t base_delay = 64;
 constexpr int64_t lag_short = 16;
 constexpr int64_t lag_long = 192;
+
+// The node form of the window's confirmed ids and due times: the reference every other form of them is held to (the form
+// the library's window had before its records were a ring and its due ids lists).
+class node_set
+{
+public:
+    using entry_out = mdp::receiver_window::entry_out;
+    using verdict = mdp::receiver_window::verdict;
+
+    explicit node_set(const mdp::receiver_window::params& p) : params_(p) {}
+
+    [[nodiscard]] verdict classify(mdp::msg_id id) const
+    {
+        if (id <= pccmid_) {
+            return verdict::stale;
+        }
+        return confirmed_.contains(id) ? verdict::duplicate : verdict::fresh;
+    }
+    void accept(mdp::msg_id id, mdp::time_point now)
+    {
+        if (confirmed_.contains(id) || id <= pccmid_) {
+            return;
+        }
+        set_due(id, now);
+    }
+    void rearm(mdp::msg_id id, mdp::time_point now)
+    {
+        if (confirmed_.contains(id)) {
+            set_due(id, now);
+        }
+    }
+    void on_watermark(uint64_t w)
+    {
+        if (w <= pccmid_) {
+            return;
+        }
+        pccmid_ = w;
+        while (!confirmed_.empty() && confirmed_.begin()->first <= w) {
+            const auto it = confirmed_.begin();
+            by_due_.erase({ it->second.due, it->first });
+            confirmed_.erase(it);
+        }
+    }
+    std::vector<entry_out> poll(mdp::time_point now, size_t max_words)
+    {
+        std::vector<entry_out> out;
+        std::vector<key> due;
+        for (auto it = by_due_.begin(); it != by_due_.end() && it->first <= now && due.size() < max_words; ++it) {
+            due.push_back(*it);
+        }
+        for (const key& k : due) {
+            const mdp::msg_id id = k.second;
+            rec& r = confirmed_[id];
+            by_due_.erase(k);
+            out.push_back({ .word = mdp::wire::make_entry(mdp::wire::entry_received, id), .repeat = r.sends > 0 });
+            r.sends++;
+            r.due = now + mdp::backoff(params_.delay, r.sends, params_.max_backoff_doublings);
+            by_due_.insert({ r.due, id });
+        }
+        return out;
+    }
+    [[nodiscard]] size_t confirmed() const { return confirmed_.size(); }
+
+private:
+    struct rec
+    {
+        uint32_t sends = 0;
+        mdp::time_point due;
+    };
+    using key = std::pair<mdp::time_point, mdp::msg_id>;
+
+    void set_due(mdp::msg_id id, mdp::time_point due)
+    {
+        rec& r = confirmed_[id];
+        by_due_.erase({ r.due, id });
+        r.due = due;
+        by_due_.insert({ due, id });
+    }
+
+    mdp::receiver_window::params params_;
+    uint64_t pccmid_ = 0;
+    std::map<mdp::msg_id, rec> confirmed_;
+    std::set<key> by_due_;
+};
 
 struct event
 {
@@ -160,9 +244,7 @@ uint64_t replay(const trace& t, digest& d)
 int main(int argc, char** argv)
 {
     static constexpr microbench::candidate candidates[] = {
-        { "node_set",
-          "a std::map of the ids and a std::set of (due, id): two nodes per message",
-          replay<mdp::reference::receiver_window> },
+        { "node_set", "a std::map of the ids and a std::set of (due, id): two nodes per message", replay<node_set> },
         { "ring_lists",
           "the library's window: a record per id in a ring, the due ids in lists linked through the records",
           replay<mdp::receiver_window> },
