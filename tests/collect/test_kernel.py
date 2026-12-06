@@ -9,6 +9,7 @@ add to). Skipped, loudly, when the counters cannot be read.
 import os
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -179,6 +180,40 @@ class MissingSources(unittest.TestCase):
         self.assertFalse(out["ip"]["available"])
         self.assertIn("reason", out["udp"])
         self.assertTrue(out["softirq"]["available"] or "reason" in out["softirq"])
+
+
+class PerfEnd(unittest.TestCase):
+    """`perf stat -p` is slow to notice that its target has ended: it is told then, and not before. The stand-in perf says in its count how it was ended: 2 by
+    SIGINT, 1 by itself, after a sleep that stands for its waiting."""
+
+    def count_of(self, target_ends):
+        with tempfile.TemporaryDirectory(prefix="fake_perf_") as d:
+            with open(os.path.join(d, "perf"), "w") as f:
+                f.write("#!/bin/sh\n"
+                        "trap 'kill $! 2>/dev/null; echo 2,,cycles:u,1000,100.00,, >&2; exit 0' INT\n"
+                        "/bin/sleep 3 >/dev/null 2>&1 &\nwait $!\necho 1,,cycles:u,1000,100.00,, >&2\n")
+            os.chmod(os.path.join(d, "perf"), 0o755)
+            level = os.path.join(d, "paranoid")
+            with open(level, "w") as f:
+                f.write("2\n")
+            old_path, old_level = os.environ["PATH"], perfstat.PARANOID
+            os.environ["PATH"], perfstat.PARANOID = d + os.pathsep + old_path, level
+            target = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % (0 if target_ends else 60)])
+            try:
+                if target_ends:
+                    target.wait()
+                got = perfstat.PerfStat(target.pid).finish(timeout=30)
+            finally:
+                os.environ["PATH"], perfstat.PARANOID = old_path, old_level
+                target.kill()
+                target.wait()
+        return got["cycles"]["value"]
+
+    def test_a_perf_whose_target_has_ended_is_told_to_print(self):
+        self.assertEqual(self.count_of(True), 2)
+
+    def test_a_perf_whose_target_lives_is_left_alone(self):
+        self.assertEqual(self.count_of(False), 1)
 
 
 class PerfNotPermitted(unittest.TestCase):
