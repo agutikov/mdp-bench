@@ -67,3 +67,18 @@ round (A, B): (147 000, 151 000), (146 000, 150 000), (148 000, 149 000), (147 5
 
 A pass of one build prints the same rows with the median of the rounds, the least and largest, and the spread (largest minus
 least, over the median) instead of the delta.
+
+## Measured cost
+
+Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in
+`quick.json`); a build of the library with the peer as it is at this commit. The computed bound the test holds is 96 s (windows
+62 s, 2.3 s of overhead per run, 0.2 s per process beyond two).
+
+| What | Seconds | Taken |
+| --- | --- | --- |
+| a pass of one build, the ten points, runs' start and end included | 91.4 (91.5 and 91.9 in two earlier passes of the same windows) | `quick BUILD` |
+| a round of two builds (two passes, interleaved) | 190.7 and 187.8 (two rounds) | `quick BUILD_A BUILD_B --rounds 2` |
+
+The budget is 100 s for **one pass of one build**; an A/B round is two builds and so two passes. The passes were taken with nothing
+else of the work running; the host state of each take (mains power, profile, governor, load) is in its page, and a number taken off
+mains power is labelled so there.
