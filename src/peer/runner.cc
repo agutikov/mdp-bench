@@ -27,6 +27,7 @@
 #include <atomic>
 #include <chrono>
 #include <csignal>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <deque>
@@ -197,6 +198,7 @@ private:
     void connect_destinations();
     void open_series();
     void announce_start() const;
+    const char* verification_note() const;
     void start_threads();
     // the phases of a run
     void await_load_end();
@@ -1467,6 +1469,15 @@ void runner::open_series()
     }
 }
 
+// What the first line says of the payloads when they are not checked.
+const char* runner::verification_note() const
+{
+    if (verify_) {
+        return "";
+    }
+    return consume_only_ ? ", consume only" : ", verification off";
+}
+
 void runner::announce_start() const
 {
     if (!opt_.quiet) {
@@ -1478,7 +1489,7 @@ void runner::announce_start() const
             opt_.profile,
             dests_.empty() ? "receive only" : loop,
             sizes_.text(),
-            verify_ ? "" : (consume_only_ ? ", consume only" : ", verification off"));
+            verification_note());
         (void)std::fflush(stdout); // a failed write is let go, see say.h
     }
 }
