@@ -15,7 +15,7 @@ A latency that counts from the intended send time (the true wait of a message th
 
 ### `confirmation_time`
 
-Time from the sender building the message and calling `send()` to the peer's handling of the event `received_by_peer`: $t_\text{event} - t_\text{send}$. It includes any wait for queue space (a `send()` refused with `queue_full` is retried; the stamp is the first attempt), the retransmissions of a lost datagram, and the delay of the event thread. Both readings are the sender's clock, so it is valid across hosts.
+Time from the sender building the message and calling `send()` to the peer's handling of the event `delivered`: $t_\text{event} - t_\text{send}$. It includes any wait for queue space (a `send()` refused with `queue_full` is retried; the stamp is the first attempt), the retransmissions of a lost datagram, and the delay of the event thread. Both readings are the sender's clock, so it is valid across hosts.
 
 - **Unit:** microseconds
 - **Measured:** peer (sender)
@@ -26,11 +26,11 @@ Time from the sender building the message and calling `send()` to the peer's han
 
 ### `delivery_confirmation_time`
 
-Time from the `send()` call to the library's handling of the peer's confirmation of receipt, which is the event `received_by_peer`: the message is in the peer's application memory and the sender may release its buffer. It is split in two: `queue_wait` (the call to the sender thread taking the message from its queue for its first datagram, measured to the start of that round of the sender thread, or to the call itself if the call came later) and `network` (from there to the confirmation), so that for every message $\text{confirm} = \text{queue\_wait} + \text{network}$ and the sums of the three histograms agree exactly. Only messages the peer confirmed are timed; the second, delivered confirmation is not timed. The stamps are `steady_clock` readings the library already takes; the histograms exist only with `latency_histograms=true`, per peer and for the instance. The time to the event handled by the application (`confirmation_time`) is never smaller for the same message.
+Time from the `send()` call to the library's handling of the peer's confirmation, which is the event `delivered`: the message is in the peer's application memory and the sender may release its buffer. It is split in two: `queue_wait` (the call to the sender thread taking the message from its queue for its first datagram, measured to the start of that round of the sender thread, or to the call itself if the call came later) and `network` (from there to the confirmation), so that for every message $\text{confirm} = \text{queue\_wait} + \text{network}$ and the sums of the three histograms agree exactly. Only messages the peer confirmed are timed. The stamps are `steady_clock` readings the library already takes; the histograms exist only with `latency_histograms=true`, per peer and for the instance. The time to the event handled by the application (`confirmation_time`) is never smaller for the same message.
 
 - **Unit:** nanoseconds
 - **Measured:** library (stamps at the send call, the first transmission and the handling of the confirmation)
-- **Names:** `latency_histograms`, `latency`, `queue_wait`, `confirm`, `network`, `count`, `sum_ns`, `messages_confirmed_received`
+- **Names:** `latency_histograms`, `latency`, `queue_wait`, `confirm`, `network`, `count`, `sum_ns`, `messages_confirmed`
 - **Status:** available
 - **Cost:** one test per event when off; with `latency_histograms=true` three histogram insertions per confirmed message and per scope (peer, instance), no allocation, about 16 KiB per peer
 - **Check:** `library_latency_consistent`, `off_mode_no_allocation`

@@ -1,5 +1,5 @@
 {
- "run_schema": 2,
+ "run_schema": 3,
  "fingerprint": {
   "fingerprint_version": 1,
   "kernel": {
@@ -106,7 +106,7 @@
   {
    "name": "sender",
    "summary": {
-    "schema": 3,
+    "schema": 4,
     "tool": "mdp_peer",
     "profile": "iops",
     "pattern": "reqresp",
@@ -133,9 +133,7 @@
     "tx_messages": 2000,
     "tx_payload_bytes": 8192000,
     "tx_confirmed": 2000,
-    "tx_delivered_confirmed": 2001,
     "tx_timed_out": 0,
-    "tx_delivery_timed_out": 0,
     "tx_peer_restarted": 0,
     "tx_refused": 0,
     "send_queue_full_retries": 0,
@@ -238,7 +236,7 @@
      }
     ],
     "stats": {
-     "schema": 12,
+     "schema": 13,
      "counters": {
       "tx_packets": 8364,
       "tx_bytes": 8453272,
@@ -283,10 +281,8 @@
       "blocks_dropped_limit": 0,
       "reassemblies_expired": 0,
       "messages_delivered": 2000,
-      "messages_confirmed_received": 2001,
-      "messages_confirmed_delivered": 2001,
+      "messages_confirmed": 2001,
       "messages_timed_out": 0,
-      "messages_delivery_timed_out": 0,
       "messages_peer_restarted": 0,
       "messages_refused_by_peer": 0,
       "messages_refused_closing": 0,
@@ -477,10 +473,8 @@
         "blocks_dropped_limit": 0,
         "reassemblies_expired": 0,
         "messages_delivered": 2000,
-        "messages_confirmed_received": 2001,
-        "messages_confirmed_delivered": 2001,
+        "messages_confirmed": 2001,
         "messages_timed_out": 0,
-        "messages_delivery_timed_out": 0,
         "messages_peer_restarted": 0,
         "messages_refused_by_peer": 0,
         "messages_refused_closing": 0,
@@ -921,7 +915,7 @@
     }
    },
    "verdicts": {
-    "verdict_schema": 1,
+    "verdict_schema": 2,
     "eligible": true,
     "failed": [],
     "unavailable": [],
@@ -977,7 +971,7 @@
      "requests_sent": 2000,
      "responses_received": 2000,
      "lib_messages_delivered": 2000,
-     "lib_confirmed_received": 2001,
+     "lib_confirmed": 2001,
      "lib_timed_out": 0,
      "lib_peer_restarted": 0,
      "lib_refused": 0,
@@ -1116,7 +1110,7 @@
   {
    "name": "receiver",
    "summary": {
-    "schema": 3,
+    "schema": 4,
     "tool": "mdp_peer",
     "profile": "iops",
     "pattern": "uni",
@@ -1143,9 +1137,7 @@
     "tx_messages": 0,
     "tx_payload_bytes": 0,
     "tx_confirmed": 0,
-    "tx_delivered_confirmed": 2000,
     "tx_timed_out": 0,
-    "tx_delivery_timed_out": 0,
     "tx_peer_restarted": 0,
     "tx_refused": 0,
     "send_queue_full_retries": 0,
@@ -1248,7 +1240,7 @@
      }
     ],
     "stats": {
-     "schema": 12,
+     "schema": 13,
      "counters": {
       "tx_packets": 8396,
       "tx_bytes": 8454728,
@@ -1293,10 +1285,8 @@
       "blocks_dropped_limit": 0,
       "reassemblies_expired": 0,
       "messages_delivered": 2001,
-      "messages_confirmed_received": 2000,
-      "messages_confirmed_delivered": 2000,
+      "messages_confirmed": 2000,
       "messages_timed_out": 0,
-      "messages_delivery_timed_out": 0,
       "messages_peer_restarted": 0,
       "messages_refused_by_peer": 0,
       "messages_refused_closing": 0,
@@ -1487,10 +1477,8 @@
         "blocks_dropped_limit": 0,
         "reassemblies_expired": 0,
         "messages_delivered": 2001,
-        "messages_confirmed_received": 2000,
-        "messages_confirmed_delivered": 2000,
+        "messages_confirmed": 2000,
         "messages_timed_out": 0,
-        "messages_delivery_timed_out": 0,
         "messages_peer_restarted": 0,
         "messages_refused_by_peer": 0,
         "messages_refused_closing": 0,
@@ -1913,7 +1901,7 @@
     }
    },
    "verdicts": {
-    "verdict_schema": 1,
+    "verdict_schema": 2,
     "eligible": true,
     "failed": [],
     "unavailable": [],
@@ -1969,7 +1957,7 @@
      "requests_sent": 0,
      "responses_received": 0,
      "lib_messages_delivered": 2001,
-     "lib_confirmed_received": 2000,
+     "lib_confirmed": 2000,
      "lib_timed_out": 0,
      "lib_peer_restarted": 0,
      "lib_refused": 0,

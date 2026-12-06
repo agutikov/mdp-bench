@@ -488,7 +488,7 @@ std::vector<std::pair<std::string, uint64_t>> account::stats_values(const finish
     put("messages_sent", tx_data_packets_);
     put("messages_received", rx_data_packets_);
     put("messages_delivered", rx_messages_);
-    put("messages_confirmed_received", app_confirmed_);
+    put("messages_confirmed", app_confirmed_);
     put("messages_timed_out", app_timed_out_);
     put("reassemblies_expired", reassemblies_expired_);
     put("tx_decided_packets", tx_packets);
@@ -781,7 +781,7 @@ int account::finish(const finish_info& f)
     ev.requests_sent = requests_sent_;
     ev.responses_received = responses_received_;
     ev.lib_messages_delivered = rx_messages_;
-    ev.lib_confirmed_received = app_confirmed_;
+    ev.lib_confirmed = app_confirmed_;
     ev.lib_timed_out = app_timed_out_;
     ev.drain_completed = f.drain_completed;
     ev.library_quiet = f.transport_quiet;

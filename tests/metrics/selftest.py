@@ -157,7 +157,7 @@ MUTATIONS = {
     "goodput_label_conditions": ("uni_4k", [("goodput with a verification failure", lambda r: (set_(summ(r, "receiver"), "verification_clean", False))),
                                             ("wire rate although every condition holds", lambda r: set_(summ(r, "receiver"), "primary_label", "wire rate"))]),
     "delivered_le_sent": ("uni_4k", [("more messages verified than sent", lambda r: bump(summ(r, "receiver"), "rx_verified", 1000)),
-                                     ("more delivered confirmations than received ones", lambda r: bump(counters(r), "messages_confirmed_delivered", 5000))]),
+                                     ("more messages confirmed than datagrams sent", lambda r: bump(counters(r), "messages_confirmed", 5000))]),
     "verdicts_consistent": ("uni_4k", [
         ("a failed verdict with exit status 0", lambda r: (set_(peer(r, "receiver")["verdicts"]["verdicts"]["integrity"], "status", "fail"),
                                                            set_(peer(r, "receiver")["verdicts"], "failed", ["integrity"]))),
@@ -165,7 +165,7 @@ MUTATIONS = {
         ("a failed list that is not the failing verdicts", lambda r: set_(peer(r, "receiver")["verdicts"], "failed", ["clock_sane"])),
         ("evidence that differs from the summary", lambda r: bump(peer(r, "receiver")["verdicts"]["evidence"], "rx_verified")),
         ("goodput label on an ineligible run", lambda r: set_(peer(r, "receiver")["verdicts"], "eligible", False)),
-        ("evidence that differs from the library", lambda r: bump(peer(r, "sender")["verdicts"]["evidence"], "lib_confirmed_received"))]),
+        ("evidence that differs from the library", lambda r: bump(peer(r, "sender")["verdicts"]["evidence"], "lib_confirmed"))]),
     "exactly_once": ("uni_4k", [("duplicates in a clean run", lambda r: set_(summ(r, "receiver"), "rx_duplicates", 3))]),
     "latency_histogram_consistent": ("reqresp_4k", [("a latency sample not counted", lambda r: bump(summ(r, "sender"), "rtt_count")),
                                                     ("a latency above the run", lambda r: set_(summ(r, "sender"), "rtt_us_max", 1e12))]),
@@ -231,7 +231,7 @@ MUTATIONS = {
         ("a distance of 0", lambda r: set_(lib(r, "receiver")["recovery"]["reorder_distance"], "sum", 1))]),
     "late_copies_bounded": ("drop_4k", [("more late copies than anything resent or copied", lambda r: set_(counters(r, "receiver"), "duplicates_dropped", 10**6))]),
     "library_message_conservation": ("uni_4k", [
-        ("a message neither confirmed nor pending", lambda r: bump(counters(r), "messages_confirmed_received", -1)),
+        ("a message neither confirmed nor pending", lambda r: bump(counters(r), "messages_confirmed", -1)),
         ("a confirmed message the application never got", lambda r: bump(counters(r, "receiver"), "messages_delivered", -1))]),
     "request_recovery_time": ("script_outage_reqresp", [
         ("a request that completed before the last drop", lambda r: set_(summ(r), "request_recovery_ms", -5.0)),

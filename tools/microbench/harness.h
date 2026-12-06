@@ -31,7 +31,6 @@ namespace microbench {
 
 // Entry types of a confirmation (the wire format).
 constexpr uint8_t entry_received = 0x40;
-constexpr uint8_t entry_delivered = 0x08;
 constexpr uint8_t entry_blocks = 0x20;
 
 struct record

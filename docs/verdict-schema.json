@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "mdp_peer verdicts (--verdicts, --evaluate)",
   "x-generated-by": "tools/gen_verdict_docs.py from src/peer/verdicts.h; do not edit",
-  "x-schema-version": 1,
+  "x-schema-version": 2,
   "x-verdicts": [
     "integrity",
     "unique_delivery",
@@ -25,7 +25,7 @@
   "properties": {
     "verdict_schema": {
       "type": "integer",
-      "const": 1,
+      "const": 2,
       "description": "Version of this document layout"
     },
     "eligible": {
@@ -261,7 +261,7 @@
         "requests_sent",
         "responses_received",
         "lib_messages_delivered",
-        "lib_confirmed_received",
+        "lib_confirmed",
         "lib_timed_out",
         "lib_peer_restarted",
         "lib_refused",
@@ -387,9 +387,9 @@
           "description": "Library counter messages_delivered at the end",
           "minimum": 0
         },
-        "lib_confirmed_received": {
+        "lib_confirmed": {
           "type": "integer",
-          "description": "Library counter messages_confirmed_received at the end",
+          "description": "Library counter messages_confirmed at the end",
           "minimum": 0
         },
         "lib_timed_out": {

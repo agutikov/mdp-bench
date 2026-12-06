@@ -28,7 +28,7 @@
 // definition that the code and the generator of the schema read
 
 // Changes with any field added, removed or renamed.
-#define MDP_VERDICT_SCHEMA_VERSION 1
+#define MDP_VERDICT_SCHEMA_VERSION 2
 
 // clang-format off
 
@@ -66,7 +66,7 @@
     X(requests_sent, u, "reqresp: requests sent") \
     X(responses_received, u, "reqresp: good responses received") \
     X(lib_messages_delivered, u, "Library counter messages_delivered at the end") \
-    X(lib_confirmed_received, u, "Library counter messages_confirmed_received at the end") \
+    X(lib_confirmed, u, "Library counter messages_confirmed at the end") \
     X(lib_timed_out, u, "Library counters messages_timed_out and messages_datagram_exceeds_mtu (a path that cannot carry a datagram) at the end: messages given up, outcome unknown") \
     X(lib_peer_restarted, u, "Library counter messages_peer_restarted at the end") \
     X(lib_refused, u, "Library counter messages_refused_by_peer at the end") \
@@ -110,8 +110,8 @@
 namespace peer {
 
 // What one confirmation entry of the library costs in memory, bytes (see the page of the verdicts): the library keeps a
-// node in an ordered map by id and one in an ordered set by due time, each 56 bytes asked of the allocator, which
-// hands out 64. `confirmation_cost` (tests) holds this number to the library's own structure.
+// node in an ordered map by id (56 bytes asked of the allocator) and one in an ordered set by due time (48), for each of
+// which it hands out 64. `confirmation_cost` (tests) holds this number to the library's own structure.
 constexpr uint64_t confirmation_entry_bytes = 128;
 
 // NOLINTBEGIN(readability-redundant-member-init): the braces also zero the numbers

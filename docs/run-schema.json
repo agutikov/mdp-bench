@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MDP run record (run.json)",
   "x-generated-by": "tools/gen_run_schema.py from the schemas of its parts and tools/collect/fields.py; do not edit",
-  "x-schema-version": 2,
+  "x-schema-version": 3,
   "x-parts": {
-    "summary": 3,
-    "stats": 12,
-    "verdicts": 1,
+    "summary": 4,
+    "stats": 13,
+    "verdicts": 2,
     "collectors": 1,
     "fingerprint": 1
   },
@@ -62,10 +62,8 @@
     "blocks_dropped_limit",
     "reassemblies_expired",
     "messages_delivered",
-    "messages_confirmed_received",
-    "messages_confirmed_delivered",
+    "messages_confirmed",
     "messages_timed_out",
-    "messages_delivery_timed_out",
     "messages_peer_restarted",
     "messages_refused_by_peer",
     "messages_refused_closing",
@@ -400,22 +398,14 @@
         "metrics/13-verdicts.md#loss_accounting"
       ]
     },
-    "messages_confirmed_received": {
+    "messages_confirmed": {
       "unit": "messages",
-      "description": "Confirmation entries received for messages we sent",
+      "description": "Messages we sent that the peer confirmed (event delivered)",
       "definition": [
-        "metrics/02-goodput.md#messages_confirmed_received",
-        "metrics/02-goodput.md#messages_delivered_by_peer",
+        "metrics/02-goodput.md#messages_confirmed",
         "metrics/03-latency.md#delivery_confirmation_time",
         "metrics/06-recovery.md#retry_count",
         "metrics/13-verdicts.md#loss_accounting"
-      ]
-    },
-    "messages_confirmed_delivered": {
-      "unit": "messages",
-      "description": "Delivered-to-application confirmations received for messages we sent",
-      "definition": [
-        "metrics/02-goodput.md#messages_delivered_by_peer"
       ]
     },
     "messages_timed_out": {
@@ -426,10 +416,6 @@
         "metrics/06-recovery.md#retry_count",
         "metrics/13-verdicts.md#loss_accounting"
       ]
-    },
-    "messages_delivery_timed_out": {
-      "unit": "messages",
-      "description": "Received-confirmed messages whose delivered-confirmation did not arrive in time"
     },
     "messages_peer_restarted": {
       "unit": "messages",
@@ -521,7 +507,7 @@
       "unit": "entries",
       "description": "Confirmation entries for messages that were not waiting for one",
       "definition": [
-        "metrics/02-goodput.md#messages_confirmed_received"
+        "metrics/02-goodput.md#messages_confirmed"
       ]
     },
     "window_anomalies": {
@@ -615,7 +601,7 @@
     },
     "pending_transmissions": {
       "unit": "messages",
-      "description": "Sent messages waiting for a received-confirmation",
+      "description": "Sent messages waiting for a confirmation",
       "definition": [
         "metrics/05-reliability.md#messages_given_up",
         "metrics/08-resources.md#queue_peak",
@@ -626,7 +612,7 @@
     },
     "pending_confirmations": {
       "unit": "entries",
-      "description": "Confirmation entries we owe the peer: not yet passed by its watermark, or delivered entries still repeated",
+      "description": "Confirmation entries we owe the peer: not yet passed by its watermark",
       "definition": [
         "metrics/12-internal-state.md#pending_confirmations",
         "metrics/13-verdicts.md#bounded_memory"
@@ -751,7 +737,7 @@
   ],
   "properties": {
     "run_schema": {
-      "const": 2,
+      "const": 3,
       "description": "Version of this record layout"
     },
     "fingerprint": {
@@ -1834,7 +1820,7 @@
       }
     },
     "summary": {
-      "x-schema-version": 3,
+      "x-schema-version": 4,
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1865,9 +1851,7 @@
         "tx_messages",
         "tx_payload_bytes",
         "tx_confirmed",
-        "tx_delivered_confirmed",
         "tx_timed_out",
-        "tx_delivery_timed_out",
         "tx_peer_restarted",
         "tx_refused",
         "send_queue_full_retries",
@@ -1965,7 +1949,7 @@
           "description": "Summary schema version",
           "x-unit": "version",
           "minimum": 0,
-          "const": 3
+          "const": 4
         },
         "tool": {
           "type": "string",
@@ -2121,20 +2105,14 @@
         },
         "tx_confirmed": {
           "type": "integer",
-          "description": "Load messages the peer confirmed as received (received_by_peer)",
+          "description": "Load messages the peer confirmed as delivered (event delivered)",
           "x-unit": "messages",
           "x-definition": [
             "metrics/01-throughput.md#messages_per_s",
-            "metrics/02-goodput.md#messages_confirmed_received",
+            "metrics/02-goodput.md#messages_confirmed",
             "metrics/03-latency.md#confirmation_time",
             "metrics/05-reliability.md#messages_given_up"
           ],
-          "minimum": 0
-        },
-        "tx_delivered_confirmed": {
-          "type": "integer",
-          "description": "Load messages the peer confirmed as delivered to its application",
-          "x-unit": "messages",
           "minimum": 0
         },
         "tx_timed_out": {
@@ -2144,12 +2122,6 @@
           "x-definition": [
             "metrics/05-reliability.md#messages_given_up"
           ],
-          "minimum": 0
-        },
-        "tx_delivery_timed_out": {
-          "type": "integer",
-          "description": "Messages received by the peer whose delivered confirmation did not arrive in time",
-          "x-unit": "messages",
           "minimum": 0
         },
         "tx_peer_restarted": {
@@ -2978,7 +2950,7 @@
       }
     },
     "stats": {
-      "x-schema-version": 12,
+      "x-schema-version": 13,
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -2997,7 +2969,7 @@
       ],
       "properties": {
         "schema": {
-          "const": 12,
+          "const": 13,
           "description": "Schema version"
         },
         "peer_count": {
@@ -3089,10 +3061,8 @@
         "blocks_dropped_limit",
         "reassemblies_expired",
         "messages_delivered",
-        "messages_confirmed_received",
-        "messages_confirmed_delivered",
+        "messages_confirmed",
         "messages_timed_out",
-        "messages_delivery_timed_out",
         "messages_peer_restarted",
         "messages_refused_by_peer",
         "messages_refused_closing",
@@ -3338,25 +3308,15 @@
           "minimum": 0,
           "description": "Messages handed to the application by receive()"
         },
-        "messages_confirmed_received": {
+        "messages_confirmed": {
           "type": "integer",
           "minimum": 0,
-          "description": "Confirmation entries received for messages we sent"
-        },
-        "messages_confirmed_delivered": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Delivered-to-application confirmations received for messages we sent"
+          "description": "Messages we sent that the peer confirmed (event delivered)"
         },
         "messages_timed_out": {
           "type": "integer",
           "minimum": 0,
           "description": "Messages abandoned after the retransmission limit"
-        },
-        "messages_delivery_timed_out": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Received-confirmed messages whose delivered-confirmation did not arrive in time"
         },
         "messages_peer_restarted": {
           "type": "integer",
@@ -3578,12 +3538,12 @@
         "pending_transmissions": {
           "type": "integer",
           "minimum": 0,
-          "description": "Sent messages waiting for a received-confirmation"
+          "description": "Sent messages waiting for a confirmation"
         },
         "pending_confirmations": {
           "type": "integer",
           "minimum": 0,
-          "description": "Confirmation entries we owe the peer: not yet passed by its watermark, or delivered entries still repeated"
+          "description": "Confirmation entries we owe the peer: not yet passed by its watermark"
         },
         "incomplete_messages": {
           "type": "integer",
@@ -3668,7 +3628,7 @@
         },
         "confirm": {
           "$ref": "#/$defs/stats_latency_summary",
-          "description": "Messages the peer confirmed: send() call to the handling of the peer's confirmation of receipt (retransmissions included; the application sees the event later, at poll_events())"
+          "description": "Messages the peer confirmed: send() call to the handling of the peer's confirmation (retransmissions included; the application sees the event later, at poll_events())"
         },
         "network": {
           "$ref": "#/$defs/stats_latency_summary",
@@ -3855,7 +3815,7 @@
       }
     },
     "verdicts": {
-      "x-schema-version": 1,
+      "x-schema-version": 2,
       "x-verdicts": [
         "integrity",
         "unique_delivery",
@@ -3878,7 +3838,7 @@
       "properties": {
         "verdict_schema": {
           "type": "integer",
-          "const": 1,
+          "const": 2,
           "description": "Version of this document layout"
         },
         "eligible": {
@@ -4114,7 +4074,7 @@
             "requests_sent",
             "responses_received",
             "lib_messages_delivered",
-            "lib_confirmed_received",
+            "lib_confirmed",
             "lib_timed_out",
             "lib_peer_restarted",
             "lib_refused",
@@ -4240,9 +4200,9 @@
               "description": "Library counter messages_delivered at the end",
               "minimum": 0
             },
-            "lib_confirmed_received": {
+            "lib_confirmed": {
               "type": "integer",
-              "description": "Library counter messages_confirmed_received at the end",
+              "description": "Library counter messages_confirmed at the end",
               "minimum": 0
             },
             "lib_timed_out": {

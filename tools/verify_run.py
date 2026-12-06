@@ -110,7 +110,7 @@ def cross_check(doc, s, collectors=None):
     if s["drain_completed"] != (ev["drain_completed"] and ev["library_quiet"]):
         bad.append("drain_completed differs from the evidence")
     c = s["stats"]["counters"]
-    for field, key in (("lib_messages_delivered", "messages_delivered"), ("lib_confirmed_received", "messages_confirmed_received"),
+    for field, key in (("lib_messages_delivered", "messages_delivered"), ("lib_confirmed", "messages_confirmed"),
                        ("lib_timed_out", "messages_timed_out"), ("lib_peer_restarted", "messages_peer_restarted"), ("lib_refused", "messages_refused_by_peer"),
                        ("lib_window_anomalies", "window_anomalies")):
         if ev.get(field, 0) != c.get(key, 0):

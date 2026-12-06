@@ -164,7 +164,7 @@ class Damage(unittest.TestCase):
         self.fails(lambda r: r["peers"][0]["summary"].__setitem__("msgs_per_s", None), "msgs_per_s")
         self.fails(lambda r: r["peers"][0]["summary"]["stats"]["counters"].__setitem__("tx_packets", 1.5), "tx_packets")
         self.fails(lambda r: r["peers"][0]["verdicts"]["verdicts"]["integrity"].__setitem__("status", "maybe"), "maybe")
-        self.fails(lambda r: r.__setitem__("run_schema", 3), "run_schema")
+        self.fails(lambda r: r.__setitem__("run_schema", 4), "run_schema")
         self.fails(lambda r: r["peers"][0]["summary"].__setitem__("schema", 99), "schema")
         self.fails(lambda r: r["peers"].clear(), "fewer than 1")
         self.fails(lambda r: r["series"].__setitem__("file", "other.csv"), "file")

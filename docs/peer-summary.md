@@ -2,7 +2,7 @@
 
 Generated from `src/peer/summary.h` by `tools/gen_peer_schema.py`; do not edit.
 
-Schema version 3. `mdp_peer --json PATH` writes one JSON object with these fields, a
+Schema version 4. `mdp_peer --json PATH` writes one JSON object with these fields, a
 `sources` array (one entry per stream received) and `stats` (the library statistics, see
 [statistics.md](https://github.com/agutikov/mdp/blob/master/docs/statistics.md)); `--summary-csv PATH` writes a header and one row of the flat fields in
 this order. The machine-readable form is [peer-summary-schema.json](peer-summary-schema.json).
@@ -39,10 +39,8 @@ the clocks of two processes: it means something only when both ran on one host.
 | `window_basis` | string | text |  | How the window ends: duration (end of generation), count (last completion) or receive (last verified message) |
 | `tx_messages` | integer | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up) | Load messages (data or request) accepted by send() |
 | `tx_payload_bytes` | integer | bytes | [`goodput_payload_bytes_per_s`](metrics/02-goodput.md#goodput_payload_bytes_per_s) | Payload bytes of those messages |
-| `tx_confirmed` | integer | messages | [`messages_per_s`](metrics/01-throughput.md#messages_per_s), [`messages_confirmed_received`](metrics/02-goodput.md#messages_confirmed_received), [`confirmation_time`](metrics/03-latency.md#confirmation_time), [`messages_given_up`](metrics/05-reliability.md#messages_given_up) | Load messages the peer confirmed as received (received_by_peer) |
-| `tx_delivered_confirmed` | integer | messages |  | Load messages the peer confirmed as delivered to its application |
+| `tx_confirmed` | integer | messages | [`messages_per_s`](metrics/01-throughput.md#messages_per_s), [`messages_confirmed`](metrics/02-goodput.md#messages_confirmed), [`confirmation_time`](metrics/03-latency.md#confirmation_time), [`messages_given_up`](metrics/05-reliability.md#messages_given_up) | Load messages the peer confirmed as delivered (event delivered) |
 | `tx_timed_out` | integer | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up) | Messages given up by the library: outcome unknown |
-| `tx_delivery_timed_out` | integer | messages |  | Messages received by the peer whose delivered confirmation did not arrive in time |
 | `tx_peer_restarted` | integer | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up) | Messages ended because the peer started a new run before confirming them: outcome unknown |
 | `tx_refused` | integer | messages |  | Messages a closing peer refused: known not delivered |
 | `send_queue_full_retries` | integer | calls |  | send() calls refused with queue_full and tried again |

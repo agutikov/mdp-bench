@@ -201,12 +201,9 @@ def delivered_le_sent(run):
         bad.append("library delivered %d messages, applications sent %d" % (lib_delivered, lib_sent))
     for p in run["peers"]:
         c = C(p)
-        if c["messages_confirmed_delivered"] > c["messages_confirmed_received"]:
-            bad.append("%s: more delivered confirmations (%d) than received ones (%d)" %
-                       (p["name"], c["messages_confirmed_delivered"], c["messages_confirmed_received"]))
-        if c["messages_confirmed_received"] > c["messages_sent"]:
+        if c["messages_confirmed"] > c["messages_sent"]:
             bad.append("%s: more messages confirmed (%d) than datagrams sent (%d)" %
-                       (p["name"], c["messages_confirmed_received"], c["messages_sent"]))
+                       (p["name"], c["messages_confirmed"], c["messages_sent"]))
         if c["messages_delivered"] > c["messages_received"]:
             bad.append("%s: messages_delivered %d above messages_received %d" % (p["name"], c["messages_delivered"], c["messages_received"]))
     return bad
@@ -340,7 +337,7 @@ def intended_latency_not_below(run):
 
 @check("library_latency_consistent")
 def library_latency_consistent(run):
-    """The library's own timing: samples are counted like the events they time (the second confirmation is not timed), confirm = queue_wait + network for every message, the instance is the sum of its peers, percentiles are ordered, and the trace counts the outcomes; off, everything is zero."""
+    """The library's own timing: samples are counted like the events they time, confirm = queue_wait + network for every message, the instance is the sum of its peers, percentiles are ordered, and the trace counts the outcomes; off, everything is zero."""
     bad = []
     seen = False
     lib_kinds = ("queue_wait", "confirm", "network", "receive_wait")
@@ -357,8 +354,8 @@ def library_latency_consistent(run):
             seen = True
             for scope, lat, ctr in [("instance", st["latency"], c)] + [("peer " + e["address"], e["latency"], e["counters"]) for e in st["peers"]]:
                 who = "%s %s" % (w, scope)
-                if lat["confirm"]["count"] != ctr["messages_confirmed_received"]:
-                    bad.append("%s: confirm count %d != messages_confirmed_received %d" % (who, lat["confirm"]["count"], ctr["messages_confirmed_received"]))
+                if lat["confirm"]["count"] != ctr["messages_confirmed"]:
+                    bad.append("%s: confirm count %d != messages_confirmed %d" % (who, lat["confirm"]["count"], ctr["messages_confirmed"]))
                 if lat["queue_wait"]["count"] != lat["confirm"]["count"] or lat["network"]["count"] != lat["confirm"]["count"]:
                     bad.append("%s: confirm, queue_wait and network count different samples" % who)
                 if lat["confirm"]["sum_ns"] != lat["queue_wait"]["sum_ns"] + lat["network"]["sum_ns"]:
@@ -388,7 +385,7 @@ def library_latency_consistent(run):
                         total = sum(e["latency"][k][f] for e in st["peers"])
                         if total != st["latency"][k][f]:
                             bad.append("%s: %s %s over the peers %d != instance %d" % (w, k, f, total, st["latency"][k][f]))
-        outcomes = (c["messages_confirmed_received"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c) +
+        outcomes = (c["messages_confirmed"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c) +
                     c["messages_delivered"])
         if tr["capacity"] == 0:
             if tr["records"] or tr["overwritten"]:
@@ -907,7 +904,7 @@ def retry_count_conservation(run):
         w = p["name"]
         ordered_summary(x, ("p50", "p95", "p99", "p999", "max"), w, bad, "retry_count")
         ordered_summary(blk, ("p50", "p95", "p99", "p999", "max"), w, bad, "block_retry_count")
-        outcomes = c["messages_confirmed_received"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c)
+        outcomes = c["messages_confirmed"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c)
         if x["count"] != outcomes:
             bad.append("%s: %d retry samples, %d messages reached an outcome" % (w, x["count"], outcomes))
         if x["count"] and not (x["max"] <= x["sum"]):
@@ -998,15 +995,15 @@ def library_message_conservation(run):
             continue
         seen = True
         accepted = s["tx_messages"] + s["eos_sent"] + s["responses_sent"]
-        ended = (c["messages_confirmed_received"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c) +
+        ended = (c["messages_confirmed"] + c["messages_timed_out"] + c["messages_peer_restarted"] + other_ended(c) +
                  G(p)["pending_transmissions"])
         if accepted != ended:
             bad.append("%s: %d messages sent, %d confirmed + %d given up + %d ended by restart + %d pending" %
-                       (p["name"], accepted, c["messages_confirmed_received"], c["messages_timed_out"] + other_ended(c),
+                       (p["name"], accepted, c["messages_confirmed"], c["messages_timed_out"] + other_ended(c),
                         c["messages_peer_restarted"], G(p)["pending_transmissions"]))
     need(seen, "no drained peer")
     if not any(C(p)["messages_timed_out"] or C(p)["messages_peer_restarted"] or other_ended(C(p)) for p in run["peers"]):
-        confirmed = total(run, lambda p: C(p)["messages_confirmed_received"])
+        confirmed = total(run, lambda p: C(p)["messages_confirmed"])
         delivered = total(run, lambda p: C(p)["messages_delivered"])
         if confirmed != delivered:
             bad.append("the senders had %d messages confirmed, the applications received %d" % (confirmed, delivered))

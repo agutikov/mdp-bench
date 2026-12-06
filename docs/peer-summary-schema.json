@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "mdp_peer summary (--json)",
   "x-generated-by": "tools/gen_peer_schema.py from src/peer/summary.h; do not edit",
-  "x-schema-version": 3,
+  "x-schema-version": 4,
   "x-csv-columns": [
     "schema",
     "tool",
@@ -31,9 +31,7 @@
     "tx_messages",
     "tx_payload_bytes",
     "tx_confirmed",
-    "tx_delivered_confirmed",
     "tx_timed_out",
-    "tx_delivery_timed_out",
     "tx_peer_restarted",
     "tx_refused",
     "send_queue_full_retries",
@@ -154,9 +152,7 @@
     "tx_messages",
     "tx_payload_bytes",
     "tx_confirmed",
-    "tx_delivered_confirmed",
     "tx_timed_out",
-    "tx_delivery_timed_out",
     "tx_peer_restarted",
     "tx_refused",
     "send_queue_full_retries",
@@ -254,7 +250,7 @@
       "description": "Summary schema version",
       "x-unit": "version",
       "minimum": 0,
-      "const": 3
+      "const": 4
     },
     "tool": {
       "type": "string",
@@ -410,20 +406,14 @@
     },
     "tx_confirmed": {
       "type": "integer",
-      "description": "Load messages the peer confirmed as received (received_by_peer)",
+      "description": "Load messages the peer confirmed as delivered (event delivered)",
       "x-unit": "messages",
       "x-definition": [
         "metrics/01-throughput.md#messages_per_s",
-        "metrics/02-goodput.md#messages_confirmed_received",
+        "metrics/02-goodput.md#messages_confirmed",
         "metrics/03-latency.md#confirmation_time",
         "metrics/05-reliability.md#messages_given_up"
       ],
-      "minimum": 0
-    },
-    "tx_delivered_confirmed": {
-      "type": "integer",
-      "description": "Load messages the peer confirmed as delivered to its application",
-      "x-unit": "messages",
       "minimum": 0
     },
     "tx_timed_out": {
@@ -433,12 +423,6 @@
       "x-definition": [
         "metrics/05-reliability.md#messages_given_up"
       ],
-      "minimum": 0
-    },
-    "tx_delivery_timed_out": {
-      "type": "integer",
-      "description": "Messages received by the peer whose delivered confirmation did not arrive in time",
-      "x-unit": "messages",
       "minimum": 0
     },
     "tx_peer_restarted": {

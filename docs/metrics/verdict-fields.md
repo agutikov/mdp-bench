@@ -2,7 +2,7 @@
 
 Generated from `src/peer/verdicts.h` by `tools/gen_verdict_docs.py`; do not edit.
 
-Schema version 1. `mdp_peer --verdicts PATH` writes one JSON object: `verdict_schema`, `eligible`,
+Schema version 2. `mdp_peer --verdicts PATH` writes one JSON object: `verdict_schema`, `eligible`,
 `failed`, `unavailable`, `verdicts` (one object with a `status` and a `detail` per verdict) and `evidence`, the
 numbers the verdicts are a function of, with the `series` of samples. `mdp_peer --evaluate PATH` reads the
 evidence of such a document and prints the verdicts again; `tools/verify_run.py` does that after a run and
@@ -49,7 +49,7 @@ A status is one of `pass`, `fail`, `unavailable` (could not be judged: nothing i
 | `requests_sent` | integer | reqresp: requests sent |
 | `responses_received` | integer | reqresp: good responses received |
 | `lib_messages_delivered` | integer | Library counter messages_delivered at the end |
-| `lib_confirmed_received` | integer | Library counter messages_confirmed_received at the end |
+| `lib_confirmed` | integer | Library counter messages_confirmed at the end |
 | `lib_timed_out` | integer | Library counters messages_timed_out and messages_datagram_exceeds_mtu (a path that cannot carry a datagram) at the end: messages given up, outcome unknown |
 | `lib_peer_restarted` | integer | Library counter messages_peer_restarted at the end |
 | `lib_refused` | integer | Library counter messages_refused_by_peer at the end |

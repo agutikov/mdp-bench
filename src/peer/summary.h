@@ -15,7 +15,7 @@
 // definition that the code and the generator of the schema read
 
 // Changes with any field added, removed or renamed.
-#define MDP_PEER_SUMMARY_SCHEMA_VERSION 3
+#define MDP_PEER_SUMMARY_SCHEMA_VERSION 4
 
 // clang-format off
 
@@ -60,10 +60,8 @@
     X(window_basis, s, "text", "", "How the window ends: duration (end of generation), count (last completion) or receive (last verified message)") \
     X(tx_messages, u, "messages", "", "Load messages (data or request) accepted by send()") \
     X(tx_payload_bytes, u, "bytes", "", "Payload bytes of those messages") \
-    X(tx_confirmed, u, "messages", "", "Load messages the peer confirmed as received (received_by_peer)") \
-    X(tx_delivered_confirmed, u, "messages", "", "Load messages the peer confirmed as delivered to its application") \
+    X(tx_confirmed, u, "messages", "", "Load messages the peer confirmed as delivered (event delivered)") \
     X(tx_timed_out, u, "messages", "", "Messages given up by the library: outcome unknown") \
-    X(tx_delivery_timed_out, u, "messages", "", "Messages received by the peer whose delivered confirmation did not arrive in time") \
     X(tx_peer_restarted, u, "messages", "", "Messages ended because the peer started a new run before confirming them: outcome unknown") \
     X(tx_refused, u, "messages", "", "Messages a closing peer refused: known not delivered") \
     X(send_queue_full_retries, u, "calls", "", "send() calls refused with queue_full and tried again") \

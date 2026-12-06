@@ -38,24 +38,13 @@ Completed requests per second of a request/response run: requests whose verified
 - **Check:** `goodput_label_conditions`, `message_conservation`
 - **Headline:** yes
 
-### `messages_confirmed_received`
+### `messages_confirmed`
 
-Messages whose first confirmation of receipt reached the sender: the peer's library has the message in application memory (event `received_by_peer`). Counted by the sender, per message once (repeats are `confirmations_ignored`). Never above the datagrams sent, and every message sent is confirmed, given up, or ended by a restart of the peer once the drain completed ([reliability](05-reliability.md)).
+Messages whose confirmation reached the sender (event `delivered`): the peer's library has the message in application memory and the sender may release its buffer. It says nothing about whether the peer's application has taken or processed the message. Counted by the sender, per message once (repeats are `confirmations_ignored`). Never above the datagrams sent, and every message sent is confirmed, given up, or ended by a restart of the peer once the drain completed ([reliability](05-reliability.md)). The name is not `messages_delivered`, which is the receiving side's count of what `receive()` returned.
 
 - **Unit:** messages
 - **Measured:** library (instance and peer); peer (`tx_confirmed`, load messages only)
-- **Names:** `messages_confirmed_received`, `tx_confirmed`, `confirmations_ignored`
+- **Names:** `messages_confirmed`, `tx_confirmed`, `confirmations_ignored`
 - **Status:** available
 - **Cost:** none beyond the counters the library keeps
 - **Check:** `delivered_le_sent`, `message_conservation`
-
-### `messages_delivered_by_peer`
-
-Messages for which the sender also received the second confirmation, that the peer's application took the message (event `delivered_by_peer`): `messages_confirmed_delivered` of the library, every message the library sent counted, markers included. It never exceeds `messages_confirmed_received`. The peer's field `tx_delivered_confirmed` counts every delivered confirmation too, not only load messages, so it can exceed `tx_messages`; it is not a metric of this catalogue.
-
-- **Unit:** messages
-- **Measured:** library (instance and peer)
-- **Names:** `messages_confirmed_delivered`, `messages_confirmed_received`
-- **Status:** available
-- **Cost:** none beyond the counters the library keeps
-- **Check:** `delivered_le_sent`

@@ -42,7 +42,7 @@ STATUSES = ("available", "partly", "not available")
 # Identifiers the pages may use that are neither counters nor summary fields: events, states,
 # values of fields, library constants, configuration keys not in the table of keys, names of files.
 EXTRA = {
-    "steady_clock", "received_by_peer", "delivered_by_peer", "delivery_timeout", "queue_full", "peer_restarted",
+    "steady_clock", "delivered", "queue_full", "peer_restarted",
     "open_loop", "closed_loop", "receive_only", "rx_verified", "tx_confirmed", "goodput", "wire_rate", "datagram_header_size",
     "stats_snapshot", "stats_csv_writer", "mdp_peer", "loss_filter", "recvmmsg", "sendmmsg", "perf_event_paranoid",
     "proc", "nstat", "pidstat", "hdr_histogram", "udp_shim", "tc_netem", "mallinfo2", "getrusage", "block_size",

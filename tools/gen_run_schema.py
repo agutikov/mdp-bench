@@ -34,7 +34,7 @@ OUT_JSON = os.path.join(ROOT, "docs", "run-schema.json")
 OUT_MD = os.path.join(ROOT, "docs", "run-record.md")
 
 # Changes with any field of the record added, removed or renamed, and whenever the schema of a part changes.
-RUN_SCHEMA_VERSION = 2
+RUN_SCHEMA_VERSION = 3
 RUN_FILE = "run.json"
 SERIES_FILE = "series.csv"
 PEER_COLUMN = "run_peer"

@@ -168,7 +168,7 @@ static void datagram(char dir, const struct msghdr* h, size_t wire)
     for (size_t at = header_bytes + 16; at + 8 <= got; at += 8) { /* after the watermark and the incarnation */
         unsigned type = buf[at];
         uint64_t entry = be(buf + at, 8) & ((1ull << 56) - 1);
-        if (type != 0x40 && type != 0x08 && type != 0x20) {
+        if (type != 0x40 && type != 0x20) {
             return;
         }
         if (take()) {

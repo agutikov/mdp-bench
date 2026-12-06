@@ -5,13 +5,13 @@ Generated from the schemas of its parts and `tools/collect/fields.py` by `tools/
 A run is a folder with two files. `run.json` is one record of everything the run produced: what it ran on, for every
 peer the summary `mdp_peer` wrote, what the collectors read of its process and the host, its verdicts, and the verdicts
 of the run. `series.csv` is the statistics time series of every peer, one row per sample and scope. The machine-readable
-form of both is [run-schema.json](run-schema.json) (record layout version 2); `tools/validate_run.py DIR` checks a
+form of both is [run-schema.json](run-schema.json) (record layout version 3); `tools/validate_run.py DIR` checks a
 run against it: an unknown field, a missing field or a value of the wrong kind is an error.
 
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 3, statistics 12, verdicts 1, collectors 1, fingerprint 1.
+Versions of the parts: summary 4, statistics 13, verdicts 2, collectors 1, fingerprint 1.
 
 ## `run.json`
 
@@ -101,10 +101,8 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `blocks_dropped_limit` | datagrams |  | Blocks of a new message dropped unconfirmed because max_incomplete_messages or max_reassembly_bytes was reached |
 | `reassemblies_expired` | messages |  | Incomplete messages released after reassembly_timeout without a new block |
 | `messages_delivered` | messages | [`throughput_variance`](metrics/11-stability.md#throughput_variance), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages handed to the application by receive() |
-| `messages_confirmed_received` | messages | [`messages_confirmed_received`](metrics/02-goodput.md#messages_confirmed_received), [`messages_delivered_by_peer`](metrics/02-goodput.md#messages_delivered_by_peer), [`delivery_confirmation_time`](metrics/03-latency.md#delivery_confirmation_time), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Confirmation entries received for messages we sent |
-| `messages_confirmed_delivered` | messages | [`messages_delivered_by_peer`](metrics/02-goodput.md#messages_delivered_by_peer) | Delivered-to-application confirmations received for messages we sent |
+| `messages_confirmed` | messages | [`messages_confirmed`](metrics/02-goodput.md#messages_confirmed), [`delivery_confirmation_time`](metrics/03-latency.md#delivery_confirmation_time), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages we sent that the peer confirmed (event delivered) |
 | `messages_timed_out` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages abandoned after the retransmission limit |
-| `messages_delivery_timed_out` | messages |  | Received-confirmed messages whose delivered-confirmation did not arrive in time |
 | `messages_peer_restarted` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages ended because the peer started a new run before confirming them (outcome unknown) |
 | `messages_refused_by_peer` | messages | [`retry_count`](metrics/06-recovery.md#retry_count) | Messages ended because the peer was closing and refused them (known not delivered: the peer did not store them) |
 | `messages_refused_closing` | messages |  | Data datagrams of new messages refused while this instance is closing: not stored, not confirmed (a retransmission counts again) |
@@ -118,7 +116,7 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `tx_decided_bytes` | bytes | [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share) | Bytes of those datagrams, headers included |
 | `tx_decided_retransmission_packets` | datagrams | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted), [`retransmission_latency`](metrics/06-recovery.md#retransmission_latency), [`retry_count`](metrics/06-recovery.md#retry_count), [`recovery_time`](metrics/06-recovery.md#recovery_time), [`spurious_retransmissions`](metrics/06-recovery.md#spurious_retransmissions), [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share), [`protocol_overhead`](metrics/07-protocol-overhead.md#protocol_overhead) | Data datagrams among them that were sent again |
 | `tx_decided_retransmission_bytes` | bytes | [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share), [`protocol_overhead`](metrics/07-protocol-overhead.md#protocol_overhead) | Bytes of those data datagrams, headers included |
-| `confirmations_ignored` | entries | [`messages_confirmed_received`](metrics/02-goodput.md#messages_confirmed_received) | Confirmation entries for messages that were not waiting for one |
+| `confirmations_ignored` | entries | [`messages_confirmed`](metrics/02-goodput.md#messages_confirmed) | Confirmation entries for messages that were not waiting for one |
 | `window_anomalies` | events | [`no_library_failure`](metrics/13-verdicts.md#no_library_failure) | Sender window misuse detected (non-monotone ids or watermark); nothing is claimed |
 | `retransmissions_confirmation` | entries | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted) | Confirmation entries sent again |
 | `duplicates_dropped` | messages | [`datagrams_duplicated`](metrics/05-reliability.md#datagrams_duplicated), [`spurious_retransmissions`](metrics/06-recovery.md#spurious_retransmissions) | Duplicate data messages dropped (their confirmation is repeated) |
@@ -133,8 +131,8 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `peers_restarted` | events |  | Times a peer was recognised as a new run (a greater incarnation): its old state was dropped |
 | `stale_incarnation` | entries |  | Confirmations dropped because they come from an older run of the peer or answer an older run of this instance |
 | `reordered_seen` | messages | [`datagrams_reordered`](metrics/05-reliability.md#datagrams_reordered) | New data messages that arrived with an id below the highest seen |
-| `pending_transmissions` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`queue_peak`](metrics/08-resources.md#queue_peak), [`stalls`](metrics/11-stability.md#stalls), [`pending_transmissions`](metrics/12-internal-state.md#pending_transmissions), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Sent messages waiting for a received-confirmation |
-| `pending_confirmations` | entries | [`pending_confirmations`](metrics/12-internal-state.md#pending_confirmations), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Confirmation entries we owe the peer: not yet passed by its watermark, or delivered entries still repeated |
+| `pending_transmissions` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`queue_peak`](metrics/08-resources.md#queue_peak), [`stalls`](metrics/11-stability.md#stalls), [`pending_transmissions`](metrics/12-internal-state.md#pending_transmissions), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Sent messages waiting for a confirmation |
+| `pending_confirmations` | entries | [`pending_confirmations`](metrics/12-internal-state.md#pending_confirmations), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Confirmation entries we owe the peer: not yet passed by its watermark |
 | `incomplete_messages` | messages | [`queue_peak`](metrics/08-resources.md#queue_peak), [`incomplete_messages`](metrics/12-internal-state.md#incomplete_messages), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Messages being reassembled (received in part, not complete) |
 | `reassembly_bytes` | bytes | [`reassembly_memory`](metrics/08-resources.md#reassembly_memory), [`reassembly_bytes`](metrics/12-internal-state.md#reassembly_bytes), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Memory held by the messages being reassembled: message sizes and bitmaps |
 | `delivery_queue_length` | messages | [`queue_peak`](metrics/08-resources.md#queue_peak), [`delivery_queue_length`](metrics/12-internal-state.md#delivery_queue_length), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Received messages waiting for receive() |

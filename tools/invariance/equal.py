@@ -384,7 +384,7 @@ def api(builds, envs, out, only, quick):
         if lines:
             out.differs("api", name, lines)
         else:
-            out.equal("api", name, " ".join("%s=%s" % kv for kv in sorted(b["same"].items()) if kv[0] in ("delivered", "second_delivered_new", "confirmed", "restarted", "delivered_equals_confirmed")))
+            out.equal("api", name, " ".join("%s=%s" % kv for kv in sorted(b["same"].items()) if kv[0] in ("received", "second_run_received_new", "confirmed", "restarted", "received_equals_confirmed")))
 
 
 # ------------------------------------------------------------------------------------------------------------------- main

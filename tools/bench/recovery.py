@@ -172,7 +172,7 @@ def shape(series, warm_ms, end_ms):
 def figures(run_dir, record, bench):
     req = next(p["summary"] for p in record["peers"] if p["name"] == "req")
     oneway = is_oneway(req)
-    column = "messages_confirmed_received" if oneway else "messages_received"
+    column = "messages_confirmed" if oneway else "messages_received"
     ser = load_series(run_dir, "req", column)
     out = shape(ser, int(bench["warmup_s"] * 1000), int(bench["duration_s"] * 1000))
     out["series"] = ser

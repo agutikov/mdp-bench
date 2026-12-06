@@ -117,8 +117,8 @@ verdict_result loss_accounting(const run_evidence& e)
         why.push_back(num(e.outstanding_at_stop) + " messages still outstanding after the drain");
     } else {
         // Every outcome reached the application: the library counted the same.
-        if (e.lib_confirmed_received != e.app_confirmed) {
-            why.push_back("the library counts " + num(e.lib_confirmed_received) + " confirmations, the application saw " +
+        if (e.lib_confirmed != e.app_confirmed) {
+            why.push_back("the library counts " + num(e.lib_confirmed) + " confirmations, the application saw " +
                           num(e.app_confirmed));
         }
         if (e.lib_timed_out != e.app_timed_out) {

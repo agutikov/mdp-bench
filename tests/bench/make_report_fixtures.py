@@ -56,7 +56,7 @@ def summary(role, rate, size, requests, rtt, cpu_ns_per_msg, pattern):
     """The fields of a peer's summary the report reads (and a few that name it)."""
     n = int(rate * WINDOW_S)
     cpu_s = cpu_ns_per_msg * n * 2 / 1e9
-    s = {"schema": 3, "tool": "fixture", "pattern": pattern, "role": role, "msgs_per_s": rate, "payload_gbytes_per_s": rate * size / 1e9,
+    s = {"schema": 4, "tool": "fixture", "pattern": pattern, "role": role, "msgs_per_s": rate, "payload_gbytes_per_s": rate * size / 1e9,
          "tx_messages": 0, "rx_messages": 0, "requests_sent": 0, "responses_sent": 0, "tx_payload_bytes": 0,
          "cpu_user_s": round(cpu_s * 0.6, 6), "cpu_system_s": round(cpu_s * 0.4, 6),
          "rtt_count": 0, "rtt_us_p50": 0, "rtt_us_p99": 0, "rtt_us_p999": 0}
@@ -108,7 +108,7 @@ def run_record(sweep, klass, variant, param, value, repeat, rate, size, rtt, cpu
     verdict_names = ["integrity", "unique_delivery", "loss_accounting", "bounded_memory", "eventual_completion", "no_library_failure", "clock_sane"]
     verdicts = {"eligible": not failed, "failed": list(failed), "unavailable": [],
                 "verdicts": {n: ("fail" if n in failed else "pass") for n in verdict_names}}
-    record = {"run_schema": 2, "fingerprint": fingerprint(performance, dirty, commit), "peers": peers, "verdicts": verdicts,
+    record = {"run_schema": 3, "fingerprint": fingerprint(performance, dirty, commit), "peers": peers, "verdicts": verdicts,
               "series": "series.csv", "bench": bench}
     return rid, bench, record
 

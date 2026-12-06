@@ -32,28 +32,28 @@ def run(build, *more):
 
 LINES = """begin one
 [a log line of the library]
-same delivered 10
+same received 10
 same delivered_digest abc
 info retransmissions_data 3
 end one ok
 begin two
-same delivered 9
+same received 9
 problem 1 of 10 confirmed
 end two failed
 begin three
-same delivered 1
+same received 1
 """
 
 
 def test_reading():
     got = equal.parse_driver(LINES)
-    check(got["one"] == {"same": {"delivered": "10", "delivered_digest": "abc"}, "info": {"retransmissions_data": "3"}, "problems": [], "end": "ok"}, "the lines of a scenario: %s" % got["one"])
+    check(got["one"] == {"same": {"received": "10", "delivered_digest": "abc"}, "info": {"retransmissions_data": "3"}, "problems": [], "end": "ok"}, "the lines of a scenario: %s" % got["one"])
     check(got["two"]["end"] == "failed" and got["two"]["problems"] == ["1 of 10 confirmed"] and got["three"]["end"] is None, "a failed and an unfinished scenario: %s" % got)
     check(equal.compare_api(got["one"], got["one"]) == [], "a scenario equals itself")
-    other = dict(got["one"], same={"delivered": "10", "delivered_digest": "abd"}, info={"retransmissions_data": "900"})
+    other = dict(got["one"], same={"received": "10", "delivered_digest": "abd"}, info={"retransmissions_data": "900"})
     check(equal.compare_api(got["one"], other) == ["delivered_digest: reference abc, test abd"], "a digest that differs is a line, a count that depends on timing none: %s" %
           equal.compare_api(got["one"], other))
-    check(equal.compare_api(got["one"], got["two"]) == ["test: 1 of 10 confirmed", "delivered: reference 10, test 9", "delivered_digest: reference abc, test None"],
+    check(equal.compare_api(got["one"], got["two"]) == ["test: 1 of 10 confirmed", "delivered_digest: reference abc, test None", "received: reference 10, test 9"],
           "a failed condition and what differs: %s" % equal.compare_api(got["one"], got["two"]))
     check(equal.compare_api(got["one"], None) == ["test: the scenario did not report"], "a scenario that is not there")
     check(equal.compare_api(got["three"], got["three"]) == ["reference: the scenario did not end", "test: the scenario did not end"], "a scenario that did not end")

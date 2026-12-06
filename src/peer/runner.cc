@@ -297,10 +297,8 @@ private:
     mdp::buffer answer_scratch_; // the answer being built (flush_jobs: the receive thread only)
 
     // counters (atomics: written by one thread, read by others)
-    std::atomic<uint64_t> tx_msgs_{ 0 }, tx_bytes_{ 0 }, tx_conf_{ 0 }, tx_conf_bytes_{ 0 }, tx_delivered_{ 0 },
-        tx_timed_out_{ 0 };
-    std::atomic<uint64_t> tx_delivery_timed_out_{ 0 }, tx_peer_restarted_{ 0 }, tx_refused_{ 0 }, queue_full_retries_{ 0 },
-        late_sends_{ 0 };
+    std::atomic<uint64_t> tx_msgs_{ 0 }, tx_bytes_{ 0 }, tx_conf_{ 0 }, tx_conf_bytes_{ 0 }, tx_timed_out_{ 0 };
+    std::atomic<uint64_t> tx_peer_restarted_{ 0 }, tx_refused_{ 0 }, queue_full_retries_{ 0 }, late_sends_{ 0 };
     std::atomic<uint64_t> lag_max_ns_{ 0 };
     std::atomic<uint64_t> requests_sent_{ 0 }, responses_received_{ 0 }, requests_timed_out_{ 0 }, late_responses_{ 0 },
         responses_sent_{ 0 }, response_bytes_{ 0 }, eos_sent_{ 0 };
@@ -603,7 +601,7 @@ size_t runner::pending() const
 void runner::handle_terminal(mdp::peer_id peer, const record& r, mdp::event_type type)
 {
     const bool load = r.k == payload::kind::data || r.k == payload::kind::request;
-    if (type == mdp::event_type::received_by_peer) {
+    if (type == mdp::event_type::delivered) {
         app_confirmed_++;
         if (load) {
             tx_conf_++;
@@ -657,16 +655,6 @@ void runner::track(mdp::peer_id peer, mdp::msg_id id, const record& r)
 
 void runner::on_event(const mdp::event& e)
 {
-    switch (e.type) {
-        case mdp::event_type::delivered_by_peer:
-            tx_delivered_++;
-            return;
-        case mdp::event_type::delivery_timeout:
-            tx_delivery_timed_out_++;
-            return;
-        default:
-            break;
-    }
     std::scoped_lock lock(tm_);
     const std::optional<record> r = pending_[e.peer].take(e.id);
     if (!r) {
@@ -1097,9 +1085,7 @@ void runner::count_messages(summary& s, const verifier_totals& vt, const stream_
     s.tx_messages = tx_msgs_;
     s.tx_payload_bytes = tx_bytes_;
     s.tx_confirmed = tx_conf_;
-    s.tx_delivered_confirmed = tx_delivered_;
     s.tx_timed_out = tx_timed_out_;
-    s.tx_delivery_timed_out = tx_delivery_timed_out_;
     s.tx_peer_restarted = tx_peer_restarted_;
     s.tx_refused = tx_refused_;
     s.send_queue_full_retries = queue_full_retries_;
@@ -1272,7 +1258,7 @@ run_evidence runner::gather_evidence(const summary& s,
     ev.requests_sent = requests_sent_;
     ev.responses_received = responses_received_;
     ev.lib_messages_delivered = st.counters.messages_delivered;
-    ev.lib_confirmed_received = st.counters.messages_confirmed_received;
+    ev.lib_confirmed = st.counters.messages_confirmed;
     ev.lib_timed_out = st.counters.messages_timed_out + st.counters.messages_datagram_exceeds_mtu;
     ev.lib_peer_restarted = st.counters.messages_peer_restarted;
     ev.lib_refused = st.counters.messages_refused_by_peer;

@@ -91,7 +91,7 @@
     "rtt_us_p99": 0,
     "rtt_us_p999": 0,
     "rx_messages": 133784,
-    "schema": 3,
+    "schema": 4,
     "tool": "fixture",
     "tx_messages": 0,
     "tx_payload_bytes": 0
@@ -119,7 +119,7 @@
     "rtt_us_p99": 119.595,
     "rtt_us_p999": 156.969,
     "rx_messages": 133784,
-    "schema": 3,
+    "schema": 4,
     "tool": "fixture",
     "tx_messages": 133784,
     "tx_payload_bytes": 547979264
@@ -129,7 +129,7 @@
    }
   }
  ],
- "run_schema": 2,
+ "run_schema": 3,
  "series": "series.csv",
  "verdicts": {
   "eligible": true,

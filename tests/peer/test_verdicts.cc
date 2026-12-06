@@ -72,7 +72,7 @@ run_evidence clean_sender()
     e.rx_messages = e.rx_verified = e.rx_control = e.lib_messages_delivered = 0;
     e.app_sent = 30001;
     e.app_confirmed = 30001;
-    e.lib_confirmed_received = 30001;
+    e.lib_confirmed = 30001;
     return e;
 }
 
@@ -140,24 +140,24 @@ void each_rule_fails_alone()
         { "a message given up",
           "loss_accounting",
           [](run_evidence& e) {
-              e.app_sent = 10, e.app_timed_out = 1, e.app_confirmed = 9, e.lib_timed_out = 1, e.lib_confirmed_received = 9;
+              e.app_sent = 10, e.app_timed_out = 1, e.app_confirmed = 9, e.lib_timed_out = 1, e.lib_confirmed = 9;
           } },
         { "a message ended by a restart",
           "loss_accounting",
           [](run_evidence& e) {
-              e.app_sent = 10, e.app_restarted = 1, e.app_confirmed = 9, e.lib_peer_restarted = 1, e.lib_confirmed_received = 9;
+              e.app_sent = 10, e.app_restarted = 1, e.app_confirmed = 9, e.lib_peer_restarted = 1, e.lib_confirmed = 9;
           } },
         { "a message outstanding after the drain",
           "loss_accounting",
           [](run_evidence& e) {
-              e.app_sent = 10, e.app_confirmed = 9, e.outstanding_at_stop = 1, e.lib_confirmed_received = 9;
+              e.app_sent = 10, e.app_confirmed = 9, e.outstanding_at_stop = 1, e.lib_confirmed = 9;
           } },
         { "an outcome the application did not count",
           "loss_accounting",
-          [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 10, e.lib_confirmed_received = 11; } },
+          [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 10, e.lib_confirmed = 11; } },
         { "a sent message nobody accounts for",
           "loss_accounting",
-          [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 9, e.lib_confirmed_received = 9; } },
+          [](run_evidence& e) { e.app_sent = 10, e.app_confirmed = 9, e.lib_confirmed = 9; } },
         { "the drain did not complete", "eventual_completion", [](run_evidence& e) { e.drain_completed = false; } },
         { "the library was not quiet", "eventual_completion", [](run_evidence& e) { e.library_quiet = false; } },
         { "an expected source did not end", "eventual_completion", [](run_evidence& e) { e.expected_sources_met = false; } },

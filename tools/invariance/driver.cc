@@ -206,7 +206,7 @@ public:
         const auto it = by_type_.find(type);
         return it == by_type_.end() ? std::set<uint64_t>{} : it->second;
     }
-    size_t confirmed() const { return of(mdp::event_type::received_by_peer).size(); }
+    size_t confirmed() const { return of(mdp::event_type::delivered).size(); }
     // Messages with a final outcome.
     size_t ended() const
     {
@@ -349,7 +349,7 @@ void transfer(const lossy::test_case& tc, report& r)
     r.need(got.damaged() == 0, std::format("{} payloads differ from what their tag gives", got.damaged()));
     r.need(out.twice() == 0, std::format("{} events came twice", out.twice()));
     r.keep("accepted", accepted.load());
-    r.keep("delivered", got.count());
+    r.keep("received", got.count());
     r.keep("delivered_digest", got.digest());
     out.keep(r);
     r.need(out.confirmed() == n, std::format("{} of {} confirmed", out.confirmed(), n));
@@ -362,7 +362,6 @@ mdp::config restart_config(uint16_t port)
     mdp::config cfg = mdp::config::from_string("packet_retransmission_timeout=20ms\n"
                                                "peer_heartbeat_delay=20ms\n"
                                                "retransmission_retry_limit=80\n"
-                                               "delivery_timeout=60s\n"
                                                "log_level=error\n");
     cfg.listen = mdp::resolve("127.0.0.1", std::to_string(port));
     return cfg;
@@ -458,9 +457,9 @@ void restart(const lossy::test_case& tc, bool pending, report& r)
     r.keep("restarts_reported", restarts.load());
     const std::set<uint64_t> second = got.tags();
     r.need(second.empty() || *second.begin() > n, "a message of the first run reached the second");
-    r.keep("second_delivered_new", got.count_above(n + m));
+    r.keep("second_run_received_new", got.count_above(n + m));
     r.keep("second_new_digest", got.digest(n + m));
-    r.note("second_delivered_pending", got.count() - got.count_above(n + m));
+    r.note("second_run_received_pending", got.count() - got.count_above(n + m));
     out.keep(r);
 }
 
@@ -506,7 +505,7 @@ void stop_under_load(const lossy::test_case& tc, bool receiver_stops, report& r)
     got.finish();
     out.finish();
     const auto received = got.ids();
-    const auto confirmed = out.of(mdp::event_type::received_by_peer);
+    const auto confirmed = out.of(mdp::event_type::delivered);
     const auto refused = out.of(mdp::event_type::refused_by_peer);
     r.need(std::ranges::includes(received, confirmed), "a message was confirmed that the application did not get");
     r.need(std::ranges::none_of(refused, [&](uint64_t id) { return received.contains(id); }),
@@ -516,9 +515,9 @@ void stop_under_load(const lossy::test_case& tc, bool receiver_stops, report& r)
     r.oracle(o, false);
     r.need(got.damaged() == 0 && out.twice() == 0, "a damaged payload or an event twice");
     r.keep("stop_completed", stopped);
-    r.keep("delivered_equals_confirmed", received == confirmed);
+    r.keep("received_equals_confirmed", received == confirmed);
     r.note("accepted", ids.size());
-    r.note("delivered", got.count());
+    r.note("received", got.count());
     r.note("refused", refused.size());
 }
 

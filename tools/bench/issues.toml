@@ -29,7 +29,7 @@ title = "Current build far below the original in packets/s"
 
 [[issue]]
 id = "delivered-count"
-status = "open"
+status = "closed"
 title = "`tx_delivered_confirmed` of `mdp_peer` counts every delivered confirmation (end marker too), not only load messages"
 
 [[issue]]
