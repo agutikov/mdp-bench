@@ -44,7 +44,7 @@ Label of every number: **orientation only, profile=balanced, governor=powersave*
 | validation of the harness | **not taken**: none of the 7 checks ran in this directory (not selected) |
 | host at the start | mains power yes, platform profile balanced, governor powersave, turbo on |
 
-Items: 90 not selected, 9 ran.
+Items: 92 not selected, 9 ran.
 
 ### The state of the runs of each sweep
 
@@ -137,6 +137,8 @@ profile-reqresp_open1                  not selected
 profile-reqresp_open64                 not selected
 profile-reqresp_open1024               not selected
 profile-reqresp_open1024_nohist        not selected
+profile-oneway_4k_consume              not selected
+profile-reqresp_open1024_consume       not selected
 profile-reqresp_mtu1500_open2048       not selected
 profile-reqresp_cores1                 not selected
 profile-reqresp_cores4                 not selected
@@ -164,7 +166,7 @@ profile-loss_reqresp_1pct              not selected
 profile-loss_reqresp_1pct_timeout20ms  not selected
 drift-end                              ran           0
 
-99 items: 90 not selected, 9 ran
+101 items: 92 not selected, 9 ran
 check: ok, exit 0
 ```
 

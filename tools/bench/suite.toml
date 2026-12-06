@@ -811,7 +811,6 @@ kind = "profile"
 job = "oneway_4k_consume"
 takes = 1
 take_s = { full = 45 }
-quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -822,7 +821,6 @@ kind = "profile"
 job = "reqresp_open1024_consume"
 takes = 1
 take_s = { full = 45 }
-quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
 

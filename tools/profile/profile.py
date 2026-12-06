@@ -127,6 +127,7 @@ def pick_run(cfg, name_dir=None):
         path = edited_sweep(path, cfg["pinned"], cfg, name_dir)
     sweep = sw.load(path)
     extra = {k: v for k, v in (cfg.get("pinned") or {}).items() if k not in sweep.pinned and k in sw.PARAMS}
+    extra.update(cfg.get("point_pins") or {})
     if extra:
         # as the quick set does (tools/bench/lib/quickset.py): the point alone, the pins the file lacks put on the loaded sweep
         try:

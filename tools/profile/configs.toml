@@ -4,6 +4,7 @@
 #   what                    the question the profile asks
 #   issues                the known issues it bears on (tools/bench/issues.toml)
 #   pinned                  optional: pinned keys of the sweep file replaced for this configuration (TOML text of the value)
+#   point_pins              optional: parameters set on the loaded sweep, the way the quick set sets them (TOML text of the value): what the sweep file would refuse
 #   config                  optional: `key=value;...` added to the library's configuration of both peers (a what-if of a configuration key)
 #   requester_flags         optional: `--flag value` pairs replaced or added on the load sources of the plan (what-if of the closed loop's window)
 #   pictures                optional: false leaves out the folded stacks and flame graphs (a what-if probe is read by its numbers)
@@ -59,12 +60,12 @@ what = "one-way 1 KiB messages, 1 CPU for both processes (the CPU budget saturat
 issues = []
 
 [oneway_4k_consume]
-sweep = "msgsize_iops"
+sweep = "cores_iops"
 variant = "unoptimized"
-value = "4KiB"
-what = "one-way 4 KiB in 4 KiB blocks, 1024 open, the peers neither write nor read the payload (the point oneway-4k-consume of the quick set): the library's own cost with the least cost of the peer"
+value = "4"
+what = "one-way 4 KiB in 4 KiB blocks, 1024 open, 4 CPUs, the peers neither write nor read the payload (the point oneway-4k-consume of the quick set): the library's own cost with the least cost of the peer"
 issues = []
-pinned = { block_size = '"4KiB"', outstanding = '1024', consume_only = '"on"' }
+point_pins = { size = '"4KiB"', block_size = '"4KiB"', outstanding = '1024', consume_only = '"on"' }
 
 [reqresp_open1024_consume]
 sweep = "reqresp_outstanding_mtu9000"
@@ -72,7 +73,7 @@ variant = "unoptimized"
 value = "1024"
 what = "4 KiB request/response, 1024 open, the peers neither write nor read the payload (the point rr-1024-consume)"
 issues = []
-pinned = { consume_only = '"on"' }
+point_pins = { consume_only = '"on"' }
 
 [oneway_cores4]
 sweep = "cores_iops"
