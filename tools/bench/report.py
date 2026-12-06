@@ -25,6 +25,10 @@ sweep's own spread limit; --noise-bound PERCENT overrides both.
 
 --check writes nothing: it makes the report in memory and compares it, byte for byte, with what is under --out (and the files
 the manifest lists with what exists). Exit status 0 identical, 1 different or damaged records, 2 usage.
+
+report.py --ab DIR [--orientation] [--noise FILE] [--out FILE]: the delta of the two builds of an interleaved take
+(run.py --ab; lib/ab_report.py has what it prints and its exit status). The page is printed, and written to --out when given;
+the noise bound is results/noise.json of this tree without --noise.
 """
 import argparse
 import os
@@ -34,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib import aggregate as ag  # noqa: E402
 from lib import noisebound as nz  # noqa: E402
-from lib import plots, render  # noqa: E402
+from lib import ab, ab_report, plots, render  # noqa: E402
 
 MANIFEST = "report-files.txt"
 # folders of the runs directory that hold something else than a sweep's runs: the profile tool's jobs (tools/profile/profile.py writes
@@ -143,8 +147,9 @@ def check(out, files, svg_rendered):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("runs_dir", help="a folder with one folder per sweep (runs/)")
-    ap.add_argument("--out", default="results", help="where the tables and plots go (default results)")
+    ap.add_argument("runs_dir", nargs="?", help="a folder with one folder per sweep (runs/)")
+    ap.add_argument("--out", help="where the tables and plots go (default results); with --ab: the file the page is written to")
+    ap.add_argument("--ab", metavar="DIR", help="an interleaved take of two builds (run.py --ab)")
     ap.add_argument("--sweep", action="append", help="only this sweep (repeatable)")
     ap.add_argument("--orientation", action="store_true",
                     help="let runs whose only flags are the power state and the quick override into the numbers, labelled orientation only")
@@ -155,6 +160,13 @@ def main(argv=None):
     ap.add_argument("--no-plots", action="store_true", help="tables only")
     ap.add_argument("--check", action="store_true", help="write nothing; fail when the files under --out are not what these runs give")
     a = ap.parse_args(argv)
+    if a.ab:
+        if a.runs_dir or a.sweep or a.check or a.reference or a.noise_bound:
+            ap.error("--ab takes --orientation, --noise and --out only")
+        return ab_main(a)
+    if not a.runs_dir:
+        ap.error("RUNS_DIR or --ab DIR")
+    a.out = a.out or "results"
     version = plots.renderer_version()
     pinned = pinned_matplotlib()
     svg = (not a.no_plots) and version is not None
@@ -193,6 +205,24 @@ def main(argv=None):
             "; ORIENTATION ONLY" if sw.orientation else ""))
     print("wrote %d files under %s" % (len(files) + 1, a.out))
     return 1 if problems else 0
+
+
+def ab_main(a):
+    directory = os.path.abspath(a.ab)
+    root = os.path.abspath(os.path.join(HERE, "..", ".."))
+    shown = os.path.relpath(directory, root) if directory.startswith(root + os.sep) else os.path.basename(directory)
+    try:
+        noise = nz.load(a.noise or os.path.join(root, "results", "noise.json"))
+        lines, status = ab_report.report(directory, shown, a.orientation, noise)
+    except (ab.AbError, nz.NoiseError) as e:
+        print("report.py: --ab: %s" % e, file=sys.stderr)
+        return 2
+    text = "\n".join(lines) + "\n"
+    sys.stdout.write(text)
+    if a.out:
+        with open(a.out, "w", encoding="utf8") as f:
+            f.write(text)
+    return status
 
 
 def pinned_matplotlib():

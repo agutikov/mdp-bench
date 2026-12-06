@@ -82,6 +82,7 @@ endif
 
 subdir('src/peer')
 subdir('tools/bench')
+subdir('tools/microbench')
 
 if mdp_source != ''
     subdir('tests')

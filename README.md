@@ -7,7 +7,10 @@ Benchmarks of MDP, the message delivery protocol over UDP
 - the baselines (`tools/bench/udp_mmsg.cc`, `tcp_framed.cc`, iperf2 through `tools/bench/iperf.py`);
 - the harness: sweeps, runner, collectors, controlled network and CPU conditions, validation of the harness itself;
 - the analysis: reports, plots, noise bound, scaling and recovery readings, profiles with flame graphs;
-- the benchmark suite (`./run_benchmarks.sh`) and the committed results (`results/`).
+- the benchmark suite (`./run_benchmarks.sh`) and the committed results (`results/`);
+- what judges a change of the library ([tools/bench/README.md](tools/bench/README.md), "Two builds"): builds side by side
+  (`tools/builds.py`), one command that says whether two behave alike (`tools/invariance/equal.py`), the interleaved A/B
+  take, and microbenchmarks of single structures (`tools/microbench/`).
 
 ## Build
 
@@ -28,7 +31,7 @@ sources from the mdp source tree.
 | What | From | Used by |
 | --- | --- | --- |
 | `libmdp.so`, the public headers | the mdp build folder | `mdp_peer`, the tests; the baselines take the headers only and link none of it |
-| the source tree (read from the build folder's record; `-Dmdp_source` overrides) | the checkout the build was configured from | the tests (shared test headers, `tests/oracle/`), `docs/stats-schema.json`, `include/mdp/stats.h`, `docs/config-keys.md` (generators and tests), one test that measures an internal structure, the microbenchmarks of internal functions (`tools/bench_timing`, `tools/bench_checksum`) |
+| the source tree (read from the build folder's record; `-Dmdp_source` overrides) | the checkout the build was configured from | the tests (shared test headers, `tests/oracle/`), `docs/stats-schema.json`, `include/mdp/stats.h`, `docs/config-keys.md` (generators and tests), one test that measures an internal structure, the microbenchmarks of internal functions (`tools/bench_timing`, `tools/bench_checksum`), the invariance command (`tests/oracle/`, shared test headers) |
 | the git history and tags | the same checkout | the commit a run records, the build of the original (`tools/build_original.sh`, tag `mdp-original`), `tools/baseline_builds.py` |
 
 A tool run by hand finds the library the same way (`tools/mdp_tree.py`): the build folder it is given, `MDP_SOURCE` and

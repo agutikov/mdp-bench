@@ -25,6 +25,7 @@ import collect  # noqa: E402
 import fingerprint  # noqa: E402
 import kernelnet  # noqa: E402
 import run_record  # noqa: E402
+import sweep as sw  # noqa: E402
 import validate_run  # noqa: E402
 from lib import hostenv, procs  # noqa: E402
 
@@ -85,7 +86,7 @@ def binaries(ctx, run):
     need = {"original": ["original_peer"], "tcp_framed": ["tcp_framed", "mdp_peer"], "udp_mmsg": ["udp_mmsg", "mdp_peer"],
             "udp_raw": ["udp_mmsg", "mdp_peer"]}.get(run["variant"], ["mdp_peer"])
     if ctx.no_record:
-        need = [n for n in need if n != "mdp_peer" or run["variant"] in ("unoptimized", "optimized")]
+        need = [n for n in need if n != "mdp_peer" or sw.VARIANTS[run["variant"]].kind == "mdp"]
     for n in need:
         if not out.get(n) or not os.access(out[n], os.X_OK):
             raise Refused("%s is not built (%s)" % (n, out.get(n)))

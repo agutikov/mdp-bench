@@ -24,6 +24,9 @@
   --peer P  --bench-dir D  --original-peer P  --build-dir D  --no-build   the programs (default: tools/bench_build.sh)
   --repo DIR           the checkout the programs were built from (default: this one): its commit and dirty state name the build in every run id, record
                        and flag. With --peer and --build-dir it names a second build of the same variant; give its runs a --runs-dir of their own
+  --ab BUILD_A BUILD_B two builds of the peer (build folders, tools/builds.py) interleaved in one take: every (point, repeat) of the variant
+                       `unoptimized` runs on both, back to back, the order flipping; runs in --runs-dir DIR/a and DIR/b, the pairs and the host
+                       state in DIR/ab.json (lib/ab.py); `report.py --ab DIR` reads them. Needs --runs-dir; builds nothing but `ninja` in the two
 
 For each run: the `check` commands of tools/env must hold (a run whose check differs or cannot be read is REFUSED; the runner
 never runs `up` or `down`: those are the owner's), then the processes start pinned with taskset, with the collectors attached,
@@ -43,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "collect"))
 import sweep as sw  # noqa: E402
-from lib import execute, hostenv, noisebound, procs, runner, settle, spread, store  # noqa: E402
+from lib import ab, execute, hostenv, noisebound, procs, runner, settle, spread, store  # noqa: E402
 
 ROOT = hostenv.ROOT
 
@@ -75,6 +78,7 @@ def parser():
     ap.add_argument("--noise-seconds", type=float, default=0.5, help=argparse.SUPPRESS)
     ap.add_argument("--env-dir", default=hostenv.ENV_DIR, help=argparse.SUPPRESS)
     ap.add_argument("--repo", help="the checkout the programs were built from: it names the build in run ids, records and flags")
+    ap.add_argument("--ab", nargs=2, metavar=("BUILD_A", "BUILD_B"))
     ap.add_argument("--no-record", action="store_true", help="orchestration only: no collectors and no run record (the self-tests use it)")
     return ap
 
@@ -151,8 +155,28 @@ def dry_run(r, runs, selected_total):
             print("  %-6s   %s" % (pr["name"], shlex.join(pre + argv)))
 
 
+def ab_misused(a, argv):
+    """Why --ab cannot be taken with the other flags given, or None."""
+    for flag in ("peer", "bench_dir", "build_dir", "original_peer", "repo", "settle", "compare"):
+        if getattr(a, flag):
+            return "--ab takes its programs from the two build folders, all repeats: not with --%s" % flag.replace("_", "-")
+    if a.parallel > 1:
+        return "--ab runs one process pair at a time: not with --parallel"
+    if not any(x == "--runs-dir" or x.startswith("--runs-dir=") for x in argv):
+        return "--ab needs --runs-dir DIR: a directory of its own"
+    return None
+
+
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
     a = parser().parse_args(argv)
+    a.argv = ["tools/bench/run.py"] + argv
+    if a.ab:
+        why = ab_misused(a, argv)
+        if why:
+            print("run.py: %s" % why, file=sys.stderr)
+            return 2
+        a.ab = [os.path.abspath(d) for d in a.ab]
     for name in ("peer", "bench_dir", "original_peer", "build_dir", "runs_dir", "env_dir", "repo", "settle"):
         if getattr(a, name):
             setattr(a, name, os.path.abspath(getattr(a, name)))  # the processes run from the repository root
@@ -178,6 +202,8 @@ def main(argv=None):
     if a.parallel < 1 or (a.parallel > 1 and not (a.quick or a.smoke)):
         print("run.py: --parallel N (N at least 1) goes with --quick or --smoke: runs taken beside other work are never results", file=sys.stderr)
         return 2
+    if a.ab:
+        return ab.take(a, load_sweep, banner)
     for name in a.sweeps:
         s = load_sweep(name)
         try:

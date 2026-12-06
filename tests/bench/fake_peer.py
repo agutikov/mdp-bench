@@ -31,7 +31,7 @@ def main():
     sock.bind((host, int(port)))
     with open(os.environ["FAKE_LOG"], "a") as f:
         cpus = ",".join(str(c) for c in sorted(os.sched_getaffinity(0)))
-        f.write("start %s pid=%d cpus=%s t=%.3f args=%s\n" % (role, os.getpid(), cpus, time.monotonic(), " ".join(argv)))
+        f.write("start %s pid=%d cpus=%s t=%.3f bin=%s args=%s\n" % (role, os.getpid(), cpus, time.monotonic(), sys.argv[0], " ".join(argv)))
     mode = os.environ.get("FAKE_MODE", "ok")
     seconds = float(os.environ.get("FAKE_SECONDS", "0.3"))
     if mode == "hang":

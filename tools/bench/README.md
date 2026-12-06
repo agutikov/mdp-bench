@@ -508,6 +508,7 @@ Reports and plots never share an axis across classes.
 | `original` | the preserved original: positional arguments `LISTEN_ADDR PORT [PEER_ADDR PORT]` only, 1 KiB datagrams, killed when the duration is over | `tools/build_original.sh` (tag `mdp-original`) | `cores` only; size 1 KiB, pattern `uni` | unreliable data, packets per second only, not verified |
 | `unoptimized` | this tree, `mdp_peer` | `tools/bench_build.sh` | every parameter | |
 | `optimized` | the tree with the kept optimizations (tag `mdp-optimized`) | `tools/bench_build.sh` | as `unoptimized` | not listable until the tag exists |
+| `opt-<area>-<n>` | the tree with one change on its way (tag `mdp-opt-<area>-<n>`) | `tools/bench_build.sh` | as `unoptimized` | not listable until its tag exists |
 | `tcp_framed` | length-prefixed messages over TCP, one connection per pair | `tools/bench/tcp_framed` | no answer size, transfer, burst drop, restart; loss only from netem | goodput at the receiver |
 | `udp_mmsg`, `udp_raw` | raw UDP, 32 datagrams per call, or 1 | `tools/bench/udp_mmsg` | as `tcp_framed` plus socket buffers; loss by the shim | wire rate, no reliability |
 | `iperf_tcp`, `iperf_udp` | iperf2 pair driver `iperf.py` | none (iperf2 in PATH) | size, cores, socket buffer, offered load (UDP), network; one pair; UDP at most 65507 B | wire rate, not verified, not eligible |
@@ -616,6 +617,90 @@ python3 tools/bench/run.py reqresp_outstanding_mtu9000 --only variant=unoptimize
 The original (`result.json`, packets per second, no record) and iperf2 (the pair driver `iperf.py` writes the record) are run too;
 the limit: when the runner is killed with SIGKILL during an iperf run the kernel kills `iperf.py` but not the iperf2 programs it
 started (SIGINT and SIGTERM kill the whole group).
+
+# Two builds
+
+A change of the library is judged against the build before it: the two are built side by side, shown to behave alike, and
+measured alternately in one take. A shape of one internal structure can be tried alone first.
+
+## Builds side by side
+
+```
+python3 tools/builds.py make before --mdp REV --bench REV      # clean clones at the revisions, built release under build/sides/before/
+python3 tools/builds.py show BUILD_DIR                         # the commits a build folder was built from
+```
+
+`make` prints `NAME mdp=<commit> bench=<commit> build=<folder>`. A folder holds `mdp_peer`, `helper_peer` and
+`invariance_driver`. `--mutations` builds a deliberately wrong build (switched on by `MDP_MUTATION`). The tool's own
+header says what a revision of the library that holds its own peer takes.
+
+## Invariance: does it still do the same?
+
+```
+python3 tools/invariance/equal.py TEST_BUILD [--reference BUILD] [--part wire,peer,api] [--no-cross] [--quick] [--test-env NAME=VALUE]
+```
+
+The same seeded scenarios on both builds; the exit status is the answer: 0 `invariance: equal`, 1 a difference or a
+condition that did not hold (a line `part  scenario  DIFFERS  what`), 2 it could not run. Without `--reference` the build
+pinned in `tools/invariance/reference.toml` is made once under `build/sides/reference/`. No timing is judged.
+
+| Part | Runs | Compared |
+| --- | --- | --- |
+| `wire` | one sender and one receiver (`tests/helper_peer`) under a datagram tap: alone, beside an idle instance, without retransmission | the data datagrams received: id, flags, size, payload hash |
+| `peer` | groups of `mdp_peer`, one-way, request/response, both ways, many to one, one to many, blocks, and seeded loss, duplication, reordering and corruption; both ends of one build and, unless `--no-cross` (a change of the wire), one of each | per peer: exit status, every verdict, counts of messages and bytes, the digests of the delivered sets |
+| `api` | `invariance_driver`: two contexts through seeded filters, held to `tests/oracle/oracle.h` of the library; restarts of the receiver, stops under load | per scenario: counts and digest of what was delivered, outcomes, restarts |
+
+`tests/invariance/test_equal.py` holds that a build equals itself and, on a mutation build, that a switched-on mutation is
+told apart.
+
+## The interleaved A/B take
+
+```
+python3 tools/bench/run.py msgsize_iops reqresp_outstanding_mtu9000 --ab BUILD_A BUILD_B --runs-dir runs/ab-NAME --only value=64B,1KiB,16,1024
+python3 tools/bench/report.py --ab runs/ab-NAME --orientation --out runs/ab-NAME/ab.md
+```
+
+Only the library's variant of a sweep is taken. Every (point, repeat) is run on both builds back to back, the order
+flipping with the repeat plus the number of the point; a calibration of an offered load is taken on A and used for both;
+all repeats are taken. `ab.json` in the directory records the two builds, the command, and for every invocation the host
+state (AC, platform profile, governor, load) before and after and the pairs with their order; a complete pair is skipped,
+an incomplete one is taken again as a pair. `--no-build` takes the folders as they are.
+
+The page: per point and metric the median of B's counted runs over A's, the least and largest ratio within a pair, the
+noise bound of `results/noise.json` (a round-trip percentile not less than 12.5 %, the width of a histogram bucket) and
+`within`, `better` or `worse`; a change is also said to be beyond the keep threshold or not: the bound, and twice the
+bound while any run is orientation only. Then the runs left out, and verdicts that failed on one side only. Without
+`--orientation` orientation-only runs are in no median. Exit status: 0 the primary metric of every point is within its
+bound; 1 one is outside; 2 not an A/B directory, damaged, or a point without a counted run on a side.
+
+## Microbenchmarks
+
+One executable per area of the library's internals in `<build>/tools/microbench/`, every candidate shape of an area
+behind one interface, fed with traces of the datagrams of benchmark points:
+
+| Area | Operations | Reference (the shape the library has) |
+| --- | --- | --- |
+| `lookup` | message id to record, sender side | `std::map` per peer |
+| `peers` | address to peer | `std::map` by address |
+| `confirm` | which ids and blocks were received | `std::set` of ids, `std::map` of partial messages |
+| `queue` | deadlines of retransmission | `std::set` of (due, id) |
+| `alloc` | storage of a payload | a shared `mdp::buffer` from the heap |
+| `copy` | header and block of a datagram | copied into a send slot |
+| `sync` | counters and clock reads of a datagram | ten atomic additions and a clock read each |
+
+```
+<build>/tools/microbench/lookup --list                       # the candidates, the reference first
+<build>/tools/microbench/lookup --check                      # every candidate on every input: the reference's answer
+<build>/tools/microbench/lookup --candidate id_slots --repeat 5 --json /tmp/lookup.json
+python3 tools/microbench/record.py reqresp_loss 1 --role req --peer <mdp_peer>        # records one input again
+```
+
+A candidate's **answer** is a digest of everything its operations returned; no number is printed for a candidate whose
+answer differs from the reference's. A record names the input, the operations, nanoseconds per operation (median, least,
+largest of the repeats), allocations per operation (exact: the executables count), and the power state; **a microbenchmark
+number is not an end-to-end effect**. The inputs, `tools/microbench/inputs/`, name the sweep point, the role of the traced
+process and the build in their header; the format is in `tools/microbench/harness.h`. A new candidate is a function and a
+line in its area's file.
 
 # Report
 

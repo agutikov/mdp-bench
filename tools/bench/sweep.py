@@ -366,6 +366,17 @@ VARIANTS = {v.name: v for v in (
             patterns=("uni",), max_size=IPERF_UDP_MAX, build=None, build_check=_need("tools/bench/iperf.py")),
 )}
 MDP_VARIANTS = tuple(v.name for v in VARIANTS.values() if v.kind == "mdp")
+DELTA_VARIANT = re.compile(r"^opt-[a-z]+-[1-9][0-9]*$")
+
+
+def known_variant(name):
+    """The variant of a name, or None: a listed one, or a single change of the library on its way, `opt-<area>-<n>`, which a
+    sweep may list once mdp has its tag `mdp-opt-<area>-<n>` (variant_problem says so while it has not)."""
+    if name not in VARIANTS and DELTA_VARIANT.match(name):
+        VARIANTS[name] = Variant(name, "mdp", "the tree with the change %s, mdp_peer (a tag mdp-%s)" % (name, name),
+                                 COMMON_SUPPORT | NETWORK | MDP_ONLY | {"sockbuf"}, (), build=["tools/bench_build.sh"],
+                                 build_check=_both(_need("tools/bench_build.sh"), _tag("mdp-" + name)), shim=True, library_filter=True)
+    return VARIANTS.get(name)
 
 
 # --------------------------------------------------------------------------------------------------------- the size model
@@ -512,7 +523,7 @@ def validate(raw, where="<sweep>", root=ROOT, stem=None):
     else:
         seen = set()
         for name in s.variants:
-            if name not in VARIANTS:
+            if known_variant(name) is None:
                 errors.append("%s: variants: unknown variant %r (known: %s)" % (where, name, ", ".join(VARIANTS)))
             elif name in seen:
                 errors.append("%s: variants: %r listed twice" % (where, name))

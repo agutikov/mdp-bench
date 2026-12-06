@@ -96,6 +96,20 @@ def accepts(name, change, what):
         check(False, "%s: rejected: %s" % (what, e.errors))
 
 
+def change_variant():
+    """A sweep lists `opt-<area>-<n>` once mdp has the tag of that change; asked of a made-up source tree."""
+    with tempfile.TemporaryDirectory(prefix="test-sweep-tag-") as repo:
+        for argv in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "one"], ["tag", "mdp-opt-sched-1"]):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-C", repo] + argv, check=True, capture_output=True)
+        real = sw.mdp_tree.source
+        sw.mdp_tree.source = lambda: repo
+        try:
+            s = accepts("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "opt-sched-1"]), "a change that has its tag")
+            check(s is not None and s.variants == ["unoptimized", "opt-sched-1"] and sw.VARIANTS["opt-sched-1"].kind == "mdp", "it is a variant of the library")
+        finally:
+            sw.mdp_tree.source = real
+
+
 def units():
     check(sw.parse_bytes("4KiB") == 4096 and sw.parse_bytes(4096) == 4096 and sw.parse_bytes("4096") == 4096, "size 4KiB")
     check(sw.parse_bytes("1MiB") == 1 << 20 and sw.parse_bytes("64MiB") == 64 << 20 and sw.parse_bytes("2 GiB") == 2 << 30, "sizes")
@@ -206,6 +220,9 @@ def rejections():
     r(lambda d: d.update(variants=["unoptimized", "unoptimized"]), "variant twice", "listed twice")
     r(lambda d: d.update(variants=[]), "no variant", "variants: required")
     r(lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized cannot be built yet", "'optimized' cannot be built")
+    r(lambda d: d.update(variants=["unoptimized", "opt-sched-1"]), "a change without its tag", "'opt-sched-1' cannot be built: mdp has no git tag mdp-opt-sched-1")
+    for name in ("opt-sched", "opt-1", "opt-sched-0", "opt-Sched-1"):
+        r(lambda d, n=name: d.update(variants=["unoptimized", n]), "not the name of a change: " + name, "unknown variant %r" % name)
     # one varied parameter
     r(lambda d: d["vary"].update(parameter=["outstanding", "size"]), "two parameters", "exactly one parameter")
     r(lambda d: d["vary"].update(parameter="colour"), "unknown parameter", "is not a parameter")
@@ -550,6 +567,7 @@ def main():
     units()
     committed_files()
     rejections()
+    change_variant()
     plans(binaries)
     plan_cli()
     matrix()

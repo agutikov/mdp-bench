@@ -137,6 +137,11 @@ class Runner:
         self.build_dir = args.build_dir
         self.no_record = args.no_record
         self.no_build = args.no_build or bool(args.peer)
+        self.harness = None  # the checkout of the peer, when the programs are a side of their own (lib/sides.py)
+        side = getattr(args, "side", None)
+        if side is not None:
+            self.repo, self.harness = side.mdp_source, side.bench_source
+            self.peer, self.bench_dir, self.build_dir, self.no_build = side.peer, side.bench_dir, side.build_dir, True
         self.relax = not args.require_performance
         self.noise_limit = args.noise_limit
         self.grace = args.grace
@@ -145,7 +150,7 @@ class Runner:
         self.stop_rule = settle.Rule.load(args.settle, args.settle_min) if getattr(args, "settle", None) else None
         self.built = {}
         self.sweep_dir = os.path.join(self.runs_dir, sweep.name)
-        self.git = git_state(self.repo)
+        self.git = side.state() if side is not None else git_state(self.repo)
         self.cpu_text = ""
         self.counts = {}
         self.orientation_seen = set()
@@ -457,6 +462,8 @@ class Runner:
             peers.append({"name": name, "json": base, "csv": csv_path, "verdicts": ver, "collectors": doc})
         bd = execute.build_dir_of(self, run["params"]["buildtype"])
         fp = fingerprint.fingerprint(bd if os.path.isdir(bd) else None, repo=self.repo)
+        if self.harness:
+            fp["harness"] = fingerprint.git_section(self.harness)
         try:
             record, series = run_record.build(peers, fp, ex.values["bin"]["mdp_peer"])
         except run_record.RunRecordError as e:

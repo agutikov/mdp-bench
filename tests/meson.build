@@ -14,10 +14,28 @@ endif
 add_test_setup('default', env : test_env, is_default : true)
 
 # Peer used by the invariance harness (see tools/invariance/run.py).
-executable('helper_peer', 'helper_peer.cc',
+helper_peer = executable('helper_peer', 'helper_peer.cc',
     include_directories : tests_inc,
     cpp_args : werror_args,
     dependencies : external_deps + [mdp_dep, mdp_tests_dep])
+
+# The seeded scenarios of the invariance command (tools/invariance/equal.py), run by it on two builds.
+invariance_driver = executable('invariance_driver', '../tools/invariance/driver.cc',
+    include_directories : tests_inc,
+    cpp_args : werror_args,
+    dependencies : external_deps + [mdp_dep, mdp_tests_dep])
+
+# That command: how it reads and compares, and a build against itself over a part of its scenarios.
+test('invariance_equal', python, timeout : 600,
+    args : [files('invariance/test_equal.py'), meson.project_build_root()],
+    depends : [mdp_peer_exe, helper_peer, invariance_driver])
+
+# The microbenchmarks (tools/microbench): their common part, and every area on its committed inputs, answers and counts.
+test('microbench_harness', executable('test_microbench_harness', 'microbench/test_harness.cc',
+    cpp_args : werror_args, dependencies : [microbench_dep, mdp_tests_dep]))
+test('microbench', python, timeout : 900,
+    args : [files('microbench/test_microbench.py'), meson.project_build_root()],
+    depends : [mdp_peer_exe] + microbench_exes)
 
 # What a confirmation entry costs in memory, the number the bounded-memory verdict of mdp_peer explains the receiver's
 # memory with (this executable replaces operator new with a counting one).
@@ -60,6 +78,12 @@ test('bench_runner', find_program('python3'), timeout : 600,
     args : [files('bench/test_runner.py'), mdp_peer_exe, tcp_framed_exe, udp_mmsg_exe],
     depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
 
+# The interleaved A/B take of two builds (run.py --ab) and its report: orchestration with the stand-in peer in two made-up
+# builds, the report on synthetic records, a quick take of this build against itself. Order, counts and bytes only.
+test('bench_ab', python, timeout : 600,
+    args : [files('bench/test_ab.py'), mdp_peer_exe],
+    depends : [mdp_peer_exe])
+
 # The profile tools (tools/profile): the flame graph's stamp and byte-for-byte rendering, perf script text read into stacks, the
 # per-thread arithmetic, the configurations against the sweeps, a battery or low-power host setting a job aside, and one real
 # configuration with short windows (files left, command line kept; not with a sanitizer build). Counts and files only.
@@ -72,6 +96,10 @@ test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy
     args : [files('peer/run_peer_tests.py'), mdp_peer_exe,
             files('../docs/peer-summary-schema.json'), stats_schema, '--only', 'loss_matrix_heavy'],
     depends : [mdp_peer_exe])
+
+# Builds of clean clones side by side (tools/builds.py): compiles both trees.
+test('builds_heavy', python, timeout : 3600, suite : ['heavy'],
+    args : [files('test_builds.py')])
 
 # A one-way flood of 64-byte messages: the receiver's memory verdict passes: meson test -C build --suite heavy
 test('peer_flood_heavy', find_program('python3'), timeout : 3600, suite : ['heavy'],
@@ -139,6 +167,10 @@ if get_option('mutations')
     test('mutation', find_program('python3'), timeout : 900,
         args : [files('mutation/run_mutations.py'), mdp_peer_exe],
         depends : [mdp_peer_exe], suite : ['mutation'])
+    # and the invariance command tells a build with a mutation switched on apart from itself
+    test('mutation_invariance', python, timeout : 900,
+        args : [files('invariance/test_equal.py'), meson.project_build_root(), '--mutations'],
+        depends : [mdp_peer_exe, helper_peer, invariance_driver], suite : ['mutation'])
 endif
 
 # Tools and sweeps: counts, verdicts and text only, nothing reads a clock.
