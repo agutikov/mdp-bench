@@ -1,0 +1,8 @@
+peer::run;run;await_load_end;peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::latency_set::summary;mdp::concurrent_histogram::snapshot 5
+peer::run;run;await_load_end;peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::recovery_set::summary;mdp::concurrent_histogram::snapshot 6
+peer::run;run;await_load_end;peer::{anon}::runner::tick;mdp::stats_csv_writer::write;std::__cxx11::basic_string<>_std::operator+<>;std::__cxx11::basic_string<>::basic_string 2
+peer::run;run;await_load_end;void_std::this_thread::sleep_for<>;__nanosleep;clock_nanosleep 2
+peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::mdp_peer::stats_snapshot;mdp::latency_set::summary;mdp::concurrent_histogram::snapshot 3
+peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::mdp_peer::stats_snapshot;mdp::recovery_set::summary;mdp::concurrent_histogram::snapshot 11
+peer::{anon}::runner::tick;peer::{anon}::runner::sample_series;mdp::context::stats_snapshot;mdp::latency_set::summary;mdp::concurrent_histogram::snapshot 2
+peer::{anon}::runner::tick;peer::{anon}::runner::sample_series;mdp::context::stats_snapshot;mdp::recovery_set::summary;mdp::concurrent_histogram::snapshot 4

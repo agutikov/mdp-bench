@@ -1,0 +1,8 @@
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;await_room;await<>;std::cv_status_std::condition_variable::wait_until<>;std::cv_status_std::condition_variable::__wait_until_impl<>;std::__condvar::wait_until;pthread_cond_clockwait;[libc.so.6] 2
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;mdp::context::send;queue_one;std::shared_ptr<>_std::make_shared<>;std::shared_ptr<>::shared_ptr<>;std::__shared_ptr<>::__shared_ptr<>;std::__shared_count<>::__shared_count<>;std::_Sp_counted_ptr_inplace<>::_Sp_counted_ptr_inplace<>;void_std::allocator_traits<>::construct<>;void_std::_Construct<>;mdp::buffer::buffer;std::ranges::in_out_result<>_std::ranges::__copy_fn::operator_call<>;std::ranges::in_out_result<>_std::ranges::__copy_fn::operator_call<>;std::__conditional<>::type<>_std::ranges::__copy_or_move<>;std::__conditional<>::type<>_std::ranges::__copy_or_move<>;[libc.so.6] 159
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;peer::payload::build;peer::payload::crc32 1409
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;peer::payload::build;peer::payload::{anon}::payload_crc;peer::payload::crc32 2
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;peer::payload::build;write_fill 11
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;peer::payload::build;write_fill;fill_word;mix 544
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::generate;send_load;send_one;peer::payload::build;write_fill;put64 565
+peer::{anon}::runner::generate;send_load;send_one;now_ns;[[unknown]];[libc.so.6] 2
