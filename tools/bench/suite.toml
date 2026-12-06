@@ -14,8 +14,12 @@
 #               capabilities: `perf`), sections (the report sections that read it), smoke (a table: the --only tokens of the
 #               smoke profile; an item without it does not run under `--profile smoke`), skip (a known issue of tools/bench/issues.toml: the item is
 #               never attempted and is recorded `not run (known issue ID)`; the command is the one that takes it), switch (the name of a group that is off
-#               unless its flag is given, `validate`: `--with-validate`; the item is then recorded `not run (off by default: --with-validate)`, which `check`
-#               accepts; an item named with `--item` runs whatever its switch), note.
+#               unless its flag is given: `validate`, `--with-validate`; `original`, `--with-original`; the item is then recorded `not run (off by default: FLAG)`,
+#               which `check` accepts; an item named with `--item` runs whatever its switch), note.
+#               Repeats: a point of a sweep item (in the directory `runs`) is not repeated once the runs taken settle it (`[settle]`), unless the item says in
+#               `all_repeats` why every repeat is taken; an item whose sweep is read by noise.py, recovery.py, overload.py, stalls.py or unfinished.py must say it.
+#               The takes in `noise/` and the drift guard always take every repeat. No run is planned that the report never reads
+#               (tools/bench/lib/suite_reads.py), but of items that are off by default.
 #               Quick scale (`--scale quick`): a sweep or drift item takes, per `runs` entry, ONE point (the middle value of what the entry selects, with every variant
 #               of it) and its first repeat (`quick_only`: tokens that replace the entry's `value=` and `repeat=`; an entry may name its own in `quick_only = [..]`);
 #               a profile item is in the quick selection when it has `quick = { seconds = N }` (one take, short windows, N the measured seconds of the take with a margin; the others are `not selected (quick)`); a probe may have
@@ -34,6 +38,16 @@ schema = 1
 name = "baseline"
 retries = 1                      # an item that exits with failure is run once more (the runner retakes a failed run: series-above-collectors-peak)
 
+# When a point stops being repeated (tools/bench/lib/settle.py): at `min_repeats` or more counted runs whose spread, (largest - smallest) / median of the primary metric,
+# is within the point's bound of `noise` (a path from the root of the tree). A directory copies the file when it is started and stops its points by the copy.
+[settle]
+noise = "results/noise.json"
+min_repeats = 3
+
+# The budget of the full scale: `plan` prints the upper bound of the pass and the expected one beside it, and by how much each exceeds this.
+[full]
+budget_s = 14400
+
 # The quick scale (`--scale quick`): a whole pass over every item fits `budget_s`. `plan` prints the computed upper bound of the pass and a
 # test fails when the sequential bound is above the budget.
 [quick]
@@ -41,16 +55,18 @@ budget_s = 900
 
 # Measured constants of the bound of a pass (tools/bench/lib/suite_budget.py), seconds. `python3 tools/bench/suite_cost.py measure --check DIR` re-takes the two run
 # overheads from the run folders of a directory, `suite_cost.py profile JOB` a profile job's `quick` seconds; the others are the times of one command.
+# A profile item's own `take_s = { full, short }` is what one take of each form it makes may take: the largest take measured of its job (and of the jobs that offer
+# the same load, whose drain under overload varies as much) with a quarter added, rounded up to 5 s. `suite_cost.py profile --scale full --check JOB..|all` re-takes it.
 [cost]
-run_overhead_s = 3.0             # a run of two processes beyond its load window (the warm-up is inside the window)
+run_overhead_s = 2.6             # a run of two processes beyond its load window (the warm-up is inside the window)
 process_overhead_s = 0.5         # each process beyond the two
-calibration_overhead_s = 3.0     # the closed-loop run a run at an offered load takes first, beyond its window
+calibration_overhead_s = 1.5     # what the closed-loop run that the first run of a point at an offered load takes costs beyond a window of its own
 restart_tail_s = 30.0            # a run that restarts a peer (reqresp_peer_restart) beyond its window and the peer's time down
 build_s = 10.0
 capture_s = 10.0
 probe_overhead_s = 3.0
-profile_full_s = 120.0           # the full take, at its own windows
-profile_short_s = 60.0           # a short take (`--no-allocs --no-syscalls --record-seconds 2`)
+profile_full_s = 165.0           # the full take of an `auto-` job, which has no take_s: the largest `take_s.full`
+profile_short_s = 70.0           # a short take (`--no-allocs --no-syscalls --record-seconds 2`) of a job without take_s: the largest `take_s.short`
 
 # --------------------------------------------------------------------------------------------------------------- sections
 
@@ -257,6 +273,7 @@ id = "msgsize_iops"
 group = "baseline"
 kind = "sweep"
 sections = ["ceilings", "sizes", "noise", "primary"]
+all_repeats = "take A of the noise bound: the bound is derived from the spreads of these runs (noise.py)"
 runs = [{ sweep = "msgsize_iops" }]
 smoke = { only = ["variant=tcp_framed", "value=64B", "repeat=1"] }
 
@@ -265,6 +282,7 @@ id = "msgsize_bulk"
 group = "baseline"
 kind = "sweep"
 sections = ["ceilings", "sizes", "noise"]
+all_repeats = "take A of the noise bound: the bound is derived from the spreads of these runs (noise.py)"
 runs = [{ sweep = "msgsize_bulk" }]
 
 [[item]]
@@ -272,6 +290,7 @@ id = "cores_iops"
 group = "mdp-scale"
 kind = "sweep"
 sections = ["ceilings", "scale", "noise"]
+all_repeats = "take A of the noise bound: the bound is derived from the spreads of these runs (noise.py)"
 runs = [{ sweep = "cores_iops", only = ["variant=tcp_framed,udp_mmsg,iperf_tcp,unoptimized"] }]
 note = "the `original` variant has its own item"
 
@@ -280,6 +299,7 @@ id = "reqresp_cores"
 group = "mdp-scale"
 kind = "sweep"
 sections = ["ceilings", "scale", "noise", "primary"]
+all_repeats = "take A of the noise bound: the bound is derived from the spreads of these runs (noise.py)"
 runs = [{ sweep = "reqresp_cores" }]
 
 [[item]]
@@ -288,12 +308,12 @@ group = "env"
 kind = "sweep"
 sections = ["noise"]
 runs = [
-  { sweep = "msgsize_iops", only = ["variant=tcp_framed,udp_mmsg,iperf_tcp,iperf_udp,unoptimized", "value=64B,1KiB"], dir = "noise/take-b", tag = "take-b" },
-  { sweep = "msgsize_bulk", only = ["variant=tcp_framed,udp_mmsg,iperf_tcp,unoptimized", "value=1MiB"], dir = "noise/take-b", tag = "take-b" },
-  { sweep = "cores_iops", only = ["variant=tcp_framed,udp_mmsg,iperf_tcp,unoptimized", "value=1,4"], dir = "noise/take-b", tag = "take-b" },
+  { sweep = "msgsize_iops", only = ["variant=tcp_framed,udp_mmsg,unoptimized", "value=64B,1KiB"], dir = "noise/take-b", tag = "take-b" },
+  { sweep = "msgsize_bulk", only = ["variant=tcp_framed,udp_mmsg,unoptimized", "value=1MiB"], dir = "noise/take-b", tag = "take-b" },
+  { sweep = "cores_iops", only = ["variant=tcp_framed,udp_mmsg,unoptimized", "value=1,4"], dir = "noise/take-b", tag = "take-b" },
   { sweep = "reqresp_cores", only = ["value=1,4"], dir = "noise/take-b", tag = "take-b" },
 ]
-note = "the same points again in another invocation: the drift of the medians; with take A (the four sweeps above) it gives the bound"
+note = "the same points again in another invocation: the drift of the medians; with take A (the four sweeps above) it gives the bound; no iperf2, whose runs enter no median"
 
 [[item]]
 id = "noise-take-c"
@@ -393,8 +413,10 @@ id = "cores_iops-original"
 group = "mdp-size"
 kind = "sweep"
 sections = ["sizes"]
+switch = "original"
+all_repeats = "packets per second only: no run of the original counts toward a spread"
 runs = [{ sweep = "cores_iops", only = ["variant=original"] }]
-note = "the preserved original at every CPU count of the sweep (the manual baseline took 4 CPUs only): packets per second, never in a median (unreliable data)"
+note = "the preserved original at every CPU count of the sweep (the manual baseline took 4 CPUs only): packets per second (unreliable data); off by default: the report makes no figure of these runs"
 
 [[item]]
 id = "pattern_oneway"
@@ -418,6 +440,7 @@ id = "reqresp_burst_loss"
 group = "mdp-loss"
 kind = "sweep"
 sections = ["loss"]
+all_repeats = "read for stalls in the series of a run (stalls.py)"
 runs = [{ sweep = "reqresp_burst_loss" }]
 
 [[item]]
@@ -425,6 +448,7 @@ id = "reqresp_mixed_transfer_64mib"
 group = "mdp-loss"
 kind = "sweep"
 sections = ["loss"]
+all_repeats = "read for stalls in the series of a run (stalls.py)"
 runs = [{ sweep = "reqresp_mixed_transfer_64mib" }]
 
 [[item]]
@@ -432,6 +456,7 @@ id = "reqresp_mixed_transfer_256mib"
 group = "mdp-loss"
 kind = "sweep"
 sections = ["loss"]
+all_repeats = "read for stalls in the series of a run (stalls.py)"
 runs = [{ sweep = "reqresp_mixed_transfer_256mib" }]
 
 [[item]]
@@ -439,6 +464,7 @@ id = "reqresp_mixed_loss"
 group = "mdp-loss"
 kind = "sweep"
 sections = ["loss"]
+all_repeats = "read for stalls in the series of a run (stalls.py)"
 runs = [{ sweep = "reqresp_mixed_loss" }]
 
 [[item]]
@@ -446,6 +472,7 @@ id = "loss_wide"
 group = "mdp-loss"
 kind = "sweep"
 sections = ["loss"]
+all_repeats = "read for the share of runs that fail (unfinished.py)"
 runs = [{ sweep = "loss_wide" }]
 
 [[item]]
@@ -471,6 +498,7 @@ id = "reqresp_offered_load"
 group = "mdp-load"
 kind = "sweep"
 sections = ["load"]
+all_repeats = "the load sets the rate: its spread says nothing of the latencies and stalls the sweep is read for (overload.py, stalls.py)"
 runs = [{ sweep = "reqresp_offered_load" }]
 note = "the closed-loop calibration of every point (the 100 % of an offered load) is taken by the runner inside the sweep"
 
@@ -479,6 +507,7 @@ id = "offered_load_iops"
 group = "mdp-load"
 kind = "sweep"
 sections = ["load"]
+all_repeats = "the load sets the rate: its spread says nothing of the latencies and stalls the sweep is read for (overload.py, stalls.py)"
 runs = [{ sweep = "offered_load_iops" }]
 
 [[item]]
@@ -486,6 +515,7 @@ id = "reqresp_fairness_overload"
 group = "mdp-load"
 kind = "sweep"
 sections = ["load"]
+all_repeats = "the load sets the rate: its spread says nothing of the latencies and stalls the sweep is read for (overload.py, stalls.py)"
 runs = [{ sweep = "reqresp_fairness_overload" }]
 
 # ---- scalability
@@ -583,6 +613,7 @@ id = "reqresp_recovery_burst"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_recovery_burst" }]
 
 [[item]]
@@ -590,6 +621,7 @@ id = "reqresp_outage"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_outage", quick_only = ["value=0.5", "repeat=1"] }]   # the quick point: an outage of 0.5 s ends inside the quick window's warm-up; the middle value, 2 s, drops every datagram of the whole window (no request completes: no rate)
 
 [[item]]
@@ -597,6 +629,7 @@ id = "reqresp_hold_message"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_hold_message" }]
 
 [[item]]
@@ -604,6 +637,7 @@ id = "reqresp_duplication"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_duplication" }]
 
 [[item]]
@@ -611,6 +645,7 @@ id = "reqresp_reordering"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_reordering" }]
 
 [[item]]
@@ -618,6 +653,7 @@ id = "reqresp_peer_restart"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "reqresp_peer_restart" }]
 note = "ineligible by construction: the restarted responder fails verdicts; read as expected against observed"
 
@@ -626,6 +662,7 @@ id = "peer_restart_oneway"
 group = "mdp-recovery"
 kind = "sweep"
 sections = ["recovery"]
+all_repeats = "read for times in the series of a run (recovery.py)"
 runs = [{ sweep = "peer_restart_oneway" }]
 
 # ---- the rows that need the owner's environment: attempted when preflight reads the state, else `not run (environment not confirmed)`
@@ -701,7 +738,8 @@ group = "baseline"
 kind = "sweep"
 sections = ["ceilings", "notrun"]
 needs = ["buffers"]
-runs = [{ sweep = "sockbuf_iops" }]
+runs = [{ sweep = "sockbuf_iops", only = ["variant=unoptimized,udp_mmsg"] }]
+note = "no iperf2: nothing in the report reads an iperf2 run of this sweep (an iperf2 run enters no median and no ceiling reader lists the sweep)"
 
 [[item]]
 id = "reqresp_sockbuf"
@@ -729,6 +767,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_open1"
 takes = 3
+take_s = { full = 40, short = 20 }
 quick = { seconds = 25 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -740,6 +779,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_open64"
 takes = 3
+take_s = { full = 45, short = 20 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -750,6 +790,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_open1024"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -759,6 +800,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_open1024_nohist"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -768,6 +810,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_open1024_delivered1"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -777,6 +820,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_mtu1500_open2048"
 takes = 1
+take_s = { full = 50 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -787,6 +831,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_cores1"
 takes = 3
+take_s = { full = 40, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -796,6 +841,7 @@ group = "profile"
 kind = "profile"
 job = "reqresp_cores4"
 takes = 3
+take_s = { full = 40, short = 20 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -806,6 +852,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores1"
 takes = 1
+take_s = { full = 45 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -815,6 +862,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores4"
 takes = 3
+take_s = { full = 45, short = 20 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -825,6 +873,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores4_nohist"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -834,6 +883,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores4_delivered1"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -843,6 +893,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores4_window1k"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -852,6 +903,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_cores4_window16k"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -861,6 +913,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_senders16"
 takes = 3
+take_s = { full = 165, short = 30 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -870,6 +923,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_senders16_nohist"
 takes = 3
+take_s = { full = 165, short = 30 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -879,6 +933,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_senders16_delivered1"
 takes = 3
+take_s = { full = 165, short = 30 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -888,6 +943,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_load100"
 takes = 1
+take_s = { full = 60 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -897,6 +953,7 @@ group = "profile"
 kind = "profile"
 job = "oneway_overload"
 takes = 1
+take_s = { full = 130 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -907,6 +964,7 @@ kind = "profile"
 job = "oneway_overload"
 name = "oneway_overload.cpus8"
 takes = 1
+take_s = { short = 70 }
 short = true
 cpus = "0,2,4,6,8,10,12,14"
 needs = ["perf"]
@@ -919,6 +977,7 @@ group = "profile"
 kind = "profile"
 job = "bulk_1mib_1k"
 takes = 1
+take_s = { full = 75 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -928,6 +987,7 @@ group = "profile"
 kind = "profile"
 job = "bulk_1mib_8k"
 takes = 1
+take_s = { full = 55 }
 quick = { seconds = 35 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -938,6 +998,7 @@ group = "profile"
 kind = "profile"
 job = "bulk_4mib_1k"
 takes = 1
+take_s = { full = 115 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -947,6 +1008,7 @@ group = "profile"
 kind = "profile"
 job = "bulk_4mib_1k_window4"
 takes = 1
+take_s = { full = 60 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -956,6 +1018,7 @@ group = "profile"
 kind = "profile"
 job = "bulk_1mib_4k_bound7"
 takes = 1
+take_s = { full = 50 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -965,6 +1028,7 @@ group = "profile"
 kind = "profile"
 job = "reassembly_bound"
 takes = 1
+take_s = { full = 160 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -974,6 +1038,7 @@ group = "profile"
 kind = "profile"
 job = "reassembly_bound_1mib"
 takes = 1
+take_s = { full = 160 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -983,6 +1048,7 @@ group = "profile"
 kind = "profile"
 job = "loss_oneway_0"
 takes = 1
+take_s = { full = 45 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -992,6 +1058,7 @@ group = "profile"
 kind = "profile"
 job = "loss_oneway_1pct"
 takes = 3
+take_s = { full = 45, short = 20 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -1002,6 +1069,7 @@ group = "profile"
 kind = "profile"
 job = "loss_oneway_1pct_timeout20ms"
 takes = 3
+take_s = { full = 45, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -1011,6 +1079,7 @@ group = "profile"
 kind = "profile"
 job = "loss_reqresp_1pct"
 takes = 3
+take_s = { full = 45, short = 20 }
 quick = { seconds = 30 }
 needs = ["perf"]
 sections = ["profiles"]
@@ -1021,6 +1090,7 @@ group = "profile"
 kind = "profile"
 job = "loss_reqresp_1pct_timeout20ms"
 takes = 3
+take_s = { full = 40, short = 20 }
 needs = ["perf"]
 sections = ["profiles"]
 
@@ -1065,7 +1135,7 @@ command = "none"
 
 [[out]]
 id = "compare-original"
-reason = "the pinned comparison of the preserved original against the current tree is a tool of its own; the original enters the suite as the `original` variant of cores_iops"
+reason = "the pinned comparison of the preserved original against the current tree is a tool of its own; in the suite the original is the `original` variant of cores_iops, off unless `--with-original`: no figure of the report is made of it"
 command = "python3 tools/compare_original/run.py --repeats 3"
 
 [[out]]

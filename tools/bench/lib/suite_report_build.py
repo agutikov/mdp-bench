@@ -269,7 +269,7 @@ class Build:
     def check_text(self):
         eff = suite_data.effective_manifest(self.m, self.doc.get("auto_items"))
         files = suite_data.files_for_check(eff, self.doc, self.data)
-        text, rc = sm.format_check(eff, self.doc, self.label, "<DATA>", files, annotation_problems=self.ann_problems)
+        text, rc = sm.format_check(eff, self.doc, self.label, "<DATA>", files, annotation_problems=suite_data.repeat_problems(eff, self.doc, self.data) + self.ann_problems)
         return text, rc
 
     # --------------------------------------------------------------------------------------------------------------------- sections
@@ -529,6 +529,48 @@ class Build:
             out += ["Method: " + doc["method"], ""]
         else:
             out += ["Every \"within noise\" of this report then uses the sweeps' own spread limit (stated beside each one); give a bound with `--noise FILE`.", ""]
+        return out + self.repeats()
+
+    def repeats(self):
+        """What the stop rule did in a directory that has it: per sweep how many points stopped early, took every repeat within the bound, or took every repeat outside
+        it, and the points of the last kind."""
+        if not self.doc.get("settle"):
+            return []
+        eff = suite_data.effective_manifest(self.m, self.doc.get("auto_items"))
+        try:
+            by_item = suite_data.settled_points(eff, self.doc, self.data)
+        except suite_data.NotAData as e:
+            self.problems.append(("REPEATS", str(e)))
+            return ["## Repeats a point took", "", "Not read: %s." % e, ""]
+        rows = [p for entries in by_item.values() for pts in entries for p in pts.rows]
+        minimum = self.doc["settle"]["min_repeats"]
+        out = ["## Repeats a point took", "",
+               "A point of an item that may stop is not repeated once the spread of its counted runs is within the bound of `%s` (at least %d repeats, at most the sweep's). "
+               "Medians of a point that stopped are of fewer runs; \"within noise\" in this report is the bound this directory derived. The items without `all_repeats` in the manifest "
+               "may stop; the others, the takes of the noise bound and the drift guard take every repeat." % (self.doc["settle"]["noise"], minimum), ""]
+        if not rows:
+            return out + ["No item that may stop ran.", ""]
+        stops = sorted({len(p["taken"]) for p in rows if p["not_taken"]})
+        sweeps = sorted({p["sweep"] for p in rows})
+        head = ["sweep", "points"] + ["stopped after %d" % k for k in stops] + ["took all, within", "took all, not within"]
+        out += ["| %s |" % " | ".join(head), "| %s |" % " | ".join("---" for _ in head)]
+        outside = []
+        for s in sweeps:
+            mine = [p for p in rows if p["sweep"] == s]
+            whole = [p for p in mine if not p["not_taken"]]
+            cells = [s, len(mine)] + [sum(1 for p in mine if p["not_taken"] and len(p["taken"]) == k) for k in stops]
+            cells += [sum(1 for p in whole if p["judgement"].settled), sum(1 for p in whole if not p["judgement"].settled)]
+            outside += [p for p in whole if not p["judgement"].settled]
+            out.append("| %s |" % " | ".join(str(c) for c in cells))
+        out.append("")
+        if outside:
+            out += ["Took every repeat and are not within the bound:", "", "| sweep | variant | value | counted runs | spread % | bound % |", "| --- | --- | --- | --- | --- | --- |"]
+            for p in sorted(outside, key=lambda p: (p["sweep"], p["variant"], p["value"])):
+                j = p["judgement"]
+                out.append("| %s | %s | %s | %d | %s | %g |" % (p["sweep"], p["variant"], p["value"], j.counted, "-" if j.spread is None else "%.2f" % j.spread, j.bound))
+            out.append("")
+        else:
+            out += ["Every point that took all its repeats is within the bound.", ""]
         return out
 
     def sec_drift(self):

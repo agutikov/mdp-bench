@@ -157,6 +157,8 @@ foreach t : [
     'validate', 'baseline_builds',
     # the suite: its manifest and the states of its items, collection, report and compare, the guide's marked commands
     'suite_manifest', 'suite', 'suite_report', 'suite_guide',
+    # what shortens a full pass: the stop rule, the runs the report never reads, the budget
+    'suite_settle',
     ]
     test(t, python, timeout : 900, args : [files('bench/test_' + t + '.py')])
 endforeach

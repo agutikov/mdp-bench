@@ -22,7 +22,7 @@ CONFIGS = os.path.join(ROOT, "tools", "profile", "configs.toml")
 sys.path.insert(0, BENCH)
 
 import sweep as sw  # noqa: E402
-from lib import known_issues, runner  # noqa: E402
+from lib import known_issues, noisebound as nz, runner, settle  # noqa: E402
 import plan as planner  # noqa: E402
 
 GROUPS = ("env", "baseline", "mdp-size", "mdp-loss", "mdp-load", "mdp-scale", "mdp-recovery", "profile")
@@ -37,10 +37,14 @@ ACCEPTED = (RAN, NOT_RUN_ENV, NOT_RUN_ISSUE, NOT_RUN_OFF, NOT_SELECTED)
 
 # The items that are off unless asked for: an item's `switch` names the group it belongs to, and the group's flag of `run`, `plan`, `preflight` and `all` turns the whole group on.
 # An item named by `--item` (or `--redo`) is on whatever its switch: an explicit selection wins; a `--group` is not an explicit selection of its items.
-SWITCHES = {"validate": "--with-validate"}
+SWITCHES = {"validate": "--with-validate", "original": "--with-original"}
 # The measured constants of `[cost]` that the bound of a pass is made of (tools/bench/lib/suite_budget.py; design page section 13).
 COST_KEYS = ("run_overhead_s", "process_overhead_s", "calibration_overhead_s", "restart_tail_s", "build_s", "capture_s", "probe_overhead_s", "profile_full_s", "profile_short_s")
-SWITCH_WHAT = {"validate": "the harness was not validated: placement, loss, cost calibration, warm-up, reproducibility and noise were not checked by the suite"}
+SWITCH_WHAT = {"validate": "the harness was not validated: placement, loss, cost calibration, warm-up, reproducibility and noise were not checked by the suite",
+               "original": "the packets-per-second runs of the original implementation were not taken: no figure of the report is made of them"}
+# The readers whose sweeps take every repeat (an item that runs one in `runs` says why in `all_repeats`): the noise bound is derived from the spreads of its takes, and the
+# others read something of a run that the spread of the primary rate says nothing about (times in the series, stalls, latencies at an offered rate, failed runs).
+ALL_REPEATS_READERS = ("tools/bench/noise.py", "tools/bench/recovery.py", "tools/bench/overload.py", "tools/bench/stalls.py", "tools/bench/unfinished.py")
 
 LABEL_RESULTS = "results"
 
@@ -70,6 +74,8 @@ class Manifest:
         self.rule = raw.get("rule", {}).get("profile_selection", {})
         self.cost = raw.get("cost", {})     # the measured constants of the bound of a pass (tools/bench/suite_cost.py re-takes them)
         self.quick = raw.get("quick", {})   # the budget of the quick scale
+        self.full = raw.get("full", {})     # the budget of the full scale
+        self.settle = raw.get("settle", {})  # when a point stops being repeated: the noise file and the smallest number of repeats
 
     def item(self, ident):
         for i in self.items:
@@ -79,6 +85,10 @@ class Manifest:
 
     def item_ids(self):
         return [i["id"] for i in self.items]
+
+    def readers_of(self, sweep):
+        """The readers of the `[[derive]]` entries that list the sweep."""
+        return sorted({d.get("reader", "") for d in self.derives if sweep in d.get("sweeps", [])})
 
     def sweeps_of(self, item):
         return sorted({r["sweep"] for r in item.get("runs", [])})
@@ -184,6 +194,12 @@ def in_quick(item):
     return item["kind"] != "profile" or "quick" in item
 
 
+def settles(item, entry):
+    """Whether the points of a `runs` entry of an item stop being repeated once they settle (lib/settle.py): a sweep item without `all_repeats`, in the directory `runs`
+    (the takes of the noise bound and the drift guard take every repeat)."""
+    return item.get("kind") == "sweep" and entry.get("dir", "runs") == "runs" and not item.get("all_repeats")
+
+
 def quick_command(item):
     """The command of a probe at the quick scale."""
     return item.get("quick", {}).get("command") or item["command"]
@@ -223,6 +239,23 @@ def validate(m, root=ROOT):
         if "skip" in i and i["skip"] not in issues:
             err("%s: skip names a known issue of tools/bench/issues.toml, not %r" % (where, i["skip"]))
         kind = i["kind"]
+        if "all_repeats" in i and (kind != "sweep" or not isinstance(i["all_repeats"], str) or not i["all_repeats"].strip()):
+            err("%s: all_repeats: why every repeat of a sweep item is taken (a text); no other kind of item has the key" % where)
+        if kind == "sweep" and not i.get("all_repeats"):
+            for r in i.get("runs", []):
+                if r.get("dir", "runs") != "runs":
+                    continue
+                needing = [x for x in m.readers_of(r.get("sweep")) if x in ALL_REPEATS_READERS]
+                if needing:
+                    err("%s: all_repeats is missing: sweep %s is read by %s, whose figures the spread of a point's rate says nothing about, so no point of it may stop early" % (
+                        where, r.get("sweep"), ", ".join(needing)))
+        if kind == "profile" and isinstance(i.get("takes"), int):
+            t = i.get("take_s")
+            if not (isinstance(t, dict) and sorted(t) == sorted(take_forms(i)) and all(isinstance(v, (int, float)) and v > 0 for v in t.values())):
+                err("%s: take_s = { %s }: the seconds a take of this job may take, from a measurement (`python3 tools/bench/suite_cost.py profile --scale full %s` takes it)" % (
+                    where, ", ".join("%s = N" % f for f in take_forms(i)), i.get("job")))
+        if "take_s" in i and kind != "profile":
+            err("%s: only a profile item has take_s" % where)
         if kind == "profile" and "quick" in i and not (isinstance(i["quick"].get("seconds"), (int, float)) and i["quick"]["seconds"] > 0):
             err("%s: quick = { seconds = N }: the measured seconds of one quick take (`python3 tools/bench/suite_cost.py profile JOB` takes it)" % where)
         if "quick" in i and kind not in ("profile", "probe"):
@@ -293,6 +326,18 @@ def validate(m, root=ROOT):
             err("[cost] %s: seconds, a number above 0 (tools/bench/suite_cost.py measures it)" % key)
     if not isinstance(m.quick.get("budget_s"), (int, float)) or m.quick["budget_s"] <= 0:
         err("[quick] budget_s: seconds the quick pass must fit in")
+    if not isinstance(m.full.get("budget_s"), (int, float)) or m.full["budget_s"] <= 0:
+        err("[full] budget_s: seconds the full pass is to fit in")
+    minimum = m.settle.get("min_repeats")
+    if not isinstance(minimum, int) or minimum < settle.MIN_REPEATS:
+        err("[settle] min_repeats: the smallest number of repeats of a point, %d or more" % settle.MIN_REPEATS)
+    if not isinstance(m.settle.get("noise"), str):
+        err("[settle] noise: the noise file a directory is stopped by")
+    else:
+        try:
+            nz.load(os.path.join(root, m.settle["noise"]))
+        except nz.NoiseError as e:
+            err("[settle] noise: %s" % e)
     if not m.items or m.items[-1].get("id") != "drift-end":
         err("the last item is drift-end")
     if "drift-start" not in ids:
@@ -433,6 +478,15 @@ def quick_form(item):
         return "none", "not shortened (no short form)"
     return "-", ""
 
+SHORT_TAKE = " --no-allocs --no-syscalls --record-seconds 2"   # the options of a short take of a profile job
+
+
+def take_forms(item):
+    """The forms of take a profile item makes at the full scale: `full` (the first take, unless the item is `short`) and `short` (every other one, and every take of a `short` item)."""
+    out = [] if item.get("short") else ["full"]
+    return out + (["short"] if item.get("short") or item["takes"] > 1 else [])
+
+
 def command_lines(item, data=PLACEHOLDER_DATA, smoke=False, scale="full"):
     kind = item["kind"]
     if kind == "build":
@@ -457,6 +511,8 @@ def command_lines(item, data=PLACEHOLDER_DATA, smoke=False, scale="full"):
                 line += " --tag %s" % r["tag"]
             if scale == "quick":
                 line += " --quick"
+            if scale == "full" and not smoke and settles(item, r):
+                line += " --settle %s/settle-noise.json" % data
             out.append(line)
         return out
     if kind == "probe":
@@ -465,7 +521,7 @@ def command_lines(item, data=PLACEHOLDER_DATA, smoke=False, scale="full"):
         name = item.get("name", item["job"])
         base = "python3 tools/profile/profile.py run %s" % item["job"]
         takes = 1 if scale == "quick" else item["takes"]
-        short = " --no-allocs --no-syscalls --record-seconds 2"
+        short = SHORT_TAKE
         cpus = " --cpus %s" % item["cpus"] if item.get("cpus") else ""
         lines = []
         for t in range(1, takes + 1):

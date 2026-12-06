@@ -11,6 +11,10 @@
                        and never in a median, not even in orientation mode (a quick run is an orientation number)
   --parallel N         recorded: this invocation runs beside N-1 other items of the suite, each on CPUs of its own (the suite's `--jobs N`, only with its quick
                        scale or smoke profile): every run carries the flag `parallel_override` (environment), is never eligible and never a result
+  --settle NOISE.json  stop repeating a point once it is settled (lib/settle.py): a repeat above --settle-min is not taken when the counted runs of the repeats before it
+                       spread, (largest - smallest) / median of the primary metric, no further than the point's bound of NOISE.json; at most the sweep's repeats; a run not taken
+                       leaves no folder, a run that was taken is kept. --dry-run says what the folders there decide
+  --settle-min N       the smallest number of repeats of a point under --settle (default 3, and no less)
   --runs-dir DIR       where the runs go (default runs/); --tag T names an invocation (a second invocation of the same tree
                        has the same run ids and is skipped as complete; a tag makes it another one); --force runs again
   --compare A B        compare two runs/<sweep> folders (two invocations) within the sweep's `[spread]`; exit 1 when it is exceeded
@@ -39,7 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "collect"))
 import sweep as sw  # noqa: E402
-from lib import execute, hostenv, procs, runner, spread, store  # noqa: E402
+from lib import execute, hostenv, noisebound, procs, runner, settle, spread, store  # noqa: E402
 
 ROOT = hostenv.ROOT
 
@@ -53,6 +57,8 @@ def parser():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--read-back", action="store_true")
     ap.add_argument("--parallel", type=int, default=1, metavar="N")
+    ap.add_argument("--settle", metavar="NOISE.json")
+    ap.add_argument("--settle-min", type=int, default=settle.MIN_REPEATS, metavar="N")
     ap.add_argument("--runs-dir", default=os.path.join(ROOT, "runs"))
     ap.add_argument("--tag", default="")
     ap.add_argument("--force", action="store_true")
@@ -90,6 +96,11 @@ def banner(lines):
     print(runner.BANNER)
 
 
+def not_taken(judgement):
+    """The words for a run the stop rule does not take."""
+    return "not taken: settled by %d counted runs (spread %.2f %% within %g %%)" % (judgement.counted, judgement.spread, judgement.bound)
+
+
 def dry_run(r, runs, selected_total):
     from lib.execute import PLACEHOLDER, fill
 
@@ -104,6 +115,10 @@ def dry_run(r, runs, selected_total):
         rid = r.rid(run)
         rdir = store.run_dir(r.runs_dir, r.sweep.name, rid)
         print("[%d/%d] %s  -> %s  (%s)" % (i, len(runs), rid, rdir, store.state_of(rdir) or "new"))
+        done = r.settled(run)
+        if done:
+            print("  " + not_taken(done))
+            continue
         try:
             r.static_refusal(run)
         except execute.Refused as e:
@@ -138,7 +153,7 @@ def dry_run(r, runs, selected_total):
 
 def main(argv=None):
     a = parser().parse_args(argv)
-    for name in ("peer", "bench_dir", "original_peer", "build_dir", "runs_dir", "env_dir", "repo"):
+    for name in ("peer", "bench_dir", "original_peer", "build_dir", "runs_dir", "env_dir", "repo", "settle"):
         if getattr(a, name):
             setattr(a, name, os.path.abspath(getattr(a, name)))  # the processes run from the repository root
     if a.compare:
@@ -165,7 +180,11 @@ def main(argv=None):
         return 2
     for name in a.sweeps:
         s = load_sweep(name)
-        r = runner.Runner(a, s)
+        try:
+            r = runner.Runner(a, s)
+        except (noisebound.NoiseError, ValueError) as e:
+            print("run.py: --settle: %s" % e, file=sys.stderr)
+            return 2
         r.apply_quick()
         runs = r.runs()
         if not runs:
@@ -195,7 +214,12 @@ def sweep_main(r, runs):
     counts = {}
     try:
         for i, run in enumerate(runs, 1):
-            res = r.process_run(run, i, len(runs))
+            done = r.settled(run)
+            if done:
+                print("[%d/%d] %s: %s" % (i, len(runs), r.rid(run), not_taken(done)))
+                res = "not taken (settled)"
+            else:
+                res = r.process_run(run, i, len(runs))
             counts[res] = counts.get(res, 0) + 1
     except runner.Interrupted as e:
         print("interrupted by %s: children killed, the run is marked incomplete" % e)

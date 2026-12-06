@@ -898,8 +898,16 @@ def test_quick_budget(tmp):
     check(abs(suite_budget.item_seconds(m, m.item("peer_restart_oneway"), None, "quick")[0] - (1.0 + c["run_overhead_s"] + c["process_overhead_s"] * 0 + 2.0)) < 1e-9, "a one-way run that restarts a peer adds only the time the peer stays down")
     check(abs(suite_budget.probe_seconds(m, m.item("eviction-probe"), "quick") - (2.0 + 12.0 + c["probe_overhead_s"])) < 1e-9
           and abs(suite_budget.probe_seconds(m, m.item("eviction-probe"), "full") - 3 * (2.0 + 12.0 + c["probe_overhead_s"])) < 1e-9, "the probe: one point at the quick scale, three at the full one")
-    check(abs(suite_budget.profile_seconds(m, m.item("profile-oneway_cores4"), "full") - (c["profile_full_s"] + 2 * c["profile_short_s"])) < 1e-9
-          and suite_budget.profile_seconds(m, m.item("profile-oneway_cores4"), "quick") == m.item("profile-oneway_cores4")["quick"]["seconds"], "a profile job: one take at the quick scale, the full take and two short ones at the full")
+    job = m.item("profile-oneway_cores4")
+    check(abs(suite_budget.profile_seconds(m, job, "full") - (job["take_s"]["full"] + 2 * job["take_s"]["short"])) < 1e-9
+          and suite_budget.profile_seconds(m, job, "quick") == job["quick"]["seconds"], "a profile job: one take at the quick scale, the full take and two short ones at the full")
+    short = m.item("profile-oneway_overload.cpus8")
+    check(suite_budget.profile_seconds(m, short, "full") == short["take_s"]["short"], "a job of one short take")
+    auto = {"id": "profile-auto-x", "kind": "profile", "takes": 1, "auto": True}
+    check(suite_budget.profile_seconds(m, auto, "full") == c["profile_full_s"], "an `auto-` job, which has no measured seconds, is bounded by the constant")
+    n = len(m.rule["sweeps"])
+    check(suite_budget.auto_seconds(m, [job]) == (n, n * c["profile_full_s"]) and suite_budget.auto_seconds(m, [m.item("msgsize_iops")]) == (0, 0.0)
+          and suite_budget.auto_seconds(m, [job], "quick") == (0, 0.0), "a full pass that profiles is counted with one `auto-` job for each sweep of the selection rule")
     # the runner's own quick override is the one the bound counts
     check((sm.runner.QUICK["duration_s"], sm.runner.QUICK["repeats"]) == (1.0, 1), "the runner's quick override is 1 s and 1 repeat")
 
@@ -938,11 +946,17 @@ def test_suite_cost(tmp):
         os.utime(os.path.join(d, "plan.json"), (t, t))
         os.utime(os.path.join(d, "status.json"), (t, t + 10.0 + over - suite_cost.SETUP_S))
     rows = suite_cost.measure([os.path.join(tmp, "cost_runs")])
+    # a calibration: what the first run of a point at an offered load costs beyond its window and beyond what its other repeats cost
+    cal = [("calibrated", 10.0, 17.0, 2, "overload"), ("calibrated", 10.0, 6.5, 2, "overload"), ("calibrated", 10.0, 11.75, 2, "half"), ("calibrated", 10.0, 1.5, 2, "quiet")]
+    check(suite_cost.calibrations(cal, 1.0) == [(10.0, 0.5), (10.0, 0.75)], "calibrations: %s" % suite_cost.calibrations(cal, 1.0))
     check(sorted(round(r[2], 3) for r in rows) == [1.5, 1.6, 1.7, 1.8, 4.0] and all(r[1] == 10.0 and r[3] == 2 for r in rows), "measure: the overhead of each run beyond its window: %s" % [round(r[2], 2) for r in rows])
     out = _io.StringIO()
     with contextlib.redirect_stdout(out):
         rc = suite_cost.main(["measure", "--check", os.path.join(tmp, "cost_runs")])
     check(rc == 1 and "BELOW the 90th percentile" in out.getvalue(), "measure --check fails when the manifest's constant (3 s) is below the 90th percentile (4 s here): %s" % out.getvalue().strip()[:160])
+    points = suite_cost.by_point([("plain", 10.0, v, 2, ("/d/sweep_x", "v.size=1")) for v in (1.0, 3.0, 2.0)] + [("plain", 10.0, 5.0, 2, ("/d/sweep_x", "v.size=2"))])
+    check([" ".join(line.split()) for line in points] == ["sweep_x v.size=1 3 runs, beyond the window median 2.00 s", "sweep_x v.size=2 1 runs, beyond the window median 5.00 s"],
+          "measure --points: one line for each point with its runs and median: %s" % points)
     out = _io.StringIO()
     with contextlib.redirect_stdout(out):
         rc = suite_cost.main(["bound", "--scale", "quick", "--jobs", "1"])

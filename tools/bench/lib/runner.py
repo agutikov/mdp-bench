@@ -30,7 +30,7 @@ import plan as planner  # noqa: E402
 import run_record  # noqa: E402
 import sweep as sw  # noqa: E402
 import validate_run  # noqa: E402
-from lib import execute, hostenv, procs, spread, store  # noqa: E402
+from lib import execute, hostenv, procs, settle, spread, store  # noqa: E402
 from lib.execute import RunError, Refused  # noqa: E402
 
 BANNER = "*" * 100
@@ -142,6 +142,7 @@ class Runner:
         self.grace = args.grace
         self.allowed = set(os.sched_getaffinity(0))
         self.quick = None
+        self.stop_rule = settle.Rule.load(args.settle, args.settle_min) if getattr(args, "settle", None) else None
         self.built = {}
         self.sweep_dir = os.path.join(self.runs_dir, sweep.name)
         self.git = git_state(self.repo)
@@ -176,6 +177,21 @@ class Runner:
 
     def rid(self, run):
         return store.run_id(run, self.git["address"], self.quick_key(), self.a.tag)
+
+    def settled(self, run):
+        """The judgement that keeps a run from being taken (--settle: the folders of the repeats before it settle its point), or None: it is taken. A run that is
+        complete was taken and stays."""
+        rule = self.stop_rule
+        if rule is None or run["repeat"] <= rule.minimum or store.state_of(store.run_dir(self.runs_dir, self.sweep.name, self.rid(run))) == "complete":
+            return None
+        before = []
+        for k in range(1, run["repeat"]):
+            rid = self.rid(dict(run, repeat=k))
+            path = store.run_dir(self.runs_dir, self.sweep.name, rid)
+            if os.path.isdir(path):
+                before.append((rid, path))
+        j = rule.judge_folders(run, before)
+        return j if j.settled else None
 
     # ------------------------------------------------------------------------------------------------------ builds
     def build(self, run):

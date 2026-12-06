@@ -88,6 +88,8 @@ def bimodal(values, bound_percent):
     return None
 
 
+DRIFT_SWEEP, DRIFT_VARIANT = "msgsize_iops", "tcp_framed"   # the reference point of the drift guard (suite_reads.py asks it too)
+
 # ------------------------------------------------------------------------------------------------------------------------ drift
 
 def reference_medians(take_dir, sweep, variant, orientation):
@@ -109,7 +111,7 @@ def reference_medians(take_dir, sweep, variant, orientation):
     return out
 
 
-def drift_report(start, end, noise_file=None, orientation=True, sweep="msgsize_iops", variant="tcp_framed"):
+def drift_report(start, end, noise_file=None, orientation=True, sweep=DRIFT_SWEEP, variant=DRIFT_VARIANT):
     noise = load_noise(noise_file)
     a = reference_medians(start, sweep, variant, orientation)
     b = reference_medians(end, sweep, variant, orientation)

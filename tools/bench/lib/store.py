@@ -23,11 +23,17 @@ def slug(text):
     return re.sub(r"[^A-Za-z0-9_.=+-]+", "_", str(text))
 
 
+def run_stem(run):
+    """What a run's id says of the run itself, without the hash: variant, parameter, value and repeat."""
+    param, value = list(run["vary"].items())[0]
+    return "%s.%s=%s.r%d" % (run["variant"], slug(param), slug(value), run["repeat"])
+
+
 def run_id(run, commit, quick, tag):
     value = list(run["vary"].values())[0]
     param = list(run["vary"])[0]
     key = json.dumps([run["sweep"], run["variant"], param, value, run["repeat"], commit, quick, tag], sort_keys=True)
-    return "%s.%s=%s.r%d.%s" % (run["variant"], slug(param), slug(value), run["repeat"], hashlib.sha256(key.encode()).hexdigest()[:10])
+    return "%s.%s" % (run_stem(run), hashlib.sha256(key.encode()).hexdigest()[:10])
 
 
 def sweep_dir(runs_dir, sweep):

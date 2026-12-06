@@ -30,9 +30,14 @@ flagged `parallel_override`; an item that needs more cores than its lane has run
 validation checks, the probe, the drift guard and an item that needs a root step run alone; N is capped to the cores the host has for lanes; an item that fails in a lane is taken again alone at the end
 of the pass (recorded as `retaken_alone` and listed); plan shows the lanes and, per item, the lane and what it waits for; the lanes' runners build nothing, so the item `build` or --no-build is needed), --variants A,B,
 --group G,.., --item ID,.. (an item that is off by default runs when it is named), --with-validate (the seven validate-* checks of the harness are off by default: each is recorded `not run (off by
-default: --with-validate)`, an outcome `check` accepts, and the report says the environment was not judged; the flag takes them, in a new directory or in a resume), --label NAME (the build under test; default unoptimized), --peer/--bench-dir/--build-dir/--original-peer (the
+default: --with-validate)`, an outcome `check` accepts, and the report says the environment was not judged; the flag takes them, in a new directory or in a resume), --with-original (the runs of the
+original implementation, which no figure of the report is made of, are off by default likewise), --label NAME (the build under test; default unoptimized), --peer/--bench-dir/--build-dir/--original-peer (the
 programs, as the runner takes them), --no-build, --allow-dirty (development: every run is flagged `dirty_tree`), --redo ITEM,.. (the item's data
 goes to aside/ and it is taken again), --include-skipped ITEM,.. (attempt an item a known issue makes fail), --reference COMMIT (recorded).
+
+At the full scale a point of an item that may stop (no `all_repeats` in the manifest) is not repeated once its counted runs settle it (lib/settle.py) against <DATA>/settle-noise.json, the copy of the
+committed noise bound made when the directory is started; the runner decides from the run folders, so a resume decides the same, and `check` fails (`REPEATS`) on a planned repeat that is missing without
+the runs before it accounting for it.
 
 Exit status of run: 0 no item failed (items `not run` are outcomes, listed at the end); 1 an item failed after its retries; 2 refused to start;
 130 interrupted (the state is saved, the item that was running is `interrupted`: --resume). The suite never runs a root command and never changes the host: it reads it and prints
@@ -80,6 +85,7 @@ def add_host_args(p):
     p.add_argument("--group", help="G,..: only the items of these groups")
     p.add_argument("--item", help="ID,..: only these items (an item that is off by default runs when named)")
     p.add_argument("--with-validate", action="store_true", help="also take the seven validate-* checks of the harness (off by default; an item named with --item runs without it)")
+    p.add_argument("--with-original", action="store_true", help="also take the packets-per-second runs of the original implementation, which no figure of the report is made of (off by default; an item named with --item runs without it)")
     p.add_argument("--manifest", default=sm.MANIFEST, help=argparse.SUPPRESS)
     p.add_argument("--env-dir", help=argparse.SUPPRESS)
     p.add_argument("--repo", help=argparse.SUPPRESS)
@@ -186,8 +192,8 @@ def own_original_build(a):
 
 
 def switches_of(a):
-    """The groups of items turned on by the flags of `a` (`--with-validate`)."""
-    return {"validate"} if getattr(a, "with_validate", False) else set()
+    """The groups of items turned on by the flags of `a` (`--with-validate`, `--with-original`)."""
+    return {name for name in sm.SWITCHES if getattr(a, "with_" + name, False)}
 
 
 def schedule_for(m, a, items, state, include=()):
@@ -360,6 +366,7 @@ class Collection:
         self.label = doc["label"]
         self.failed = []
         self.allow_dirty = bool(getattr(a, "allow_dirty", False)) or bool(doc["build"]["dirty"])  # a dirty tree was asked for: its flag is not a reason to retake
+        self.rule = suite_data.settle_rule(doc, data.path)   # None: every point takes every repeat
         self.jobs = doc.get("jobs", 1)
         self.lane_failed = {}   # id -> (lane, why) of the items that failed in a lane: taken again alone at the end of the pass
         self.lanes = [{"name": suite_schedule.lane_name(k), "cpus": c} for k, c in enumerate(doc.get("lanes") or [])]
@@ -401,15 +408,21 @@ class Collection:
             argv.append("--smoke")
         if self.scale == "quick":
             argv.append("--quick")
+        if self.rule and sm.settles(item, entry):   # a point of the entry is not repeated once the runs taken settle it (lib/settle.py)
+            argv += ["--settle", self.data.p(suite_data.SETTLE_NOISE), "--settle-min", str(self.rule.minimum)]
         if lane:  # beside other items: recorded in every run, and the programs are built once before (the item `build`), never by two runners at the same time
             argv += ["--parallel", str(self.jobs), "--no-build"]
         if self.variants:
             argv = self.restrict_variants(argv, entry)
         return argv + self.runner_args if argv else None
 
+    def invocations(self, item, lane=None):
+        """[(entry, runner argv)] of a sweep or drift item (an entry none of whose runs are of the variants asked for has none)."""
+        return [(e, av) for e, av in ((e, self.runner_argv(item, e, lane)) for e in item["runs"]) if av]
+
     def argvs(self, item, lane=None):
-        """The runner invocations of a sweep or drift item (an entry none of whose runs are of the variants asked for has none)."""
-        return [av for av in (self.runner_argv(item, e, lane) for e in item["runs"]) if av]
+        """The runner invocations of a sweep or drift item."""
+        return [av for _, av in self.invocations(item, lane)]
 
     @staticmethod
     def pinned(argv, lane):
@@ -564,8 +577,10 @@ class Collection:
         return out
 
     def take_sweep_item(self, item, log, lane=None):
-        """The invocations of a sweep or drift item, the flagged runs set aside once and taken again. (exit code, text, runs, folders, aside, flagged)."""
-        argvs = self.argvs(item, lane)
+        """The invocations of a sweep or drift item, the flagged runs set aside once and taken again. (exit code, text, attempts, runs, folders, aside, flagged, not taken):
+        the runs of an item are complete, or, in an entry whose points may stop, not taken because the runs before them settle the point."""
+        calls = self.invocations(item, lane)
+        argvs = [av for _, av in calls]
         expect = [self.expected(av) for av in argvs]
         retaken = False
         aside = []
@@ -599,9 +614,24 @@ class Collection:
                     if fl:
                         still.append({"sweep": os.path.basename(sweep_dir), "run": rid, "flags": fl})
         text = "" if code == 0 else "exit %d after %d attempt%s" % (code, attempts, "" if attempts == 1 else "s")
-        if code == 0 and len(folders) != sum(len(r) for _, r in expect):
-            code, text = 1, "%d of %d runs are complete" % (len(folders), sum(len(r) for _, r in expect))
-        return code, text, attempts, len(folders), folders, aside, still
+        planned = sum(len(r) for _, r in expect)
+        not_taken = 0
+        if code == 0:
+            short = []   # the entries whose missing runs the stop rule does not account for
+            for (entry, _), (sweep_dir, rids) in zip(calls, expect):
+                missing = [rid for rid in rids if self.folder_state(sweep_dir, rid) != "complete"]
+                if not missing:
+                    continue
+                if self.rule and sm.settles(item, entry):
+                    bad = suite_data.item_points(self.rule, item, entry, self.data.path, self.variants).problems()
+                    if not bad:
+                        not_taken += len(missing)
+                        continue
+                    log.write("".join("%s\n" % b for b in bad))
+                short.append(entry["sweep"])
+            if short:
+                code, text = 1, "%d of %d runs are complete (%s)" % (len(folders), planned, ", ".join(short))
+        return code, text, attempts, len(folders), folders, aside, still, not_taken
 
     def invoke_all(self, argvs, log, lane=None):
         worst = 0
@@ -683,13 +713,17 @@ class Collection:
                     code, text, attempts = self.take_command_item(item, log)
                 self.record_build(item)
             elif item["kind"] in ("sweep", "drift"):
-                code, text, attempts, runs, folders, aside, still = self.take_sweep_item(item, log, lane)
+                code, text, attempts, runs, folders, aside, still, not_taken = self.take_sweep_item(item, log, lane)
                 extra = {"runs": runs, "run_folders": folders, "aside": aside}
+                if not_taken:
+                    extra["not_taken"] = not_taken
                 if still:
                     extra["flagged"] = still
                     text = (text + "; " if text else "") + "%d run(s) still flagged after the retake (the report leaves them out)" % len(still)
                 elif aside and code == 0:
                     text = "%d flagged run(s) set aside and taken again" % len(aside)
+                if not_taken:
+                    text = (text + "; " if text else "") + "%d repeat(s) not taken: their points are settled" % not_taken
             else:
                 code, text, attempts = self.take_command_item(item, log, lane)
         finally:
@@ -977,8 +1011,9 @@ def cmd_run(a):
         if a.reference:
             same = subprocess.run(["git", "-C", a.repo or mdp_tree.require_source(), "diff", "--quiet", a.reference, "HEAD", "--", "src", "include"]).returncode == 0
             build["reference"] = {"commit": a.reference, "library_tree_same": same}
+        stop = suite_data.start_settle(m, data.path) if a.profile == "full" and a.scale == "full" else None   # a shortened pass has one repeat: nothing to stop
         data.new(m.hash, a.profile, csv(a.variants), label, a.label, build, {"state": state, "details": details}, extra, tools, csv(a.include_skipped), a.scale,
-                 jobs, a.jobs, lanes, lane_cores, switches_of(a))
+                 jobs, a.jobs, lanes, lane_cores, switches_of(a), stop)
         with open(a.manifest, "rb") as src, open(data.p("manifest.toml"), "wb") as dst:
             dst.write(src.read())
     else:
@@ -996,7 +1031,11 @@ def cmd_run(a):
         for k, cpus in enumerate(lanes):
             print("  lane %s  CPUs %s" % (suite_schedule.lane_name(k), hostenv.format_cpulist(cpus)))
         print(flush=True)
-    col = Collection(a, m, data, state, details, git, data.doc["build"])
+    try:
+        col = Collection(a, m, data, state, details, git, data.doc["build"])
+    except suite_data.NotAData as e:
+        print("suite: refused to resume %s: %s" % (data.path, e), file=sys.stderr)
+        return 2
     old = signal.signal(signal.SIGTERM, on_term)
     try:
         col.loop()
@@ -1016,7 +1055,7 @@ def cmd_run(a):
 def finish(col, m, data):
     eff = suite_data.effective_manifest(m, data.doc["auto_items"])
     files = suite_data.files_for_check(eff, data.doc, data.path)
-    text, _ = sm.format_check(eff, data.doc, data.doc["label"], data.path, files)
+    text, rc = sm.format_check(eff, data.doc, data.doc["label"], data.path, files, annotation_problems=suite_data.repeat_problems(eff, data.doc, data.path))
     print()
     print(text, end="")
     again = sorted(i for i, st in data.doc["items"].items() if st.get("retaken_alone"))
@@ -1025,7 +1064,7 @@ def finish(col, m, data):
     if col.failed:
         print("suite: %d item(s) failed: %s" % (len(col.failed), ", ".join(col.failed)))
         return 1
-    return 0
+    return 1 if any(p.startswith("REPEATS") for p in suite_data.repeat_problems(eff, data.doc, data.path)) else 0
 
 
 # ------------------------------------------------------------------------------------------------------------------------- check
@@ -1050,6 +1089,7 @@ def cmd_check(a):
                 extra.append("MANIFEST manifest.toml of the directory is not the manifest its state file names")
     files = suite_data.files_for_check(eff, doc, data.path)
     groups = csv(a.group)
+    extra += suite_data.repeat_problems(eff, doc, data.path)
     extra += annotation_problems(data, m, a.annotations)
     if a.complete:
         for i in (sm.select(eff, groups) if groups else eff.items):

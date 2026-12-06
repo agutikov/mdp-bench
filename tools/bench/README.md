@@ -55,16 +55,16 @@ build and the tree, then the label of every number of the run: **`results`** onl
 **`orientation only, profile=<p>, governor=<g>`** in every file the suite writes. Decide the state before you start; it cannot change during a run (a run that
 sees it change is set aside and taken once more). Exit 0 whatever the state is.
 
-`plan` ends with a line of totals. On the host of the first baseline it read `102 items: 80 to run (2272 sweep runs), 11 not run (environment not confirmed), 4 not run (issue), 7 not run (off by default), 0 not selected`;
-re-take it with `./run_benchmarks.sh plan` (the numbers follow the host: the 11 become runs once the namespace steps of section 7 are done; the 7 are the validation checks, which are off unless `--with-validate` is given: section 4a, and
-with it `87 to run` and `0 not run (off by default)`). The 2272 runs are `python3 tools/bench/plan.py --all --summary` over the sweeps the items take; the items are the manifest `tools/bench/suite.toml`, in run order.
+`plan` prints a line of totals under its table. On the host of the first baseline it reads `102 items: 79 to run (2212 sweep runs), 11 not run (environment not confirmed), 4 not run (issue), 8 not run (off by default), 0 not selected`;
+re-take it with `./run_benchmarks.sh plan` (the numbers follow the host: the 11 become runs once the namespace steps of section 7 are done; the 8 are off by default: the seven validation checks, taken with `--with-validate` (section 4a, and
+with it `86 to run` and `1 not run (off by default)`), and the runs of the original implementation, taken with `--with-original` (section 4b)). The runs are those of the sweep files the items select (`python3 tools/bench/plan.py --all --summary` counts each file whole); the items are the manifest `tools/bench/suite.toml`, in run order.
 
 ## 2. The subcommands
 
 | Command | Does | Exit status |
 | --- | --- | --- |
 | `preflight [DATA]` | the state, the label, the root commands; with `DATA` also writes `preflight.json` and `.txt` there | 0 read; 2 something that must be readable is not |
-| `plan [--group G,..] [--item ID,..] [--profile full\|smoke] [--scale full\|quick] [--jobs N] [--with-validate] [--variants V,..]` | the ordered items, their run counts, what each does here; with `--jobs` the lanes and per item its lane and what it waits for | 0; 2 the manifest is invalid, or `--jobs` is refused |
+| `plan [--group G,..] [--item ID,..] [--profile full\|smoke] [--scale full\|quick] [--jobs N] [--with-validate] [--with-original] [--variants V,..]` | the ordered items, their run counts, what each does here; with `--jobs` the lanes and per item its lane and what it waits for | 0; 2 the manifest is invalid, or `--jobs` is refused |
 | `run [options]` | the collection phase into a new `runs/suite-<label>-<commit12>[-smoke|-quick][-par<N>]-<n>/` | 0 no item failed; 1 an item failed after its retries; 2 refused to start; 130 interrupted (state saved) |
 | `run --resume DATA` | go on in that directory: finished items are skipped, failed ones tried again, `not run (environment not confirmed)` ones read again | as `run` |
 | `report DATA [--check]` | the processing phase: `DATA/report/` from the directory alone; `--check` writes nothing and compares byte for byte | 0 written or identical; 1 differs; 2 not a data directory |
@@ -72,7 +72,7 @@ with it `87 to run` and `0 not run (off by default)`). The 2272 runs are `python
 | `compare A B [--out FILE] [--across-states] [--across-scales]` | two result sets point by point against the noise bound; a quick-scale or parallel set only with a set taken another way under `--across-scales` | 0 every common point inside the bound; 1 at least one outside; 2 not a result set, or one set is quick or parallel and the other is not |
 | `all [run options]` | `preflight`, `run`, `report` in one new directory | the exit status of `run` |
 
-`./run_benchmarks.sh COMMAND --help` lists the options. `run` takes: `--profile full|smoke`, `--scale full|quick`, `--jobs N` (quick or smoke only), `--with-validate` (the validation checks, off by default: section 4a), `--group`, `--item`, `--variants`, `--label NAME`, `--peer`/`--bench-dir`/`--build-dir`/`--original-peer`
+`./run_benchmarks.sh COMMAND --help` lists the options. `run` takes: `--profile full|smoke`, `--scale full|quick`, `--jobs N` (quick or smoke only), `--with-validate` (the validation checks, off by default: section 4a), `--with-original` (the packets-per-second runs of the original implementation, off by default: section 4b), `--group`, `--item`, `--variants`, `--label NAME`, `--peer`/`--bench-dir`/`--build-dir`/`--original-peer`
 (the programs, as the runner takes them), `--no-build`, `--reference COMMIT`, `--allow-dirty` (development: every run is flagged `dirty_tree`, the report leaves them out),
 `--redo ITEM,..` (the item's data goes to `aside/` and it is taken again), `--include-skipped ITEM,..` (attempt an item that a known issue makes fail).
 
@@ -108,6 +108,33 @@ lines `failed` of the table at the end: an item is run twice, recorded, and the 
 
 A resume refuses (exit 2) a directory whose commit, dirty flag, manifest, profile, scale or jobs differs from the present tree and the options: it will not mix two builds, two scales or two numbers of jobs in one directory. `--redo ITEM` takes one item again.
 
+### How long it can take: the bound and the budget
+
+`plan` ends with three lines for the full scale: the **upper bound** of the pass (every point at its largest number of repeats), the **expected** pass (below) and by how much each exceeds the budget of the manifest (`[full] budget_s`). Both are computed from
+the manifest and the sweep files, and from the committed runs of `results/`; no clock is read. `python3 tools/bench/suite_cost.py bound` prints the same per item.
+
+```sh guide-test
+./run_benchmarks.sh plan --group mdp-size           # ends with the upper bound, the expected pass and the budget
+```
+
+### A point stops being repeated once its spread is inside the noise bound
+
+At the full scale a repeat above the third is **not taken** when the counted runs of the repeats before it are at least three and their spread, (largest - smallest) / median of the primary metric, is within the point's bound of a noise file
+(`tools/bench/lib/settle.py` states the rule; a run counts when the report would put its number into a median). The directory holds the file it is stopped by, `settle-noise.json`, a copy of the committed `results/noise.json` made when the directory
+is started (`[settle] noise`), so a resumed pass decides what the interrupted one would have; its hash is in `suite.json` and a resume refuses a copy that changed. The smallest number of repeats is `[settle] min_repeats`, the largest the sweep file's.
+A run that was taken is never discarded. An item whose points are read for something the spread of a rate says nothing about (the noise takes and the sweeps the bound is derived from, the drift guard, loads, recovery, stalls, unfinished runs) takes
+every repeat and says why in the manifest (`all_repeats`); the manifest is refused when such an item does not.
+
+The runner says which run it did not take and why (`not taken: settled by 3 counted runs (spread 1.98 % within 6 %)`), the item's record counts them, `check` fails with a `REPEATS` line when a planned repeat is missing that the runs before it do not
+account for, and the report's noise section has the table "Repeats a point took", with every point that took all its repeats without getting within the bound. Medians of a point that stopped are of fewer runs (`n` is a column of the tables).
+`python3 tools/bench/suite_cost.py replay` applies the rule to the committed runs and prints, per sweep, how many runs it would take and how far the median of those is from the median of all of them. A sweep run by hand takes every repeat unless
+`run.py --settle NOISE.json` is given; the quick scale and the smoke profile take one.
+
+### No run the report never reads
+
+`python3 tools/bench/suite_cost.py reads` lists every class of planned run (item, directory, sweep, variant) with what of the report reads it, asked of the report's own readers (`tools/bench/lib/suite_reads.py`); a class nothing reads makes it exit 1,
+and a test (`tests/bench/test_suite_settle.py`) holds the manifest to none. An item that is off by default may have such runs (section 4b).
+
 The short form of a first full run is section 8 below.
 
 ### The quick scale: a pass over every item that fits a budget
@@ -134,7 +161,7 @@ A profile job in a lane is given `--parallel N` as a runner is: a lane narrower 
 It fits by construction, not by hope: a run costs its load window plus an overhead that does not depend on the window (the neighbour reading, the start and the drain of the processes, the collectors, the record), so a quick pass is bounded by
 the number of its runs. `plan --scale quick` prints the **computed upper bound** of the pass, sequential and with the lanes of the plan (by default those of this host), from the manifest's measured constants (`[cost]`) and the sweep files, and a test
 (`tests/bench/test_suite.py`, `test_quick_budget`) fails when the bound of the default pass, and the sequential one, is above the budget (`[quick] budget_s`, 15 minutes). The bound counts the runs that end by themselves; a run that does not is declared stuck 60 s after its
-window and taken again once, and an item taken again alone after failing in a lane adds its own time. The full pass is bounded the same way (`plan` prints it: the last lines under its table; `python3 tools/bench/suite_cost.py bound`): about half a day sequentially for the items that need nothing of the owner's. The constants are re-taken with `python3 tools/bench/suite_cost.py measure --check DIR`.
+window and taken again once, and an item taken again alone after failing in a lane adds its own time. The full pass is bounded the same way (above). The constants are re-taken with `python3 tools/bench/suite_cost.py measure --check DIR`.
 
 ```sh guide-test
 ./run_benchmarks.sh plan --scale quick              # the items of the full plan, each with how it is shortened
@@ -220,12 +247,22 @@ selection. With `--jobs` the checks run alone and hold the other items back, so 
 `--with-validate` on a resume adds it. `check --complete` still lists the seven as `INCOMPLETE`. The manifest names the switch per item (`switch = "validate"`), so a data directory taken before this default (another
 manifest hash) is refused by `run --resume` (exit 2): take a new directory.
 
+### 4b. The runs of the original implementation are off by default: `--with-original`
+
+The item `cores_iops-original` takes the preserved original implementation (the tag the sweep names) on the packets-per-second sweep. The original writes a rate line a second and no run record, so **no figure of the report is made of its runs**: the item is
+`not run (off by default: --with-original)` unless asked for, with the flag or by naming it (`--item cores_iops-original`). Take it when the original's packets per second are to be compared by hand (`tools/compare_original/run.py` is the pinned comparison).
+
+```sh guide-test
+./run_benchmarks.sh plan --group mdp-size --with-original   # the same group with the original's runs taken
+```
+
 ## 5. The data
 
 ```
 runs/suite-<label>-<commit12>[-dirty|-smoke|-quick][-par<N>]-<n>/        git-ignored; <label> the build under test (default unoptimized); <n> the next free number
-  suite.json            the state, written after every item: profile, scale, jobs and lanes, variants, label, build, preflight, per item outcome, attempts, runs (and lane and CPUs when parallel)
+  suite.json            the state, written after every item: profile, scale, jobs and lanes, variants, label, build, preflight, per item outcome, attempts, runs, runs not taken because their point settled (and lane and CPUs when parallel)
   manifest.toml         the manifest as the run read it
+  settle-noise.json     the noise bound the directory's points stop by (full scale only; section 4)
   preflight.json, preflight.txt, env/, validate/          the host and the harness's known-answer checks
   runs/<sweep>/<run>/   the runner's raw runs; noise/take-b, take-c and drift/start, drift/end likewise
   profiles/<job>/       the profile jobs (perf, /proc, allocations, system calls); the flame graphs are made in the report
@@ -234,8 +271,8 @@ runs/suite-<label>-<commit12>[-dirty|-smoke|-quick][-par<N>]-<n>/        git-ign
   report/               written by `report`
 ```
 
-An item's outcome is one of `ran`, `failed`, `interrupted` (the suite was stopped by Ctrl-C while it ran: `run --resume` takes it again), `not run (environment not confirmed: <need>)`, `not run (known issue ID)`, `not run (off by default: --with-validate)`, `not selected`: **no item is silently missing**. `check DATA` prints the table and the
-command that takes each `not run` item; a problem line says what is wrong (`FAILED` an item that failed twice, `GAP` an item the run never reached or that was interrupted, `DATA` a folder is gone, `ANNOTATION` words of a note that no longer match the number).
+An item's outcome is one of `ran`, `failed`, `interrupted` (the suite was stopped by Ctrl-C while it ran: `run --resume` takes it again), `not run (environment not confirmed: <need>)`, `not run (known issue ID)`, `not run (off by default: --with-validate)` or `(off by default: --with-original)`, `not selected`: **no item is silently missing**. `check DATA` prints the table and the
+command that takes each `not run` item; a problem line says what is wrong (`FAILED` an item that failed twice, `GAP` an item the run never reached or that was interrupted, `DATA` a folder is gone, `REPEATS` a planned repeat is missing that the stop rule does not account for, `ANNOTATION` words of a note that no longer match the number).
 
 ## 6. Reading the report
 
@@ -304,7 +341,7 @@ two `compare` files separate. A difference that nothing explains is a known issu
 
 Not in the suite, each with its reason and the command by hand in `suite.toml` (`[[out]]`): the netem read-back of the harness (root and the namespaces), the sleep-constant probe
 (it builds a scratch copy with one constant changed; the suite measures only the tree under test), kernel-side profiles and `perf lock`/`bpftrace` (root), the pinned comparison of the preserved original (a tool of its own; the original is a
-variant of `cores_iops`), drive I/O (never without the host owner's consent) and what no sweep, tool or driver covers ("not tested", listed in the report). A row a known issue makes fail by itself (raw UDP through the shim, shim-overrun-raw-udp; raw UDP from several
+variant of `cores_iops`, off by default: section 4b), drive I/O (never without the host owner's consent) and what no sweep, tool or driver covers ("not tested", listed in the report). A row a known issue makes fail by itself (raw UDP through the shim, shim-overrun-raw-udp; raw UDP from several
 senders, udp-oneway-several-senders-no-end; the baselines' fan-out, baselines-no-fan-out) is `not run (known issue ID)`; `--include-skipped ITEM` attempts it.
 
 On a host that is not in the confirmed state the suite does not refuse: it runs what it can, labels every number `orientation only, <state>`, and records each item that needs the owner's environment as `not run (environment not confirmed: <need>)`
@@ -511,7 +548,7 @@ python3 tests/bench/test_runner.py [MDP_PEER TCP_FRAMED UDP_MMSG]     # held by 
 `--only variant=A,B value=V,W repeat=N` (repeatable) runs a part; values are written as in the file (`4KiB`, `500ms`) or as numbers.
 `--quick` shortens the sweep to 1 s of load (the warm-up, 0.5 s, is inside it) and 1 repeat, the override is in every run (`bench.quick`), a flag
 `quick_override` makes the run ineligible, and the run ids differ from the full run's. `--smoke` has the same windows for the tests: every run carries the flag `smoke_override`, is never eligible, and no report counts it, not
-even in orientation mode (a quick run is an orientation number). `--parallel N` (N above 1, only with `--quick` or `--smoke`, otherwise exit 2) says that the invocation runs beside N-1 other items, started by the suite under `taskset -c LANE`; the runner chooses its CPUs from the mask it was started with, so it stays in the lane. Nothing is started by `--dry-run`; with `--read-back` it also runs the read-only `check` commands of
+even in orientation mode (a quick run is an orientation number). `--parallel N` (N above 1, only with `--quick` or `--smoke`, otherwise exit 2) says that the invocation runs beside N-1 other items, started by the suite under `taskset -c LANE`; the runner chooses its CPUs from the mask it was started with, so it stays in the lane. `--settle NOISE.json` (with `--settle-min N`, default 3) does not take a repeat above the N-th when the counted runs of the repeats before it settle the point against the bound of that file (the suite, section 4): the run is printed as `not taken: settled by ...`, counted in the last line, leaves no folder, and the exit status is that of the runs taken; `--dry-run --settle` says the same from the folders that exist. Nothing is started by `--dry-run`; with `--read-back` it also runs the read-only `check` commands of
 `tools/env` and prints `would be REFUSED: <why>` for each run the runner would refuse (never an `up` or a `down`).
 
 ## What happens to a run

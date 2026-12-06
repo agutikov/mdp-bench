@@ -15,6 +15,9 @@ environment, so that a test can stage what the suite must handle:
   FAKE_POWER_CHANGE      a sweep whose first taken run reports a mains-power reason the preflight did not read (a power-state change), once
   FAKE_EVENTS            a file that gets one line per start and end of an invocation that takes runs (`start SWEEP DIR CPUS PARALLEL`, `end SWEEP DIR`), written in one
                          append each, so that the order of the lines is the order of the events (the suite's parallel tests read the order, never a clock)
+  FAKE_RECORDS           set: every run taken also gets a run record (the report fixtures' synthetic one) whose primary rate is steady (100.0, 101.0, 102.0, ... by repeat)
+  FAKE_UNSTEADY          with FAKE_RECORDS: comma list of VARIANT/VALUE points whose rates by repeat are 100.0, 140.0, 101.0, 139.0, 102.0 (never within a bound of a few per cent)
+  FAKE_LATE              with FAKE_RECORDS: likewise 100.0, 106.1, 100.0, 106.0, 100.0 (outside 6 % after three repeats, within it after four)
   FAKE_SLOW              comma list of sweeps that stay 0.4 s between their start and their end (an item that is wrongly overlapped shows as interleaved events)
   FAKE_RENDEZVOUS        comma list of sweeps that, once started with `--parallel`, wait until all of them have started (a deadlock, failed after 120 s, when the suite runs them
                          one at a time: the proof that they ran at the same time)
@@ -28,8 +31,25 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "bench"))
+import make_report_fixtures as mf  # noqa: E402
 import run as run_tool  # noqa: E402
-from lib import runner  # noqa: E402
+from lib import aggregate as ag, runner  # noqa: E402
+
+RATES = {"steady": (100.0, 101.0, 102.0, 101.5, 100.5), "unsteady": (100.0, 140.0, 101.0, 139.0, 102.0), "late": (100.0, 106.1, 100.0, 106.0, 100.0)}
+
+
+def record_of(run, flags):
+    """The synthetic record of a run (FAKE_RECORDS): the rate of its repeat by the kind of its point."""
+    param, value = list(run["vary"].items())[0]
+    value = list(value) if isinstance(value, tuple) else value
+    name = "%s/%s" % (run["variant"], ag.value_text(param, value))
+    kind = next((k for k, env in (("unsteady", "FAKE_UNSTEADY"), ("late", "FAKE_LATE")) if name in os.environ.get(env, "").split(",")), "steady")
+    rate = 1000.0 * RATES[kind][(run["repeat"] - 1) % 5]
+    size = run["params"]["size"] if isinstance(run["params"]["size"], int) else 4096
+    _rid, _bench, record = mf.run_record(run["sweep"], run["class"], run["variant"], param, value, run["repeat"], rate, size, (10.0, 20.0, 30.0), 1000.0)
+    record["bench"]["flags"] = list(flags)
+    record["bench"]["eligible"] = not flags
+    return record
 
 
 def counter(path):
@@ -98,6 +118,8 @@ def main():
     first = True
     once_done = os.path.exists(state + ".once." + name)
     for run in todo:
+        if r.settled(run):   # --settle: the runner's own decision, from the folders of the repeats before this one
+            continue
         rid = r.rid(run)
         d = os.path.join(r.sweep_dir, rid)
         os.makedirs(d, exist_ok=True)
@@ -115,6 +137,11 @@ def main():
             flags.append({"flag": "parallel_override", "category": "environment", "detail": "staged like the runner's: --parallel %d" % a.parallel})
         with open(os.path.join(d, "bench.json"), "w") as f:
             json.dump({"run_id": rid, "sweep": name, "flags": flags, "orientation_reasons": reasons, "orientation_only": bool(reasons), "eligible": not flags}, f)
+        if os.environ.get("FAKE_RECORDS"):
+            record = record_of(run, flags)
+            record["bench"]["run_id"], record["bench"]["orientation_reasons"] = rid, reasons
+            with open(os.path.join(d, "run.json"), "w") as f:
+                json.dump(record, f)
         with open(os.path.join(d, "status.json"), "w") as f:
             json.dump({"state": "complete", "reason": "", "runner_pid": os.getpid()}, f)
         taken.append(rid)
