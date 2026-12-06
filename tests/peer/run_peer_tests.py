@@ -582,9 +582,10 @@ def sizes():
     peers: with faults the same messages arrive once each and are confirmed, and a longer clean run passes every
     verdict, the memory of the largest slot arrays included. At the smallest a datagram goes per system call and round
     and nothing backs off: slow, so the retry limit is far above what a lossy run needs."""
-    keys = ("receive_slots", "send_slots", "max_data_datagrams_per_peer", "max_confirmation_datagrams_per_peer",
-            "max_closing_datagrams_per_peer", "max_rx_held_datagrams", "max_backoff_doublings")
-    ends = {"smallest": (1, 1, 1, 1, 1, 1, 0), "largest": (65536, 65536, 65536, 65536, 65536, 16777216, 16)}
+    keys = ("receive_slots", "send_slots", "max_data_datagrams_per_peer", "block_share_percent",
+            "max_confirmation_datagrams_per_peer", "max_closing_datagrams_per_peer", "max_rx_held_datagrams",
+            "max_backoff_doublings")
+    ends = {"smallest": (1, 1, 1, 1, 1, 1, 1, 0), "largest": (65536, 65536, 65536, 100, 65536, 65536, 16777216, 16)}
     for name, values in ends.items():
         sizes = ",".join("%s=%d" % kv for kv in zip(keys, values))
         cfg = ["--config", "packet_retransmission_timeout=20ms,peer_heartbeat_delay=10ms,retransmission_retry_limit=2000," + sizes]

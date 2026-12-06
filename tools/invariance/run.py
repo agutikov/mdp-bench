@@ -78,6 +78,7 @@ SIZES = {
     "receive_slots": (1, 64, 65536),
     "send_slots": (1, 64, 65536),
     "max_data_datagrams_per_peer": (1, 256, 65536),
+    "block_share_percent": (1, 50, 100),
     "max_confirmation_datagrams_per_peer": (1, 256, 65536),
     "max_closing_datagrams_per_peer": (1, 64, 65536),
     "max_rx_held_datagrams": (1, 64, 16777216),
