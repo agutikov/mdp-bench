@@ -18,6 +18,8 @@
                         two result sets (a data directory with a report, or a committed results/ folder) point by point against the noise bound; a quick-scale set
                         or one taken in parallel is compared with a set taken another way only under --across-scales
   all                   preflight, run and report, in that order, in one new data directory (the options of run)
+  quick BUILD [BUILD_B] the quick set (tools/bench/quick.toml, docs/quick-set.md): ten points of existing sweeps with short windows, one pass of one build, or the two builds
+                        interleaved point by point; --rounds N, --out DIR (default runs/quick-<n>), --target POINT[:METRIC] (the keep rule), --report DIR, --derive DIR...
 
 run options: --profile full|smoke (smoke: the items that have a `smoke` entry, the runner's --smoke override, never results), --scale full|quick
 (quick: a pass over every sweep item the full profile runs, in the same order, that fits its budget by construction (`plan` prints the computed bound): each sweep at ONE point (the
@@ -59,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib import hostenv, runner, store, suite_data, suite_host, suite_manifest as sm, suite_schedule, suite_select  # noqa: E402
 from lib import suite_report_build as rb, suite_report_compare as rc_  # noqa: E402
+from lib import quickset  # noqa: E402
 import run as run_tool  # noqa: E402
 import mdp_tree  # noqa: E402  (tools/, on the path since lib.runner)
 
@@ -129,6 +132,22 @@ def parser():
     p.add_argument("--out", metavar="FILE", help="write the comparison here (default: standard output)")
     p.add_argument("--across-states", action="store_true", help="also compare points taken in different power states (marked), instead of leaving them out")
     p.add_argument("--across-scales", action="store_true", help="compare a quick-scale set with a full-scale one (refused otherwise; the comparison is marked)")
+    p = sub.add_parser("quick")
+    p.add_argument("builds", nargs="*", help="one or two build folders (tools/builds.py make): one is taken alone, two interleaved (A, then B)")
+    p.add_argument("--rounds", type=int, default=1, help="passes over the set (default 1)")
+    p.add_argument("--out", help="the directory of the take (default runs/quick-<n>)")
+    p.add_argument("--only", metavar="IDS", help="a comma-separated part of the set (a test; a pass is the whole set)")
+    p.add_argument("--target", action="append", default=[], metavar="POINT[:METRIC]", help="the point a change is for (its primary metric unless named): the keep rule is read on it")
+    p.add_argument("--thresholds", metavar="FILE", help="the keep thresholds (default tools/bench/quick_thresholds.toml)")
+    p.add_argument("--noise", metavar="FILE", help="the noise bound whose class bounds are the floor of a threshold (default results/noise.json)")
+    p.add_argument("--set", default=quickset.SET, help=argparse.SUPPRESS)
+    p.add_argument("--report", metavar="DIR", help="make the page of a directory again and print it")
+    p.add_argument("--derive", nargs="+", metavar="DIR", help="write the thresholds file (--out) from takes of a build against itself")
+    p.add_argument("--no-build", action="store_true", help="ninja is not run in the build folders")
+    p.add_argument("--cpus", help="the CPUs to pin to (the runner's default otherwise)")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--show", type=int, default=400, help=argparse.SUPPRESS)
     p = sub.add_parser("all")
     add_host_args(p)
     p.add_argument("--allow-dirty", action="store_true")
@@ -1163,6 +1182,41 @@ def cmd_compare(a):
     return rc_.main(a.a, a.b, a.out, a.across_states, a.across_scales)
 
 
+def cmd_quick(a):
+    """The quick set (lib/quickset.py)."""
+    try:
+        if a.derive:
+            if not a.out:
+                print("quick: --derive needs --out FILE", file=sys.stderr)
+                return 2
+            n = quickset.derive(a.derive, a.out, a.set)
+            print("quick: %d thresholds written to %s" % (n, a.out))
+            return 0
+        if a.report:
+            lines, status = quickset.report(a.report, a.set, a.thresholds, a.noise, a.target)
+            with open(os.path.join(a.report, quickset.PAGE), "w", encoding="utf8") as f:
+                f.write("\n".join(lines) + "\n")
+            print("\n".join(lines))
+            return status
+    except quickset.QuickError as e:
+        print("quick: %s" % e, file=sys.stderr)
+        return 2
+    if not 1 <= len(a.builds) <= 2 or a.rounds < 1:
+        print("quick: one or two build folders and at least one round are needed", file=sys.stderr)
+        return 2
+    a.builds = [os.path.abspath(b) for b in a.builds]
+    n = 1
+    while not a.out and os.path.exists(os.path.join(ROOT, "runs", "quick-%d" % n)):
+        n += 1
+    a.out = os.path.abspath(a.out or os.path.join(ROOT, "runs", "quick-%d" % n))
+    ra = run_tool.parser().parse_args([])
+    for k, v in vars(a).items():
+        setattr(ra, k, v)
+    ra.runs_dir, ra.points, ra.only = a.out, a.only, None
+    ra.argv = ["run_benchmarks.sh", "quick"] + sys.argv[2:]
+    return quickset.take(ra, run_tool.load_sweep, run_tool.banner)
+
+
 def cmd_all(a):
     """preflight, run and report in one new data directory."""
     a.data = None
@@ -1184,7 +1238,7 @@ def main(argv=None):
     if a.cmd is None:
         ap.print_usage(sys.stderr)
         return 2
-    return {"preflight": cmd_preflight, "plan": cmd_plan, "run": cmd_run, "check": cmd_check, "report": cmd_report, "compare": cmd_compare, "all": cmd_all}[a.cmd](a)
+    return {"preflight": cmd_preflight, "plan": cmd_plan, "run": cmd_run, "check": cmd_check, "report": cmd_report, "compare": cmd_compare, "quick": cmd_quick, "all": cmd_all}[a.cmd](a)
 
 
 if __name__ == "__main__":

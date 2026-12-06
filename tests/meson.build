@@ -84,6 +84,12 @@ test('bench_ab', python, timeout : 600,
     args : [files('bench/test_ab.py'), mdp_peer_exe],
     depends : [mdp_peer_exe])
 
+# The quick set (tools/bench/quick.toml, `run_benchmarks.sh quick`): the points against their sweeps, the bound of a pass against its budget,
+# the report on synthetic records, the thresholds, the order of the pairs, a take of two points of this build against itself. Structure only.
+test('bench_quick', python, timeout : 600,
+    args : [files('bench/test_quick.py'), mdp_peer_exe],
+    depends : [mdp_peer_exe])
+
 # The profile tools (tools/profile): the flame graph's stamp and byte-for-byte rendering, perf script text read into stacks, the
 # per-thread arithmetic, the configurations against the sweeps, a battery or low-power host setting a job aside, and one real
 # configuration with short windows (files left, command line kept; not with a sanitizer build). Counts and files only.

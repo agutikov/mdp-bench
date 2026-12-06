@@ -674,6 +674,14 @@ bound while any run is orientation only. Then the runs left out, and verdicts th
 `--orientation` orientation-only runs are in no median. Exit status: 0 the primary metric of every point is within its
 bound; 1 one is outside; 2 not an A/B directory, damaged, or a point without a counted run on a side.
 
+## The quick set
+
+`./run_benchmarks.sh quick BUILD [BUILD_B] [--rounds N]`: ten points of existing sweeps, each with a short window of its own, one pass of one
+build or the two builds interleaved point by point. The points, their windows, the reductions against their sweeps and a worked
+example are in [../../docs/quick-set.md](../../docs/quick-set.md); the set is `tools/bench/quick.toml`, the keep thresholds
+`tools/bench/quick_thresholds.toml`, the code `tools/bench/lib/quickset.py`. Orientation only, never results; it is a second reading of
+the same runner, not a second way to run the suite.
+
 ## Microbenchmarks
 
 One executable per area of the library's internals in `<build>/tools/microbench/`, every candidate shape of an area

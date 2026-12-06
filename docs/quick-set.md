@@ -1,0 +1,69 @@
+# The quick set
+
+Ten points of existing sweeps, each with its own short window, taken in one pass of about a minute and a half, for the days when
+the full suite is more than a question needs. Its numbers are **orientation only**: short windows, one repeat per round, never
+results; what is to be quoted is re-taken by the full suite (`./run_benchmarks.sh all`).
+
+**4 KiB is mandatory.** The message size of every point whose purpose is not another size is 4 KiB, with 4 KiB blocks (a
+request is one datagram, the primary workload). The three points whose purpose is another size say so below.
+
+## The command
+
+```
+./run_benchmarks.sh quick BUILD                  # one build: one pass over the ten points, a table of ten rows
+./run_benchmarks.sh quick BUILD_A BUILD_B        # two builds, interleaved point by point: delta and spread per row
+        [--rounds N] [--out DIR] [--target POINT[:METRIC]] [--thresholds FILE]
+./run_benchmarks.sh quick --report DIR           # the page of a directory again
+./run_benchmarks.sh quick --derive DIR... --out FILE   # the keep thresholds from takes of a build against itself
+```
+
+`BUILD` is a build folder of `tools/builds.py make` (`python3 tools/builds.py show BUILD` says what it was built from). The
+runs are the runner's own: the same processes, collectors, run record and flags as a sweep's, with the point's window and the
+flag `quick_override`. The directory holds `a/` (and `b/`) with the run folders, `quick.json` (the builds, the host state before
+and after, the seconds each round took, the pairs and their order) and `quick.md` (the page).
+
+A pass of one build is one round. Two builds take every point on both, back to back, in the order `ab` or `ba` that flips with
+the round plus the number of the point, so a drift that is linear in time cancels within the pairs; **a round of two builds is
+two passes**. The suite's own `quick` scale (`all --scale quick`) is another thing: a smoke pass over every sweep, never read
+for numbers.
+
+## The points
+
+Each point is a point of the sweep named, with the parameters of the sweep, the variant `unoptimized`, and what the last
+column says. `warm-up` is inside the window, as in a sweep file. The reductions against the sweep: one repeat per round, the window
+shown (the sweep's is 10 s with 2 s of warm-up, 20 s with 4 s for `msgsize_bulk`), and where a column says so a parameter.
+
+| Point | Sweep and value | Window | Metrics read | What it exercises | Differs from the sweep |
+| --- | --- | --- | --- | --- | --- |
+| `rr-1` | `reqresp_outstanding_mtu9000`, 1 open | 8 s | requests/s, CPU per request, round trip p50, p99, p99.9 | idle sleep, the latency of one request | window |
+| `rr-64` | the same, 64 open | 7 s | the same | the timer path and wake-ups at a modest depth | window |
+| `rr-1024` | the same, 1024 open | 7 s | the same | the primary workload's rate | window |
+| `rr-4096` | the same, 4096 open | 7 s | the same | the largest window: id lookup, windows | window |
+| `loss-1` | `reqresp_loss`, 1 % loss | 7 s | the same | the retransmission timer, recovery | window |
+| `oneway-4k` | `msgsize_iops`, 4 KiB | 7 s | messages/s, CPU per message | one sender's send and receive path | window; 4 KiB with 4 KiB blocks (the sweep ends at 1 KiB with 1 KiB blocks); 1024 open (the sweep's 4096 open fail `bounded_memory` in about half of the runs of a window this short, while the sender's queue is still filling, and run slower) |
+| `peers-16` | `peers_iops`, 16 senders, 4 KiB | 7 s | the same | peer lookup, locks; 64 senders is not in the set (it fails `bounded_memory` in every run) | window; 4 KiB with 4 KiB blocks (the sweep has 1 KiB) |
+| `mixed` | `reqresp_mixed_transfer_64mib`, 64 open beside one 64 MiB transfer | 7 s | requests/s, CPU per request, round trip percentiles | small messages between the blocks of a large one | window |
+| `rr-16k` | `reqresp_size`, 16 KiB (four blocks each way), 64 open | 7 s | the same | a message of several blocks both ways (another size by purpose) | window |
+| `bulk-1m` | `msgsize_bulk`, 1 MiB, 64 open | 6 s | payload GB/s, CPU per message | reassembly, large messages (another size by purpose) | window; 4 KiB blocks (the sweep has 1 KiB); 64 open: the sweep's 4096 messages open fill 4 GiB of the sender's queue and a short run ends inside that fill (`bounded_memory` fails and the drain alone takes seconds) |
+
+`CPU per request` (or per message) is the CPU of every process of the run, user and system, over the units sent: the quantity of
+the sweeps' `cpu_ns_per_unit`. A round-trip percentile has the width of a histogram bucket, 12.5 %.
+
+The set holds to its budget by a computed bound, not by a clock: the windows plus the overhead of each run (`run_overhead_s`,
+`process_overhead_s` in `tools/bench/quick.toml`) must come to at most `budget_s`, which `tests/bench/test_quick.py` checks.
+Measured, the pass is in "Measured cost" below.
+
+## An example, with the numbers computed
+
+Two builds, A the build before a change and B the build with it, five rounds, the point `rr-1024`, requests per second of each
+round (A, B): (147 000, 151 000), (146 000, 150 000), (148 000, 149 000), (147 500, 152 000), (146 500, 150 500).
+
+* The medians are 147 000 and 150 500: the delta is 150 500 / 147 000 - 1 = **+2.4 %**.
+* The ratios within the pairs are 1.027, 1.027, 1.007, 1.031 and 1.027: the least 1.007, the largest 1.031 (shown as `1.007 .. 1.031`).
+* The threshold of that metric at that point is read from `tools/bench/quick_thresholds.toml`, at least the noise bound of the
+  class. With 5.0 % the delta is `within`; with 2.0 % and a floor of 1.0 % it would be `better, beyond 2 %`.
+* The page prints one such line per point and metric. `--target rr-1024` asks for the keep rule on that point: **kept** when the
+  target's primary metric is `better, beyond` its threshold and no metric of any point is `worse, beyond` its own.
+
+A pass of one build prints the same rows with the median of the rounds, the least and largest, and the spread (largest minus
+least, over the median) instead of the delta.

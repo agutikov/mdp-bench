@@ -529,7 +529,7 @@ class Runner:
         if self.quick and self.a.smoke:
             add("smoke_override", "smoke", "shortened by --smoke: never a result")
         elif self.quick:
-            add("quick_override", "environment", "shortened by --quick: never a result")
+            add("quick_override", "environment", ("a window of the quick set (tag %s): never a result" % self.a.tag) if str(self.a.tag).startswith("quick-") else "shortened by --quick: never a result")
         over = [x for x in pre["notes"] if x.startswith("overcommitted")]
         if over:
             add("cpu_overcommit", "environment", over[0] + " (quick scale in a lane, never a result)")

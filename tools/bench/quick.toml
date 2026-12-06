@@ -1,0 +1,92 @@
+# The quick set: ten points of existing sweeps, each taken once with its own short window, in the order of the table.
+# `run_benchmarks.sh quick` takes them (tools/bench/lib/quickset.py); docs/quick-set.md defines the set.
+# A point is the point `value` of the sweep `sweep` with `pinned` overrides of what the sweep pins (the same parameters, the same
+# traffic generator: the peer's); `warmup` is inside `duration`, as in a sweep file.
+# Every point whose purpose is not another size has 4 KiB messages and 4 KiB blocks.
+
+budget_s = 100.0              # one pass of one build, every run's start and end included; tests/bench/test_quick.py holds the computed bound to it
+run_overhead_s = 2.3          # the part of a run beyond its window: the neighbour reading, the start of the processes, the drain, the collectors, the record
+process_overhead_s = 0.2      # each process beyond the two
+
+[[point]]
+id = "rr-1"
+sweep = "reqresp_outstanding_mtu9000"
+value = 1
+warmup = "1s"
+duration = "8s"
+what = "request/response, 4 KiB, 1 request open"
+
+[[point]]
+id = "rr-64"
+sweep = "reqresp_outstanding_mtu9000"
+value = 64
+warmup = "1s"
+duration = "7s"
+what = "request/response, 4 KiB, 64 open"
+
+[[point]]
+id = "rr-1024"
+sweep = "reqresp_outstanding_mtu9000"
+value = 1024
+warmup = "1s"
+duration = "7s"
+what = "request/response, 4 KiB, 1024 open"
+
+[[point]]
+id = "rr-4096"
+sweep = "reqresp_outstanding_mtu9000"
+value = 4096
+warmup = "1s"
+duration = "7s"
+what = "request/response, 4 KiB, 4096 open"
+
+[[point]]
+id = "loss-1"
+sweep = "reqresp_loss"
+value = 1
+warmup = "1s"
+duration = "7s"
+what = "request/response, 4 KiB, 64 open, 1 % loss"
+
+[[point]]
+id = "oneway-4k"
+sweep = "msgsize_iops"
+value = "4KiB"
+pinned = { block_size = "4KiB", outstanding = 1024 }
+warmup = "1s"
+duration = "7s"
+what = "one-way 4 KiB, one sender"
+
+[[point]]
+id = "peers-16"
+sweep = "peers_iops"
+value = 16
+pinned = { size = "4KiB", block_size = "4KiB" }
+warmup = "1s"
+duration = "7s"
+what = "one-way 4 KiB, 16 senders to one receiver"
+
+[[point]]
+id = "mixed"
+sweep = "reqresp_mixed_transfer_64mib"
+value = "64MiB"
+warmup = "1s"
+duration = "7s"
+what = "request/response, 4 KiB, 64 open, beside one 64 MiB transfer"
+
+[[point]]
+id = "rr-16k"
+sweep = "reqresp_size"
+value = "16KiB"
+warmup = "1s"
+duration = "7s"
+what = "request/response, 16 KiB (four blocks each way), 64 open"
+
+[[point]]
+id = "bulk-1m"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "4KiB" }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 MiB, 64 open"
