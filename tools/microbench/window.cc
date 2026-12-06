@@ -245,9 +245,7 @@ int main(int argc, char** argv)
 {
     static constexpr microbench::candidate candidates[] = {
         { "node_set", "a std::map of the ids and a std::set of (due, id): two nodes per message", replay<node_set> },
-        { "ring_lists",
-          "the library's window: a record per id in a ring, the due ids in lists linked through the records",
-          replay<mdp::receiver_window> },
+        { "library", "the library's window, as the library has it", replay<mdp::receiver_window> },
     };
     return microbench::run(argc, argv, "window", candidates, stdout);
 }
