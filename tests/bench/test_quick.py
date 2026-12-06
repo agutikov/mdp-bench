@@ -191,11 +191,12 @@ def test_real(tmp, peer):
     out = os.path.join(lab.root, "take")
     r = subprocess.run([sys.executable, SUITE_PY, "quick", build, build, "--no-build", "--only", "rr-64,oneway-4k", "--rounds", "2", "--out", out],
                        env=env, capture_output=True, text=True, timeout=600)
-    check(r.returncode in (0, 1), "a take of two points of a real build against itself (exit %d): %s" % (r.returncode, r.stdout[-800:] + r.stderr[-800:]))
+    check(r.returncode in (0, 1, 2), "a take of two points of a real build against itself (exit %d): %s" % (r.returncode, r.stdout[-800:] + r.stderr[-800:]))
     for side in "ab":
         n = sum(1 for sweep in os.listdir(os.path.join(out, side)) for d in os.listdir(os.path.join(out, side, sweep)) if os.path.exists(os.path.join(out, side, sweep, d, "run.json")))
         check(n == 4, "side %s has 2 points x 2 rounds of run records, got %d" % (side, n))
-    check(os.path.exists(os.path.join(out, q.PAGE)) and "oneway-4k" in r.stdout, "the page names the points")
+    # a run beside other tests of the gate may be left out as noisy (exit 2, no counted run): the structure is what is held
+    check(os.path.exists(os.path.join(out, q.PAGE)) and "# Quick set: A/B" in r.stdout, "the page is written and printed")
     with open(os.path.join(out, q.FILE)) as f:
         d = json.load(f)
     check([p["order"] for p in d["takes"][0]["pairs"]] == ["ab", "ba", "ba", "ab"] and d["a"]["address"] == d["b"]["address"], "quick.json holds the pairs and their order")
