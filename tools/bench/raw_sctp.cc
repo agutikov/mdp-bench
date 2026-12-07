@@ -1,9 +1,10 @@
-// raw_sctp: raw SCTP over the loopback, rung 1s of the ladder of raw limits (docs/raw-programs.md). One-to-one style sockets (an
-// association each), the message boundaries kept by the transport. The shape of raw_mmsg on an association: a busy loop over a pool
-// built before the start, a message is 1 to 3 iovecs of configured sizes, a call carries --batch messages (sendmmsg/recvmmsg), the
-// threads, associations, streams, buffers and pinning are options. No data is generated, nothing is numbered or verified: the sender
-// sends what its memory holds, the receiver lets the kernel copy each message into a buffer it never reads and counts messages.
-// At the end the senders shut their associations down and the receivers read to the end: what was sent arrived. One JSON document.
+// raw_sctp: raw SCTP over the loopback, rung 1s of the ladder of raw limits (docs/raw-programs.md). One-to-one style sockets
+// (an association each), the message boundaries kept by the transport. The shape of raw_mmsg on an association: a busy loop
+// over a pool built before the start, a message is 1 to 3 iovecs of configured sizes, a call carries --batch messages
+// (sendmmsg/recvmmsg), the threads, associations, streams, buffers and pinning are options. No data is generated, nothing is
+// numbered or verified: the sender sends what its memory holds, the receiver lets the kernel copy each message into a buffer it
+// never reads and counts messages. At the end the senders shut their associations down and the receivers read to the end: what
+// was sent arrived. One JSON document.
 
 #include "raw_common.h"
 
@@ -31,7 +32,8 @@ struct flags
     std::string iov = "1024";
     int batch = 32;
     int send_threads = 1, recv_threads = 1, conns = 0, streams = 1;
-    uint64_t sndbuf = 4 << 20, rcvbuf = 4 << 20; // the loss-free size: the audit of the buffers (the default windows drop and wait out a retransmission timer)
+    uint64_t sndbuf = 4 << 20, rcvbuf = 4 << 20; // the loss-free size: the audit of the buffers (the default windows drop and
+                                                 // wait out a retransmission timer)
     std::string nodelay = "off"; // chunks are bundled into packets: the audit of SCTP_NODELAY, two to three times the rate
     std::string recv_wait = "spin";
     uint64_t recv_bytes = 0;
@@ -246,8 +248,8 @@ snapshot take(const std::deque<tx_stat>& tx, const std::deque<rx_stat>& rx, cons
     return s;
 }
 
-// The host-wide counters of the SCTP stack that say a window was too small: retransmissions and expired retransmission timers. Nothing else of the host should
-// use SCTP while a program runs, so the difference over the run is the run's.
+// The host-wide counters of the SCTP stack that say a window was too small: retransmissions and expired retransmission timers.
+// Nothing else of the host should use SCTP while a program runs, so the difference over the run is the run's.
 struct sctp_counters
 {
     uint64_t fast_retransmits = 0, t3_expireds = 0, t3_retransmits = 0, delayed_sack_expireds = 0;
@@ -303,7 +305,8 @@ void validate(const flags& f, config& c)
     }
     c.conns = f.conns > 0 ? f.conns : std::min(f.send_threads, f.recv_threads);
     if (c.conns > f.send_threads || c.conns > f.recv_threads) {
-        throw std::invalid_argument("--conns is at most --send-threads and --recv-threads: every association has a writer and a reader");
+        throw std::invalid_argument(
+            "--conns is at most --send-threads and --recv-threads: every association has a writer and a reader");
     }
     c.spin = f.recv_wait == "spin";
     c.nodelay = f.nodelay == "on";
@@ -393,15 +396,20 @@ int run(const flags& f)
     for (int j = 0; j < f.recv_threads; j++) {
         rxs.emplace_back();
         rx_stat& st = rxs.back();
-        rx_threads.emplace_back(receiver_main, std::cref(f), std::cref(c), std::ref(ctl), j, rx_fds[static_cast<size_t>(j % c.conns)],
+        rx_threads.emplace_back(receiver_main,
+                                std::cref(f),
+                                std::cref(c),
+                                std::ref(ctl),
+                                j,
+                                rx_fds[static_cast<size_t>(j % c.conns)],
                                 std::ref(st));
         st.th = rx_threads.back().native_handle();
     }
     for (int i = 0; i < f.send_threads; i++) {
         txs.emplace_back();
         tx_stat& st = txs.back();
-        tx_threads.emplace_back(sender_main, std::cref(f), std::cref(c), std::ref(ctl), i, tx_fds[static_cast<size_t>(i % c.conns)],
-                                std::ref(st));
+        tx_threads.emplace_back(
+            sender_main, std::cref(f), std::cref(c), std::ref(ctl), i, tx_fds[static_cast<size_t>(i % c.conns)], std::ref(st));
         st.th = tx_threads.back().native_handle();
     }
     while (ctl.ready.load() < f.recv_threads + f.send_threads) {
@@ -455,8 +463,15 @@ int run(const flags& f)
     raw::json j;
     j.begin();
     j.kv("program", "raw_sctp");
-    j.begin("config").kv("iov", f.iov).kv("payload", static_cast<uint64_t>(c.payload)).kv("iovecs", static_cast<uint64_t>(c.sizes.size()));
-    j.kv("batch", f.batch).kv("send_threads", f.send_threads).kv("recv_threads", f.recv_threads).kv("conns", c.conns).kv("streams", f.streams);
+    j.begin("config")
+        .kv("iov", f.iov)
+        .kv("payload", static_cast<uint64_t>(c.payload))
+        .kv("iovecs", static_cast<uint64_t>(c.sizes.size()));
+    j.kv("batch", f.batch)
+        .kv("send_threads", f.send_threads)
+        .kv("recv_threads", f.recv_threads)
+        .kv("conns", c.conns)
+        .kv("streams", f.streams);
     j.kv("recv_wait", f.recv_wait).kv("nodelay", c.nodelay).kv("recv_bytes", static_cast<uint64_t>(c.recv_bytes));
     j.kv("count_per_thread", f.count).kv("send_cpus", f.send_cpus).kv("recv_cpus", f.recv_cpus);
     j.kv("sndbuf_requested", f.sndbuf).kv("rcvbuf_requested", f.rcvbuf);
@@ -467,23 +482,40 @@ int run(const flags& f)
     j.begin("send").kv("calls", tx_c).kv("messages", tx_m).kv("bytes", tx_m * c.payload).kv("partial", tx_p);
     j.begin_array("threads");
     for (const tx_stat& s : txs) {
-        j.begin().kv("calls", get(s.calls)).kv("messages", get(s.messages)).kv("partial", get(s.partial)).kv("errors", get(s.errors));
+        j.begin()
+            .kv("calls", get(s.calls))
+            .kv("messages", get(s.messages))
+            .kv("partial", get(s.partial))
+            .kv("errors", get(s.errors));
         j.kv("error", s.error).end();
     }
     j.end_array();
     j.end();
-    j.begin("recv").kv("calls", rx_c).kv("empty_calls", rx_e).kv("messages", rx_m).kv("fragments", rx_f).kv("bytes", rx_m * c.payload);
+    j.begin("recv")
+        .kv("calls", rx_c)
+        .kv("empty_calls", rx_e)
+        .kv("messages", rx_m)
+        .kv("fragments", rx_f)
+        .kv("bytes", rx_m * c.payload);
     j.begin_array("threads");
     for (const rx_stat& s : rxs) {
-        j.begin().kv("calls", get(s.calls)).kv("empty_calls", get(s.empty_calls)).kv("messages", get(s.messages)).kv("errors", get(s.errors));
+        j.begin()
+            .kv("calls", get(s.calls))
+            .kv("empty_calls", get(s.empty_calls))
+            .kv("messages", get(s.messages))
+            .kv("errors", get(s.errors));
         j.kv("error", s.error).end();
     }
     j.end_array();
     j.end();
     j.kv("lost", tx_m >= rx_m ? tx_m - rx_m : 0);
-    j.begin("sctp_stack"); // host-wide counters over the whole run: a retransmission means a window was too small and the rate has a stall in it
-    j.kv("fast_retransmits", k1.fast_retransmits - k0.fast_retransmits).kv("t3_retransmits", k1.t3_retransmits - k0.t3_retransmits);
-    j.kv("t3_expireds", k1.t3_expireds - k0.t3_expireds).kv("delayed_sack_expireds", k1.delayed_sack_expireds - k0.delayed_sack_expireds).end();
+    j.begin("sctp_stack"); // host-wide counters over the whole run: a retransmission means a window was too small and the rate
+                           // has a stall in it
+    j.kv("fast_retransmits", k1.fast_retransmits - k0.fast_retransmits)
+        .kv("t3_retransmits", k1.t3_retransmits - k0.t3_retransmits);
+    j.kv("t3_expireds", k1.t3_expireds - k0.t3_expireds)
+        .kv("delayed_sack_expireds", k1.delayed_sack_expireds - k0.delayed_sack_expireds)
+        .end();
     j.begin("window").kv("send_messages", win_tx).kv("send_calls", s1.tx_calls - s0.tx_calls).kv("recv_messages", win_rx);
     j.kv("recv_calls", s1.rx_calls - s0.rx_calls).kv("recv_empty_calls", s1.rx_empty - s0.rx_empty).end();
     j.begin("rates");
@@ -491,8 +523,10 @@ int run(const flags& f)
     j.kv("recv_messages_per_s", w > 0 ? static_cast<double>(win_rx) / w : 0.0);
     j.kv("send_payload_gbytes_per_s", w > 0 ? static_cast<double>(win_tx) * psize / w / 1e9 : 0.0);
     j.kv("recv_payload_gbytes_per_s", w > 0 ? static_cast<double>(win_rx) * psize / w / 1e9 : 0.0);
-    j.kv("send_messages_per_call", s1.tx_calls > s0.tx_calls ? static_cast<double>(win_tx) / static_cast<double>(s1.tx_calls - s0.tx_calls) : 0.0);
-    j.kv("recv_messages_per_call", s1.rx_calls > s0.rx_calls ? static_cast<double>(win_rx) / static_cast<double>(s1.rx_calls - s0.rx_calls) : 0.0);
+    j.kv("send_messages_per_call",
+         s1.tx_calls > s0.tx_calls ? static_cast<double>(win_tx) / static_cast<double>(s1.tx_calls - s0.tx_calls) : 0.0);
+    j.kv("recv_messages_per_call",
+         s1.rx_calls > s0.rx_calls ? static_cast<double>(win_rx) / static_cast<double>(s1.rx_calls - s0.rx_calls) : 0.0);
     j.end();
     auto cpu = [&](const char* key, const raw::cpu_times& x, const raw::cpu_times& y) {
         j.begin(key);
@@ -551,12 +585,21 @@ int main(int argc, char** argv)
     app.add_option("--send-threads", f.send_threads, "Sender threads")->capture_default_str();
     app.add_option("--recv-threads", f.recv_threads, "Receiver threads")->capture_default_str();
     app.add_option("--conns", f.conns, "Associations (default: the smaller of the thread counts)");
-    app.add_option("--streams", f.streams, "Streams of an association (messages go round robin over them)")->capture_default_str();
-    app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested (0: the kernel's default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
-    app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested (0: the kernel's default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
-    app.add_option("--nodelay", f.nodelay, "SCTP_NODELAY: on (every chunk at once) or off (the stack bundles chunks into packets)")->capture_default_str();
-    app.add_option("--recv-wait", f.recv_wait, "spin (non-blocking loop) or wait (blocking, MSG_WAITFORONE)")->capture_default_str();
-    app.add_option("--recv-bytes", f.recv_bytes, "Receive buffer per message (default: the payload)")->transform(CLI::AsSizeValue(false));
+    app.add_option("--streams", f.streams, "Streams of an association (messages go round robin over them)")
+        ->capture_default_str();
+    app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested (0: the kernel's default)")
+        ->transform(CLI::AsSizeValue(false))
+        ->capture_default_str();
+    app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested (0: the kernel's default)")
+        ->transform(CLI::AsSizeValue(false))
+        ->capture_default_str();
+    app.add_option(
+           "--nodelay", f.nodelay, "SCTP_NODELAY: on (every chunk at once) or off (the stack bundles chunks into packets)")
+        ->capture_default_str();
+    app.add_option("--recv-wait", f.recv_wait, "spin (non-blocking loop) or wait (blocking, MSG_WAITFORONE)")
+        ->capture_default_str();
+    app.add_option("--recv-bytes", f.recv_bytes, "Receive buffer per message (default: the payload)")
+        ->transform(CLI::AsSizeValue(false));
     app.add_option("--send-cpus", f.send_cpus, "CPU list for the sender threads (cyclic); empty: not pinned");
     app.add_option("--recv-cpus", f.recv_cpus, "CPU list for the receiver threads (cyclic); empty: not pinned");
     app.add_option("--count", f.count, "Messages per sender thread, then stop (0: a window of --duration)");

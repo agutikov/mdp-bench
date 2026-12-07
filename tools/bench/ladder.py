@@ -85,6 +85,15 @@ def sctp_stalled(result):
     return isinstance(result, dict) and result.get("sctp_stack", {}).get("t3_expireds", 0) > 0
 
 
+def median_of_three(label, fn):
+    """Three runs of a cell whose result is bimodal: the one with the median received rate, and the received rates of all three in `runs`."""
+    cells = [measured("%s run %d" % (label, i + 1), fn) for i in range(3)]
+    cells.sort(key=lambda c: c["result"]["received_per_s"])
+    best = dict(cells[1])
+    best["runs"] = [c["result"]["received_per_s"] for c in cells]
+    return best
+
+
 def measured(label, fn, attempts=4, log=sys.stderr):
     """fn() -> result, taken with the host state read before and after; thrown away and taken again when mains power was offline."""
     discarded = []
@@ -189,7 +198,10 @@ def mmsg_args(size, senders, receivers, extra=(), seconds=2.0):
 
 
 def tcp_args(size, senders, receivers, extra=(), seconds=2.0):
-    return mmsg_args(size, senders, receivers, extra, seconds)
+    """The same window and pins for the stream programs and raw_sctp, which have no --linger (nothing is lost on a stream or an association)."""
+    args = mmsg_args(size, senders, receivers, extra, seconds)
+    i = args.index("--linger")
+    return args[:i] + args[i + 2:]
 
 
 def iperf_run(proto, size, seconds, threads=1):
@@ -236,7 +248,7 @@ def iperf_run(proto, size, seconds, threads=1):
     return out
 
 
-def iperf3_run(proto, size, seconds, threads=1):
+def iperf3_run(proto, size, seconds, threads=1, window=None):
     """iperf3 over the loopback (TCP or SCTP, one message of `size` bytes per write, `threads` parallel streams on the sender CPUs, the server on the
     first receiver CPU, its JSON). The client's document carries what the server received. Not held to any verdict of the suite."""
     path = shutil_which("iperf3")
@@ -246,9 +258,11 @@ def iperf3_run(proto, size, seconds, threads=1):
     srv_cmd = ["taskset", "-c", str(RECV_CPUS[0]), path, "-s", "-1", "-p", str(port), "-B", LOCAL, "-J"]
     cli_cmd = ["taskset", "-c", cpu_arg(SEND_CPUS, threads), path, "-c", LOCAL, "-p", str(port), "-J", "-l", str(size), "-t", "%g" % seconds, "-P", str(threads), "-O", "0"]
     if proto == "sctp":
-        cli_cmd.append("--sctp")
+        cli_cmd.append("--sctp")  # no -N: iperf3's own setting, the stack bundles (the raw program's default too)
     else:
         cli_cmd.append("-N")
+    if window:
+        cli_cmd += ["-w", window]
     srv = subprocess.Popen(srv_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     time.sleep(0.5)
     t0 = time.time()
@@ -269,6 +283,15 @@ def iperf3_run(proto, size, seconds, threads=1):
             "received_per_s": got["bytes"] / size / got["seconds"], "sent_per_s": sent["bytes"] / size / sent["seconds"],
             "received_gbytes_per_s": got["bytes"] / got["seconds"] / 1e9, "send_busy_cores": busy["send"], "recv_busy_cores": busy["recv"],
             "cpu_utilization_percent": end.get("cpu_utilization_percent"), "retransmits": sent.get("retransmits")}
+
+
+def counted(fn, tries=3):
+    """An iperf run whose server printed no report (it was stopped before it wrote it) is run again; a run is never given a number it did not count."""
+    for _ in range(tries):
+        r = fn()
+        if r["received_per_s"] > 0:
+            return r
+    raise RuntimeError("iperf counted nothing in %d runs: %s" % (tries, r.get("stderr", "")))
 
 
 def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx=()):
@@ -302,12 +325,14 @@ def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx
 
 # ------------------------------------------------------------------------------------------------------------ the take
 
-def take_rungs(progs, rungs, seconds, log=sys.stderr):
+def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
     out = {"schema": 1, "fingerprint": fingerprint(), "sizes": list(SIZES), "seconds": seconds}
 
     def say(msg):
         print("ladder: " + msg, file=log)
         log.flush()
+        if checkpoint:
+            checkpoint(out)  # what is taken so far, so that a crash of a later cell does not lose the hour before it
 
     if "0" in rungs:
         out["rung0"] = {}
@@ -329,7 +354,11 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
             cell = {"spin": measured("rung%s %d spin 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, seconds=seconds))),
                     "wait": measured("rung%s %d wait 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--recv-wait", "wait"], seconds=seconds))),
                     "spin_batch1": measured("rung%s %d spin 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1"], seconds=seconds))),
+                    "wait_batch1": measured("rung%s %d wait 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1", "--recv-wait", "wait"], seconds=seconds))),
                     "grid": {}}
+            if rung == "1b":  # one write a message with the reader woken once a block is queued (SO_RCVLOWAT): what the audit found for a stream written a message at a time
+                cell["wait_batch1_lowat"] = measured("rung1b %d wait 1x1 batch 1 lowat" % size, lambda: run_raw(
+                    progs.path(exe), argsf(size, 1, 1, ["--batch", "1", "--recv-wait", "wait", "--rcvlowat", "64KiB"], seconds=seconds)))
             if rung == "1a":  # the kernel's own batching of datagrams, a line of its own: eight datagrams a message, optionally coalesced at the receiver
                 for name, extra in (("gso", ["--gso", str(size)]), ("gso_gro", ["--gso", str(size), "--gro"])):
                     args = mmsg_args(size * 8, 1, 1, ["--batch", "4"] + extra, seconds=seconds)
@@ -343,9 +372,13 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
         out["rung1i"] = {}
         for size in SIZES:
             say("rung 1i, %d B" % size)
-            cell = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
-            for proto in ("tcp", "sctp"):
-                cell["iperf3_" + proto] = measured("rung1i iperf3 %s %d" % (proto, size), lambda proto=proto: iperf3_run(proto, size, seconds + 1.5))
+            # a loopback TCP run of one write per message is bimodal (the evaluation page), so the TCP cells are three runs, the median kept and every run listed
+            cell = {"tcp": median_of_three("rung1i tcp %d" % size, lambda: counted(lambda: iperf_run("tcp", size, seconds + 1.5))),
+                    "udp": measured("rung1i udp %d" % size, lambda: counted(lambda: iperf_run("udp", size, seconds + 1.5)))}
+            # SCTP twice: with the window of the raw program (-w 4M) and with iperf3's own defaults, which at the kernel's buffers stall on this host (the evaluation page)
+            cell["iperf3_tcp"] = median_of_three("rung1i iperf3_tcp %d" % size, lambda: counted(lambda: iperf3_run("tcp", size, seconds + 1.5)))
+            for key, proto, window in (("iperf3_sctp", "sctp", "4M"), ("iperf3_sctp_default", "sctp", None)):
+                cell[key] = measured("rung1i %s %d" % (key, size), lambda proto=proto, window=window: counted(lambda: iperf3_run(proto, size, seconds + 1.5, window=window)))
             out["rung1i"][str(size)] = cell
     if "2" in rungs:
         out["rung2"] = {}
@@ -364,7 +397,12 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
 def take_main(args):
     progs = Programs(os.path.abspath(args.build))
     rungs = args.rungs.split(",")
-    doc = take_rungs(progs, rungs, args.seconds)
+    os.makedirs(args.out, exist_ok=True)
+
+    def checkpoint(partial):
+        with open(os.path.join(args.out, "ladder.partial.json"), "w") as f:
+            json.dump(partial, f, sort_keys=True)
+    doc = take_rungs(progs, rungs, args.seconds, checkpoint=checkpoint)
     if "3" in rungs:
         doc["rung3"] = take_rung3(args)
     os.makedirs(args.out, exist_ok=True)
@@ -376,6 +414,9 @@ def take_main(args):
     with open(path, "w") as f:
         json.dump(doc, f, indent=1, sort_keys=True)
         f.write("\n")
+    partial = os.path.join(args.out, "ladder.partial.json")
+    if os.path.exists(partial):
+        os.remove(partial)
     print(path)
     return 0
 
@@ -387,6 +428,7 @@ def take_rung3(args):
     def one():
         cmd = [os.path.join(ROOT, "run_benchmarks.sh"), "quick", os.path.abspath(args.build), "--only", ",".join(POINTS), "--out", out_dir]
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+        cmd = [os.path.relpath(c, ROOT) if os.path.isabs(c) and c.startswith(ROOT) else c for c in cmd]  # recorded relative to the tree
         if p.returncode not in (0,):
             raise RuntimeError("quick exited %d: %s" % (p.returncode, (p.stdout + p.stderr)[-400:]))
         doc = json.load(open(os.path.join(out_dir, "quick.json")))
@@ -486,7 +528,7 @@ def ab_main(args):
     progs_b = Programs(os.path.abspath(args.build_b)) if args.build_b else None
     doc = ab_run(progs, args.program, args.a, args.b, args.rounds, args.seconds, args.metric, progs_b=progs_b)
     doc["fingerprint"] = fingerprint()
-    doc["build_a"], doc["build_b"] = progs.build, progs_b.build if progs_b else progs.build
+    doc["build_a"], doc["build_b"] = [os.path.relpath(b.build, ROOT) if b.build.startswith(ROOT) else b.build for b in (progs, progs_b or progs)]
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w") as f:

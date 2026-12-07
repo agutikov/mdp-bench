@@ -1,0 +1,194 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --iov 1024 --send-cpus 2 --recv-cpus 10",
+ "b": "--duration 1.5s --warmup 0.3s --iov 1024 --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0",
+ "base": "self-sctpb-1x1",
+ "loss_percent_median": {
+  "a": 0.0,
+  "b": 0.0
+ },
+ "metrics": [
+  "rates.recv_messages_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "sctpb-buffers-default",
+ "program": "raw_sctp",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999859,
+    "rates.recv_messages_per_s": 568362
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00646,
+    "rates.recv_messages_per_s": 588534
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993226,
+    "rates.recv_messages_per_s": 595169
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.993218,
+    "rates.recv_messages_per_s": 590282
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999823,
+    "rates.recv_messages_per_s": 573950
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.993181,
+    "rates.recv_messages_per_s": 599501
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993124,
+    "rates.recv_messages_per_s": 593957
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999835,
+    "rates.recv_messages_per_s": 586178
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.00646,
+    "rates.recv_messages_per_s": 572175
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00639,
+    "rates.recv_messages_per_s": 586097
+   },
+   "discarded": [
+    {
+     "attempt": 1,
+     "why": "an SCTP retransmission timer expired in the run"
+    },
+    {
+     "attempt": 2,
+     "why": "an SCTP retransmission timer expired in the run"
+    },
+    {
+     "attempt": 3,
+     "why": "an SCTP retransmission timer expired in the run"
+    }
+   ],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993129,
+    "rates.recv_messages_per_s": 562913
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.0131,
+    "rates.recv_messages_per_s": 570058
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1024,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 0.9965245,
+   "a_spread_percent": 1.3382510916690862,
+   "b_median": 1.0031124999999999,
+   "delta_percent": 0.6610976448647055,
+   "pair_spread_percent": 2.6752345949934697,
+   "ratio_largest": 1.0201091701078107,
+   "ratio_least": 0.993356824157876,
+   "rounds": 6
+  },
+  "rates.recv_messages_per_s": {
+   "a_median": 573062.5,
+   "a_spread_percent": 5.6287054204384335,
+   "b_median": 587356.0,
+   "delta_percent": 2.4942305594939373,
+   "pair_spread_percent": 5.761472282929548,
+   "ratio_largest": 1.0445178151406918,
+   "ratio_least": 0.9869030923113963,
+   "rounds": 6
+  }
+ },
+ "technique": "the kernel's default buffers (what the first take had)",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 5.350469189986939,
+  "rates.recv_messages_per_s": 11.522944565859095
+ },
+ "why": ""
+}

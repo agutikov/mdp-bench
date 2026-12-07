@@ -1,0 +1,181 @@
+{
+ "a": "--size 64 --chunk 64 --batch 32",
+ "b": "--size 64 --chunk 64 --batch 32 --no-verify",
+ "base": "self-udp-mmsg",
+ "loss_percent_median": {
+  "a": 0.21577458492978818,
+  "b": 0.0
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "name": "udp-no-verify",
+ "program": "udp_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 1017820.9342231941,
+    "send_busy_cores": 0.9999895626733649
+   },
+   "b": {
+    "rate_received": 1040481.630960056,
+    "send_busy_cores": 0.9890431061777264
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 970640.1756386923,
+    "send_busy_cores": 0.9999360549281281
+   },
+   "b": {
+    "rate_received": 989527.7782237157,
+    "send_busy_cores": 0.9888615403851361
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.7172502044241986,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 984503.4908397514,
+    "send_busy_cores": 0.9888432041129014
+   },
+   "b": {
+    "rate_received": 1003896.5556780687,
+    "send_busy_cores": 0.988861802336809
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 1.802545433535144,
+    "b": 1.3863462749416087
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 1013463.6132040013,
+    "send_busy_cores": 0.9887468188936
+   },
+   "b": {
+    "rate_received": 1027935.1867112956,
+    "send_busy_cores": 1.0220553305663636
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 953908.3919819631,
+    "send_busy_cores": 0.9888625881926604
+   },
+   "b": {
+    "rate_received": 1022019.0867956646,
+    "send_busy_cores": 0.999958040090786
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.43154916985957636,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 1033362.1801742858,
+    "send_busy_cores": 1.0000131396854528
+   },
+   "b": {
+    "rate_received": 1038096.9763277873,
+    "send_busy_cores": 0.9890163780237692
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 64,
+ "summary": {
+  "rate_received": {
+   "a_median": 998983.5520218764,
+   "a_spread_percent": 7.953463100720078,
+   "b_median": 1024977.1367534802,
+   "delta_percent": 2.602003274127429,
+   "pair_spread_percent": 6.681978177440251,
+   "ratio_largest": 1.0714017146575112,
+   "ratio_least": 1.0045819328831087,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 0.9943993215603942,
+   "a_spread_percent": 1.1329775219651026,
+   "b_median": 0.9890297421007478,
+   "delta_percent": -0.5399822127010956,
+   "pair_spread_percent": 4.476282713486624,
+   "ratio_largest": 1.0336876043859595,
+   "ratio_least": 0.9889247772510933,
+   "rounds": 6
+  }
+ },
+ "technique": "probe: no fill and no checksum of the payload (the cost of the verified payload)",
+ "threshold_percent": {
+  "rate_received": 13.363956354880502,
+  "send_busy_cores": 8.952565426973248
+ },
+ "why": ""
+}

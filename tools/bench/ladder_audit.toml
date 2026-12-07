@@ -764,3 +764,42 @@ base = "self-sctpc-2x2"
 a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
 b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --nodelay on"
 
+
+# ------------------------------------------------------------------------------------------------ raw_tcp, one write a message (what iperf does) and SO_RCVLOWAT
+
+[[self]]
+name = "self-tcp-b1w"
+program = "raw_tcp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --recv-wait wait"
+
+[[delta]]
+name = "tcp-b1-rcvlowat-16KiB"
+technique = "SO_RCVLOWAT of 16 KiB: the reader wakes when that much is queued, not at every message"
+program = "raw_tcp"
+base = "self-tcp-b1w"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --recv-wait wait"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --recv-wait wait --rcvlowat 16KiB"
+
+[[delta]]
+name = "tcp-b1-rcvlowat-64KiB"
+technique = "SO_RCVLOWAT of 64 KiB"
+program = "raw_tcp"
+base = "self-tcp-b1w"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --recv-wait wait"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --recv-wait wait --rcvlowat 64KiB"
+
+[[delta]]
+name = "tcp-b512-rcvlowat-64KiB"
+technique = "SO_RCVLOWAT of 64 KiB, on the batch of 512 (spinning reader)"
+program = "raw_tcp"
+base = "self-tcp-b512"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512 --rcvlowat 64KiB"
+
+[[delta]]
+name = "tcp-b512-rcvlowat-64KiB-wait"
+technique = "SO_RCVLOWAT of 64 KiB, on the batch of 512, blocking reader"
+program = "raw_tcp"
+base = "self-tcp-b512"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512 --rcvlowat 64KiB --recv-wait wait"

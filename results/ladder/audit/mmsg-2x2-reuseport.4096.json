@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12",
+ "b": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --reuseport",
+ "base": "self-mmsg-2x2",
+ "loss_percent_median": {
+  "a": 0.005611929115502611,
+  "b": 0.00014146992915185948
+ },
+ "metrics": [
+  "rates.recv_datagrams_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "mmsg-2x2-reuseport",
+ "program": "raw_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99948,
+    "rates.recv_datagrams_per_s": 1946550.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99957,
+    "rates.recv_datagrams_per_s": 1841970.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.024235951363785736,
+    "b": 0.001085546884046224
+   },
+   "lost": {
+    "a": 654,
+    "b": 11
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.9997,
+    "rates.recv_datagrams_per_s": 1888860.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99953,
+    "rates.recv_datagrams_per_s": 1821120.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.005257853610063461,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 151,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99955,
+    "rates.recv_datagrams_per_s": 1966130.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99289,
+    "rates.recv_datagrams_per_s": 1884540.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.005966004620941761,
+    "b": 0.00028293985830371896
+   },
+   "lost": {
+    "a": 170,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99954,
+    "rates.recv_datagrams_per_s": 1904320.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 2.00616,
+    "rates.recv_datagrams_per_s": 1939060.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.004129848021592805,
+    "b": 0.0047087581526819985
+   },
+   "lost": {
+    "a": 3011,
+    "b": 129
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99967,
+    "rates.recv_datagrams_per_s": 1973680.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99948,
+    "rates.recv_datagrams_per_s": 1881510.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.002735481012384637,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 78,
+    "b": 95
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 2.00618,
+    "rates.recv_datagrams_per_s": 1904070.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99954,
+    "rates.recv_datagrams_per_s": 1869980.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.03789511695349853,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 1072,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 4096,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 1.99961,
+   "a_spread_percent": 0.335065337740867,
+   "b_median": 1.999535,
+   "delta_percent": -0.003750731392626605,
+   "pair_spread_percent": 0.6641510893758418,
+   "ratio_largest": 1.0033107614751393,
+   "ratio_least": 0.9966692505813809,
+   "rounds": 6
+  },
+  "rates.recv_datagrams_per_s": {
+   "a_median": 1925435.0,
+   "a_spread_percent": 4.405238296800464,
+   "b_median": 1875745.0,
+   "delta_percent": -2.580715526621258,
+   "pair_spread_percent": 7.196855492312848,
+   "ratio_largest": 1.0182427323138967,
+   "ratio_least": 0.9462741773907682,
+   "rounds": 6
+  }
+ },
+ "technique": "SO_REUSEPORT: one port for both receive sockets",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 1.3283021787516835,
+  "rates.recv_datagrams_per_s": 14.393710984625695
+ },
+ "why": ""
+}

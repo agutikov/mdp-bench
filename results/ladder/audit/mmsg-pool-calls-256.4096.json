@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-cpus 2 --recv-cpus 10",
+ "b": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-cpus 2 --recv-cpus 10 --pool-calls 256",
+ "base": "self-mmsg-1x1",
+ "loss_percent_median": {
+  "a": 0.008650543975789132,
+  "b": 0.005636298300179214
+ },
+ "metrics": [
+  "rates.recv_datagrams_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "mmsg-pool-calls-256",
+ "program": "raw_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993058,
+    "rates.recv_datagrams_per_s": 1067650.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.99307,
+    "rates.recv_datagrams_per_s": 960006
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.009862179167082792,
+    "b": 0.010551569407112868
+   },
+   "lost": {
+    "a": 169,
+    "b": 155
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.0065,
+    "rates.recv_datagrams_per_s": 1048920.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.993068,
+    "rates.recv_datagrams_per_s": 978355
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.006290794851460989,
+    "b": 0.005108991825613079
+   },
+   "lost": {
+    "a": 88,
+    "b": 72
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993201,
+    "rates.recv_datagrams_per_s": 1062680.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999839,
+    "rates.recv_datagrams_per_s": 953290
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.006272203600746643,
+    "b": 0.0029366357900389314
+   },
+   "lost": {
+    "a": 176,
+    "b": 124
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999827,
+    "rates.recv_datagrams_per_s": 1063240.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00656,
+    "rates.recv_datagrams_per_s": 951002
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.010154855274507052,
+    "b": 0.008690874021575796
+   },
+   "lost": {
+    "a": 178,
+    "b": 136
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999828,
+    "rates.recv_datagrams_per_s": 1072110.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999812,
+    "rates.recv_datagrams_per_s": 969471
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.011997712353292223,
+    "b": 0.005499945000549994
+   },
+   "lost": {
+    "a": 178,
+    "b": 79
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999705,
+    "rates.recv_datagrams_per_s": 1012320.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999765,
+    "rates.recv_datagrams_per_s": 935172
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0074389087844954705,
+    "b": 0.005772651599808433
+   },
+   "lost": {
+    "a": 229,
+    "b": 94
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 4096,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 0.9997659999999999,
+   "a_spread_percent": 1.344514616420238,
+   "b_median": 0.9997885,
+   "delta_percent": 0.0022505266232375476,
+   "pair_spread_percent": 2.0079420847605944,
+   "ratio_largest": 1.0067341650105468,
+   "ratio_least": 0.9866547441629409,
+   "rounds": 6
+  },
+  "rates.recv_datagrams_per_s": {
+   "a_median": 1062960.0,
+   "a_spread_percent": 5.624858884624069,
+   "b_median": 956648.0,
+   "delta_percent": -10.0015052306766,
+   "pair_spread_percent": 3.828828573208898,
+   "ratio_largest": 0.9327260420241773,
+   "ratio_least": 0.8944377562920883,
+   "rounds": 6
+  }
+ },
+ "technique": "source memory of 256 calls cycled, not one",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 4.015884169521189,
+  "rates.recv_datagrams_per_s": 7.657657146417796
+ },
+ "why": ""
+}
