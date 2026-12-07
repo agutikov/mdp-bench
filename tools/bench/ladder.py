@@ -85,6 +85,15 @@ def sctp_stalled(result):
     return isinstance(result, dict) and result.get("sctp_stack", {}).get("t3_expireds", 0) > 0
 
 
+def median_of_three(label, fn):
+    """Three runs of a cell whose result is bimodal: the one with the median received rate, and the received rates of all three in `runs`."""
+    cells = [measured("%s run %d" % (label, i + 1), fn) for i in range(3)]
+    cells.sort(key=lambda c: c["result"]["received_per_s"])
+    best = dict(cells[1])
+    best["runs"] = [c["result"]["received_per_s"] for c in cells]
+    return best
+
+
 def measured(label, fn, attempts=4, log=sys.stderr):
     """fn() -> result, taken with the host state read before and after; thrown away and taken again when mains power was offline."""
     discarded = []
@@ -336,6 +345,7 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
             cell = {"spin": measured("rung%s %d spin 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, seconds=seconds))),
                     "wait": measured("rung%s %d wait 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--recv-wait", "wait"], seconds=seconds))),
                     "spin_batch1": measured("rung%s %d spin 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1"], seconds=seconds))),
+                    "wait_batch1": measured("rung%s %d wait 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1", "--recv-wait", "wait"], seconds=seconds))),
                     "grid": {}}
             if rung == "1a":  # the kernel's own batching of datagrams, a line of its own: eight datagrams a message, optionally coalesced at the receiver
                 for name, extra in (("gso", ["--gso", str(size)]), ("gso_gro", ["--gso", str(size), "--gro"])):
@@ -350,9 +360,12 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
         out["rung1i"] = {}
         for size in SIZES:
             say("rung 1i, %d B" % size)
-            cell = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
+            # a loopback TCP run of one write per message is bimodal (the evaluation page), so the TCP cells are three runs, the median kept and every run listed
+            cell = {"tcp": median_of_three("rung1i tcp %d" % size, lambda: iperf_run("tcp", size, seconds + 1.5)),
+                    "udp": measured("rung1i udp %d" % size, lambda: iperf_run("udp", size, seconds + 1.5))}
             # SCTP twice: with the window of the raw program (-w 4M) and with iperf3's own defaults, which at the kernel's buffers stall on this host (the evaluation page)
-            for key, proto, window in (("iperf3_tcp", "tcp", None), ("iperf3_sctp", "sctp", "4M"), ("iperf3_sctp_default", "sctp", None)):
+            cell["iperf3_tcp"] = median_of_three("rung1i iperf3_tcp %d" % size, lambda: iperf3_run("tcp", size, seconds + 1.5))
+            for key, proto, window in (("iperf3_sctp", "sctp", "4M"), ("iperf3_sctp_default", "sctp", None)):
                 cell[key] = measured("rung1i %s %d" % (key, size), lambda proto=proto, window=window: iperf3_run(proto, size, seconds + 1.5, window=window))
             out["rung1i"][str(size)] = cell
     if "2" in rungs:
