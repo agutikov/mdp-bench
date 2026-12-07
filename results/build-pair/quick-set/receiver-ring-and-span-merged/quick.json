@@ -1,0 +1,755 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "d6072f6664c853ae0cafce0687369e046795fb22",
+  "bench": "2989b7de88438f0ed0fdb78d4568173e42843166",
+  "dirty": false,
+  "address": "d6072f6664c853ae0cafce0687369e046795fb22/2989b7de88438f0ed0fdb78d4568173e42843166"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "e8c66d10f066bf7249f4bf629c6ef10b72f46379",
+  "bench": "2989b7de88438f0ed0fdb78d4568173e42843166",
+  "dirty": false,
+  "address": "e8c66d10f066bf7249f4bf629c6ef10b72f46379/2989b7de88438f0ed0fdb78d4568173e42843166"
+ },
+ "schema": 1,
+ "points": [
+  "rr-1",
+  "rr-64",
+  "rr-1024",
+  "rr-4096",
+  "loss-1",
+  "oneway-4k",
+  "peers-16",
+  "mixed",
+  "rr-16k",
+  "bulk-1m",
+  "oneway-4k-consume",
+  "rr-1024-consume"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/s17-before/mdp-bench/build/bench-release",
+    "build/sides/s17-merged/mdp-bench/build/bench-release",
+    "--no-build",
+    "--only",
+    "rr-1,rr-64,rr-1024,rr-4096,loss-1,oneway-4k,peers-16,mixed,rr-16k,bulk-1m,oneway-4k-consume,rr-1024-consume",
+    "--rounds",
+    "6",
+    "--target",
+    "oneway-4k-consume:messages_per_s",
+    "--out",
+    "runs/s17-ab-merged"
+   ],
+   "tools": "2989b7de88438f0ed0fdb78d4568173e42843166",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     0.81,
+     2.61,
+     3.54
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     3.69,
+     3.76,
+     3.83
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 208.6
+    },
+    {
+     "round": 2,
+     "seconds": 220.3
+    },
+    {
+     "round": 3,
+     "seconds": 207.5
+    },
+    {
+     "round": 4,
+     "seconds": 213.3
+    },
+    {
+     "round": 5,
+     "seconds": 220.2
+    },
+    {
+     "round": 6,
+     "seconds": 208.1
+    }
+   ],
+   "pairs": [
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r1.69273320c8",
+     "b": "unoptimized.outstanding=1.r1.5f64be777e"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.outstanding=64.r1.b4ca48cfb7",
+     "b": "unoptimized.outstanding=64.r1.625be94536"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r1.73e324cc53",
+     "b": "unoptimized.outstanding=1024.r1.bf9ea64cc5"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.outstanding=4096.r1.a5c45c4e14",
+     "b": "unoptimized.outstanding=4096.r1.5f609da934"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r1.48a1cf83ef",
+     "b": "unoptimized.loss=1.0.r1.7ab32d2a45"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r1.494ac5fc40",
+     "b": "unoptimized.size=4096.r1.d941e8691e"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r1.606fb74636",
+     "b": "unoptimized.peers=16.r1.6fe3c625e2"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.transfer=67108864.r1.1124988c16",
+     "b": "unoptimized.transfer=67108864.r1.b61de5c9f5"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=16384.r1.64251a4429",
+     "b": "unoptimized.size=16384.r1.eda4a4b999"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=1048576.r1.744068f337",
+     "b": "unoptimized.size=1048576.r1.c761550e9f"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r1.0aea6a3d32",
+     "b": "unoptimized.size=4096.r1.d0b0a78ae4"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r1.f533483fd5",
+     "b": "unoptimized.outstanding=1024.r1.a10cab0a2c"
+    },
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1.r2.3db6be12e8",
+     "b": "unoptimized.outstanding=1.r2.2800255a93"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r2.c5cd664dea",
+     "b": "unoptimized.outstanding=64.r2.a7b39a0d57"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r2.dff507968f",
+     "b": "unoptimized.outstanding=1024.r2.a6846b7c42"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.outstanding=4096.r2.55c9d3eca0",
+     "b": "unoptimized.outstanding=4096.r2.d16614a0dd"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.loss=1.0.r2.ea31a00eb4",
+     "b": "unoptimized.loss=1.0.r2.4d00097186"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r2.fd78cc63c0",
+     "b": "unoptimized.size=4096.r2.0e545297bc"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r2.b05ff2941e",
+     "b": "unoptimized.peers=16.r2.c9d60a7295"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.transfer=67108864.r2.026c06ded6",
+     "b": "unoptimized.transfer=67108864.r2.e06b259cec"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=16384.r2.c33cc56a96",
+     "b": "unoptimized.size=16384.r2.bb5b0a3b96"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r2.b87aae541c",
+     "b": "unoptimized.size=1048576.r2.f338805c56"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r2.6070807c06",
+     "b": "unoptimized.size=4096.r2.546f6bccbf"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r2.539e7f5070",
+     "b": "unoptimized.outstanding=1024.r2.b0986429dd"
+    },
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r3.30ffa63e5d",
+     "b": "unoptimized.outstanding=1.r3.1eff0b3fd5"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.outstanding=64.r3.843faab21c",
+     "b": "unoptimized.outstanding=64.r3.09b3a97a01"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r3.b4a9e2cb70",
+     "b": "unoptimized.outstanding=1024.r3.e3381d8c71"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.outstanding=4096.r3.0cfe44cf20",
+     "b": "unoptimized.outstanding=4096.r3.179114bfc3"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r3.bbb8af7a3f",
+     "b": "unoptimized.loss=1.0.r3.2bd2ce90c5"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r3.87b049413b",
+     "b": "unoptimized.size=4096.r3.3cf1292feb"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r3.b21562378f",
+     "b": "unoptimized.peers=16.r3.7cfdf997de"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.transfer=67108864.r3.aa8cedfddf",
+     "b": "unoptimized.transfer=67108864.r3.d70ce0be23"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=16384.r3.3fc57925b8",
+     "b": "unoptimized.size=16384.r3.a9d0f61dbd"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=1048576.r3.6333573d9e",
+     "b": "unoptimized.size=1048576.r3.7a80b46a3e"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r3.db2cb60e8c",
+     "b": "unoptimized.size=4096.r3.1776250031"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r3.fa95b00a62",
+     "b": "unoptimized.outstanding=1024.r3.1999e30b97"
+    },
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1.r4.00b33d3058",
+     "b": "unoptimized.outstanding=1.r4.06be4e5e77"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r4.c8c13f4cbd",
+     "b": "unoptimized.outstanding=64.r4.f8d8eac8f4"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r4.d1fa4bc790",
+     "b": "unoptimized.outstanding=1024.r4.b595380309"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.outstanding=4096.r4.f669f7830d",
+     "b": "unoptimized.outstanding=4096.r4.024fa67812"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.loss=1.0.r4.bd2c63a239",
+     "b": "unoptimized.loss=1.0.r4.1f53cd4e93"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r4.cf5f8c9683",
+     "b": "unoptimized.size=4096.r4.9654152657"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r4.6f415cae90",
+     "b": "unoptimized.peers=16.r4.599957375f"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.transfer=67108864.r4.7e4886b883",
+     "b": "unoptimized.transfer=67108864.r4.df76298be4"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.size=16384.r4.8413c7016c",
+     "b": "unoptimized.size=16384.r4.867d11f80f"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r4.d782e0b43f",
+     "b": "unoptimized.size=1048576.r4.7c1262a415"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r4.aef16c3a37",
+     "b": "unoptimized.size=4096.r4.4907944ba8"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r4.dfe97c04c7",
+     "b": "unoptimized.outstanding=1024.r4.81b356b229"
+    },
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1.r5.fb106508c6",
+     "b": "unoptimized.outstanding=1.r5.b08b4d8331"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.outstanding=64.r5.955c206a6d",
+     "b": "unoptimized.outstanding=64.r5.5248262f28"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r5.fa36177cea",
+     "b": "unoptimized.outstanding=1024.r5.e2aee3a52e"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.outstanding=4096.r5.b4b5b68df2",
+     "b": "unoptimized.outstanding=4096.r5.3e58e7e365"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.loss=1.0.r5.f967aa9136",
+     "b": "unoptimized.loss=1.0.r5.4dc339b8cb"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r5.187260687d",
+     "b": "unoptimized.size=4096.r5.34d8e60905"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r5.196deec322",
+     "b": "unoptimized.peers=16.r5.b2b2d5a615"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.transfer=67108864.r5.52f478b321",
+     "b": "unoptimized.transfer=67108864.r5.842f506682"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.size=16384.r5.ae2f746a20",
+     "b": "unoptimized.size=16384.r5.414047a3eb"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.size=1048576.r5.496d7e88d9",
+     "b": "unoptimized.size=1048576.r5.c2cf466a96"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r5.bb9d84ebe7",
+     "b": "unoptimized.size=4096.r5.fc102f14b5"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r5.cefe6cb84b",
+     "b": "unoptimized.outstanding=1024.r5.ac7a71ab9e"
+    },
+    {
+     "point": "rr-1",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1.r6.621b5f20fb",
+     "b": "unoptimized.outstanding=1.r6.60db9e99c1"
+    },
+    {
+     "point": "rr-64",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 64,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.outstanding=64.r6.d152def298",
+     "b": "unoptimized.outstanding=64.r6.e8de9d77be"
+    },
+    {
+     "point": "rr-1024",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r6.7397fadbd0",
+     "b": "unoptimized.outstanding=1024.r6.a811f46d8c"
+    },
+    {
+     "point": "rr-4096",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 4096,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.outstanding=4096.r6.9c1b3e8beb",
+     "b": "unoptimized.outstanding=4096.r6.40270f862e"
+    },
+    {
+     "point": "loss-1",
+     "sweep": "reqresp_loss",
+     "value": 1.0,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.loss=1.0.r6.234f4160c6",
+     "b": "unoptimized.loss=1.0.r6.53603dbcaf"
+    },
+    {
+     "point": "oneway-4k",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.size=4096.r6.3c43bd3ac9",
+     "b": "unoptimized.size=4096.r6.9d4527c169"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r6.8e71cf44e0",
+     "b": "unoptimized.peers=16.r6.d10617960e"
+    },
+    {
+     "point": "mixed",
+     "sweep": "reqresp_mixed_transfer_64mib",
+     "value": 67108864,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.transfer=67108864.r6.7c1f249580",
+     "b": "unoptimized.transfer=67108864.r6.39b60edb42"
+    },
+    {
+     "point": "rr-16k",
+     "sweep": "reqresp_size",
+     "value": 16384,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.size=16384.r6.d0aad4cb0b",
+     "b": "unoptimized.size=16384.r6.c0c5790957"
+    },
+    {
+     "point": "bulk-1m",
+     "sweep": "msgsize_bulk",
+     "value": 1048576,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.size=1048576.r6.d2d1cde456",
+     "b": "unoptimized.size=1048576.r6.1d06655204"
+    },
+    {
+     "point": "oneway-4k-consume",
+     "sweep": "msgsize_iops",
+     "value": 4096,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.size=4096.r6.e3cb7c7b56",
+     "b": "unoptimized.size=4096.r6.6399dd7905"
+    },
+    {
+     "point": "rr-1024-consume",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 1024,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r6.d1541ee4d3",
+     "b": "unoptimized.outstanding=1024.r6.04ab168614"
+    }
+   ]
+  }
+ ]
+}

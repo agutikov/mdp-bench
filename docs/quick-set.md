@@ -95,13 +95,16 @@ least, over the median) instead of the delta.
 largest spread of the pair ratios (largest minus least, in percent) seen when a build is taken against itself
 (`quick BUILD BUILD --rounds N`, then `quick --derive DIR... --out FILE`), and never below the noise bound of the point's class in
 `results/noise.json` (a round-trip percentile: not below 12.5 %, the width of a histogram bucket). A point and metric the file does not
-list is judged against that floor and the page says so. The file in the tree is made from two takes of six rounds each of one build against itself
-(`quick --derive DIR1 DIR2`: the largest spread seen in either), kept in `results/build-pair/quick-set/unoptimized-peer/` (ten points) and
-`results/build-pair/quick-set/consume-only-self/` (all twelve, with the peer that has `--consume-only`; the "A median" column of each is the table of the medians of
-that build). The nine thresholds the second take moved are the larger of the two (`rr-1` rate 11.5 to 17.3 %, `rr-64` CPU 6.6 to 7.4 % and p99.9 14.3 to 18.5 %, `rr-4096` p99 12.5 to
-25.8 % and p99.9 12.5 to 970.8 %, `rr-16k` p99 12.5 to 15.4 % and p99.9 12.5 to 27.6 %, `peers-16` CPU 16.4 to 17.6 %, `mixed` p99.9 34.8 to 40 %); the other
-twenty-nine are as they were. The 970.8 % is one round in six of each take in which the tail of `rr-4096` was five to six times as long: that point cannot decide
-that metric. Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
+list is judged against that floor and the page says so. The file in the tree is made of three kinds of take of a build against itself, six rounds each, kept in `results/build-pair/quick-set/`:
+`unoptimized-peer` (ten points) and `consume-only-self` (all twelve), taken before the receiver window's ring, and `merged-self` (all twelve), taken on the library as it is at the commit
+of this file. For every point but the two consume-only ones the threshold is the larger of the three (`quick --derive` of each take; the nine thresholds the second take moved, and the eleven the third
+moved: `rr-64` p99.9 18.5 to 29.7 %, `rr-1024` p99.9 35.4 to 47.2 %, `loss-1` rate 5.0 to 14.3 %, `oneway-4k` CPU 2.5 to 3.5 %, `peers-16` rate 62.1 to 68.4 %, `mixed` rate 43.5 to 54.3 % and p99 0 to 1 684.8 %,
+`rr-16k` CPU 4.9 to 8.8 % and p99.9 27.6 to 42.2 %, `bulk-1m` CPU 3.5 to 4.3 % and rate 4.9 to 8.0 %; the 1 684.8 % is one round in six in which the tail of `mixed` was seventeen times as long: that point
+cannot decide that metric, as `rr-4096`'s p99.9 cannot). The two consume-only points are those of nine takes of six rounds of the merged library against itself (`merged-self-consume/1` .. `9`, 54 pairs,
+`quick --derive` of the nine run directories), because the state they were taken on changed: **`oneway-4k-consume` rate 45.4 % (the largest spread of a take, 22.7 %, is one round in which one side ran about
+a fifth below the other: a stall: the slowest runs of the nine takes, 430 000 to 452 000 against a median of 487 000 a second, have an interval of 100 ms in which the receiver was handed nothing), CPU 11.7 %; `rr-1024-consume` rate 10.9 %, CPU 8.5 %** (before: 2.6, 4.3, 3.0 and 1.5 %, all under the 6 % floor, from one take of six pairs).
+The rate of `oneway-4k-consume` is a weak detector by its own spread, like `peers-16` and `mixed`: only an effect of the size of the one that the library's own span or timeout gives (+26 to +33 %) shows there; its CPU and
+`rr-1024-consume` are the points to read for a smaller one. Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
 way of the requests) move by tens of percent between runs, so only a large effect shows there.
 
 ## Measured cost
