@@ -231,6 +231,11 @@ def tcp_tests():
             if d:
                 label = "tcp iov %s batch %d" % (iov, batch)
                 check(d["send"]["bytes"] == 777 * payload == d["recv"]["bytes"] and d["lost"] == 0, label + ": exact bytes, including the tail call")
+    for extra in (["--rcvlowat", "4KiB", "--recv-wait", "wait"], ["--rcvlowat", "64KiB"]):
+        d = run(TCP, "--iov", 1000, "--batch", 1, "--count", 777, *extra)
+        if d:
+            check(d["send"]["bytes"] == 777000 == d["recv"]["bytes"] and d["lost"] == 0 and d["config"]["rcvlowat"] == (4096 if extra[1] == "4KiB" else 65536),
+                  "tcp %s: every byte arrives, the end of the stream releases the last (less than the mark)" % " ".join(extra))
     for extra in (["--call", "sendmsg"], ["--nodelay", "off"], ["--recv-wait", "wait", "--read-bytes", 4096], ["--sndbuf", "64KiB", "--rcvbuf", "64KiB"]):
         d = run(TCP, "--iov", 1000, "--batch", 8, "--count", 300, *extra)
         if d:

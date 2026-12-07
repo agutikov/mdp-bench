@@ -95,13 +95,14 @@ Worked examples (each is a case of `tests/bench/test_raw.py`):
 
 ```
 raw_tcp [--iov A[,B[,C]]] [--batch N] [--send-threads S] [--recv-threads R] [--conns C] [--call writev|sendmsg]
-        [--sndbuf B] [--rcvbuf B] [--nodelay on|off] [--read-bytes N] [--recv-wait spin|wait]
+        [--sndbuf B] [--rcvbuf B] [--nodelay on|off] [--read-bytes N] [--rcvlowat N] [--recv-wait spin|wait]
         [--send-cpus LIST] [--recv-cpus LIST] [--count N | --duration T] [--warmup T] [--json FILE]
 ```
 
 The same shape on a stream, in the process (a listener on the loopback, `--conns` connections). A *message* is 1 to 3 iovecs; a call writes `--batch` messages as one `writev` (or
 `sendmsg`), at most 1024 iovecs in all; the default `--batch 0` is 512 messages, or as many as 1024 iovecs allow (341 of three iovecs). **There is no framing**: the receiver does not know where a message ends, a short write is counted in bytes and the next call starts again from the
-pool. The receiver reads `--read-bytes` at a time (`spin`: non-blocking). Connections `C` are at most the smaller of the thread counts (default that); sender thread `i` writes
+pool. The receiver reads `--read-bytes` at a time (`spin`: non-blocking). `--rcvlowat N` is `SO_RCVLOWAT` on the receiving sockets: a read waits until `N` bytes are queued (the end of the stream
+releases what is left), so the receiver is not woken for every message; with one write a message it is the difference between a sender that pays a wake-up for each message and one that does not. Connections `C` are at most the smaller of the thread counts (default that); sender thread `i` writes
 connection `i mod C` and receiver thread `j` reads it `j mod C`. `--count` is messages per sender thread. At the end the senders shut their connections down and the receivers read
 to the end: **`send.bytes` = `recv.bytes` exactly and `lost` is 0**. The rate of a stream is `recv_messages_per_s` = bytes over the message size. The counters are `send.calls`, `bytes`,
 `partial` (short writes) and `recv.reads`, `empty_reads`, `bytes`; `cpu` and `cpu_busy` as above.

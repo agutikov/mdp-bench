@@ -37,6 +37,7 @@ struct flags
     uint64_t sndbuf = 0, rcvbuf = 0;
     std::string nodelay = "on";
     uint64_t read_bytes = 65536;
+    uint64_t rcvlowat = 0; // SO_RCVLOWAT of the receiving sockets (0: not set)
     std::string recv_wait = "spin";
     std::string send_cpus, recv_cpus;
     uint64_t count = 0;
@@ -327,6 +328,12 @@ int run(const flags& f)
         if (sfd < 0) {
             throw std::runtime_error(std::string("accept: ") + strerror(errno));
         }
+        if (f.rcvlowat != 0) {
+            const int v = static_cast<int>(f.rcvlowat);
+            if (setsockopt(sfd, SOL_SOCKET, SO_RCVLOWAT, &v, sizeof(v)) != 0) {
+                throw std::runtime_error(std::string("SO_RCVLOWAT: ") + strerror(errno));
+            }
+        }
         if (!c.spin) {
             timeval tv{ 0, 100'000 };
             setsockopt(sfd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
@@ -413,7 +420,7 @@ int run(const flags& f)
         .kv("payload", static_cast<uint64_t>(c.payload))
         .kv("iovecs", static_cast<uint64_t>(c.sizes.size()));
     j.kv("batch", f.batch).kv("call", f.call).kv("send_threads", f.send_threads).kv("recv_threads", f.recv_threads);
-    j.kv("conns", c.conns).kv("read_bytes", f.read_bytes).kv("recv_wait", f.recv_wait).kv("nodelay", c.nodelay);
+    j.kv("conns", c.conns).kv("read_bytes", f.read_bytes).kv("rcvlowat", f.rcvlowat).kv("recv_wait", f.recv_wait).kv("nodelay", c.nodelay);
     j.kv("count_per_thread", f.count).kv("send_cpus", f.send_cpus).kv("recv_cpus", f.recv_cpus);
     j.kv("sndbuf_requested", f.sndbuf).kv("rcvbuf_requested", f.rcvbuf);
     j.kv("sndbuf_kernel", tx_fds.empty() ? 0 : buffer_of(tx_fds[0], SO_SNDBUF));
@@ -521,6 +528,7 @@ int main(int argc, char** argv)
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();
     app.add_option("--nodelay", f.nodelay, "TCP_NODELAY: on or off")->capture_default_str();
+    app.add_option("--rcvlowat", f.rcvlowat, "SO_RCVLOWAT of the receiving sockets: a read waits for this many bytes (0: not set)")->transform(CLI::AsSizeValue(false));
     app.add_option("--read-bytes", f.read_bytes, "Bytes asked of every read")
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();

@@ -356,6 +356,9 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
                     "spin_batch1": measured("rung%s %d spin 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1"], seconds=seconds))),
                     "wait_batch1": measured("rung%s %d wait 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1", "--recv-wait", "wait"], seconds=seconds))),
                     "grid": {}}
+            if rung == "1b":  # one write a message with the reader woken once a block is queued (SO_RCVLOWAT): what the audit found for a stream written a message at a time
+                cell["wait_batch1_lowat"] = measured("rung1b %d wait 1x1 batch 1 lowat" % size, lambda: run_raw(
+                    progs.path(exe), argsf(size, 1, 1, ["--batch", "1", "--recv-wait", "wait", "--rcvlowat", "64KiB"], seconds=seconds)))
             if rung == "1a":  # the kernel's own batching of datagrams, a line of its own: eight datagrams a message, optionally coalesced at the receiver
                 for name, extra in (("gso", ["--gso", str(size)]), ("gso_gro", ["--gso", str(size), "--gro"])):
                     args = mmsg_args(size * 8, 1, 1, ["--batch", "4"] + extra, seconds=seconds)
