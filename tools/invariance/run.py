@@ -168,7 +168,7 @@ def run_once(peer, tap_so, count, workdir, mode, config=""):
         # "helper2" (as helper, plus one idle extra instance in each process)
         idle = {"MDP_HELPER_IDLE_INSTANCES": "1"} if mode == "helper2" else {}
         if mode == "noretx":  # retransmission disabled on both sides
-            idle["MDP_HELPER_CONFIG"] = "retransmission_retry_limit=0"
+            idle["MDP_HELPER_CONFIG"] = ";".join(filter(None, [os.environ.get("MDP_HELPER_CONFIG"), "retransmission_retry_limit=0"]))
         if config:
             idle["MDP_HELPER_CONFIG"] = config
         if mode != "tap":

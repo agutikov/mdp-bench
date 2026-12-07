@@ -30,6 +30,7 @@
 #include <map>
 #include <mutex>
 #include <set>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <tuple>
@@ -305,12 +306,39 @@ mdp::loss_filter_config faults_of(const lossy::test_case& tc, uint64_t seed)
     return f;
 }
 
+// The keys of MDP_INVARIANCE_CONFIG (key=value, separated by ;) on top of `cfg`: a setting of the build under test
+// (tools/invariance/equal.py --test-config). Callbacks and hooks have no string form and are kept.
+mdp::config with_test_keys(const mdp::config& cfg)
+{
+    const char* text = std::getenv("MDP_INVARIANCE_CONFIG");
+    if (text == nullptr) {
+        return cfg;
+    }
+    std::map<std::string, std::string> keys = cfg.to_dict();
+    std::istringstream in(text);
+    for (std::string item; std::getline(in, item, ';');) {
+        const size_t eq = item.find('=');
+        if (eq != std::string::npos) {
+            keys[item.substr(0, eq)] = item.substr(eq + 1);
+        }
+    }
+    mdp::config out = mdp::config::from_dict(keys);
+    out.listen = cfg.listen;
+    out.filter = cfg.filter;
+    out.mtu_source = cfg.mtu_source;
+    out.log.logger = cfg.log.logger;
+    out.on_error = cfg.on_error;
+    out.on_peer_evicted = cfg.on_peer_evicted;
+    out.on_peer_restarted = cfg.on_peer_restarted;
+    return out;
+}
+
 // The configuration of the delivery tests (lossy_harness.h), quiet: these runs make the library warn by design.
 mdp::config node(const lossy::test_case& tc, uint64_t side, mdp::loss_filter& filter, size_t rx_queue)
 {
     mdp::config cfg = lossy::node_config(tc, side, filter, rx_queue);
     cfg.log.level = mdp::parse_log_level("error");
-    return cfg;
+    return with_test_keys(cfg);
 }
 
 void filter_counts(report& r, const mdp::loss_filter& a, const mdp::loss_filter& b)
@@ -364,7 +392,7 @@ mdp::config restart_config(uint16_t port)
                                                "retransmission_retry_limit=80\n"
                                                "log_level=error\n");
     cfg.listen = mdp::resolve("127.0.0.1", std::to_string(port));
-    return cfg;
+    return with_test_keys(cfg);
 }
 
 uint16_t free_port()

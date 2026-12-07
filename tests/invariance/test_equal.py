@@ -74,6 +74,13 @@ def test_self(build):
     n = 6 if "wire" in parts(build)[1] else 5
     check(r.returncode == 0 and r.stdout.rstrip().endswith("invariance: equal") and r.stdout.count(" equal ") == n and "DIFFERS" not in r.stdout,
           "a build equals itself (exit %d): %s" % (r.returncode, r.stdout[-2000:] + r.stderr[-1000:]))
+    # --test-config: a key of the test build reaches its peers and its driver; one no library knows stops both.
+    r = run(build, "--part", "peer,api", "--only", "uni-sizes,dup-20%", "--test-config", "send_slots=64")
+    check(r.returncode == 0 and "did not reach" not in r.stdout, "a build at another setting equals itself and the summaries show the key (exit %d): %s" % (r.returncode, r.stdout[-2000:] + r.stderr[-1000:]))
+    r = run(build, "--part", "api", "--only", "dup-20%", "--test-config", "no_such_key=1")
+    check(r.returncode == 1 and "no_such_key" in r.stdout, "the driver of the test build takes the keys (exit %d): %s" % (r.returncode, r.stdout[-2000:]))
+    r = run(build, "--part", "peer", "--only", "uni-sizes", "--test-config", "no_such_key=1")
+    check(r.returncode == 2 and "no_such_key" in r.stderr, "the peers of the test build take the keys (exit %d): %s" % (r.returncode, r.stderr[-1000:]))
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "invariance", "equal.py"), build, "--reference", os.path.join(build, "no-such"), "--no-build"],
                        capture_output=True, text=True, timeout=60)
     check(r.returncode == 2 and "cannot run" in r.stderr, "a build that is not there: cannot run (exit %d): %s" % (r.returncode, r.stderr))

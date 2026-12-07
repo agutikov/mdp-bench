@@ -6,7 +6,7 @@ MDP's (a 20-byte header and 4096 bytes of payload, one to three `iovec`s), again
 
 BUILD is a build folder of this repository (`tools/builds.py`, `bench_build.sh`); the program is `raw_mmsg` of `tools/bench/` (docs/raw-programs.md):
 a busy loop over a pool, counters only. Every cell is taken `--repeats` times (3) and the median of the received rates is kept, every run is listed.
-The pins are those of the ladder (`tools/bench/ladder.py`): senders on CPUs 2, 4, 6, 8, receivers on 10, 12, 14. Orientation only (R-41): the host state
+The pins are those of the ladder (`tools/bench/ladder.py`): senders on CPUs 2, 4, 6, 8, receivers on 10, 12, 14. Orientation only: the host state
 before and after each run is in the document.
 
 Cells: `iov-*` (one sender, one receiver, the datagram as 1, 2 or 3 `iovec`s), `bufs-*` (the same with the 4 MiB buffers MDP's socket gets),
@@ -53,6 +53,8 @@ def run(build, options, seconds):
     ] + options
     r = subprocess.run(args, capture_output=True, text=True, check=True)
     d = json.loads(r.stdout)
+    tree = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    args[0] = os.path.relpath(args[0], tree)       # the document names no path of the host
     return {"command": args, "rate": d["rates"]["recv_datagrams_per_s"], "send_rate": d["rates"]["send_datagrams_per_s"],
             "recv_per_call": d["rates"]["recv_datagrams_per_call"], "send_per_call": d["rates"]["send_datagrams_per_call"],
             "cpu": d["cpu"], "cpu_busy": d.get("cpu_busy"), "lost_in_window": d["lost_in_window"], "window_s": d["window_s"]}

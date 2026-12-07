@@ -1,11 +1,11 @@
 {
  "cells": {
   "iov-1iov": {
-   "median_rate": 1060350.0,
+   "median_rate": 1050190.0,
    "runs": [
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -19,196 +19,50 @@
       "--iov",
       "4116"
      ],
-     "rate": 1044550.0,
-     "send_rate": 1044540.0,
-     "recv_per_call": 1.00149,
+     "rate": 1041950.0,
+     "send_rate": 1041950.0,
+     "recv_per_call": 1.00078,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.6359,
+       "cores": 0.646325,
        "user_cores": 0,
-       "sys_cores": 0.633243
+       "sys_cores": 0.643283
       },
       "recv": {
-       "cores": 0.998483,
-       "user_cores": 0.0833214,
-       "sys_cores": 0.913203
+       "cores": 0.99825,
+       "user_cores": 0.0799937,
+       "sys_cores": 0.919928
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999857,
-       "user_cores": 0.00333286,
-       "system_cores": 0.633243,
-       "irq_cores": 0.00333286,
-       "softirq_cores": 0.359949
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996525,
-       "user_cores": 0.0833214,
-       "system_cores": 0.913203,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00043,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.39",
-       "1.36",
-       "3.36"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.39",
-       "1.36",
-       "3.36"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "4116"
-     ],
-     "rate": 1061120.0,
-     "send_rate": 1061120.0,
-     "recv_per_call": 1.0017,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.647207,
+       "busy_cores": 1.00325,
        "user_cores": 0,
-       "sys_cores": 0.646589
-      },
-      "recv": {
-       "cores": 0.998501,
-       "user_cores": 0.0799904,
-       "sys_cores": 0.919889
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.99988,
-       "user_cores": 0,
-       "system_cores": 0.646589,
-       "irq_cores": 0.00333293,
-       "softirq_cores": 0.349958
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.00321,
-       "user_cores": 0.0766574,
-       "system_cores": 0.923222,
-       "irq_cores": 0.00333293,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00036,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.39",
-       "1.36",
-       "3.36"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.60",
-       "1.39",
-       "3.36"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "4116"
-     ],
-     "rate": 1060350.0,
-     "send_rate": 1060470.0,
-     "recv_per_call": 1.00178,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.647389,
-       "user_cores": 0,
-       "sys_cores": 0.646616
-      },
-      "recv": {
-       "cores": 0.998353,
-       "user_cores": 0.0833268,
-       "sys_cores": 0.916595
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999921,
-       "user_cores": 0.00333307,
        "system_cores": 0.646616,
-       "irq_cores": 0,
-       "softirq_cores": 0.349973
+       "irq_cores": 0.00333307,
+       "softirq_cores": 0.353306
       },
       "recv": {
        "cpus": 1,
        "busy_cores": 1.00325,
-       "user_cores": 0.0833268,
-       "system_cores": 0.916595,
-       "irq_cores": 0,
-       "softirq_cores": 0.00333307
+       "user_cores": 0.0799937,
+       "system_cores": 0.919928,
+       "irq_cores": 0.00333307,
+       "softirq_cores": 0
       }
      },
-     "lost_in_window": 352,
+     "lost_in_window": 0,
      "window_s": 3.00024,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "0.60",
-       "1.39",
-       "3.36"
+       "2.70",
+       "2.61",
+       "1.99"
       ]
      },
      "host_after": {
@@ -216,20 +70,166 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "0.72",
-       "1.40",
-       "3.35"
+       "2.72",
+       "2.61",
+       "2.00"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "4116"
+     ],
+     "rate": 1055650.0,
+     "send_rate": 1055720.0,
+     "recv_per_call": 1.00077,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.650282,
+       "user_cores": 0,
+       "sys_cores": 0.649959
+      },
+      "recv": {
+       "cores": 0.998576,
+       "user_cores": 0.083328,
+       "sys_cores": 0.913275
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999937,
+       "user_cores": 0,
+       "system_cores": 0.649959,
+       "irq_cores": 0.00333312,
+       "softirq_cores": 0.346645
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999937,
+       "user_cores": 0.083328,
+       "system_cores": 0.916609,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 208,
+     "window_s": 3.00019,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.72",
+       "2.61",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.67",
+       "2.60",
+       "2.00"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "4116"
+     ],
+     "rate": 1050190.0,
+     "send_rate": 1050260.0,
+     "recv_per_call": 1.0007,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.642563,
+       "user_cores": 0,
+       "sys_cores": 0.639935
+      },
+      "recv": {
+       "cores": 0.998622,
+       "user_cores": 0.0799918,
+       "sys_cores": 0.919906
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00323,
+       "user_cores": 0.00333299,
+       "system_cores": 0.643268,
+       "irq_cores": 0,
+       "softirq_cores": 0.35663
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 1.00323,
+       "user_cores": 0.0833248,
+       "system_cores": 0.916573,
+       "irq_cores": 0.00333299,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 218,
+     "window_s": 3.00031,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.67",
+       "2.60",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.67",
+       "2.60",
+       "2.00"
       ]
      }
     }
    ]
   },
   "bufs-1iov": {
-   "median_rate": 1057850.0,
+   "median_rate": 1048230.0,
    "runs": [
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -247,1178 +247,18 @@
       "--rcvbuf",
       "4MiB"
      ],
-     "rate": 1057850.0,
-     "send_rate": 1057840.0,
-     "recv_per_call": 1.00177,
+     "rate": 1048230.0,
+     "send_rate": 1048220.0,
+     "recv_per_call": 1.00096,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.643558,
+       "cores": 0.645294,
        "user_cores": 0,
-       "sys_cores": 0.639921
+       "sys_cores": 0.643261
       },
       "recv": {
-       "cores": 0.998355,
-       "user_cores": 0.083323,
-       "sys_cores": 0.916553
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999876,
-       "user_cores": 0,
-       "system_cores": 0.643254,
-       "irq_cores": 0.00333292,
-       "softirq_cores": 0.35329
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996543,
-       "user_cores": 0.0799901,
-       "system_cores": 0.916553,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00037,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.72",
-       "1.40",
-       "3.35"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.82",
-       "1.41",
-       "3.34"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "4116",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1053510.0,
-     "send_rate": 1053510.0,
-     "recv_per_call": 1.00168,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.644672,
-       "user_cores": 0,
-       "sys_cores": 0.643258
-      },
-      "recv": {
-       "cores": 0.99831,
-       "user_cores": 0.0699918,
-       "sys_cores": 0.926558
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999883,
-       "user_cores": 0,
-       "system_cores": 0.646591,
-       "irq_cores": 0,
-       "softirq_cores": 0.353292
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0.0699918,
-       "system_cores": 0.929891,
-       "irq_cores": 0.00333294,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 4,
-     "window_s": 3.00035,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.82",
-       "1.41",
-       "3.34"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.82",
-       "1.41",
-       "3.34"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "4116",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1074600.0,
-     "send_rate": 1074600.0,
-     "recv_per_call": 1.0017,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.653457,
-       "user_cores": 0,
-       "sys_cores": 0.653287
-      },
-      "recv": {
-       "cores": 0.998463,
-       "user_cores": 0.0766612,
-       "sys_cores": 0.919935
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999929,
-       "user_cores": 0,
-       "system_cores": 0.653287,
-       "irq_cores": 0,
-       "softirq_cores": 0.346642
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996596,
-       "user_cores": 0.0766612,
-       "system_cores": 0.919935,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 3,
-     "window_s": 3.00021,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.82",
-       "1.41",
-       "3.34"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.91",
-       "1.42",
-       "3.33"
-      ]
-     }
-    }
-   ]
-  },
-  "iov-2iov": {
-   "median_rate": 1062120.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096"
-     ],
-     "rate": 1062120.0,
-     "send_rate": 1062270.0,
-     "recv_per_call": 1.00155,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.650505,
-       "user_cores": 0,
-       "sys_cores": 0.649938
-      },
-      "recv": {
-       "cores": 0.998229,
-       "user_cores": 0.0833253,
-       "sys_cores": 0.916579
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999904,
-       "user_cores": 0,
-       "system_cores": 0.649938,
-       "irq_cores": 0.00333301,
-       "softirq_cores": 0.346633
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999904,
-       "user_cores": 0.0833253,
-       "system_cores": 0.913246,
-       "irq_cores": 0.00333301,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 445,
-     "window_s": 3.00029,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "0.91",
-       "1.42",
-       "3.33"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.08",
-       "1.45",
-       "3.33"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096"
-     ],
-     "rate": 1070150.0,
-     "send_rate": 1070250.0,
-     "recv_per_call": 1.00168,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.6532,
-       "user_cores": 0,
-       "sys_cores": 0.65325
-      },
-      "recv": {
-       "cores": 0.998488,
-       "user_cores": 0.0799898,
-       "sys_cores": 0.919883
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999873,
-       "user_cores": 0,
-       "system_cores": 0.65325,
-       "irq_cores": 0,
-       "softirq_cores": 0.346623
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.99654,
-       "user_cores": 0.0766569,
-       "system_cores": 0.919883,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 310,
-     "window_s": 3.00038,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.08",
-       "1.45",
-       "3.33"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.15",
-       "1.46",
-       "3.33"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096"
-     ],
-     "rate": 1060750.0,
-     "send_rate": 1060860.0,
-     "recv_per_call": 1.00174,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.645168,
-       "user_cores": 0,
-       "sys_cores": 0.643259
-      },
-      "recv": {
-       "cores": 0.998397,
-       "user_cores": 0.0833237,
-       "sys_cores": 0.916561
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00655,
-       "user_cores": 0.00333295,
-       "system_cores": 0.646592,
-       "irq_cores": 0.00333295,
-       "softirq_cores": 0.353292
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999884,
-       "user_cores": 0.0833237,
-       "system_cores": 0.913228,
-       "irq_cores": 0.00333295,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 323,
-     "window_s": 3.00035,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.15",
-       "1.46",
-       "3.33"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.15",
-       "1.46",
-       "3.33"
-      ]
-     }
-    }
-   ]
-  },
-  "bufs-2iov": {
-   "median_rate": 1058130.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1057870.0,
-     "send_rate": 1057880.0,
-     "recv_per_call": 1.00152,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.647684,
-       "user_cores": 0,
-       "sys_cores": 0.646598
-      },
-      "recv": {
-       "cores": 0.99847,
-       "user_cores": 0.0799915,
-       "sys_cores": 0.919902
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999894,
-       "user_cores": 0,
-       "system_cores": 0.646598,
-       "irq_cores": 0.00333298,
-       "softirq_cores": 0.349963
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999894,
-       "user_cores": 0.0799915,
-       "system_cores": 0.919902,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 25,
-     "window_s": 3.00032,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.15",
-       "1.46",
-       "3.33"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.22",
-       "1.47",
-       "3.32"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1058130.0,
-     "send_rate": 1058130.0,
-     "recv_per_call": 1.00143,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.644733,
-       "user_cores": 0,
-       "sys_cores": 0.64328
-      },
-      "recv": {
-       "cores": 0.998333,
-       "user_cores": 0.0766604,
-       "sys_cores": 0.923257
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999918,
-       "user_cores": 0.00333306,
-       "system_cores": 0.64328,
-       "irq_cores": 0,
-       "softirq_cores": 0.353304
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999918,
-       "user_cores": 0.0733273,
-       "system_cores": 0.923257,
-       "irq_cores": 0.00333306,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00025,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.22",
-       "1.47",
-       "3.32"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.28",
-       "1.48",
-       "3.31"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1064800.0,
-     "send_rate": 1064800.0,
-     "recv_per_call": 1.00154,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.646413,
-       "user_cores": 0,
-       "sys_cores": 0.646595
-      },
-      "recv": {
-       "cores": 0.998505,
-       "user_cores": 0.08999,
-       "sys_cores": 0.909899
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999889,
-       "user_cores": 0,
-       "system_cores": 0.646595,
-       "irq_cores": 0.00333296,
-       "softirq_cores": 0.349961
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996556,
-       "user_cores": 0.08999,
-       "system_cores": 0.906566,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 4,
-     "window_s": 3.00033,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.28",
-       "1.48",
-       "3.31"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.28",
-       "1.48",
-       "3.31"
-      ]
-     }
-    }
-   ]
-  },
-  "iov-3iov": {
-   "median_rate": 1045920.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048"
-     ],
-     "rate": 1045920.0,
-     "send_rate": 1045940.0,
-     "recv_per_call": 1.00134,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.648702,
-       "user_cores": 0,
-       "sys_cores": 0.646622
-      },
-      "recv": {
-       "cores": 0.998593,
-       "user_cores": 0.0866607,
-       "sys_cores": 0.909938
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999932,
-       "user_cores": 0,
-       "system_cores": 0.649955,
-       "irq_cores": 0,
-       "softirq_cores": 0.349976
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999932,
-       "user_cores": 0.0866607,
-       "system_cores": 0.909938,
-       "irq_cores": 0.00333311,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 65,
-     "window_s": 3.00021,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.28",
-       "1.48",
-       "3.31"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.42",
-       "1.50",
-       "3.31"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048"
-     ],
-     "rate": 1051470.0,
-     "send_rate": 1051540.0,
-     "recv_per_call": 1.00143,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.653166,
-       "user_cores": 0,
-       "sys_cores": 0.653258
-      },
-      "recv": {
-       "cores": 0.998387,
-       "user_cores": 0.0899897,
-       "sys_cores": 0.909896
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0.00333295,
-       "system_cores": 0.653258,
-       "irq_cores": 0.00333295,
-       "softirq_cores": 0.343294
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999885,
-       "user_cores": 0.0899897,
-       "system_cores": 0.909896,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 190,
-     "window_s": 3.00034,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.42",
-       "1.50",
-       "3.31"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.47",
-       "1.51",
-       "3.30"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048"
-     ],
-     "rate": 1031680.0,
-     "send_rate": 1031760.0,
-     "recv_per_call": 1.00141,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.656362,
-       "user_cores": 0,
-       "sys_cores": 0.656602
-      },
-      "recv": {
-       "cores": 0.998519,
-       "user_cores": 0.0799922,
-       "sys_cores": 0.91991
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.993236,
-       "user_cores": 0,
-       "system_cores": 0.653269,
-       "irq_cores": 0,
-       "softirq_cores": 0.339967
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.00324,
-       "user_cores": 0.0799922,
-       "system_cores": 0.91991,
-       "irq_cores": 0.00333301,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 229,
-     "window_s": 3.00029,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.47",
-       "1.51",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.59",
-       "1.54",
-       "3.30"
-      ]
-     }
-    }
-   ]
-  },
-  "bufs-3iov": {
-   "median_rate": 1048420.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1043480.0,
-     "send_rate": 1043470.0,
-     "recv_per_call": 1.00136,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.647464,
-       "user_cores": 0,
-       "sys_cores": 0.646631
-      },
-      "recv": {
-       "cores": 0.998568,
-       "user_cores": 0.0766625,
-       "sys_cores": 0.923283
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00328,
-       "user_cores": 0.00333315,
-       "system_cores": 0.646631,
-       "irq_cores": 0.00333315,
-       "softirq_cores": 0.349981
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999945,
-       "user_cores": 0.0766625,
-       "system_cores": 0.923283,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00016,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.59",
-       "1.54",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.59",
-       "1.54",
-       "3.30"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1049250.0,
-     "send_rate": 1049250.0,
-     "recv_per_call": 1.00182,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.655591,
-       "user_cores": 0,
-       "sys_cores": 0.656583
-      },
-      "recv": {
-       "cores": 0.998607,
-       "user_cores": 0.0866556,
-       "sys_cores": 0.913217
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.99654,
-       "user_cores": 0,
-       "system_cores": 0.65325,
-       "irq_cores": 0,
-       "softirq_cores": 0.34329
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999873,
-       "user_cores": 0.0866556,
-       "system_cores": 0.913217,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 17,
-     "window_s": 3.00038,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.59",
-       "1.54",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.62",
-       "1.54",
-       "3.29"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,2048,2048",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1048420.0,
-     "send_rate": 1048420.0,
-     "recv_per_call": 1.00133,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.648747,
-       "user_cores": 0,
-       "sys_cores": 0.649928
-      },
-      "recv": {
-       "cores": 0.998592,
-       "user_cores": 0.083324,
-       "sys_cores": 0.913232
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0,
-       "system_cores": 0.649928,
-       "irq_cores": 0.00333296,
-       "softirq_cores": 0.349961
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999889,
-       "user_cores": 0.083324,
-       "system_cores": 0.916565,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00033,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.62",
-       "1.54",
-       "3.29"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.65",
-       "1.55",
-       "3.29"
-      ]
-     }
-    }
-   ]
-  },
-  "senders-1": {
-   "median_rate": 1068100.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "1",
-      "--recv-threads",
-      "1",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1063070.0,
-     "send_rate": 1063070.0,
-     "recv_per_call": 1.00158,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.647501,
-       "user_cores": 0,
-       "sys_cores": 0.646594
-      },
-      "recv": {
-       "cores": 0.998586,
+       "cores": 0.998436,
        "user_cores": 0.083324,
        "sys_cores": 0.916564
       }
@@ -1428,15 +268,15 @@
        "cpus": 1,
        "busy_cores": 0.996555,
        "user_cores": 0,
-       "system_cores": 0.646594,
-       "irq_cores": 0,
+       "system_cores": 0.643261,
+       "irq_cores": 0.00333296,
        "softirq_cores": 0.349961
       },
       "recv": {
        "cpus": 1,
        "busy_cores": 0.999888,
-       "user_cores": 0.079991,
-       "system_cores": 0.919897,
+       "user_cores": 0.083324,
+       "system_cores": 0.916564,
        "irq_cores": 0,
        "softirq_cores": 0
       }
@@ -1448,9 +288,9 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.65",
-       "1.55",
-       "3.29"
+       "2.67",
+       "2.60",
+       "2.00"
       ]
      },
      "host_after": {
@@ -1458,15 +298,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.65",
-       "1.55",
-       "3.29"
+       "2.61",
+       "2.59",
+       "2.00"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -1478,60 +318,56 @@
       "--linger",
       "100ms",
       "--iov",
-      "20,4096",
-      "--send-threads",
-      "1",
-      "--recv-threads",
-      "1",
+      "4116",
       "--sndbuf",
       "4MiB",
       "--rcvbuf",
       "4MiB"
      ],
-     "rate": 1068100.0,
-     "send_rate": 1068110.0,
-     "recv_per_call": 1.00181,
+     "rate": 1033200.0,
+     "send_rate": 1033200.0,
+     "recv_per_call": 1.00091,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.64651,
+       "cores": 0.642995,
        "user_cores": 0,
-       "sys_cores": 0.646583
+       "sys_cores": 0.643264
       },
       "recv": {
-       "cores": 0.998505,
-       "user_cores": 0.0766568,
-       "sys_cores": 0.923214
+       "cores": 0.998293,
+       "user_cores": 0.0866573,
+       "sys_cores": 0.913235
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 1.00654,
-       "user_cores": 0.0033329,
-       "system_cores": 0.646583,
-       "irq_cores": 0.0033329,
-       "softirq_cores": 0.353288
+       "busy_cores": 0.999892,
+       "user_cores": 0,
+       "system_cores": 0.643264,
+       "irq_cores": 0,
+       "softirq_cores": 0.356628
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999871,
-       "user_cores": 0.0766568,
-       "system_cores": 0.919881,
-       "irq_cores": 0.0033329,
+       "busy_cores": 1.00323,
+       "user_cores": 0.0866573,
+       "system_cores": 0.913235,
+       "irq_cores": 0.00333297,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 14,
-     "window_s": 3.00039,
+     "lost_in_window": 12,
+     "window_s": 3.00032,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.65",
-       "1.55",
-       "3.29"
+       "2.61",
+       "2.59",
+       "2.00"
       ]
      },
      "host_after": {
@@ -1539,15 +375,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.68",
-       "1.56",
-       "3.28"
+       "2.56",
+       "2.58",
+       "2.00"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -1559,133 +395,43 @@
       "--linger",
       "100ms",
       "--iov",
-      "20,4096",
-      "--send-threads",
-      "1",
-      "--recv-threads",
-      "1",
+      "4116",
       "--sndbuf",
       "4MiB",
       "--rcvbuf",
       "4MiB"
      ],
-     "rate": 1068710.0,
-     "send_rate": 1068700.0,
-     "recv_per_call": 1.00192,
+     "rate": 1052070.0,
+     "send_rate": 1052070.0,
+     "recv_per_call": 1.00118,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.650065,
+       "cores": 0.650469,
        "user_cores": 0,
-       "sys_cores": 0.649947
+       "sys_cores": 0.649922
       },
       "recv": {
-       "cores": 0.998587,
-       "user_cores": 0.0933258,
-       "sys_cores": 0.906593
+       "cores": 0.998253,
+       "user_cores": 0.0966551,
+       "sys_cores": 0.903225
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.996586,
+       "busy_cores": 0.996547,
        "user_cores": 0,
-       "system_cores": 0.646614,
+       "system_cores": 0.649922,
        "irq_cores": 0,
-       "softirq_cores": 0.349972
+       "softirq_cores": 0.346625
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.996586,
-       "user_cores": 0.0933258,
-       "system_cores": 0.90326,
+       "busy_cores": 0.996547,
+       "user_cores": 0.0933222,
+       "system_cores": 0.903225,
        "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00024,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.68",
-       "1.56",
-       "3.28"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.71",
-       "1.57",
-       "3.27"
-      ]
-     }
-    }
-   ]
-  },
-  "senders-2": {
-   "median_rate": 1970980.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4",
-      "--recv-cpus",
-      "10,12",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "2",
-      "--recv-threads",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1974630.0,
-     "send_rate": 1974630.0,
-     "recv_per_call": 1.00088,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.27181,
-       "user_cores": 0,
-       "sys_cores": 1.26985
-      },
-      "recv": {
-       "cores": 1.99811,
-       "user_cores": 0.179978,
-       "sys_cores": 1.81645
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 2,
-       "busy_cores": 2.00309,
-       "user_cores": 0,
-       "system_cores": 1.26985,
-       "irq_cores": 0.00666586,
-       "softirq_cores": 0.726579
-      },
-      "recv": {
-       "cpus": 2,
-       "busy_cores": 2.00309,
-       "user_cores": 0.179978,
-       "system_cores": 1.81978,
-       "irq_cores": 0.00333293,
        "softirq_cores": 0
       }
      },
@@ -1696,9 +442,9 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.71",
-       "1.57",
-       "3.27"
+       "2.56",
+       "2.58",
+       "2.00"
       ]
      },
      "host_after": {
@@ -1706,678 +452,20 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "1.89",
-       "1.61",
-       "3.27"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4",
-      "--recv-cpus",
-      "10,12",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "2",
-      "--recv-threads",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1970980.0,
-     "send_rate": 1970980.0,
-     "recv_per_call": 1.00087,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.29457,
-       "user_cores": 0,
-       "sys_cores": 1.2965
-      },
-      "recv": {
-       "cores": 1.99815,
-       "user_cores": 0.173312,
-       "sys_cores": 1.82644
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 2,
-       "busy_cores": 1.99308,
-       "user_cores": 0,
-       "system_cores": 1.28984,
-       "irq_cores": 0,
-       "softirq_cores": 0.703245
-      },
-      "recv": {
-       "cpus": 2,
-       "busy_cores": 1.99975,
-       "user_cores": 0.173312,
-       "system_cores": 1.82644,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 6,
-     "window_s": 3.00038,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.89",
-       "1.61",
-       "3.27"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.89",
-       "1.61",
-       "3.27"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4",
-      "--recv-cpus",
-      "10,12",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "2",
-      "--recv-threads",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1958850.0,
-     "send_rate": 1958850.0,
-     "recv_per_call": 1.00085,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.28309,
-       "user_cores": 0,
-       "sys_cores": 1.27985
-      },
-      "recv": {
-       "cores": 1.99808,
-       "user_cores": 0.169981,
-       "sys_cores": 1.82979
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 2,
-       "busy_cores": 1.99644,
-       "user_cores": 0,
-       "system_cores": 1.28319,
-       "irq_cores": 0,
-       "softirq_cores": 0.713252
-      },
-      "recv": {
-       "cpus": 2,
-       "busy_cores": 2.00644,
-       "user_cores": 0.166648,
-       "system_cores": 1.83646,
-       "irq_cores": 0.00333295,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00034,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "1.89",
-       "1.61",
-       "3.27"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.06",
-       "1.65",
-       "3.28"
+       "2.52",
+       "2.57",
+       "2.00"
       ]
      }
     }
    ]
   },
-  "senders-3": {
-   "median_rate": 2794330.0,
+  "iov-2iov": {
+   "median_rate": 1049920.0,
    "runs": [
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "3",
-      "--recv-threads",
-      "3",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2828320.0,
-     "send_rate": 2828330.0,
-     "recv_per_call": 1.00048,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.92789,
-       "user_cores": 0,
-       "sys_cores": 1.92311
-      },
-      "recv": {
-       "cores": 2.99434,
-       "user_cores": 0.269968,
-       "sys_cores": 2.72635
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 3,
-       "busy_cores": 3.00965,
-       "user_cores": 0.00666589,
-       "system_cores": 1.92644,
-       "irq_cores": 0.00666589,
-       "softirq_cores": 1.06987
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 2.99965,
-       "user_cores": 0.269968,
-       "system_cores": 2.72301,
-       "irq_cores": 0.00666589,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 28,
-     "window_s": 3.00035,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.06",
-       "1.65",
-       "3.28"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.38",
-       "1.72",
-       "3.29"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "3",
-      "--recv-threads",
-      "3",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2780020.0,
-     "send_rate": 2780010.0,
-     "recv_per_call": 1.00039,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.90931,
-       "user_cores": 0,
-       "sys_cores": 1.90644
-      },
-      "recv": {
-       "cores": 2.99514,
-       "user_cores": 0.246637,
-       "sys_cores": 2.743
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 3,
-       "busy_cores": 2.9863,
-       "user_cores": 0,
-       "system_cores": 1.89977,
-       "irq_cores": 0.00333293,
-       "softirq_cores": 1.0832
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 2.99964,
-       "user_cores": 0.253303,
-       "system_cores": 2.743,
-       "irq_cores": 0.00333293,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00036,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.38",
-       "1.72",
-       "3.29"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.51",
-       "1.76",
-       "3.30"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "3",
-      "--recv-threads",
-      "3",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2794330.0,
-     "send_rate": 2794320.0,
-     "recv_per_call": 1.00042,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 1.91469,
-       "user_cores": 0,
-       "sys_cores": 1.90975
-      },
-      "recv": {
-       "cores": 2.99611,
-       "user_cores": 0.266632,
-       "sys_cores": 2.73298
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 3,
-       "busy_cores": 3.00294,
-       "user_cores": 0.0099987,
-       "system_cores": 1.90975,
-       "irq_cores": 0.0033329,
-       "softirq_cores": 1.07986
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 3.00294,
-       "user_cores": 0.269965,
-       "system_cores": 2.72631,
-       "irq_cores": 0.0066658,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00039,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.51",
-       "1.76",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.51",
-       "1.76",
-       "3.30"
-      ]
-     }
-    }
-   ]
-  },
-  "senders-4": {
-   "median_rate": 2589290.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6,8",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "4",
-      "--recv-threads",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2653240.0,
-     "send_rate": 3147620.0,
-     "recv_per_call": 1.24083,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 2.56559,
-       "user_cores": 0,
-       "sys_cores": 2.5663
-      },
-      "recv": {
-       "cores": 2.99539,
-       "user_cores": 0.243299,
-       "sys_cores": 2.74961
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 4,
-       "busy_cores": 3.98944,
-       "user_cores": 0,
-       "system_cores": 2.55964,
-       "irq_cores": 0.00333286,
-       "softirq_cores": 1.42647
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 2.99291,
-       "user_cores": 0.243299,
-       "system_cores": 2.74961,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 1483352,
-     "window_s": 3.00042,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.51",
-       "1.76",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.95",
-       "1.86",
-       "3.32"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6,8",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "4",
-      "--recv-threads",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2589290.0,
-     "send_rate": 3049900.0,
-     "recv_per_call": 1.25825,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 2.56119,
-       "user_cores": 0,
-       "sys_cores": 2.55957
-      },
-      "recv": {
-       "cores": 2.99577,
-       "user_cores": 0.246625,
-       "sys_cores": 2.74954
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 4,
-       "busy_cores": 3.99266,
-       "user_cores": 0,
-       "system_cores": 2.55957,
-       "irq_cores": 0.00333277,
-       "softirq_cores": 1.42976
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 3.00283,
-       "user_cores": 0.253291,
-       "system_cores": 2.7462,
-       "irq_cores": 0.00333277,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 1382047,
-     "window_s": 3.00051,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.95",
-       "1.86",
-       "3.32"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.35",
-       "1.96",
-       "3.35"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2,4,6,8",
-      "--recv-cpus",
-      "10,12,14",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "20,4096",
-      "--send-threads",
-      "4",
-      "--recv-threads",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2579370.0,
-     "send_rate": 3027390.0,
-     "recv_per_call": 1.26094,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 2.5455,
-       "user_cores": 0,
-       "sys_cores": 2.54298
-      },
-      "recv": {
-       "cores": 2.99566,
-       "user_cores": 0.259963,
-       "sys_cores": 2.73295
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 4,
-       "busy_cores": 4.0061,
-       "user_cores": 0.00666573,
-       "system_cores": 2.53964,
-       "irq_cores": 0.00666573,
-       "softirq_cores": 1.45313
-      },
-      "recv": {
-       "cpus": 3,
-       "busy_cores": 2.99958,
-       "user_cores": 0.259963,
-       "system_cores": 2.73628,
-       "irq_cores": 0.00333286,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 1344243,
-     "window_s": 3.00042,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.35",
-       "1.96",
-       "3.35"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.35",
-       "1.96",
-       "3.35"
-      ]
-     }
-    }
-   ]
-  },
-  "gso-8": {
-   "median_rate": 1753360.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -2389,60 +477,52 @@
       "--linger",
       "100ms",
       "--iov",
-      "32928",
-      "--gso",
-      "4116",
-      "--batch",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
+      "20,4096"
      ],
-     "rate": 1685170.0,
-     "send_rate": 1685180.0,
-     "recv_per_call": 4,
+     "rate": 1049920.0,
+     "send_rate": 1050030.0,
+     "recv_per_call": 1.00096,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.443721,
+       "cores": 0.653151,
        "user_cores": 0,
-       "sys_cores": 0.443277
+       "sys_cores": 0.653261
       },
       "recv": {
-       "cores": 0.998836,
-       "user_cores": 0.0799898,
-       "sys_cores": 0.919882
+       "cores": 0.998272,
+       "user_cores": 0.0733252,
+       "sys_cores": 0.926564
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999872,
+       "busy_cores": 0.999889,
        "user_cores": 0,
-       "system_cores": 0.443277,
-       "irq_cores": 0,
-       "softirq_cores": 0.556595
+       "system_cores": 0.653261,
+       "irq_cores": 0.00333296,
+       "softirq_cores": 0.343295
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999872,
-       "user_cores": 0.0799898,
-       "system_cores": 0.919882,
-       "irq_cores": 0,
+       "busy_cores": 1.00322,
+       "user_cores": 0.0733252,
+       "system_cores": 0.926564,
+       "irq_cores": 0.00333296,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 24,
-     "window_s": 3.00038,
+     "lost_in_window": 308,
+     "window_s": 3.00033,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.35",
-       "1.96",
-       "3.35"
+       "2.52",
+       "2.57",
+       "2.00"
       ]
      },
      "host_after": {
@@ -2450,15 +530,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.24",
-       "1.96",
-       "3.34"
+       "2.52",
+       "2.57",
+       "2.00"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -2470,30 +550,95 @@
       "--linger",
       "100ms",
       "--iov",
-      "32928",
-      "--gso",
-      "4116",
-      "--batch",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
+      "20,4096"
      ],
-     "rate": 1753360.0,
-     "send_rate": 1753370.0,
-     "recv_per_call": 4,
+     "rate": 1043500.0,
+     "send_rate": 1043590.0,
+     "recv_per_call": 1.00079,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.453429,
+       "cores": 0.641368,
        "user_cores": 0,
-       "sys_cores": 0.453289
+       "sys_cores": 0.639938
       },
       "recv": {
-       "cores": 0.998805,
-       "user_cores": 0.0699932,
-       "sys_cores": 0.92991
+       "cores": 0.998249,
+       "user_cores": 0.0833252,
+       "sys_cores": 0.913245
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.99657,
+       "user_cores": 0,
+       "system_cores": 0.639938,
+       "irq_cores": 0,
+       "softirq_cores": 0.356632
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.99657,
+       "user_cores": 0.0833252,
+       "system_cores": 0.913245,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 272,
+     "window_s": 3.00029,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.52",
+       "2.57",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.56",
+       "2.58",
+       "2.00"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096"
+     ],
+     "rate": 1053510.0,
+     "send_rate": 1053590.0,
+     "recv_per_call": 1.00074,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.644505,
+       "user_cores": 0,
+       "sys_cores": 0.643271
+      },
+      "recv": {
+       "cores": 0.998492,
+       "user_cores": 0.0766592,
+       "sys_cores": 0.923243
       }
      },
      "cpu_busy": {
@@ -2501,29 +646,29 @@
        "cpus": 1,
        "busy_cores": 0.999903,
        "user_cores": 0.00333301,
-       "system_cores": 0.453289,
+       "system_cores": 0.643271,
        "irq_cores": 0,
-       "softirq_cores": 0.543281
+       "softirq_cores": 0.353299
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999903,
-       "user_cores": 0.0699932,
-       "system_cores": 0.92991,
-       "irq_cores": 0,
+       "busy_cores": 1.00324,
+       "user_cores": 0.0766592,
+       "system_cores": 0.923243,
+       "irq_cores": 0.00333301,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 4,
+     "lost_in_window": 239,
      "window_s": 3.00029,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.24",
-       "1.96",
-       "3.34"
+       "2.56",
+       "2.58",
+       "2.00"
       ]
      },
      "host_after": {
@@ -2531,101 +676,20 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.14",
-       "1.97",
-       "3.33"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "32928",
-      "--gso",
-      "4116",
-      "--batch",
-      "4",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 1769200.0,
-     "send_rate": 1769200.0,
-     "recv_per_call": 3.99999,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.456881,
-       "user_cores": 0,
-       "sys_cores": 0.456604
-      },
-      "recv": {
-       "cores": 0.998885,
-       "user_cores": 0.0699903,
-       "sys_cores": 0.929872
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999862,
-       "user_cores": 0,
-       "system_cores": 0.456604,
-       "irq_cores": 0,
-       "softirq_cores": 0.543258
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.0032,
-       "user_cores": 0.0699903,
-       "system_cores": 0.929872,
-       "irq_cores": 0.00333287,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00041,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.14",
-       "1.97",
-       "3.33"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.05",
-       "1.97",
-       "3.33"
+       "2.51",
+       "2.57",
+       "2.00"
       ]
      }
     }
    ]
   },
-  "gro-8": {
-   "median_rate": 3063850.0,
+  "bufs-2iov": {
+   "median_rate": 1055220.0,
    "runs": [
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -2637,61 +701,56 @@
       "--linger",
       "100ms",
       "--iov",
-      "32928",
-      "--gso",
-      "4116",
-      "--batch",
-      "4",
+      "20,4096",
       "--sndbuf",
       "4MiB",
       "--rcvbuf",
-      "4MiB",
-      "--gro"
+      "4MiB"
      ],
-     "rate": 3078070.0,
-     "send_rate": 3078070.0,
-     "recv_per_call": 8.01419,
+     "rate": 1051920.0,
+     "send_rate": 1051920.0,
+     "recv_per_call": 1.00075,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.800398,
+       "cores": 0.643521,
        "user_cores": 0,
-       "sys_cores": 0.799913
+       "sys_cores": 0.639932
       },
       "recv": {
-       "cores": 0.998845,
-       "user_cores": 0.0699924,
-       "sys_cores": 0.929898
+       "cores": 0.998552,
+       "user_cores": 0.0933234,
+       "sys_cores": 0.903237
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0.00333297,
-       "system_cores": 0.799913,
-       "irq_cores": 0.00333297,
-       "softirq_cores": 0.196645
+       "busy_cores": 0.999894,
+       "user_cores": 0,
+       "system_cores": 0.643265,
+       "irq_cores": 0.00333298,
+       "softirq_cores": 0.353296
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.996558,
-       "user_cores": 0.0666594,
-       "system_cores": 0.929898,
+       "busy_cores": 0.996561,
+       "user_cores": 0.0933234,
+       "system_cores": 0.903237,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 0,
-     "window_s": 3.00033,
+     "lost_in_window": 16,
+     "window_s": 3.00032,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.05",
-       "1.97",
-       "3.33"
+       "2.51",
+       "2.57",
+       "2.00"
       ]
      },
      "host_after": {
@@ -2699,15 +758,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.05",
-       "1.97",
-       "3.33"
+       "2.51",
+       "2.57",
+       "2.00"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -2719,47 +778,425 @@
       "--linger",
       "100ms",
       "--iov",
-      "32928",
-      "--gso",
-      "4116",
-      "--batch",
-      "4",
+      "20,4096",
       "--sndbuf",
       "4MiB",
       "--rcvbuf",
-      "4MiB",
-      "--gro"
+      "4MiB"
      ],
-     "rate": 3063850.0,
-     "send_rate": 3063840.0,
-     "recv_per_call": 8.0186,
+     "rate": 1055220.0,
+     "send_rate": 1055220.0,
+     "recv_per_call": 1.00084,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.797726,
+       "cores": 0.644565,
        "user_cores": 0,
-       "sys_cores": 0.796609
+       "sys_cores": 0.643278
       },
       "recv": {
-       "cores": 0.998868,
-       "user_cores": 0.0766611,
-       "sys_cores": 0.923267
+       "cores": 0.998569,
+       "user_cores": 0.073327,
+       "sys_cores": 0.926587
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999928,
-       "user_cores": 0.00333309,
-       "system_cores": 0.793276,
+       "busy_cores": 0.999914,
+       "user_cores": 0.00333305,
+       "system_cores": 0.643278,
        "irq_cores": 0,
-       "softirq_cores": 0.203319
+       "softirq_cores": 0.353303
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999928,
-       "user_cores": 0.0766611,
-       "system_cores": 0.923267,
+       "busy_cores": 1.00325,
+       "user_cores": 0.073327,
+       "system_cores": 0.926587,
+       "irq_cores": 0.00333305,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00026,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.51",
+       "2.57",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.47",
+       "2.56",
+       "2.00"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1070760.0,
+     "send_rate": 1070760.0,
+     "recv_per_call": 1.00091,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.65249,
+       "user_cores": 0,
+       "sys_cores": 0.653281
+      },
+      "recv": {
+       "cores": 0.998557,
+       "user_cores": 0.0833266,
+       "sys_cores": 0.916593
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.99992,
+       "user_cores": 0,
+       "system_cores": 0.649948,
+       "irq_cores": 0.00333307,
+       "softirq_cores": 0.346639
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996587,
+       "user_cores": 0.0799936,
+       "system_cores": 0.916593,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 8,
+     "window_s": 3.00024,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.47",
+       "2.56",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.43",
+       "2.55",
+       "2.00"
+      ]
+     }
+    }
+   ]
+  },
+  "iov-3iov": {
+   "median_rate": 1038760.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048"
+     ],
+     "rate": 1034240.0,
+     "send_rate": 1034300.0,
+     "recv_per_call": 1.00083,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.643295,
+       "user_cores": 0,
+       "sys_cores": 0.643261
+      },
+      "recv": {
+       "cores": 0.998543,
+       "user_cores": 0.0833239,
+       "sys_cores": 0.916563
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999887,
+       "user_cores": 0,
+       "system_cores": 0.643261,
+       "irq_cores": 0,
+       "softirq_cores": 0.356626
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 1.00322,
+       "user_cores": 0.0833239,
+       "system_cores": 0.916563,
+       "irq_cores": 0.00333296,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 207,
+     "window_s": 3.00034,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.43",
+       "2.55",
+       "2.00"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048"
+     ],
+     "rate": 1051580.0,
+     "send_rate": 1051590.0,
+     "recv_per_call": 1.00079,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.652765,
+       "user_cores": 0,
+       "sys_cores": 0.653284
+      },
+      "recv": {
+       "cores": 0.998586,
+       "user_cores": 0.0833271,
+       "sys_cores": 0.916598
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00326,
+       "user_cores": 0.00333308,
+       "system_cores": 0.649951,
+       "irq_cores": 0.00333308,
+       "softirq_cores": 0.346641
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999925,
+       "user_cores": 0.0833271,
+       "system_cores": 0.916598,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 21,
+     "window_s": 3.00023,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048"
+     ],
+     "rate": 1038760.0,
+     "send_rate": 1038760.0,
+     "recv_per_call": 1.00077,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.644614,
+       "user_cores": 0,
+       "sys_cores": 0.643268
+      },
+      "recv": {
+       "cores": 0.998638,
+       "user_cores": 0.0833248,
+       "sys_cores": 0.916573
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.996565,
+       "user_cores": 0,
+       "system_cores": 0.643268,
+       "irq_cores": 0,
+       "softirq_cores": 0.353297
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999898,
+       "user_cores": 0.0799919,
+       "system_cores": 0.916573,
+       "irq_cores": 0.00333299,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 5,
+     "window_s": 3.00031,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.44",
+       "2.55",
+       "2.01"
+      ]
+     }
+    }
+   ]
+  },
+  "bufs-3iov": {
+   "median_rate": 1043440.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1051500.0,
+     "send_rate": 1051500.0,
+     "recv_per_call": 1.00067,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.653423,
+       "user_cores": 0,
+       "sys_cores": 0.653286
+      },
+      "recv": {
+       "cores": 0.99868,
+       "user_cores": 0.0866603,
+       "sys_cores": 0.913267
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999927,
+       "user_cores": 0.00333309,
+       "system_cores": 0.649953,
+       "irq_cores": 0.00333309,
+       "softirq_cores": 0.343308
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996594,
+       "user_cores": 0.0833273,
+       "system_cores": 0.913267,
        "irq_cores": 0,
        "softirq_cores": 0
       }
@@ -2771,9 +1208,9 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.05",
-       "1.97",
-       "3.33"
+       "2.44",
+       "2.55",
+       "2.01"
       ]
      },
      "host_after": {
@@ -2781,15 +1218,1414 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "3.05",
-       "1.98",
-       "3.32"
+       "2.48",
+       "2.56",
+       "2.01"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1039700.0,
+     "send_rate": 1039700.0,
+     "recv_per_call": 1.00083,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.644625,
+       "user_cores": 0,
+       "sys_cores": 0.643296
+      },
+      "recv": {
+       "cores": 0.998634,
+       "user_cores": 0.0833285,
+       "sys_cores": 0.91328
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.996608,
+       "user_cores": 0,
+       "system_cores": 0.643296,
+       "irq_cores": 0,
+       "softirq_cores": 0.353313
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999941,
+       "user_cores": 0.0866616,
+       "system_cores": 0.91328,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 15,
+     "window_s": 3.00018,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,2048,2048",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1043440.0,
+     "send_rate": 1043440.0,
+     "recv_per_call": 1.00084,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.650179,
+       "user_cores": 0,
+       "sys_cores": 0.649924
+      },
+      "recv": {
+       "cores": 0.998565,
+       "user_cores": 0.0899895,
+       "sys_cores": 0.909894
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00655,
+       "user_cores": 0.00333294,
+       "system_cores": 0.649924,
+       "irq_cores": 0.00333294,
+       "softirq_cores": 0.349959
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999883,
+       "user_cores": 0.0899895,
+       "system_cores": 0.909894,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 15,
+     "window_s": 3.00035,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.48",
+       "2.56",
+       "2.01"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.53",
+       "2.56",
+       "2.02"
+      ]
+     }
+    }
+   ]
+  },
+  "senders-1": {
+   "median_rate": 1057750.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "1",
+      "--recv-threads",
+      "1",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1057120.0,
+     "send_rate": 1057120.0,
+     "recv_per_call": 1.00068,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.641488,
+       "user_cores": 0,
+       "sys_cores": 0.639927
+      },
+      "recv": {
+       "cores": 0.998638,
+       "user_cores": 0.073325,
+       "sys_cores": 0.926561
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999886,
+       "user_cores": 0,
+       "system_cores": 0.64326,
+       "irq_cores": 0,
+       "softirq_cores": 0.356626
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999886,
+       "user_cores": 0.073325,
+       "system_cores": 0.926561,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 4,
+     "window_s": 3.00034,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.53",
+       "2.56",
+       "2.02"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.56",
+       "2.57",
+       "2.02"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "1",
+      "--recv-threads",
+      "1",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1064660.0,
+     "send_rate": 1064660.0,
+     "recv_per_call": 1.00077,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.64577,
+       "user_cores": 0,
+       "sys_cores": 0.646612
+      },
+      "recv": {
+       "cores": 0.998585,
+       "user_cores": 0.0833263,
+       "sys_cores": 0.913256
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00325,
+       "user_cores": 0,
+       "system_cores": 0.646612,
+       "irq_cores": 0.00333305,
+       "softirq_cores": 0.353303
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 1.00325,
+       "user_cores": 0.0866593,
+       "system_cores": 0.913256,
+       "irq_cores": 0.00333305,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00025,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.56",
+       "2.57",
+       "2.02"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.60",
+       "2.58",
+       "2.03"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "1",
+      "--recv-threads",
+      "1",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1057750.0,
+     "send_rate": 1057740.0,
+     "recv_per_call": 1.00074,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.640344,
+       "user_cores": 0,
+       "sys_cores": 0.636592
+      },
+      "recv": {
+       "cores": 0.998688,
+       "user_cores": 0.0866565,
+       "sys_cores": 0.909894
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999883,
+       "user_cores": 0,
+       "system_cores": 0.639925,
+       "irq_cores": 0,
+       "softirq_cores": 0.359958
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.99655,
+       "user_cores": 0.0833236,
+       "system_cores": 0.913226,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00035,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.60",
+       "2.58",
+       "2.03"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.60",
+       "2.58",
+       "2.03"
+      ]
+     }
+    }
+   ]
+  },
+  "senders-2": {
+   "median_rate": 1940130.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4",
+      "--recv-cpus",
+      "10,12",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "2",
+      "--recv-threads",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1940130.0,
+     "send_rate": 1940140.0,
+     "recv_per_call": 1.00039,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.25501,
+       "user_cores": 0,
+       "sys_cores": 1.25322
+      },
+      "recv": {
+       "cores": 1.99832,
+       "user_cores": 0.166652,
+       "sys_cores": 1.82984
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 2,
+       "busy_cores": 2.00316,
+       "user_cores": 0.00333304,
+       "system_cores": 1.25322,
+       "irq_cores": 0.00333304,
+       "softirq_cores": 0.743268
+      },
+      "recv": {
+       "cpus": 2,
+       "busy_cores": 2.00316,
+       "user_cores": 0.166652,
+       "system_cores": 1.82984,
+       "irq_cores": 0.00666608,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 27,
+     "window_s": 3.00026,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.60",
+       "2.58",
+       "2.03"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.71",
+       "2.60",
+       "2.04"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4",
+      "--recv-cpus",
+      "10,12",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "2",
+      "--recv-threads",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1927480.0,
+     "send_rate": 1927480.0,
+     "recv_per_call": 1.00036,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.25791,
+       "user_cores": 0,
+       "sys_cores": 1.25651
+      },
+      "recv": {
+       "cores": 1.9983,
+       "user_cores": 0.169978,
+       "sys_cores": 1.82643
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 2,
+       "busy_cores": 1.99641,
+       "user_cores": 0,
+       "system_cores": 1.25651,
+       "irq_cores": 0,
+       "softirq_cores": 0.739906
+      },
+      "recv": {
+       "cpus": 2,
+       "busy_cores": 2.00308,
+       "user_cores": 0.169978,
+       "system_cores": 1.82977,
+       "irq_cores": 0,
+       "softirq_cores": 0.00333291
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00038,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.71",
+       "2.60",
+       "2.04"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.89",
+       "2.64",
+       "2.05"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4",
+      "--recv-cpus",
+      "10,12",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "2",
+      "--recv-threads",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1995980.0,
+     "send_rate": 1995970.0,
+     "recv_per_call": 1.00045,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.28503,
+       "user_cores": 0,
+       "sys_cores": 1.28318
+      },
+      "recv": {
+       "cores": 1.99833,
+       "user_cores": 0.176645,
+       "sys_cores": 1.82311
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 2,
+       "busy_cores": 1.99643,
+       "user_cores": 0,
+       "system_cores": 1.28318,
+       "irq_cores": 0,
+       "softirq_cores": 0.713247
+      },
+      "recv": {
+       "cpus": 2,
+       "busy_cores": 1.99643,
+       "user_cores": 0.173312,
+       "system_cores": 1.82311,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00036,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.89",
+       "2.64",
+       "2.05"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.98",
+       "2.67",
+       "2.07"
+      ]
+     }
+    }
+   ]
+  },
+  "senders-3": {
+   "median_rate": 2757210.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "3",
+      "--recv-threads",
+      "3",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2757210.0,
+     "send_rate": 2757200.0,
+     "recv_per_call": 1.00016,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.90277,
+       "user_cores": 0,
+       "sys_cores": 1.89984
+      },
+      "recv": {
+       "cores": 2.99634,
+       "user_cores": 0.266644,
+       "sys_cores": 2.7231
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 3,
+       "busy_cores": 3.00974,
+       "user_cores": 0.0066661,
+       "system_cores": 1.89984,
+       "irq_cores": 0.0066661,
+       "softirq_cores": 1.09657
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 3.00641,
+       "user_cores": 0.269977,
+       "system_cores": 2.72977,
+       "irq_cores": 0.0066661,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00026,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.98",
+       "2.67",
+       "2.07"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.98",
+       "2.67",
+       "2.07"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "3",
+      "--recv-threads",
+      "3",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2778210.0,
+     "send_rate": 2778210.0,
+     "recv_per_call": 1.00009,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.914,
+       "user_cores": 0,
+       "sys_cores": 1.90975
+      },
+      "recv": {
+       "cores": 2.99642,
+       "user_cores": 0.259965,
+       "sys_cores": 2.73963
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 3,
+       "busy_cores": 2.9996,
+       "user_cores": 0,
+       "system_cores": 1.91308,
+       "irq_cores": 0.00333289,
+       "softirq_cores": 1.08319
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 2.9896,
+       "user_cores": 0.2533,
+       "system_cores": 2.7363,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 8,
+     "window_s": 3.0004,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.98",
+       "2.67",
+       "2.07"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.23",
+       "2.72",
+       "2.09"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "3",
+      "--recv-threads",
+      "3",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2741560.0,
+     "send_rate": 2741560.0,
+     "recv_per_call": 1.00013,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 1.90149,
+       "user_cores": 0,
+       "sys_cores": 1.89975
+      },
+      "recv": {
+       "cores": 2.99652,
+       "user_cores": 0.263298,
+       "sys_cores": 2.72963
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 3,
+       "busy_cores": 2.99627,
+       "user_cores": 0,
+       "system_cores": 1.89641,
+       "irq_cores": 0.00333289,
+       "softirq_cores": 1.09652
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 3.00293,
+       "user_cores": 0.263298,
+       "system_cores": 2.73297,
+       "irq_cores": 0.00666577,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 2,
+     "window_s": 3.0004,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.23",
+       "2.72",
+       "2.09"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.45",
+       "2.78",
+       "2.11"
+      ]
+     }
+    }
+   ]
+  },
+  "senders-4": {
+   "median_rate": 2597110.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6,8",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "4",
+      "--recv-threads",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2714600.0,
+     "send_rate": 3249190.0,
+     "recv_per_call": 1.22912,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 2.5549,
+       "user_cores": 0,
+       "sys_cores": 2.55299
+      },
+      "recv": {
+       "cores": 2.99551,
+       "user_cores": 0.253299,
+       "sys_cores": 2.73629
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 4,
+       "busy_cores": 4.00945,
+       "user_cores": 0.00999864,
+       "system_cores": 2.55299,
+       "irq_cores": 0.00999864,
+       "softirq_cores": 1.43647
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 2.99959,
+       "user_cores": 0.256632,
+       "system_cores": 2.73963,
+       "irq_cores": 0.00333288,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 1603991,
+     "window_s": 3.00041,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.45",
+       "2.78",
+       "2.11"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.45",
+       "2.78",
+       "2.11"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6,8",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "4",
+      "--recv-threads",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2561120.0,
+     "send_rate": 3031040.0,
+     "recv_per_call": 1.25242,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 2.53669,
+       "user_cores": 0,
+       "sys_cores": 2.53295
+      },
+      "recv": {
+       "cores": 2.99591,
+       "user_cores": 0.243296,
+       "sys_cores": 2.75291
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 4,
+       "busy_cores": 4.00606,
+       "user_cores": 0.00333283,
+       "system_cores": 2.53628,
+       "irq_cores": 0.00666565,
+       "softirq_cores": 1.45978
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 2.99954,
+       "user_cores": 0.243296,
+       "system_cores": 2.74958,
+       "irq_cores": 0.00666565,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 1409981,
+     "window_s": 3.00046,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.45",
+       "2.78",
+       "2.11"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.81",
+       "2.86",
+       "2.14"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2,4,6,8",
+      "--recv-cpus",
+      "10,12,14",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "20,4096",
+      "--send-threads",
+      "4",
+      "--recv-threads",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2597110.0,
+     "send_rate": 3085820.0,
+     "recv_per_call": 1.24378,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 2.5673,
+       "user_cores": 0,
+       "sys_cores": 2.56639
+      },
+      "recv": {
+       "cores": 2.99597,
+       "user_cores": 0.239974,
+       "sys_cores": 2.75304
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 4,
+       "busy_cores": 3.99957,
+       "user_cores": 0.00333297,
+       "system_cores": 2.56639,
+       "irq_cores": 0,
+       "softirq_cores": 1.42985
+      },
+      "recv": {
+       "cpus": 3,
+       "busy_cores": 2.99968,
+       "user_cores": 0.24664,
+       "system_cores": 2.7497,
+       "irq_cores": 0.00333297,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 1466301,
+     "window_s": 3.00032,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.81",
+       "2.86",
+       "2.14"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "4.15",
+       "2.95",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "gso-8": {
+   "median_rate": 1779620.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "32928",
+      "--gso",
+      "4116",
+      "--batch",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1784370.0,
+     "send_rate": 1784370.0,
+     "recv_per_call": 3.99999,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.458474,
+       "user_cores": 0,
+       "sys_cores": 0.456624
+      },
+      "recv": {
+       "cores": 0.998922,
+       "user_cores": 0.0566614,
+       "sys_cores": 0.943245
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999907,
+       "user_cores": 0,
+       "system_cores": 0.456624,
+       "irq_cores": 0,
+       "softirq_cores": 0.543283
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999907,
+       "user_cores": 0.0566614,
+       "system_cores": 0.943245,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00028,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "4.15",
+       "2.95",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.98",
+       "2.93",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "32928",
+      "--gso",
+      "4116",
+      "--batch",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1779620.0,
+     "send_rate": 1779630.0,
+     "recv_per_call": 3.99999,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.457448,
+       "user_cores": 0,
+       "sys_cores": 0.456614
+      },
+      "recv": {
+       "cores": 0.998929,
+       "user_cores": 0.0766579,
+       "sys_cores": 0.923227
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00655,
+       "user_cores": 0.00333295,
+       "system_cores": 0.456614,
+       "irq_cores": 0.00333295,
+       "softirq_cores": 0.543271
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996552,
+       "user_cores": 0.0766579,
+       "system_cores": 0.919894,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 8,
+     "window_s": 3.00034,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.98",
+       "2.93",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.98",
+       "2.93",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "32928",
+      "--gso",
+      "4116",
+      "--batch",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 1767280.0,
+     "send_rate": 1767270.0,
+     "recv_per_call": 4,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.454505,
+       "user_cores": 0,
+       "sys_cores": 0.45327
+      },
+      "recv": {
+       "cores": 0.998967,
+       "user_cores": 0.0699902,
+       "sys_cores": 0.929869
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.996527,
+       "user_cores": 0,
+       "system_cores": 0.45327,
+       "irq_cores": 0,
+       "softirq_cores": 0.543257
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999859,
+       "user_cores": 0.0699902,
+       "system_cores": 0.929869,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00042,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.98",
+       "2.93",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.82",
+       "2.92",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "gro-8": {
+   "median_rate": 3101230.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -2812,298 +2648,50 @@
       "4MiB",
       "--gro"
      ],
-     "rate": 3055660.0,
-     "send_rate": 3055660.0,
-     "recv_per_call": 8.0144,
+     "rate": 3109930.0,
+     "send_rate": 3109930.0,
+     "recv_per_call": 8.01345,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.796289,
-       "user_cores": 0.00333294,
-       "sys_cores": 0.79324
-      },
-      "recv": {
-       "cores": 0.998815,
-       "user_cores": 0.0666589,
-       "sys_cores": 0.929891
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999883,
-       "user_cores": 0.00333294,
-       "system_cores": 0.79324,
-       "irq_cores": 0,
-       "softirq_cores": 0.20331
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0.0666589,
-       "system_cores": 0.933224,
-       "irq_cores": 0.00333294,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 8,
-     "window_s": 3.00035,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "3.05",
-       "1.98",
-       "3.32"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.96",
-       "1.98",
-       "3.32"
-      ]
-     }
-    }
-   ]
-  },
-  "gso-15": {
-   "median_rate": 2129870.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "61740",
-      "--gso",
-      "4116",
-      "--batch",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2135010.0,
-     "send_rate": 2135010.0,
-     "recv_per_call": 1.87672,
-     "send_per_call": 30,
-     "cpu": {
-      "send": {
-       "cores": 0.411266,
+       "cores": 0.802754,
        "user_cores": 0,
-       "sys_cores": 0.409947
+       "sys_cores": 0.799897
       },
       "recv": {
-       "cores": 0.998862,
-       "user_cores": 0.0633252,
-       "sys_cores": 0.936546
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.996538,
-       "user_cores": 0,
-       "system_cores": 0.409947,
-       "irq_cores": 0,
-       "softirq_cores": 0.586591
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996538,
-       "user_cores": 0.0633252,
-       "system_cores": 0.933213,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 20,
-     "window_s": 3.00039,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.96",
-       "1.98",
-       "3.32"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.96",
-       "1.98",
-       "3.32"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "61740",
-      "--gso",
-      "4116",
-      "--batch",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2126760.0,
-     "send_rate": 2126760.0,
-     "recv_per_call": 1.87742,
-     "send_per_call": 30,
-     "cpu": {
-      "send": {
-       "cores": 0.409559,
-       "user_cores": 0,
-       "sys_cores": 0.406616
-      },
-      "recv": {
-       "cores": 0.998826,
-       "user_cores": 0.0599925,
-       "sys_cores": 0.939882
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00321,
-       "user_cores": 0.00333291,
-       "system_cores": 0.409948,
-       "irq_cores": 0,
-       "softirq_cores": 0.589926
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996541,
-       "user_cores": 0.0599925,
-       "system_cores": 0.936549,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 8,
-     "window_s": 3.00038,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.96",
-       "1.98",
-       "3.32"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.89",
-       "1.99",
-       "3.31"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "61740",
-      "--gso",
-      "4116",
-      "--batch",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB"
-     ],
-     "rate": 2129870.0,
-     "send_rate": 2129870.0,
-     "recv_per_call": 1.87703,
-     "send_per_call": 30,
-     "cpu": {
-      "send": {
-       "cores": 0.411101,
-       "user_cores": 0,
-       "sys_cores": 0.406614
-      },
-      "recv": {
-       "cores": 0.998885,
-       "user_cores": 0.0699909,
+       "cores": 0.998918,
+       "user_cores": 0.069991,
        "sys_cores": 0.92988
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.99987,
+       "busy_cores": 1.0032,
        "user_cores": 0.0033329,
-       "system_cores": 0.409947,
+       "system_cores": 0.80323,
        "irq_cores": 0,
-       "softirq_cores": 0.586591
+       "softirq_cores": 0.196641
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.996538,
-       "user_cores": 0.066658,
-       "system_cores": 0.926547,
-       "irq_cores": 0.0033329,
+       "busy_cores": 0.999871,
+       "user_cores": 0.069991,
+       "system_cores": 0.92988,
+       "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 13,
+     "lost_in_window": 8,
      "window_s": 3.00039,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.89",
-       "1.99",
-       "3.31"
+       "3.82",
+       "2.92",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3111,102 +2699,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.81",
-       "1.99",
-       "3.30"
-      ]
-     }
-    }
-   ]
-  },
-  "gro-15": {
-   "median_rate": 3708880.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "61740",
-      "--gso",
-      "4116",
-      "--batch",
-      "2",
-      "--sndbuf",
-      "4MiB",
-      "--rcvbuf",
-      "4MiB",
-      "--gro"
-     ],
-     "rate": 3717920.0,
-     "send_rate": 3717920.0,
-     "recv_per_call": 16.6617,
-     "send_per_call": 30,
-     "cpu": {
-      "send": {
-       "cores": 0.844427,
-       "user_cores": 0.00333292,
-       "sys_cores": 0.839895
-      },
-      "recv": {
-       "cores": 0.998746,
-       "user_cores": 0.0599925,
-       "sys_cores": 0.939883
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.996543,
-       "user_cores": 0.00333292,
-       "system_cores": 0.839895,
-       "irq_cores": 0,
-       "softirq_cores": 0.153314
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999875,
-       "user_cores": 0.0599925,
-       "system_cores": 0.939883,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00037,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.81",
-       "1.99",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.83",
-       "2.00",
-       "3.30"
+       "3.67",
+       "2.90",
+       "2.17"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3218,61 +2719,143 @@
       "--linger",
       "100ms",
       "--iov",
-      "61740",
+      "32928",
       "--gso",
       "4116",
       "--batch",
-      "2",
+      "4",
       "--sndbuf",
       "4MiB",
       "--rcvbuf",
       "4MiB",
       "--gro"
      ],
-     "rate": 3705060.0,
-     "send_rate": 3705060.0,
-     "recv_per_call": 16.6134,
-     "send_per_call": 30,
+     "rate": 3101230.0,
+     "send_rate": 3101230.0,
+     "recv_per_call": 8.014,
+     "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.845255,
-       "user_cores": 0.00333289,
-       "sys_cores": 0.839889
+       "cores": 0.799753,
+       "user_cores": 0,
+       "sys_cores": 0.796564
       },
       "recv": {
-       "cores": 0.998765,
-       "user_cores": 0.0533263,
-       "sys_cores": 0.946542
+       "cores": 0.998896,
+       "user_cores": 0.0666581,
+       "sys_cores": 0.92988
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.996539,
+       "user_cores": 0,
+       "system_cores": 0.796564,
+       "irq_cores": 0,
+       "softirq_cores": 0.199974
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996539,
+       "user_cores": 0.0666581,
+       "system_cores": 0.92988,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00039,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.67",
+       "2.90",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.67",
+       "2.90",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "32928",
+      "--gso",
+      "4116",
+      "--batch",
+      "4",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB",
+      "--gro"
+     ],
+     "rate": 3098490.0,
+     "send_rate": 3098500.0,
+     "recv_per_call": 8.00964,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.8008,
+       "user_cores": 0,
+       "sys_cores": 0.796558
+      },
+      "recv": {
+       "cores": 0.9989,
+       "user_cores": 0.0766562,
+       "sys_cores": 0.923207
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
        "busy_cores": 1.0032,
-       "user_cores": 0.00666579,
-       "system_cores": 0.839889,
-       "irq_cores": 0.00333289,
-       "softirq_cores": 0.153313
+       "user_cores": 0,
+       "system_cores": 0.799891,
+       "irq_cores": 0.00333288,
+       "softirq_cores": 0.199973
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999868,
-       "user_cores": 0.0533263,
-       "system_cores": 0.946542,
+       "busy_cores": 0.999863,
+       "user_cores": 0.0766562,
+       "system_cores": 0.923207,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 0,
-     "window_s": 3.0004,
+     "lost_in_window": 16,
+     "window_s": 3.00041,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.83",
-       "2.00",
-       "3.30"
+       "3.67",
+       "2.90",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3280,15 +2863,268 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.83",
-       "2.00",
-       "3.30"
+       "3.54",
+       "2.89",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "gso-15": {
+   "median_rate": 2153050.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "61740",
+      "--gso",
+      "4116",
+      "--batch",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2145830.0,
+     "send_rate": 2145830.0,
+     "recv_per_call": 1.87742,
+     "send_per_call": 30,
+     "cpu": {
+      "send": {
+       "cores": 0.412354,
+       "user_cores": 0,
+       "sys_cores": 0.409945
+      },
+      "recv": {
+       "cores": 0.998933,
+       "user_cores": 0.0699906,
+       "sys_cores": 0.926543
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.0032,
+       "user_cores": 0.00333289,
+       "system_cores": 0.409945,
+       "irq_cores": 0,
+       "softirq_cores": 0.589921
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999866,
+       "user_cores": 0.0699906,
+       "system_cores": 0.929876,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 9,
+     "window_s": 3.0004,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.54",
+       "2.89",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.41",
+       "2.87",
+       "2.17"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "61740",
+      "--gso",
+      "4116",
+      "--batch",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2167090.0,
+     "send_rate": 2167090.0,
+     "recv_per_call": 1.8762,
+     "send_per_call": 30,
+     "cpu": {
+      "send": {
+       "cores": 0.415842,
+       "user_cores": 0,
+       "sys_cores": 0.413285
+      },
+      "recv": {
+       "cores": 0.998939,
+       "user_cores": 0.0666588,
+       "sys_cores": 0.933224
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999882,
+       "user_cores": 0.00333294,
+       "system_cores": 0.413285,
+       "irq_cores": 0,
+       "softirq_cores": 0.583265
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996549,
+       "user_cores": 0.0666588,
+       "system_cores": 0.929891,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 4,
+     "window_s": 3.00035,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.41",
+       "2.87",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.38",
+       "2.87",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "61740",
+      "--gso",
+      "4116",
+      "--batch",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB"
+     ],
+     "rate": 2153050.0,
+     "send_rate": 2153050.0,
+     "recv_per_call": 1.87679,
+     "send_per_call": 30,
+     "cpu": {
+      "send": {
+       "cores": 0.413549,
+       "user_cores": 0,
+       "sys_cores": 0.413281
+      },
+      "recv": {
+       "cores": 0.99888,
+       "user_cores": 0.0599924,
+       "sys_cores": 0.936548
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999874,
+       "user_cores": 0,
+       "system_cores": 0.409948,
+       "irq_cores": 0.00333291,
+       "softirq_cores": 0.586593
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996541,
+       "user_cores": 0.0599924,
+       "system_cores": 0.936548,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00038,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.38",
+       "2.87",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.38",
+       "2.87",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "gro-15": {
+   "median_rate": 3749500.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3311,274 +3147,50 @@
       "4MiB",
       "--gro"
      ],
-     "rate": 3708880.0,
-     "send_rate": 3708870.0,
-     "recv_per_call": 16.6366,
+     "rate": 3749500.0,
+     "send_rate": 3749490.0,
+     "recv_per_call": 16.6384,
      "send_per_call": 30,
      "cpu": {
       "send": {
-       "cores": 0.845623,
-       "user_cores": 0.00333295,
-       "sys_cores": 0.839903
+       "cores": 0.847109,
+       "user_cores": 0.00333299,
+       "sys_cores": 0.843247
       },
       "recv": {
-       "cores": 0.998827,
-       "user_cores": 0.0599931,
-       "sys_cores": 0.939891
+       "cores": 0.998897,
+       "user_cores": 0.0533279,
+       "sys_cores": 0.94657
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999885,
-       "user_cores": 0.00333295,
-       "system_cores": 0.843236,
+       "busy_cores": 0.999898,
+       "user_cores": 0.00333299,
+       "system_cores": 0.843247,
        "irq_cores": 0,
-       "softirq_cores": 0.153316
+       "softirq_cores": 0.153318
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 1.00322,
-       "user_cores": 0.0599931,
-       "system_cores": 0.939891,
-       "irq_cores": 0.00333295,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 0,
-     "window_s": 3.00035,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.83",
-       "2.00",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.84",
-       "2.02",
-       "3.30"
-      ]
-     }
-    }
-   ]
-  },
-  "1k-plain": {
-   "median_rate": 1301860.0,
-   "runs": [
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "1024"
-     ],
-     "rate": 1313650.0,
-     "send_rate": 1313680.0,
-     "recv_per_call": 1.00101,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.593455,
-       "user_cores": 0,
-       "sys_cores": 0.589938
-      },
-      "recv": {
-       "cores": 0.998524,
-       "user_cores": 0.0999895,
-       "sys_cores": 0.899905
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.999895,
-       "user_cores": 0.00333298,
-       "system_cores": 0.593271,
-       "irq_cores": 0,
-       "softirq_cores": 0.403291
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.999895,
-       "user_cores": 0.0999895,
-       "system_cores": 0.899905,
-       "irq_cores": 0,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 61,
-     "window_s": 3.00032,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.84",
-       "2.02",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.86",
-       "2.04",
-       "3.30"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "1024"
-     ],
-     "rate": 1301860.0,
-     "send_rate": 1301870.0,
-     "recv_per_call": 1.00109,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.586187,
-       "user_cores": 0,
-       "sys_cores": 0.58663
-      },
-      "recv": {
-       "cores": 0.998469,
-       "user_cores": 0.103327,
-       "sys_cores": 0.896611
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 0.996605,
-       "user_cores": 0,
-       "system_cores": 0.58663,
-       "irq_cores": 0,
-       "softirq_cores": 0.409975
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 1.00327,
-       "user_cores": 0.103327,
-       "system_cores": 0.896611,
-       "irq_cores": 0.00333313,
-       "softirq_cores": 0
-      }
-     },
-     "lost_in_window": 33,
-     "window_s": 3.00019,
-     "host_before": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.86",
-       "2.04",
-       "3.30"
-      ]
-     },
-     "host_after": {
-      "ac_online": "1",
-      "profile": "performance",
-      "governor": "performance",
-      "load": [
-       "2.79",
-       "2.04",
-       "3.29"
-      ]
-     }
-    },
-    {
-     "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
-      "--send-cpus",
-      "2",
-      "--recv-cpus",
-      "10",
-      "--duration",
-      "3s",
-      "--warmup",
-      "500ms",
-      "--linger",
-      "100ms",
-      "--iov",
-      "1024"
-     ],
-     "rate": 1297440.0,
-     "send_rate": 1297430.0,
-     "recv_per_call": 1.00087,
-     "send_per_call": 32,
-     "cpu": {
-      "send": {
-       "cores": 0.586261,
-       "user_cores": 0,
-       "sys_cores": 0.586596
-      },
-      "recv": {
-       "cores": 0.998424,
-       "user_cores": 0.116653,
-       "sys_cores": 0.883227
-      }
-     },
-     "cpu_busy": {
-      "send": {
-       "cpus": 1,
-       "busy_cores": 1.00321,
-       "user_cores": 0,
-       "system_cores": 0.586596,
-       "irq_cores": 0.00333293,
-       "softirq_cores": 0.413284
-      },
-      "recv": {
-       "cpus": 1,
-       "busy_cores": 0.996547,
-       "user_cores": 0.11332,
-       "system_cores": 0.883227,
+       "busy_cores": 0.996565,
+       "user_cores": 0.0499949,
+       "system_cores": 0.94657,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
      "lost_in_window": 0,
-     "window_s": 3.00036,
+     "window_s": 3.00031,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.79",
-       "2.04",
-       "3.29"
+       "3.38",
+       "2.87",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3586,20 +3198,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.79",
-       "2.04",
-       "3.29"
+       "3.27",
+       "2.86",
+       "2.17"
       ]
      }
-    }
-   ]
-  },
-  "1k-gso-8": {
-   "median_rate": 2504160.0,
-   "runs": [
+    },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3611,56 +3218,143 @@
       "--linger",
       "100ms",
       "--iov",
-      "8192",
+      "61740",
       "--gso",
-      "1024",
+      "4116",
       "--batch",
-      "4"
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB",
+      "--gro"
      ],
-     "rate": 2504160.0,
-     "send_rate": 2505050.0,
-     "recv_per_call": 3.99999,
-     "send_per_call": 32,
+     "rate": 3747040.0,
+     "send_rate": 3747050.0,
+     "recv_per_call": 16.6666,
+     "send_per_call": 30,
      "cpu": {
       "send": {
-       "cores": 0.268682,
-       "user_cores": 0,
-       "sys_cores": 0.266634
+       "cores": 0.8469,
+       "user_cores": 0.0033329,
+       "sys_cores": 0.843225
       },
       "recv": {
-       "cores": 0.9989,
-       "user_cores": 0.0599926,
-       "sys_cores": 0.939884
+       "cores": 0.998908,
+       "user_cores": 0.0599923,
+       "sys_cores": 0.939879
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999877,
-       "user_cores": 0,
-       "system_cores": 0.269967,
+       "busy_cores": 0.996539,
+       "user_cores": 0.0033329,
+       "system_cores": 0.839892,
        "irq_cores": 0,
-       "softirq_cores": 0.72991
+       "softirq_cores": 0.153314
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999877,
-       "user_cores": 0.0566597,
-       "system_cores": 0.939884,
-       "irq_cores": 0.00333292,
+       "busy_cores": 0.999871,
+       "user_cores": 0.0599923,
+       "system_cores": 0.939879,
+       "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 2659,
+     "lost_in_window": 15,
+     "window_s": 3.00039,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.27",
+       "2.86",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.17",
+       "2.84",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "61740",
+      "--gso",
+      "4116",
+      "--batch",
+      "2",
+      "--sndbuf",
+      "4MiB",
+      "--rcvbuf",
+      "4MiB",
+      "--gro"
+     ],
+     "rate": 3750850.0,
+     "send_rate": 3750850.0,
+     "recv_per_call": 16.6252,
+     "send_per_call": 30,
+     "cpu": {
+      "send": {
+       "cores": 0.846721,
+       "user_cores": 0.00333293,
+       "sys_cores": 0.839898
+      },
+      "recv": {
+       "cores": 0.998885,
+       "user_cores": 0.0633256,
+       "sys_cores": 0.936552
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999878,
+       "user_cores": 0.00666585,
+       "system_cores": 0.839898,
+       "irq_cores": 0,
+       "softirq_cores": 0.153315
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.996545,
+       "user_cores": 0.0599927,
+       "system_cores": 0.936552,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
      "window_s": 3.00037,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.79",
-       "2.04",
-       "3.29"
+       "3.17",
+       "2.84",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3668,15 +3362,244 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.72",
-       "2.03",
-       "3.28"
+       "3.07",
+       "2.83",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "1k-plain": {
+   "median_rate": 1282910.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "1024"
+     ],
+     "rate": 1282910.0,
+     "send_rate": 1282910.0,
+     "recv_per_call": 1.00056,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.581058,
+       "user_cores": 0,
+       "sys_cores": 0.579968
+      },
+      "recv": {
+       "cores": 0.998445,
+       "user_cores": 0.103328,
+       "sys_cores": 0.893284
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999945,
+       "user_cores": 0,
+       "system_cores": 0.579968,
+       "irq_cores": 0.00333315,
+       "softirq_cores": 0.416644
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 1.00328,
+       "user_cores": 0.103328,
+       "system_cores": 0.896617,
+       "irq_cores": 0.00333315,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 0,
+     "window_s": 3.00017,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.07",
+       "2.83",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.07",
+       "2.83",
+       "2.17"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "1024"
+     ],
+     "rate": 1278680.0,
+     "send_rate": 1278700.0,
+     "recv_per_call": 1.00056,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.572148,
+       "user_cores": 0,
+       "sys_cores": 0.569948
+      },
+      "recv": {
+       "cores": 0.998602,
+       "user_cores": 0.106657,
+       "sys_cores": 0.893252
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 0.999909,
+       "user_cores": 0,
+       "system_cores": 0.573281,
+       "irq_cores": 0,
+       "softirq_cores": 0.426628
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999909,
+       "user_cores": 0.106657,
+       "system_cores": 0.893252,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 58,
+     "window_s": 3.00027,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "3.07",
+       "2.83",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.99",
+       "2.82",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "1024"
+     ],
+     "rate": 1303910.0,
+     "send_rate": 1303970.0,
+     "recv_per_call": 1.00065,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.584343,
+       "user_cores": 0,
+       "sys_cores": 0.583294
+      },
+      "recv": {
+       "cores": 0.998565,
+       "user_cores": 0.113326,
+       "sys_cores": 0.886608
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.0066,
+       "user_cores": 0.00333311,
+       "system_cores": 0.583294,
+       "irq_cores": 0.00333311,
+       "softirq_cores": 0.416639
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999933,
+       "user_cores": 0.113326,
+       "system_cores": 0.883274,
+       "irq_cores": 0.00333311,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 160,
+     "window_s": 3.0002,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.99",
+       "2.82",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.91",
+       "2.80",
+       "2.17"
+      ]
+     }
+    }
+   ]
+  },
+  "1k-gso-8": {
+   "median_rate": 2504480.0,
+   "runs": [
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3694,50 +3617,50 @@
       "--batch",
       "4"
      ],
-     "rate": 2495280.0,
-     "send_rate": 2496210.0,
+     "rate": 2504480.0,
+     "send_rate": 2505000.0,
      "recv_per_call": 3.99999,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.269361,
+       "cores": 0.267097,
        "user_cores": 0,
-       "sys_cores": 0.266635
+       "sys_cores": 0.266648
       },
       "recv": {
-       "cores": 0.998917,
-       "user_cores": 0.0533271,
-       "sys_cores": 0.946556
+       "cores": 0.998915,
+       "user_cores": 0.0599958,
+       "sys_cores": 0.936602
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999883,
-       "user_cores": 0.00333294,
-       "system_cores": 0.266635,
+       "busy_cores": 0.996598,
+       "user_cores": 0,
+       "system_cores": 0.266648,
        "irq_cores": 0,
-       "softirq_cores": 0.729914
+       "softirq_cores": 0.729949
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999883,
-       "user_cores": 0.0533271,
-       "system_cores": 0.946556,
+       "busy_cores": 0.999931,
+       "user_cores": 0.0599958,
+       "system_cores": 0.939935,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 2793,
-     "window_s": 3.00035,
+     "lost_in_window": 1573,
+     "window_s": 3.00021,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.72",
-       "2.03",
-       "3.28"
+       "2.91",
+       "2.80",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3745,15 +3668,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.67",
-       "2.03",
-       "3.27"
+       "2.91",
+       "2.80",
+       "2.17"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3771,50 +3694,50 @@
       "--batch",
       "4"
      ],
-     "rate": 2507520.0,
-     "send_rate": 2508270.0,
-     "recv_per_call": 3.99998,
+     "rate": 2495510.0,
+     "send_rate": 2495770.0,
+     "recv_per_call": 3.99999,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.27244,
+       "cores": 0.266336,
        "user_cores": 0,
-       "sys_cores": 0.273304
+       "sys_cores": 0.263319
       },
       "recv": {
-       "cores": 0.998879,
-       "user_cores": 0.0566606,
-       "sys_cores": 0.936567
+       "cores": 0.998951,
+       "user_cores": 0.0566636,
+       "sys_cores": 0.943282
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999894,
+       "busy_cores": 0.999945,
        "user_cores": 0,
-       "system_cores": 0.273304,
+       "system_cores": 0.266652,
        "irq_cores": 0,
-       "softirq_cores": 0.726589
+       "softirq_cores": 0.733293
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999894,
-       "user_cores": 0.0599936,
-       "system_cores": 0.9399,
+       "busy_cores": 0.996612,
+       "user_cores": 0.0566636,
+       "system_cores": 0.939949,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 2232,
-     "window_s": 3.00032,
+     "lost_in_window": 769,
+     "window_s": 3.00016,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.67",
-       "2.03",
-       "3.27"
+       "2.91",
+       "2.80",
+       "2.17"
       ]
      },
      "host_after": {
@@ -3822,20 +3745,97 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.67",
-       "2.03",
-       "3.27"
+       "2.84",
+       "2.79",
+       "2.17"
+      ]
+     }
+    },
+    {
+     "command": [
+      "build/bench-release/tools/bench/raw_mmsg",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "10",
+      "--duration",
+      "3s",
+      "--warmup",
+      "500ms",
+      "--linger",
+      "100ms",
+      "--iov",
+      "8192",
+      "--gso",
+      "1024",
+      "--batch",
+      "4"
+     ],
+     "rate": 2546280.0,
+     "send_rate": 2547290.0,
+     "recv_per_call": 3.99999,
+     "send_per_call": 32,
+     "cpu": {
+      "send": {
+       "cores": 0.270407,
+       "user_cores": 0,
+       "sys_cores": 0.269973
+      },
+      "recv": {
+       "cores": 0.998894,
+       "user_cores": 0.0533281,
+       "sys_cores": 0.946573
+      }
+     },
+     "cpu_busy": {
+      "send": {
+       "cpus": 1,
+       "busy_cores": 1.00323,
+       "user_cores": 0,
+       "system_cores": 0.269973,
+       "irq_cores": 0.003333,
+       "softirq_cores": 0.729928
+      },
+      "recv": {
+       "cpus": 1,
+       "busy_cores": 0.999901,
+       "user_cores": 0.0533281,
+       "system_cores": 0.946573,
+       "irq_cores": 0,
+       "softirq_cores": 0
+      }
+     },
+     "lost_in_window": 3015,
+     "window_s": 3.0003,
+     "host_before": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.84",
+       "2.79",
+       "2.17"
+      ]
+     },
+     "host_after": {
+      "ac_online": "1",
+      "profile": "performance",
+      "governor": "performance",
+      "load": [
+       "2.77",
+       "2.78",
+       "2.16"
       ]
      }
     }
    ]
   },
   "1k-gro-8": {
-   "median_rate": 6511600.0,
+   "median_rate": 6564480.0,
    "runs": [
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3854,50 +3854,50 @@
       "4",
       "--gro"
      ],
-     "rate": 6490810.0,
-     "send_rate": 6491570.0,
-     "recv_per_call": 12.0071,
+     "rate": 6564480.0,
+     "send_rate": 6565240.0,
+     "recv_per_call": 12.2709,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.69153,
-       "user_cores": 0.00666572,
-       "sys_cores": 0.683237
+       "cores": 0.693887,
+       "user_cores": 0.00666616,
+       "sys_cores": 0.686614
       },
       "recv": {
-       "cores": 0.998849,
-       "user_cores": 0.0633244,
-       "sys_cores": 0.936534
+       "cores": 0.998983,
+       "user_cores": 0.0666616,
+       "sys_cores": 0.929929
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 1.00319,
-       "user_cores": 0.00999859,
-       "system_cores": 0.683237,
-       "irq_cores": 0.00333286,
-       "softirq_cores": 0.306623
+       "busy_cores": 1.00326,
+       "user_cores": 0.00666616,
+       "system_cores": 0.689948,
+       "irq_cores": 0,
+       "softirq_cores": 0.306643
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 1.00319,
-       "user_cores": 0.0633244,
-       "system_cores": 0.936534,
-       "irq_cores": 0.00333286,
+       "busy_cores": 0.999924,
+       "user_cores": 0.0699947,
+       "system_cores": 0.929929,
+       "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 2288,
-     "window_s": 3.00042,
+     "lost_in_window": 2280,
+     "window_s": 3.00023,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.67",
-       "2.03",
-       "3.27"
+       "2.77",
+       "2.78",
+       "2.16"
       ]
      },
      "host_after": {
@@ -3905,15 +3905,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.61",
-       "2.03",
-       "3.27"
+       "2.71",
+       "2.76",
+       "2.16"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -3932,50 +3932,50 @@
       "4",
       "--gro"
      ],
-     "rate": 6549950.0,
-     "send_rate": 6550390.0,
-     "recv_per_call": 16.5687,
+     "rate": 6511110.0,
+     "send_rate": 6511770.0,
+     "recv_per_call": 10.4458,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.698471,
-       "user_cores": 0.00666588,
-       "sys_cores": 0.689919
+       "cores": 0.687281,
+       "user_cores": 0.00666575,
+       "sys_cores": 0.683239
       },
       "recv": {
-       "cores": 0.998902,
-       "user_cores": 0.0633259,
-       "sys_cores": 0.936557
+       "cores": 0.99898,
+       "user_cores": 0.0699903,
+       "sys_cores": 0.929872
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.99655,
-       "user_cores": 0.00666588,
-       "system_cores": 0.689919,
+       "busy_cores": 0.996529,
+       "user_cores": 0.00666575,
+       "system_cores": 0.679906,
        "irq_cores": 0,
-       "softirq_cores": 0.299965
+       "softirq_cores": 0.309957
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.999883,
-       "user_cores": 0.0633259,
-       "system_cores": 0.936557,
+       "busy_cores": 1.00319,
+       "user_cores": 0.0733232,
+       "system_cores": 0.929872,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 1312,
-     "window_s": 3.00035,
+     "lost_in_window": 2000,
+     "window_s": 3.00041,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.61",
-       "2.03",
-       "3.27"
+       "2.71",
+       "2.76",
+       "2.16"
       ]
      },
      "host_after": {
@@ -3983,15 +3983,15 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.56",
-       "2.03",
-       "3.26"
+       "2.71",
+       "2.76",
+       "2.16"
       ]
      }
     },
     {
      "command": [
-      "/home/user/work/mdp-dev/mdp-bench/build/bench-release/tools/bench/raw_mmsg",
+      "build/bench-release/tools/bench/raw_mmsg",
       "--send-cpus",
       "2",
       "--recv-cpus",
@@ -4010,50 +4010,50 @@
       "4",
       "--gro"
      ],
-     "rate": 6511600.0,
-     "send_rate": 6512090.0,
-     "recv_per_call": 13.4535,
+     "rate": 6576070.0,
+     "send_rate": 6576800.0,
+     "recv_per_call": 12.9263,
      "send_per_call": 32,
      "cpu": {
       "send": {
-       "cores": 0.697297,
-       "user_cores": 0.00666581,
-       "sys_cores": 0.693245
+       "cores": 0.691703,
+       "user_cores": 0.00666608,
+       "sys_cores": 0.683273
       },
       "recv": {
-       "cores": 0.998856,
-       "user_cores": 0.0633252,
-       "sys_cores": 0.936547
+       "cores": 0.998981,
+       "user_cores": 0.0666608,
+       "sys_cores": 0.933251
       }
      },
      "cpu_busy": {
       "send": {
        "cpus": 1,
-       "busy_cores": 0.999872,
-       "user_cores": 0.00666581,
-       "system_cores": 0.689912,
+       "busy_cores": 1.00324,
+       "user_cores": 0.00666608,
+       "system_cores": 0.686606,
        "irq_cores": 0,
-       "softirq_cores": 0.303295
+       "softirq_cores": 0.309973
       },
       "recv": {
        "cpus": 1,
-       "busy_cores": 0.996539,
-       "user_cores": 0.0599923,
-       "system_cores": 0.936547,
+       "busy_cores": 0.999912,
+       "user_cores": 0.0666608,
+       "system_cores": 0.933251,
        "irq_cores": 0,
        "softirq_cores": 0
       }
      },
-     "lost_in_window": 1488,
-     "window_s": 3.00038,
+     "lost_in_window": 2184,
+     "window_s": 3.00026,
      "host_before": {
       "ac_online": "1",
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.56",
-       "2.03",
-       "3.26"
+       "2.71",
+       "2.76",
+       "2.16"
       ]
      },
      "host_after": {
@@ -4061,9 +4061,9 @@
       "profile": "performance",
       "governor": "performance",
       "load": [
-       "2.52",
-       "2.03",
-       "3.25"
+       "2.73",
+       "2.77",
+       "2.17"
       ]
      }
     }

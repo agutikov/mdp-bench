@@ -13,6 +13,8 @@
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <errno.h>
+#include <linux/udp.h>
+#include <netinet/in.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdint.h>
@@ -119,6 +121,30 @@ static void lg_add(struct lg* h, uint64_t v)
 typedef int (*sendmmsg_fn)(int, struct mmsghdr*, unsigned, int);
 typedef int (*recvmmsg_fn)(int, struct mmsghdr*, unsigned, int, struct timespec*);
 
+/* The datagrams of the first `r` messages of a call: a message sent with UDP_SEGMENT or received with UDP_GRO is several. */
+static uint64_t datagrams_of(struct mmsghdr* msgs, int r)
+{
+    uint64_t n = 0;
+    for (int i = 0; i < r; i++) {
+        struct msghdr* h = &msgs[i].msg_hdr;
+        size_t each = 0;
+        for (struct cmsghdr* c = h->msg_control ? CMSG_FIRSTHDR(h) : NULL; c != NULL; c = CMSG_NXTHDR(h, c)) {
+            if (c->cmsg_level == IPPROTO_UDP && c->cmsg_type == UDP_SEGMENT) {
+                uint16_t v = 0;
+                memcpy(&v, CMSG_DATA(c), sizeof(v));
+                each = v;
+            } else if (c->cmsg_level == IPPROTO_UDP && c->cmsg_type == UDP_GRO) {
+                int v = 0;
+                memcpy(&v, CMSG_DATA(c), sizeof(v));
+                each = (size_t)v;
+            }
+        }
+        size_t length = msgs[i].msg_len;
+        n += each != 0 && length > each ? (length + each - 1) / each : 1;
+    }
+    return n;
+}
+
 int sendmmsg(int fd, struct mmsghdr* msgs, unsigned vlen, int flags)
 {
     static sendmmsg_fn real;
@@ -134,7 +160,7 @@ int sendmmsg(int fd, struct mmsghdr* msgs, unsigned vlen, int flags)
     lg_add(&t->send.wall, w1 - w0);
     t->send.cpu_sum += c1 - c0;
     if (r > 0) {
-        lin_add(&t->send.got, (uint64_t)r);
+        lin_add(&t->send.got, datagrams_of(msgs, r));
     } else {
         t->send.errors++;
         t->send.eagain += (e == EAGAIN);
@@ -158,7 +184,7 @@ int recvmmsg(int fd, struct mmsghdr* msgs, unsigned vlen, int flags, struct time
     lg_add(&t->recv.wall, w1 - w0);
     t->recv.cpu_sum += c1 - c0;
     if (r > 0) {
-        lin_add(&t->recv.got, (uint64_t)r);
+        lin_add(&t->recv.got, datagrams_of(msgs, r));
     } else {
         t->recv.errors++;
     }

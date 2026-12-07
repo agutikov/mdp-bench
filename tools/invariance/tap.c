@@ -10,20 +10,21 @@
  *    kernel accepted) and returned by recvmmsg to $MDP_TAP_OUT, one line each:
  *      S|R <flags-hex> <id> <msg_size_bytes> <wire-bytes> <fnv1a64-of-payload>
  *    A datagram is two iovecs: the packed 20-byte header and the payload. A message sent with UDP_SEGMENT is
- *    several datagrams (the segment size of its control message, the last one may be shorter): one line each.
+ *    several datagrams (the segment size of its control message, the last one may be shorter): one line each, and so is
+ *    a message returned with UDP_GRO.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <inttypes.h>
+#include <linux/udp.h>
+#include <netinet/in.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 #include <sys/socket.h>
 #include <sys/uio.h>
-#include <netinet/in.h>
-#include <linux/udp.h>
+#include <unistd.h>
 
 static FILE* out;
 static int applied;
@@ -60,25 +61,33 @@ static size_t gather(const struct msghdr* h, unsigned char* buf, size_t max, siz
     size_t n = 0;
     for (size_t i = 0; i < h->msg_iovlen && n < max && n < limit; i++) {
         size_t c = h->msg_iov[i].iov_len;
-        if (c > max - n) c = max - n;
-        if (c > limit - n) c = limit - n;
+        if (c > max - n)
+            c = max - n;
+        if (c > limit - n)
+            c = limit - n;
         memcpy(buf + n, h->msg_iov[i].iov_base, c);
         n += c;
     }
     return n;
 }
 
-/* The UDP_SEGMENT of a message to send (0: none). */
-static size_t segment_of(const struct msghdr* h)
+/* The length of the datagrams of a message of several (0: it is one datagram): UDP_SEGMENT of one to send, UDP_GRO of one
+ * received. */
+static size_t segment_of(char dir, const struct msghdr* h)
 {
     if (h->msg_control == NULL) {
         return 0;
     }
     for (struct cmsghdr* c = CMSG_FIRSTHDR(h); c != NULL; c = CMSG_NXTHDR((struct msghdr*)h, c)) {
-        if (c->cmsg_level == IPPROTO_UDP && c->cmsg_type == UDP_SEGMENT) {
+        if (c->cmsg_level == IPPROTO_UDP && dir == 'S' && c->cmsg_type == UDP_SEGMENT) {
             uint16_t segment = 0;
             memcpy(&segment, CMSG_DATA(c), sizeof(segment));
             return segment;
+        }
+        if (c->cmsg_level == IPPROTO_UDP && dir == 'R' && c->cmsg_type == UDP_GRO) {
+            int segment = 0;
+            memcpy(&segment, CMSG_DATA(c), sizeof(segment));
+            return (size_t)segment;
         }
     }
     return 0;
@@ -95,8 +104,10 @@ static void log_datagram(char dir, const unsigned char* buf, size_t got, size_t 
     uint32_t size = 0;
     if (got >= 12) {
         if (big_endian) {
-            for (int k = 0; k < 8; k++) fid = (fid << 8) | buf[k];
-            for (int k = 8; k < 12; k++) size = (size << 8) | buf[k];
+            for (int k = 0; k < 8; k++)
+                fid = (fid << 8) | buf[k];
+            for (int k = 8; k < 12; k++)
+                size = (size << 8) | buf[k];
         } else {
             memcpy(&fid, buf, 8);
             memcpy(&size, buf + 8, 4);
@@ -126,7 +137,7 @@ static void log_msgs(char dir, struct mmsghdr* msgs, int count, int use_len)
         }
         size_t wire = use_len ? msgs[i].msg_len : sum;
         size_t got = gather(&msgs[i].msg_hdr, buf, sizeof(buf), wire);
-        size_t segment = dir == 'S' ? segment_of(&msgs[i].msg_hdr) : 0;
+        size_t segment = segment_of(dir, &msgs[i].msg_hdr);
         if (segment == 0 || segment >= got) {
             log_datagram(dir, buf, got > 4096 ? 4096 : got, wire);
             continue;

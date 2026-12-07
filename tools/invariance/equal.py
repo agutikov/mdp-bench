@@ -7,6 +7,8 @@ is the answer. No timing is judged.
                             tools/invariance/reference.toml is made once under build/sides/
   --test-env NAME=VALUE     set for the processes of the test build only (MDP_MUTATION=... on a mutation build: a build that
                             is deliberately wrong must be told apart)
+  --test-config KEYS        library keys (key=value, separated by ;) of every context of the test build only: the same answer at
+                            another setting of a key. The peers' summaries must show them; sizes are written in bytes.
   --part wire,peer,api      the parts to run (default all)
   --no-cross                the peer part without the pairings of one end of each build (a change of the wire)
   --only NAME,...           scenarios by name
@@ -44,6 +46,7 @@ import run as wire_harness  # noqa: E402  (tools/invariance/run.py)
 
 REFERENCE = os.path.join(HERE, "reference.toml")
 PARTS = ("wire", "peer", "api")
+CONFIG_ENV = "MDP_INVARIANCE_CONFIG"   # --test-config: read by tools/invariance/driver.cc, and by equal.py for the peers
 SIDES = ("reference", "test")
 NEEDED = {"wire": "tests/helper_peer", "peer": "src/peer/mdp_peer", "api": "tests/invariance_driver"}
 LOCAL = "127.0.0.1"
@@ -117,6 +120,22 @@ def sanitized(build):
             return any(o["name"] == "b_sanitize" and o["value"] not in ("none", []) for o in json.load(f))
     except (OSError, ValueError, KeyError):
         return False
+
+
+def keys_of(text):
+    """{key: value} of a configuration string, pairs separated by , or ; (as mdp_peer --config takes them)."""
+    return dict(x.strip().split("=", 1) for x in re.split("[,;]", text) if x.strip())
+
+
+def with_config(args, keys):
+    """The arguments of a peer with the keys on top of its --config."""
+    if not keys:
+        return args
+    if "--config" not in args:
+        return args + ["--config", ";".join("%s=%s" % kv for kv in keys.items())]
+    at = args.index("--config") + 1
+    merged = dict(keys_of(args[at]), **keys)
+    return args[:at] + [";".join("%s=%s" % kv for kv in merged.items())] + args[at + 1:]
 
 
 class Peer:
@@ -284,7 +303,8 @@ def run_pairing(builds, envs, scenario, senders, receivers):
         def start(end, name, args, listen):
             side = senders if end == "send" else receivers
             slack = SANITIZER_SLACK if sanitized(builds[side]) else []
-            p = Peer(work, os.path.join(builds[side], "src", "peer", "mdp_peer"), name, args + slack, listen, dict(os.environ, **envs[side]))
+            keys = keys_of(envs[side].get(CONFIG_ENV, ""))
+            p = Peer(work, os.path.join(builds[side], "src", "peer", "mdp_peer"), name, with_config(args, keys) + slack, listen, dict(os.environ, **envs[side]))
             p.side = side
             started.append(p)
             return p
@@ -297,6 +317,10 @@ def run_pairing(builds, envs, scenario, senders, receivers):
                 p.close()
         got = observed(peers)
         problems = ["%s: exit status %s" % (p.name, p.rc) for p in peers if p.rc != 0]
+        for p in peers:
+            applied = keys_of(p.summary["library_config"]) if p.summary is not None else {}
+            problems += ["%s: the key %s=%s did not reach the library" % (p.name, k, v)
+                         for k, v in keys_of(envs[p.side].get(CONFIG_ENV, "")).items() if p.summary is not None and applied.get(k) != v]
         problems += ["%s: no summary" % p.name for p in peers if p.summary is None]
         if all(p.summary is not None for p in peers):
             problems += ["%s: verdict %s fails" % (p.name, n) for p in peers for n, v in sorted(p.doc["verdicts"].items()) if v["status"] == "fail"]
@@ -440,6 +464,7 @@ def main(argv=None):
     ap.add_argument("test_build")
     ap.add_argument("--reference")
     ap.add_argument("--test-env", action="append", default=[], metavar="NAME=VALUE")
+    ap.add_argument("--test-config", default="", metavar="KEYS")
     ap.add_argument("--part", default=",".join(PARTS))
     ap.add_argument("--only")
     ap.add_argument("--no-cross", action="store_true")
@@ -452,6 +477,8 @@ def main(argv=None):
     if any("=" not in x for x in a.test_env):
         ap.error("--test-env takes NAME=VALUE")
     envs = {"reference": {}, "test": dict(x.split("=", 1) for x in a.test_env)}
+    if a.test_config:
+        envs["test"][CONFIG_ENV] = envs["test"]["MDP_HELPER_CONFIG"] = a.test_config
     only = set(a.only.split(",")) if a.only else None
     out = Out()
     try:
