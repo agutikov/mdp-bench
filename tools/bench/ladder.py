@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""ladder.py: the ladder of raw limits of this host, and the interleaved comparison of two settings of a raw program.
+
+  ladder.py take [--out DIR] [--build DIR] [--rungs LIST] [--seconds S]
+        One take of every rung, each with the host state before and after it (a take on which mains power went offline is thrown
+        away and taken again). Writes DIR/ladder.json (default results/ladder). The rungs:
+          0   raw_mem: copy, read and write of blocks of 64 B, 1 KiB and 4 KiB, in memory and in cache, one thread and the best of 1..7
+          1a  raw_mmsg: UDP over the loopback, sendmmsg/recvmmsg, one sender and one receiver thread, and 1..4 senders x 1..3 receivers
+          1b  raw_tcp: the same on a stream
+          1i  iperf2, the same sizes: separate evidence, held to no verdict of the suite
+          2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
+          3   mdp_peer at the points oneway-4k, oneway-4k-consume, rr-1024, rr-1024-consume of the quick set (needs a clean tree)
+  ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--out FILE]
+        Rounds of two settings of raw_mmsg, raw_tcp or udp_mmsg (ARGS is the command line after the program), one after the other, the
+        order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
+        sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
+  ladder.py show FILE      the one-line figures of a take or of an ab file
+
+Orientation only: short windows, one repeat per cell. The programs are looked for in --build (default build/bench-release).
+"""
+import argparse
+import json
+import os
+import re
+import shlex
+import socket
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+from lib import hostenv  # noqa: E402
+import iperf  # noqa: E402
+
+SIZES = (64, 1024, 4096)
+SEND_CPUS = [2, 4, 6, 8]           # performance cores, no two siblings, not CPU 0 (interrupts)
+RECV_CPUS = [10, 12, 14]
+ALL_CPUS = SEND_CPUS + RECV_CPUS
+LOCAL = "127.0.0.1"
+SPREAD_FACTOR = 2.0                # the keep threshold: this many times the largest spread of the pair ratios of a setting against itself
+POINTS = ("oneway-4k", "oneway-4k-consume", "rr-1024", "rr-1024-consume")
+
+
+class PowerLost(Exception):
+    """Mains power went offline during a take: the take is discarded."""
+
+
+# ------------------------------------------------------------------------------------------------------------ host state
+
+def ac_online():
+    state = hostenv.power_state(ALL_CPUS)
+    return state["ac_online"] is True
+
+
+def host_state():
+    s = hostenv.power_state(ALL_CPUS)
+    s["load"] = hostenv.load_average()
+    s["time"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    return s
+
+
+def fingerprint():
+    def sh(cmd):
+        return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+    return {"kernel": sh("uname -srm"), "cpu": sh("lscpu | sed -n 's/^Model name: *//p'"), "iperf": iperf.find()[1] if shutil_which("iperf") else None,
+            "rmem_max": sh("cat /proc/sys/net/core/rmem_max"), "wmem_max": sh("cat /proc/sys/net/core/wmem_max"),
+            "send_cpus": SEND_CPUS, "recv_cpus": RECV_CPUS, "state": host_state()}
+
+
+def shutil_which(name):
+    import shutil
+    return shutil.which(name)
+
+
+def measured(label, fn, attempts=4, log=sys.stderr):
+    """fn() -> result, taken with the host state read before and after; thrown away and taken again when mains power was offline."""
+    discarded = []
+    for attempt in range(1, attempts + 1):
+        before = host_state()
+        if not before["ac_online"]:
+            discarded.append({"attempt": attempt, "why": "mains power offline before"})
+            time.sleep(5)
+            continue
+        result = fn()
+        after = host_state()
+        if not after["ac_online"]:
+            discarded.append({"attempt": attempt, "why": "mains power went offline during the take"})
+            print("ladder: %s: discarded (mains power offline), taking again" % label, file=log)
+            continue
+        return {"label": label, "result": result, "before": before, "after": after, "attempts": attempt, "discarded": discarded,
+                "orientation_only": before["orientation_only"] or after["orientation_only"], "reasons": sorted(set(before["reasons"] + after["reasons"]))}
+    raise PowerLost("%s: mains power offline in %d attempts" % (label, attempts))
+
+
+# ------------------------------------------------------------------------------------------------------------ the programs
+
+class Programs:
+    def __init__(self, build):
+        self.build = build
+
+    def path(self, name):
+        for sub in ("tools/bench", "src/peer"):
+            p = os.path.join(self.build, sub, name)
+            if os.path.exists(p):
+                return p
+        raise SystemExit("ladder: %s is not in %s (build it: ninja -C %s)" % (name, self.build, self.build))
+
+
+def cpu_arg(cpus, n):
+    return ",".join(str(c) for c in cpus[:n])
+
+
+def run_raw(exe, args, timeout=300):
+    p = subprocess.run([exe] + [str(a) for a in args], capture_output=True, text=True, timeout=timeout)
+    if p.returncode != 0:
+        raise RuntimeError("%s %s exited %d: %s" % (os.path.basename(exe), " ".join(map(str, args)), p.returncode, p.stderr.strip()[:300]))
+    return json.loads(p.stdout)
+
+
+def busy_cpus(cpus):
+    """The sums of /proc/stat of `cpus`: (busy ticks, all ticks)."""
+    want = set(cpus)
+    busy = total = 0
+    with open("/proc/stat") as f:
+        for line in f:
+            m = re.match(r"cpu(\d+) (.*)", line)
+            if not m or int(m.group(1)) not in want:
+                continue
+            v = [int(x) for x in m.group(2).split()]
+            idle = v[3] + (v[4] if len(v) > 4 else 0)
+            tot = sum(v[:8])
+            busy += tot - idle
+            total += tot
+    return busy, total
+
+
+def free_port():
+    s = socket.socket()
+    s.bind((LOCAL, 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def busy_window(t0, start_s, end_s, **sets):
+    """Sleeps to t0 + start_s, samples the busy time of each set of CPUs, sleeps to t0 + end_s, samples again: {name: busy cores}."""
+    time.sleep(max(0.0, t0 + start_s - time.time()))
+    first = {n: busy_cpus(c)[0] for n, c in sets.items()}
+    w0 = time.time()
+    time.sleep(max(0.0, t0 + end_s - time.time()))
+    last = {n: busy_cpus(c)[0] for n, c in sets.items()}
+    w1 = time.time()
+    hz = os.sysconf("SC_CLK_TCK")
+    return {n: (last[n] - first[n]) / hz / (w1 - w0) for n in sets}
+
+
+# ------------------------------------------------------------------------------------------------------------ one run of each program
+
+def mem_run(progs, mode, size, threads, pool, seconds):
+    cpus = cpu_arg(ALL_CPUS, threads)
+    return run_raw(progs.path("raw_mem"), [mode, "--size", size, "--pool", pool, "--threads", threads, "--cpus", cpus, "--duration", "%gs" % seconds,
+                                           "--warmup", "0.5s"])
+
+
+def mmsg_args(size, senders, receivers, extra=(), seconds=2.0):
+    return (["--iov", size, "--send-threads", senders, "--recv-threads", receivers, "--send-cpus", cpu_arg(SEND_CPUS, senders),
+             "--recv-cpus", cpu_arg(RECV_CPUS, receivers), "--duration", "%gs" % seconds, "--warmup", "0.5s", "--linger", "100ms"] + list(extra))
+
+
+def tcp_args(size, senders, receivers, extra=(), seconds=2.0):
+    return mmsg_args(size, senders, receivers, extra, seconds)
+
+
+def iperf_run(proto, size, seconds, threads=1):
+    """iperf2 over the loopback, a client of `threads` streams on the sender CPUs and a server on the first receiver CPU; the whole run (iperf has
+    no warm-up), the server's count of what arrived. Not held to any verdict of the suite."""
+    path, _ = iperf.find()
+    port = free_port()
+    srv_cmd = ["taskset", "-c", str(RECV_CPUS[0]), path, "-s", "-p", str(port), "-y", "C", "-f", "B", "-B", LOCAL, "-l", str(size if proto == "udp" else 65536)]
+    cli_cmd = ["taskset", "-c", cpu_arg(SEND_CPUS, threads), path, "-c", LOCAL, "-p", str(port), "-y", "C", "-f", "B", "-l", str(size), "-t", "%g" % seconds,
+               "-P", str(threads)]
+    if proto == "udp":
+        srv_cmd.append("-u")
+        cli_cmd += ["-u", "-b", "100G"]
+    else:
+        cli_cmd.append("-N")
+    srv = subprocess.Popen(srv_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    time.sleep(0.5)
+    t0 = time.time()
+    cli = subprocess.Popen(cli_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    busy = busy_window(t0, 1.0, seconds - 0.5, send=SEND_CPUS[:threads], recv=[RECV_CPUS[0]])
+    cout, cerr = cli.communicate(timeout=seconds + 30)
+    time.sleep(0.5)
+    srv.terminate()
+    sout, serr = srv.communicate(timeout=30)
+
+    def whole(text):
+        lines = [l for l in iperf.parse_csv(text) if l["start_s"] == 0.0]
+        streams = [l for l in lines if l["id"] >= 0]
+        return streams or lines
+    c, sv = whole(cout), whole(sout)
+    dur = max([l["end_s"] for l in sv] or [seconds])
+    cdur = max([l["end_s"] for l in c] or [seconds])
+    out = {"command_client": cli_cmd[2:], "command_server": srv_cmd[2:], "streams": threads, "seconds": seconds, "client_lines": c, "server_lines": sv,
+           "send_busy_cores": busy["send"], "recv_busy_cores": busy["recv"], "stderr": (cerr + serr).strip()[:300]}
+    if proto == "udp":
+        out["received_per_s"] = sum(l["total"] - l["lost"] for l in sv if "total" in l) / dur
+        out["lost"] = sum(l["lost"] for l in sv if "lost" in l)
+        out["sent_per_s"] = sum(l["bytes"] for l in c) / size / cdur
+        out["received_gbytes_per_s"] = out["received_per_s"] * size / 1e9
+    else:
+        out["received_per_s"] = sum(l["bytes"] for l in sv) / size / dur
+        out["sent_per_s"] = sum(l["bytes"] for l in c) / size / cdur
+        out["received_gbytes_per_s"] = sum(l["bytes"] for l in sv) / dur / 1e9
+    return out
+
+
+def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx=()):
+    """udp_mmsg or tcp_framed: a receiver and a sender process pinned to one CPU each, as the suite starts them; the rate is the receiver's
+    (the delivered messages), the busy share of the two CPUs is read from /proc/stat inside the window."""
+    exe = progs.path(name)
+    port = free_port()
+    d = tempfile.mkdtemp(prefix="ladder_")
+    rx_json, tx_json = os.path.join(d, "rx.json"), os.path.join(d, "tx.json")
+    rx = subprocess.Popen([exe, "--listen", "%s:%d" % (LOCAL, port), "--expect-sources", "1", "--quiet", "--json", rx_json, "--cpu", str(RECV_CPUS[0]),
+                           "--profile", "iops"] + list(extra_rx) + list(args_rx), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    time.sleep(0.4)
+    t0 = time.time()
+    warm = 1.0
+    tx = subprocess.Popen([exe, "--dest", "%s:%d" % (LOCAL, port), "--quiet", "--json", tx_json, "--cpu", str(SEND_CPUS[0]), "--profile", "iops",
+                           "--size", str(size), "--duration", "%gs" % (seconds + warm), "--warmup", "%gs" % warm] + list(extra_tx) + list(args_tx),
+                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    busy = busy_window(t0, warm + 0.3, warm + seconds - 0.3, send=[SEND_CPUS[0]], recv=[RECV_CPUS[0]])
+    tx.communicate(timeout=seconds + 60)
+    rx.communicate(timeout=60)
+    rxd, txd = json.load(open(rx_json)), json.load(open(tx_json))
+    return {"command": [os.path.basename(exe)] + list(args_tx) + ["--size", str(size)], "rate_received": rxd["msgs_per_s"], "rate_sent": txd["msgs_per_s"],
+            "gbytes_received": rxd["payload_gbytes_per_s"], "lost": max(0, txd["tx_messages"] - rxd["rx_messages"]), "verify": txd["verify"],
+            "send_busy_cores": busy["send"], "recv_busy_cores": busy["recv"], "exit": [tx.returncode, rx.returncode]}
+
+
+# ------------------------------------------------------------------------------------------------------------ the take
+
+def take_rungs(progs, rungs, seconds, log=sys.stderr):
+    out = {"schema": 1, "fingerprint": fingerprint(), "sizes": list(SIZES), "seconds": seconds}
+
+    def say(msg):
+        print("ladder: " + msg, file=log)
+        log.flush()
+
+    if "0" in rungs:
+        out["rung0"] = {}
+        for size in SIZES:
+            cell = {}
+            say("rung 0, %d B" % size)
+            cell["memory_1"] = measured("rung0 memory copy %d 1" % size, lambda: mem_run(progs, "copy", size, 1, "256MiB", seconds))
+            cell["memory_threads"] = {}
+            for t in (2, 4, 7):
+                cell["memory_threads"][str(t)] = measured("rung0 memory copy %d %d" % (size, t), lambda t=t: mem_run(progs, "copy", size, t, "256MiB", seconds))
+            cell["cache_1"] = measured("rung0 cache copy %d 1" % size, lambda: mem_run(progs, "copy", size, 1, "128KiB", seconds))
+            out["rung0"][str(size)] = cell
+    for rung, exe, argsf, grid in (("1a", "raw_mmsg", mmsg_args, True), ("1b", "raw_tcp", tcp_args, True)):
+        if rung not in rungs:
+            continue
+        out["rung" + rung] = {}
+        for size in SIZES:
+            say("rung %s, %d B" % (rung, size))
+            cell = {"spin": measured("rung%s %d spin 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, seconds=seconds))),
+                    "wait": measured("rung%s %d wait 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--recv-wait", "wait"], seconds=seconds))),
+                    "grid": {}}
+            for s in (1, 2, 3, 4):
+                for r in (1, 2, 3):
+                    cell["grid"]["%dx%d" % (s, r)] = measured("rung%s %d grid %dx%d" % (rung, size, s, r),
+                                                              lambda s=s, r=r: run_raw(progs.path(exe), argsf(size, s, r, seconds=seconds)))
+            out["rung" + rung][str(size)] = cell
+    if "1i" in rungs:
+        out["rung1i"] = {}
+        for size in SIZES:
+            say("rung 1i, %d B" % size)
+            out["rung1i"][str(size)] = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
+    if "2" in rungs:
+        out["rung2"] = {}
+        for size in SIZES:
+            say("rung 2, %d B" % size)
+            out["rung2"][str(size)] = {
+                "udp_mmsg": measured("rung2 udp_mmsg %d" % size, lambda: pair_run(progs, "udp_mmsg", ["--batch", "32", "--chunk", str(size)], [], size, seconds,
+                                                                                   extra_rx=["--batch", "32", "--chunk", str(size)])),
+                "udp_raw": measured("rung2 udp_raw %d" % size, lambda: pair_run(progs, "udp_mmsg", ["--batch", "1", "--chunk", str(size)], [], size, seconds,
+                                                                                 extra_rx=["--batch", "1", "--chunk", str(size)])),
+                "tcp_framed": measured("rung2 tcp_framed %d" % size, lambda: pair_run(progs, "tcp_framed", [], [], size, seconds)),
+            }
+    return out
+
+
+def take_main(args):
+    progs = Programs(os.path.abspath(args.build))
+    rungs = args.rungs.split(",")
+    doc = take_rungs(progs, rungs, args.seconds)
+    if "3" in rungs:
+        doc["rung3"] = take_rung3(args)
+    os.makedirs(args.out, exist_ok=True)
+    path = os.path.join(args.out, "ladder.json")
+    if os.path.exists(path) and args.merge:
+        old = json.load(open(path))
+        old.update(doc)
+        doc = old
+    with open(path, "w") as f:
+        json.dump(doc, f, indent=1, sort_keys=True)
+        f.write("\n")
+    print(path)
+    return 0
+
+
+def take_rung3(args):
+    """The quick-set points of the library, taken by the quick runner of this tree (it refuses a dirty tree: the run is left out and says so)."""
+    out_dir = os.path.join(tempfile.mkdtemp(prefix="ladder_quick_"), "q")
+
+    def one():
+        cmd = [os.path.join(ROOT, "run_benchmarks.sh"), "quick", os.path.abspath(args.build), "--only", ",".join(POINTS), "--out", out_dir]
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+        if p.returncode not in (0,):
+            raise RuntimeError("quick exited %d: %s" % (p.returncode, (p.stdout + p.stderr)[-400:]))
+        doc = json.load(open(os.path.join(out_dir, "quick.json")))
+        return {"command": cmd, "quick": quick_points(out_dir, doc), "page": open(os.path.join(out_dir, "quick.md")).read()}
+
+    def retry():
+        subprocess.run(["rm", "-rf", out_dir])
+        return one()
+    return measured("rung3 quick points", retry, attempts=3)
+
+
+def quick_points(out_dir, doc):
+    """{point: {metric: median}} of the counted runs of side a of the take."""
+    from lib import quickset as q
+    _, every = q.load_set()
+    points = [p for p in every if p.id in doc["points"]]
+    data = q.Data(out_dir, q.load(out_dir), points)
+    res = {}
+    for p in points:
+        klass = data.klass(p.id)
+        res[p.id] = {}
+        for metric in q.metrics_of(klass) if klass else ():
+            vals = data.values(p.id, "a", metric)
+            if vals:
+                res[p.id][metric] = {"median": statistics.median(vals), "n": len(vals)}
+    return res
+
+
+# ------------------------------------------------------------------------------------------------------------ interleaved comparison
+
+def path_get(d, path):
+    for k in path.split("."):
+        d = d[int(k)] if isinstance(d, list) else d[k]
+    return d
+
+
+DEFAULT_METRICS = {"raw_mmsg": ["rates.recv_datagrams_per_s", "cpu_busy.send.busy_cores"], "raw_tcp": ["rates.recv_messages_per_s", "cpu_busy.send.busy_cores"],
+                   "udp_mmsg": ["rate_received", "send_busy_cores"], "tcp_framed": ["rate_received", "send_busy_cores"]}
+
+
+def run_variant(progs, program, args, seconds):
+    argv = shlex.split(args)
+    if program in ("raw_mmsg", "raw_tcp"):
+        return run_raw(progs.path(program), argv)
+    # a pair: "--size N" and the rest are given in ARGS; both processes get the flags that are not about sending
+    size = int(argv[argv.index("--size") + 1]) if "--size" in argv else 1024
+    rest = [a for i, a in enumerate(argv) if a != "--size" and (i == 0 or argv[i - 1] != "--size")]
+    return pair_run(progs, program, rest, [], size, seconds, extra_rx=rest)
+
+
+def median(v):
+    return statistics.median(v)
+
+
+def ab_main(args):
+    progs = Programs(os.path.abspath(args.build))
+    metrics = args.metric or DEFAULT_METRICS[args.program]
+    rounds = []
+    for r in range(args.rounds):
+        order = ("a", "b") if r % 2 == 0 else ("b", "a")
+        row = {"round": r + 1, "order": "".join(order)}
+
+        def one(side):
+            argsline = args.a if side == "a" else args.b
+            return run_variant(progs, args.program, argsline, args.seconds)
+        got = {}
+        for side in order:
+            m = measured("ab %s round %d %s" % (args.program, r + 1, side), lambda side=side: one(side))
+            got[side] = m
+        row["a"] = {k: path_get(got["a"]["result"], k) for k in metrics}
+        row["b"] = {k: path_get(got["b"]["result"], k) for k in metrics}
+        row["state"] = {"a": got["a"]["before"]["reasons"], "b": got["b"]["before"]["reasons"]}
+        row["lost"] = {s: got[s]["result"].get("lost") for s in "ab"}
+        rounds.append(row)
+        print("round %d (%s): %s" % (r + 1, row["order"], " | ".join("%s a=%.4g b=%.4g" % (k, row["a"][k], row["b"][k]) for k in metrics)), file=sys.stderr)
+    summary = {}
+    for k in metrics:
+        a = [x["a"][k] for x in rounds]
+        b = [x["b"][k] for x in rounds]
+        ratios = [y / x for x, y in zip(a, b) if x]
+        summary[k] = {"a_median": median(a), "b_median": median(b), "delta_percent": (median(b) / median(a) - 1) * 100 if median(a) else None,
+                      "ratio_least": min(ratios), "ratio_largest": max(ratios), "pair_spread_percent": (max(ratios) - min(ratios)) * 100,
+                      "a_spread_percent": (max(a) - min(a)) / median(a) * 100, "rounds": len(a)}
+    doc = {"schema": 1, "program": args.program, "a": args.a, "b": args.b, "rounds": rounds, "summary": summary, "metrics": metrics, "seconds": args.seconds,
+           "self": args.a == args.b, "threshold_percent": {k: SPREAD_FACTOR * v["pair_spread_percent"] for k, v in summary.items()},
+           "fingerprint": fingerprint()}
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w") as f:
+            json.dump(doc, f, indent=1, sort_keys=True)
+            f.write("\n")
+    for k, v in summary.items():
+        print("%s: a %.5g, b %.5g, delta %+.1f %%, pairs %.3f .. %.3f, spread %.1f %%" % (k, v["a_median"], v["b_median"], v["delta_percent"], v["ratio_least"],
+                                                                                        v["ratio_largest"], v["pair_spread_percent"]))
+    return 0
+
+
+def show_main(args):
+    doc = json.load(open(args.file))
+    if "summary" in doc:
+        for k, v in doc["summary"].items():
+            print("%s: a %.5g, b %.5g, delta %+.1f %%, spread %.1f %%" % (k, v["a_median"], v["b_median"], v["delta_percent"], v["pair_spread_percent"]))
+    else:
+        print(json.dumps({k: (list(v.keys()) if isinstance(v, dict) else v) for k, v in doc.items()}, indent=1)[:2000])
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    t = sub.add_parser("take")
+    t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
+    t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    t.add_argument("--rungs", default="0,1a,1b,1i,2,3")
+    t.add_argument("--seconds", type=float, default=2.0)
+    t.add_argument("--merge", action="store_true", help="keep the rungs of the file that this take does not redo")
+    a = sub.add_parser("ab")
+    a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "udp_mmsg", "tcp_framed"])
+    a.add_argument("--a", required=True)
+    a.add_argument("--b", required=True)
+    a.add_argument("--rounds", type=int, default=6)
+    a.add_argument("--seconds", type=float, default=2.0)
+    a.add_argument("--metric", action="append")
+    a.add_argument("--out")
+    a.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    s = sub.add_parser("show")
+    s.add_argument("file")
+    args = ap.parse_args(argv)
+    try:
+        return {"take": take_main, "ab": ab_main, "show": show_main}[args.cmd](args)
+    except PowerLost as e:
+        print("ladder: " + str(e), file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
