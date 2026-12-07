@@ -2,7 +2,7 @@
  "a": "--iov 1024 --send-cpus 2 --recv-cpus 10 --batch 1 --duration 1.5s --warmup 0.3s",
  "b": "--iov 1024 --send-cpus 2 --recv-cpus 10 --batch 1 --duration 1.5s --warmup 0.3s",
  "build_a": "/tmp/claude-1000/s/112075099548/scratchpad/bin/old",
- "build_b": "/home/user/work/mdp-dev/mdp-bench/build/bench-release",
+ "build_b": "build/bench-release",
  "fingerprint": {
   "cpu": "Intel(R) Core(TM) i9-14900HX",
   "iperf": "iperf version 2.2.1 (4 Nov 2024) pthreads",

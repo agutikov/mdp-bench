@@ -146,7 +146,8 @@ public:
             std::string dh, dp;
             bench::split_endpoint(o_.dest[0], dh, dp);
             dest_ = resolve(dh, dp);
-            // One destination for the whole run: a connected socket needs no address with a datagram and no route lookup for each one
+            // One destination for the whole run: a connected socket needs no address with a datagram and no route lookup for
+            // each one
             if (connect(fd_, reinterpret_cast<sockaddr*>(&dest_), sizeof(dest_)) != 0) {
                 throw std::runtime_error("connect " + o_.dest[0] + ": " + strerror(errno));
             }
@@ -265,7 +266,8 @@ private:
             int r = sendmmsg(fd_, mm_.data(), static_cast<unsigned>(n), MSG_DONTWAIT);
             if (r < 0) {
                 if (errno == ECONNREFUSED) {
-                    continue; // an ICMP error of an earlier datagram, told once by a connected socket: the receiver was not there yet
+                    continue; // an ICMP error of an earlier datagram, told once by a connected socket: the receiver was not
+                              // there yet
                 }
                 if (errno == EAGAIN || errno == ENOBUFS || errno == EINTR) {
                     pollfd w{ fd_, POLLOUT, 0 }; // the send buffer is full: wait for room
@@ -299,7 +301,8 @@ private:
         }
     }
 
-    // Takes what has arrived, waiting up to `timeout_ms` for the first datagram: the socket is read first and waited on only when it is empty
+    // Takes what has arrived, waiting up to `timeout_ms` for the first datagram: the socket is read first and waited on only
+    // when it is empty
     void service(int timeout_ms)
     {
         bool waited = false;
@@ -505,7 +508,7 @@ private:
     bench::account acc_;
     int fd_ = -1;
     sockaddr_in dest_{};
-    bool connected_ = false; // the socket of a sender is connected to its one destination
+    bool connected_ = false;      // the socket of a sender is connected to its one destination
     std::set<uint64_t> eos_from_; // sources whose end marker was taken
     bool stop_ = false;
     std::string errors_;

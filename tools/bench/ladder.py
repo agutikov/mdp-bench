@@ -428,6 +428,7 @@ def take_rung3(args):
     def one():
         cmd = [os.path.join(ROOT, "run_benchmarks.sh"), "quick", os.path.abspath(args.build), "--only", ",".join(POINTS), "--out", out_dir]
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+        cmd = [os.path.relpath(c, ROOT) if os.path.isabs(c) and c.startswith(ROOT) else c for c in cmd]  # recorded relative to the tree
         if p.returncode not in (0,):
             raise RuntimeError("quick exited %d: %s" % (p.returncode, (p.stdout + p.stderr)[-400:]))
         doc = json.load(open(os.path.join(out_dir, "quick.json")))
@@ -527,7 +528,7 @@ def ab_main(args):
     progs_b = Programs(os.path.abspath(args.build_b)) if args.build_b else None
     doc = ab_run(progs, args.program, args.a, args.b, args.rounds, args.seconds, args.metric, progs_b=progs_b)
     doc["fingerprint"] = fingerprint()
-    doc["build_a"], doc["build_b"] = progs.build, progs_b.build if progs_b else progs.build
+    doc["build_a"], doc["build_b"] = [os.path.relpath(b.build, ROOT) if b.build.startswith(ROOT) else b.build for b in (progs, progs_b or progs)]
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w") as f:

@@ -420,7 +420,11 @@ int run(const flags& f)
         .kv("payload", static_cast<uint64_t>(c.payload))
         .kv("iovecs", static_cast<uint64_t>(c.sizes.size()));
     j.kv("batch", f.batch).kv("call", f.call).kv("send_threads", f.send_threads).kv("recv_threads", f.recv_threads);
-    j.kv("conns", c.conns).kv("read_bytes", f.read_bytes).kv("rcvlowat", f.rcvlowat).kv("recv_wait", f.recv_wait).kv("nodelay", c.nodelay);
+    j.kv("conns", c.conns)
+        .kv("read_bytes", f.read_bytes)
+        .kv("rcvlowat", f.rcvlowat)
+        .kv("recv_wait", f.recv_wait)
+        .kv("nodelay", c.nodelay);
     j.kv("count_per_thread", f.count).kv("send_cpus", f.send_cpus).kv("recv_cpus", f.recv_cpus);
     j.kv("sndbuf_requested", f.sndbuf).kv("rcvbuf_requested", f.rcvbuf);
     j.kv("sndbuf_kernel", tx_fds.empty() ? 0 : buffer_of(tx_fds[0], SO_SNDBUF));
@@ -516,7 +520,10 @@ int main(int argc, char** argv)
     };
     flags f;
     app.add_option("--iov", f.iov, "Sizes of the 1 to 3 iovecs of a message, comma separated")->capture_default_str();
-    app.add_option("--batch", f.batch, "Messages per writev/sendmsg call, iovecs in all at most 1024 (0: 512, or as many as that allows)")->capture_default_str();
+    app.add_option("--batch",
+                   f.batch,
+                   "Messages per writev/sendmsg call, iovecs in all at most 1024 (0: 512, or as many as that allows)")
+        ->capture_default_str();
     app.add_option("--send-threads", f.send_threads, "Sender threads")->capture_default_str();
     app.add_option("--recv-threads", f.recv_threads, "Receiver threads")->capture_default_str();
     app.add_option("--conns", f.conns, "Connections (default: the smaller of the thread counts)");
@@ -528,7 +535,9 @@ int main(int argc, char** argv)
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();
     app.add_option("--nodelay", f.nodelay, "TCP_NODELAY: on or off")->capture_default_str();
-    app.add_option("--rcvlowat", f.rcvlowat, "SO_RCVLOWAT of the receiving sockets: a read waits for this many bytes (0: not set)")->transform(CLI::AsSizeValue(false));
+    app.add_option(
+           "--rcvlowat", f.rcvlowat, "SO_RCVLOWAT of the receiving sockets: a read waits for this many bytes (0: not set)")
+        ->transform(CLI::AsSizeValue(false));
     app.add_option("--read-bytes", f.read_bytes, "Bytes asked of every read")
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();
