@@ -109,9 +109,10 @@
 
 namespace peer {
 
-// What one confirmation entry of the library costs in memory, bytes (see the page of the verdicts): the library keeps a
-// node in an ordered map by id (56 bytes asked of the allocator) and one in an ordered set by due time (48), for each of
-// which it hands out 64. `confirmation_cost` (tests) holds this number to the library's own structure.
+// What one confirmation entry of the library may cost in memory, bytes (see the page of the verdicts): the library keeps a
+// record of 40 bytes in a ring that doubles with the span of the ids, that is under 80 bytes an entry when the ring has just
+// room for them and under 100 while it doubles (the ring it replaces is still there); the number is held above that with
+// room for a sparser ring. `confirmation_cost` (tests) holds it to the library's own structure.
 constexpr uint64_t confirmation_entry_bytes = 128;
 
 // NOLINTBEGIN(readability-redundant-member-init): the braces also zero the numbers
