@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 1024 --send-cpus 2 --recv-cpus 10",
+ "b": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 1024 --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB",
+ "base": "self-mmsg-1x1",
+ "loss_percent_median": {
+  "a": 0.0012999055929935233,
+  "b": 0.0004849643768769933
+ },
+ "metrics": [
+  "rates.recv_datagrams_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "mmsg-sndbuf-4MiB",
+ "program": "raw_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999761,
+    "rates.recv_datagrams_per_s": 1310780.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00653,
+    "rates.recv_datagrams_per_s": 1271940.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.023587975013014056,
+    "b": 0.015771713615023473
+   },
+   "lost": {
+    "a": 470,
+    "b": 313
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999816,
+    "rates.recv_datagrams_per_s": 1279460.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999797,
+    "rates.recv_datagrams_per_s": 1301440.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.00041676391157936853,
+    "b": 0.0010755023107935364
+   },
+   "lost": {
+    "a": 10,
+    "b": 15
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993073,
+    "rates.recv_datagrams_per_s": 1305260.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00643,
+    "rates.recv_datagrams_per_s": 1312180.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.00010212418300653595,
+    "b": 0.00045714610795962487
+   },
+   "lost": {
+    "a": 3,
+    "b": 4
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.99976,
+    "rates.recv_datagrams_per_s": 1312360.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999821,
+    "rates.recv_datagrams_per_s": 1298600.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.008836147358499764,
+    "b": 0.0003079677414056469
+   },
+   "lost": {
+    "a": 158,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993077,
+    "rates.recv_datagrams_per_s": 1298470.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999765,
+    "rates.recv_datagrams_per_s": 1294390.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0007186031996320751,
+    "b": 0.0002059681326105225
+   },
+   "lost": {
+    "a": 6,
+    "b": 6
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999813,
+    "rates.recv_datagrams_per_s": 1275510.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.993118,
+    "rates.recv_datagrams_per_s": 1299810.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0018812079863549714,
+    "b": 0.0005127826457943618
+   },
+   "lost": {
+    "a": 17,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1024,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 0.9997605,
+   "a_spread_percent": 0.6744615335372875,
+   "b_median": 0.999809,
+   "delta_percent": 0.004851161853247632,
+   "pair_spread_percent": 2.014642152206092,
+   "ratio_largest": 1.0134501693228997,
+   "ratio_least": 0.9933037478008387,
+   "rounds": 6
+  },
+  "rates.recv_datagrams_per_s": {
+   "a_median": 1301865.0,
+   "a_spread_percent": 2.8305546273999225,
+   "b_median": 1299205.0,
+   "delta_percent": -0.20432226075668414,
+   "pair_spread_percent": 4.868241499832893,
+   "ratio_largest": 1.0190512030481924,
+   "ratio_least": 0.9703687880498635,
+   "rounds": 6
+  }
+ },
+ "technique": "send buffer",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 4.029284304412184,
+  "rates.recv_datagrams_per_s": 9.736482999665785
+ },
+ "why": ""
+}

@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12",
+ "b": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 4096 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --rx-sockets 1",
+ "base": "self-mmsg-2x2",
+ "loss_percent_median": {
+  "a": 0.00987844047048189,
+  "b": 0.0
+ },
+ "metrics": [
+  "rates.recv_datagrams_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "mmsg-2x2-one-rx-socket",
+ "program": "raw_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99291,
+    "rates.recv_datagrams_per_s": 1944730.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99964,
+    "rates.recv_datagrams_per_s": 1837670.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0244309272924639,
+    "b": 0.00036270993651125273
+   },
+   "lost": {
+    "a": 743,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99954,
+    "rates.recv_datagrams_per_s": 1963740.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99954,
+    "rates.recv_datagrams_per_s": 1859900.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0007466982361630028,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 5,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 2.00623,
+    "rates.recv_datagrams_per_s": 1940100.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99287,
+    "rates.recv_datagrams_per_s": 1907710.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.017346226560267318,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 511,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 2.00619,
+    "rates.recv_datagrams_per_s": 1925310.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99292,
+    "rates.recv_datagrams_per_s": 1865040.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.004880919412905012,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 148,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99283,
+    "rates.recv_datagrams_per_s": 1971070.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 2.00619,
+    "rates.recv_datagrams_per_s": 1861030.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.014875961528058769,
+    "b": 0.0008237161488476569
+   },
+   "lost": {
+    "a": 434,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99299,
+    "rates.recv_datagrams_per_s": 1950770.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.98629,
+    "rates.recv_datagrams_per_s": 1895430.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.004202564999671995,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 196,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 4096,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 1.9962650000000002,
+   "a_spread_percent": 0.6712535660345623,
+   "b_median": 1.9962300000000002,
+   "delta_percent": -0.0017532742396464407,
+   "pair_spread_percent": 1.3363290378016313,
+   "ratio_largest": 1.006704033961753,
+   "ratio_least": 0.9933407435837367,
+   "rounds": 6
+  },
+  "rates.recv_datagrams_per_s": {
+   "a_median": 1947750.0,
+   "a_spread_percent": 2.349377486843794,
+   "b_median": 1863035.0,
+   "delta_percent": -4.349377486843798,
+   "pair_spread_percent": 3.9132529724020815,
+   "ratio_largest": 0.9833049842791609,
+   "ratio_least": 0.9441724545551401,
+   "rounds": 6
+  }
+ },
+ "technique": "two receiver threads on one socket, two senders on two",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 2.6726580756032625,
+  "rates.recv_datagrams_per_s": 7.826505944804163
+ },
+ "why": ""
+}

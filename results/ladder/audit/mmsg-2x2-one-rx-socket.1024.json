@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 1024 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12",
+ "b": "--duration 1.5s --warmup 0.3s --linger 100ms --iov 1024 --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --rx-sockets 1",
+ "base": "self-mmsg-2x2",
+ "loss_percent_median": {
+  "a": 0.005961519711578061,
+  "b": 0.00016355877419604463
+ },
+ "metrics": [
+  "rates.recv_datagrams_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "mmsg-2x2-one-rx-socket",
+ "program": "raw_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99291,
+    "rates.recv_datagrams_per_s": 2393000.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 2.00633,
+    "rates.recv_datagrams_per_s": 2228740.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.00019497130022460695,
+    "b": 0.00017944300890037325
+   },
+   "lost": {
+    "a": 22,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 2.00621,
+    "rates.recv_datagrams_per_s": 2377740.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99977,
+    "rates.recv_datagrams_per_s": 2212850.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 309,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 2.01284,
+    "rates.recv_datagrams_per_s": 2408080.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99286,
+    "rates.recv_datagrams_per_s": 2195360.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0006365858627011611,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99287,
+    "rates.recv_datagrams_per_s": 2352150.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.98628,
+    "rates.recv_datagrams_per_s": 2256770.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.018755156251416553,
+    "b": 0.00014767453949171604
+   },
+   "lost": {
+    "a": 689,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99954,
+    "rates.recv_datagrams_per_s": 2373710.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.9996,
+    "rates.recv_datagrams_per_s": 2258680.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.011286453560454962,
+    "b": 0.010651933753824073
+   },
+   "lost": {
+    "a": 393,
+    "b": 362
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.99958,
+    "rates.recv_datagrams_per_s": 2382030.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.99956,
+    "rates.recv_datagrams_per_s": 2259990.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.017457319092935606,
+    "b": 0.01969692680763533
+   },
+   "lost": {
+    "a": 643,
+    "b": 699
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1024,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 1.99956,
+   "a_spread_percent": 0.9987197183380475,
+   "b_median": 1.99958,
+   "delta_percent": 0.0010002200484082735,
+   "pair_spread_percent": 1.6660144899984464,
+   "ratio_largest": 1.0067338715747325,
+   "ratio_least": 0.990073726674748,
+   "rounds": 6
+  },
+  "rates.recv_datagrams_per_s": {
+   "a_median": 2379885.0,
+   "a_spread_percent": 2.350113555907113,
+   "b_median": 2242755.0,
+   "delta_percent": -5.762043123932459,
+   "pair_spread_percent": 4.778580070031191,
+   "ratio_largest": 0.959449865017112,
+   "ratio_least": 0.9116640643168001,
+   "rounds": 6
+  }
+ },
+ "technique": "two receiver threads on one socket, two senders on two",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 3.3320289799968927,
+  "rates.recv_datagrams_per_s": 9.557160140062383
+ },
+ "why": ""
+}

@@ -1,0 +1,181 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --iov 1024 --send-cpus 2 --recv-cpus 10",
+ "b": "--duration 1.5s --warmup 0.3s --iov 1024",
+ "base": "self-sctpb-1x1",
+ "loss_percent_median": {
+  "a": 0.0,
+  "b": 0.0
+ },
+ "metrics": [
+  "rates.recv_messages_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "name": "sctpb-unpinned",
+ "program": "raw_sctp",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999813,
+    "rates.recv_messages_per_s": 554020
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 565062
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993091,
+    "rates.recv_messages_per_s": 567591
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 574915
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999804,
+    "rates.recv_messages_per_s": 557026
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 586374
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.00646,
+    "rates.recv_messages_per_s": 574645
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 578952
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999884,
+    "rates.recv_messages_per_s": 568184
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 602090
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 1.00643,
+    "rates.recv_messages_per_s": 563545
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0,
+    "rates.recv_messages_per_s": 567169
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1024,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 0.9998484999999999,
+   "a_spread_percent": 1.337102571039509,
+   "b_median": 0.0,
+   "delta_percent": -100.0,
+   "pair_spread_percent": 0.0,
+   "ratio_largest": 0.0,
+   "ratio_least": 0.0,
+   "rounds": 6
+  },
+  "rates.recv_messages_per_s": {
+   "a_median": 565568.0,
+   "a_spread_percent": 3.646776338123798,
+   "b_median": 576933.5,
+   "delta_percent": 2.009572677379201,
+   "pair_spread_percent": 5.324361103227648,
+   "ratio_largest": 1.0596743308505696,
+   "ratio_least": 1.0064307198182931,
+   "rounds": 6
+  }
+ },
+ "technique": "no pinning",
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 0.0,
+  "rates.recv_messages_per_s": 10.648722206455297
+ },
+ "why": ""
+}
