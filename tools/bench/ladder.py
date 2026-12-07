@@ -285,6 +285,15 @@ def iperf3_run(proto, size, seconds, threads=1, window=None):
             "cpu_utilization_percent": end.get("cpu_utilization_percent"), "retransmits": sent.get("retransmits")}
 
 
+def counted(fn, tries=3):
+    """An iperf run whose server printed no report (it was stopped before it wrote it) is run again; a run is never given a number it did not count."""
+    for _ in range(tries):
+        r = fn()
+        if r["received_per_s"] > 0:
+            return r
+    raise RuntimeError("iperf counted nothing in %d runs: %s" % (tries, r.get("stderr", "")))
+
+
 def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx=()):
     """udp_mmsg or tcp_framed: a receiver and a sender process pinned to one CPU each, as the suite starts them; the rate is the receiver's
     (the delivered messages), the busy share of the two CPUs is read from /proc/stat inside the window."""
@@ -361,12 +370,12 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
         for size in SIZES:
             say("rung 1i, %d B" % size)
             # a loopback TCP run of one write per message is bimodal (the evaluation page), so the TCP cells are three runs, the median kept and every run listed
-            cell = {"tcp": median_of_three("rung1i tcp %d" % size, lambda: iperf_run("tcp", size, seconds + 1.5)),
-                    "udp": measured("rung1i udp %d" % size, lambda: iperf_run("udp", size, seconds + 1.5))}
+            cell = {"tcp": median_of_three("rung1i tcp %d" % size, lambda: counted(lambda: iperf_run("tcp", size, seconds + 1.5))),
+                    "udp": measured("rung1i udp %d" % size, lambda: counted(lambda: iperf_run("udp", size, seconds + 1.5)))}
             # SCTP twice: with the window of the raw program (-w 4M) and with iperf3's own defaults, which at the kernel's buffers stall on this host (the evaluation page)
-            cell["iperf3_tcp"] = median_of_three("rung1i iperf3_tcp %d" % size, lambda: iperf3_run("tcp", size, seconds + 1.5))
+            cell["iperf3_tcp"] = median_of_three("rung1i iperf3_tcp %d" % size, lambda: counted(lambda: iperf3_run("tcp", size, seconds + 1.5)))
             for key, proto, window in (("iperf3_sctp", "sctp", "4M"), ("iperf3_sctp_default", "sctp", None)):
-                cell[key] = measured("rung1i %s %d" % (key, size), lambda proto=proto, window=window: iperf3_run(proto, size, seconds + 1.5, window=window))
+                cell[key] = measured("rung1i %s %d" % (key, size), lambda proto=proto, window=window: counted(lambda: iperf3_run(proto, size, seconds + 1.5, window=window)))
             out["rung1i"][str(size)] = cell
     if "2" in rungs:
         out["rung2"] = {}
