@@ -9,7 +9,8 @@
  *  - logs every datagram passed to sendmmsg (after the call, only those the
  *    kernel accepted) and returned by recvmmsg to $MDP_TAP_OUT, one line each:
  *      S|R <flags-hex> <id> <msg_size_bytes> <wire-bytes> <fnv1a64-of-payload>
- *    Both calls use two iovecs: the packed 20-byte header and the payload.
+ *    A datagram is two iovecs: the packed 20-byte header and the payload. A message sent with UDP_SEGMENT is
+ *    several datagrams (the segment size of its control message, the last one may be shorter): one line each.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -21,6 +22,8 @@
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/uio.h>
+#include <netinet/in.h>
+#include <linux/udp.h>
 
 static FILE* out;
 static int applied;
@@ -65,44 +68,73 @@ static size_t gather(const struct msghdr* h, unsigned char* buf, size_t max, siz
     return n;
 }
 
-static void log_msgs(char dir, struct mmsghdr* msgs, int count, int use_len)
+/* The UDP_SEGMENT of a message to send (0: none). */
+static size_t segment_of(const struct msghdr* h)
+{
+    if (h->msg_control == NULL) {
+        return 0;
+    }
+    for (struct cmsghdr* c = CMSG_FIRSTHDR(h); c != NULL; c = CMSG_NXTHDR((struct msghdr*)h, c)) {
+        if (c->cmsg_level == IPPROTO_UDP && c->cmsg_type == UDP_SEGMENT) {
+            uint16_t segment = 0;
+            memcpy(&segment, CMSG_DATA(c), sizeof(segment));
+            return segment;
+        }
+    }
+    return 0;
+}
+
+static void log_datagram(char dir, const unsigned char* buf, size_t got, size_t wire)
 {
     static int big_endian = -1;
     if (big_endian < 0) {
         /* MDP_TAP_BE=1: the build under test writes network byte order */
         big_endian = getenv("MDP_TAP_BE") != NULL;
     }
+    uint64_t fid = 0;
+    uint32_t size = 0;
+    if (got >= 12) {
+        if (big_endian) {
+            for (int k = 0; k < 8; k++) fid = (fid << 8) | buf[k];
+            for (int k = 8; k < 12; k++) size = (size << 8) | buf[k];
+        } else {
+            memcpy(&fid, buf, 8);
+            memcpy(&size, buf + 8, 4);
+        }
+    }
+    size_t plen = got > 20 ? got - 20 : 0;
+    fprintf(out,
+            "%c %02x %" PRIu64 " %u %zu %016" PRIx64 "\n",
+            dir,
+            (unsigned)(fid >> 56),
+            fid & ((1ull << 56) - 1),
+            size,
+            wire,
+            fnv(buf + 20, plen));
+}
+
+static void log_msgs(char dir, struct mmsghdr* msgs, int count, int use_len)
+{
+    unsigned char buf[65536]; /* on the stack: the send and the receive thread both log */
     if (!out) {
         return;
     }
     for (int i = 0; i < count; i++) {
-        unsigned char buf[4096];
         size_t sum = 0;
         for (size_t k = 0; k < msgs[i].msg_hdr.msg_iovlen; k++) {
             sum += msgs[i].msg_hdr.msg_iov[k].iov_len;
         }
         size_t wire = use_len ? msgs[i].msg_len : sum;
         size_t got = gather(&msgs[i].msg_hdr, buf, sizeof(buf), wire);
-        uint64_t fid = 0;
-        uint32_t size = 0;
-        if (got >= 12) {
-            if (big_endian) {
-                for (int k = 0; k < 8; k++) fid = (fid << 8) | buf[k];
-                for (int k = 8; k < 12; k++) size = (size << 8) | buf[k];
-            } else {
-                memcpy(&fid, buf, 8);
-                memcpy(&size, buf + 8, 4);
-            }
+        size_t segment = dir == 'S' ? segment_of(&msgs[i].msg_hdr) : 0;
+        if (segment == 0 || segment >= got) {
+            log_datagram(dir, buf, got > 4096 ? 4096 : got, wire);
+            continue;
         }
-        size_t plen = got > 20 ? got - 20 : 0;
-        fprintf(out,
-                "%c %02x %" PRIu64 " %u %zu %016" PRIx64 "\n",
-                dir,
-                (unsigned)(fid >> 56),
-                fid & ((1ull << 56) - 1),
-                size,
-                wire,
-                fnv(buf + 20, plen));
+        for (size_t at = 0; at < got; at += segment) {
+            size_t n = got - at < segment ? got - at : segment;
+            log_datagram(dir, buf + at, n > 4096 ? 4096 : n, n); /* as for one datagram: the first 4096 bytes are hashed */
+        }
     }
     fflush(out);
 }

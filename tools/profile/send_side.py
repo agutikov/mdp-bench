@@ -296,6 +296,14 @@ def tap_metrics(pdir, req, resp):
             m["%s.recv.handle_ns_per_dgram" % role] = r["handle_ns"]["sum"] / max(1, r["batch"]["sum"])
             m["%s.recv.handle_share" % role] = r["handle_ns"]["sum"] / 1e9 / max(wall, 1e-9)
             m["%s.recv.batch_mean" % role] = hist_mean(r["batch"])
+            if "watermark_ns" in r and r["watermark_ns"]["n"]:
+                w = r["watermark_ns"]
+                m["%s.recv.watermark_calls_s" % role] = w["n"] / (r["block_ns"]["sum"] / 1e9 + r["handle_ns"]["sum"] / 1e9)
+                m["%s.recv.watermark_max_us" % role] = w["max"] / 1000
+                m["%s.recv.watermark_ids_max" % role] = r["watermark_ids"]["max"]
+                m["%s.recv.watermark_calls_over_0.5ms" % role] = sum(w["bins"][20:])
+                m["%s.recv.watermark_time_share" % role] = w["sum"] / (r["block_ns"]["sum"] + r["handle_ns"]["sum"])
+                m["%s.recv.handle_over_0.5ms" % role] = sum(r["handle_ns"]["bins"][20:])
     return m
 
 
