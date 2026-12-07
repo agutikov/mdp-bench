@@ -65,7 +65,8 @@ class Pair(unittest.TestCase):
             self.assertFalse(doc["allocations"]["available"])
             self.assertTrue(doc["stability"]["available"])
             self.assertTrue(doc["kernel"]["udp"]["available"])
-            self.assertGreaterEqual(doc["kernel"]["udp"]["out_datagrams"], summary["stats"]["counters"]["tx_packets"])
+            # the host counts a message of UDP_SEGMENT once, and one holds 64 datagrams at most
+            self.assertGreaterEqual(doc["kernel"]["udp"]["out_datagrams"] * 64, summary["stats"]["counters"]["tx_packets"])
 
     def test_record_and_report(self):
         fp = fingerprint.fingerprint(None)

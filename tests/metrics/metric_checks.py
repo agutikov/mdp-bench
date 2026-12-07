@@ -1176,9 +1176,18 @@ def context_switches_consistent(run):
     return bad
 
 
+JOINED_MOST = 64    # datagrams of one message of UDP_SEGMENT or UDP_GRO, at most
+
+
+def least_counted(run, key, datagrams):
+    """The least a host counter of messages can be for `datagrams`: every one counted unless a peer of the run joins them (library key `key`)."""
+    joins = any("%s=true" % key in S(p).get("library_config", "").split(";") for p in run["peers"])
+    return -(-datagrams // JOINED_MOST) if joins else datagrams
+
+
 @check("socket_drops_consistent")
 def socket_drops_consistent(run):
-    """Kernel drops are datagrams sent and not received, so they never exceed the datagrams lost; the host's UDP counters cover everything the run sent and received."""
+    """Kernel drops are of datagrams sent and not received, so they never exceed the datagrams lost; the host's UDP counters cover everything the run sent and received, a joined message counted once."""
     need(run["closed"], "other traffic on the sockets")
     bad = []
     seen = False
@@ -1204,9 +1213,9 @@ def socket_drops_consistent(run):
             bad.append("sockets dropped %d datagrams, the host counted %d UdpInErrors" % (drops, u["in_errors"]))
         if u["rcvbuf_errors"] > u["in_errors"]:
             bad.append("UdpRcvbufErrors %d above UdpInErrors %d" % (u["rcvbuf_errors"], u["in_errors"]))
-        if u["out_datagrams"] < tx:
+        if u["out_datagrams"] < least_counted(run, "send_segmentation", tx):
             bad.append("the run sent %d datagrams, the host counted %d UdpOutDatagrams" % (tx, u["out_datagrams"]))
-        if u["in_datagrams"] < rx:
+        if u["in_datagrams"] < least_counted(run, "receive_coalescing", rx):
             bad.append("the run received %d datagrams, the host counted %d UdpInDatagrams" % (rx, u["in_datagrams"]))
     ip = host["ip"]
     if ip["available"] and any(isinstance(v, int) and v < 0 for v in ip.values()):

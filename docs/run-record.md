@@ -205,10 +205,10 @@ a key marked optional is absent when it has no value, and every figure may be un
 | `sockets.ss.sockets` | integer | section or count |  | the UDP sockets of the process (queue peaks and drops) or their number in ss |
 | `kernel` | section | section |  | the change of the host's counters over the run (whole network namespace) |
 | `kernel.udp` | figure | section |  | UDP counters of /proc/net/snmp (what nstat prints as Udp...) |
-| `kernel.udp.in_datagrams` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpInDatagrams |
+| `kernel.udp.in_datagrams` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpInDatagrams (a message joined by UDP_GRO counts once) |
 | `kernel.udp.no_ports` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpNoPorts |
 | `kernel.udp.in_errors` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpInErrors |
-| `kernel.udp.out_datagrams` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpOutDatagrams |
+| `kernel.udp.out_datagrams` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpOutDatagrams (a UDP_SEGMENT message counts once) |
 | `kernel.udp.rcvbuf_errors` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpRcvbufErrors |
 | `kernel.udp.sndbuf_errors` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpSndbufErrors |
 | `kernel.udp.in_csum_errors` | integer or unavailable | datagrams | [`socket_drops`](metrics/10-kernel.md#socket_drops) | UdpInCsumErrors |

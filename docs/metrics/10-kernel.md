@@ -11,6 +11,8 @@ Datagrams the kernel dropped at the UDP socket: the receive buffer full (`Rcvbuf
 - **Unit:** datagrams
 The host counters (`rcvbuf_errors`, `sndbuf_errors`, `in_errors`, `no_ports`: what `nstat` prints as `UdpRcvbufErrors` and so on) are those of the whole network namespace, so other traffic on the host moves them too; the drops of the process's own sockets (`drops`, the last column of `/proc/net/udp`) belong to it alone and are kept after the socket closes as the last value seen. The checks hold the second against the first and against the datagrams the library lost.
 
+The kernel counts messages, which are datagrams unless they are joined: with `UDP_SEGMENT` on the sender (the library key `send_segmentation`, on by default) `out_datagrams` counts a message of up to 64 datagrams once, and with `UDP_GRO` on the receiver (`receive_coalescing`, on by default) so do `in_datagrams`, and a socket with no room drops, and counts once, a whole joined message. These counters and `drops` are then at most the datagrams. A run that must count datagrams at the host sets both keys `false`.
+
 - **Measured:** external (`/proc/net/snmp`, `/proc/net/udp`)
 - **Names:** `drops`, `rcvbuf_errors`, `sndbuf_errors`, `in_errors`, `no_ports`, `in_csum_errors`, `mem_errors`, `in_datagrams`, `out_datagrams`, `socket_receive_buffer`
 - **Status:** available

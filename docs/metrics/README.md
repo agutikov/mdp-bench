@@ -182,7 +182,7 @@ the self-test gives it an example that satisfies the definition and one that vio
 | `retry_count_conservation` | Retries per message: one sample for every message that reached an outcome, and after the drain their sum is the retransmissions decided; blocks are part of their messages. | run | `retry_count` |
 | `rss_consistent` | Resident memory: the peak is at least every value sampled and at least what the library holds for reassembly. | run | `rss` |
 | `schedule_lag_consistent` | Open loop: a late send is a send more than 1 ms behind its intended time, and the lag maximum says so. | run | `schedule_lag` |
-| `socket_drops_consistent` | Kernel drops are datagrams sent and not received, so they never exceed the datagrams lost; the host's UDP counters cover everything the run sent and received. | run | `socket_drops` |
+| `socket_drops_consistent` | Kernel drops are of datagrams sent and not received, so they never exceed the datagrams lost; the host's UDP counters cover everything the run sent and received, a joined message counted once. | run | `socket_drops` |
 | `stability_figures_consistent` | Rate variance and stalls recomputed from the CSV time series agree with the collected figures. | run | `throughput_variance`, `stalls` |
 | `thread_cpu_series_consistent` | Per-thread CPU: grows with time, no thread above one core, threads add up to no more than the process, and the process agrees with the peer's own reading. | run | `cpu_utilization_thread` |
 | `timeseries_conservation` | Counters never decrease between samples, time never goes back, and the interval rates add up to the final count. | run | `throughput_variance`, `stalls` |
