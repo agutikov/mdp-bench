@@ -107,6 +107,10 @@ test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy
 test('builds_preload', python, timeout : 120,
     args : [files('test_builds_preload.py')])
 
+# The operating-point table of a take (tools/bench/operating_point.py): the medians read from synthetic run folders.
+test('operating_point', python, timeout : 120,
+    args : [files('test_operating_point.py')])
+
 # Builds of clean clones side by side (tools/builds.py): compiles both trees.
 test('builds_heavy', python, timeout : 3600, suite : ['heavy'],
     args : [files('test_builds.py')])

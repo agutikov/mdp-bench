@@ -196,7 +196,7 @@ def figures(run_dir, record, bench):
         during = rate_between(ser, start + 500, start + int(min(hold_ms, 6000.0)))
         out["during"] = 100.0 * during / before if before and during is not None else None
     out["timeout"] = timeout_ms(record)
-    out["span"] = int(config_of(record, "max_enqueued_packets") or 65536)
+    out["span"] = int(config_of(record, "max_enqueued_packets") or 131072)
     counters = [(p["summary"].get("stats") or {}).get("counters") or {} for p in record["peers"]]
     total = lambda *names: sum(c.get(n, 0) for c in counters for n in names)
     out["duplicated"] = total("filter_duplicated")
