@@ -386,6 +386,7 @@ What MDP is measured against, on the same payloads and with the same outputs as 
 | `udp_mmsg` | raw UDP, `sendmmsg`/`recvmmsg`, a message cut into datagrams of `--chunk`, `--batch` 1 (unbatched) to many; no reliability | meson target `tools/bench/udp_mmsg` | `meson test -C build bench` |
 | `tcp_framed` | 4-byte length-prefixed messages over TCP, one connection per sender/receiver pair, `--batch` frames per `writev`, `--cork`, `--nodelay`, `--bufsize` 64 B to 128 KiB per `read` | `tools/bench/tcp_framed` | same |
 | `iperf.py` | iperf2 (`iperf` in PATH, version 2.x) on loopback, TCP or UDP; its numbers are parsed into a run record | none | same; skipped with a message when iperf2 is absent |
+| `raw_mem`, `raw_mmsg`, `raw_tcp` | the raw limits: memory bandwidth, UDP with `sendmmsg`/`recvmmsg`, TCP with `writev`; a busy loop over a pool, counters only, no payload of the peer, no verdict ([docs/raw-programs.md](../../docs/raw-programs.md)) | `tools/bench/raw_*` | `meson test -C build raw_programs ladder` |
 
 Run one pair as a run record (`run.json` and `series.csv`, checked by `tools/validate_run.py`), with the collectors of
 `tools/collect` attached to both processes:
@@ -427,6 +428,11 @@ the rules are written. Exit status: 0 written and no verdict failed, 1 a verdict
   run is not eligible for goodput claims, every rate is labelled `wire rate`. A message is one write of `--size` bytes.
   The version of iperf is in the fingerprint (`tools.iperf`) and in `library_config`.
 * A message is one `send()` or `receive()` of the application; `cpu_ns_per_msg` counts the responses a responder sends.
+
+The ladder: `ladder.py take` takes the raw programs, iperf2, `udp_mmsg`, `tcp_framed` and the quick-set points of the library in one go, each cell with the host state before and after it
+(a cell on which mains power went offline is thrown away and taken again) into `results/ladder/ladder.json`; `ladder.py ab` and `ladder.py audit` compare two settings of a raw
+program alternately, six rounds, and judge the delta against twice the largest spread of the same setting against itself (`ladder_audit.toml`). The page that reads the take against
+the memory-bus ceiling is made in the repository that holds the model.
 
 Numbers from a laptop on the `balanced` profile are orientation only.
 

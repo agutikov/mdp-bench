@@ -1,0 +1,223 @@
+{
+ "a": "--size 4096 --chunk 4096 --batch 32",
+ "b": "--size 4096 --chunk 4096 --batch 32",
+ "build_a": "/tmp/claude-1000/s/112075099548/scratchpad/bin/conn",
+ "build_b": "/tmp/claude-1000/s/112075099548/scratchpad/bin/recv",
+ "fingerprint": {
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "iperf": "iperf version 2.2.1 (4 Nov 2024) pthreads",
+  "iperf3": "iperf 3.22 (cJSON 1.7.15)",
+  "kernel": "Linux 7.3.4-3-MANJARO x86_64",
+  "recv_cpus": [
+   10,
+   12,
+   14
+  ],
+  "rmem_max": "4194304",
+  "sctp": "4 759816\t1013089\t1519632",
+  "send_cpus": [
+   2,
+   4,
+   6,
+   8
+  ],
+  "state": {
+   "ac_online": true,
+   "governor": {
+    "performance": 7
+   },
+   "load": [
+    2.03,
+    2.54,
+    2.59
+   ],
+   "orientation_only": false,
+   "platform_profile": "performance",
+   "reasons": [],
+   "time": "2026-12-07T11:42:36"
+  },
+  "wmem_max": "4194304"
+ },
+ "judged": {
+  "rate_received": {
+   "threshold_percent": 5.339349814748662,
+   "verdict": "within 5.3 %"
+  },
+  "send_busy_cores": {
+   "threshold_percent": 6.597637134334966,
+   "verdict": "within 6.6 %"
+  }
+ },
+ "loss_percent_median": {
+  "a": 0.016460774659467024,
+  "b": 0.0
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "program": "udp_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 334837.9207317928,
+    "send_busy_cores": 1.00013687099551
+   },
+   "b": {
+    "rate_received": 336225.4963420241,
+    "send_busy_cores": 0.988910265784181
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.03292154931893405,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 335446.36783804937,
+    "send_busy_cores": 1.0111142182151296
+   },
+   "b": {
+    "rate_received": 334610.1079456355,
+    "send_busy_cores": 0.9999892977694327
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 335526.06104710844,
+    "send_busy_cores": 1.0000290349277465
+   },
+   "b": {
+    "rate_received": 335125.1258777902,
+    "send_busy_cores": 1.000016053775379
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 335161.2751601556,
+    "send_busy_cores": 0.9999085086189702
+   },
+   "b": {
+    "rate_received": 335738.20460645034,
+    "send_busy_cores": 0.9888843306998798
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.1611503193591726
+   },
+   "lost": {
+    "a": 72,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 335769.0258690798,
+    "send_busy_cores": 0.9887402716662769
+   },
+   "b": {
+    "rate_received": 335827.9849748353,
+    "send_busy_cores": 1.00000492734158
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.054861234048378414,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 45
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 336395.21246687917,
+    "send_busy_cores": 0.9998253491626216
+   },
+   "b": {
+    "rate_received": 335462.04951875744,
+    "send_busy_cores": 0.9999953905953841
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.06288250712550793,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": true,
+ "summary": {
+  "rate_received": {
+   "a_median": 335486.2144425789,
+   "a_spread_percent": 0.46418948619806844,
+   "b_median": 335600.1270626039,
+   "delta_percent": 0.03395448609244678,
+   "pair_spread_percent": 0.6918029516633006,
+   "ratio_largest": 1.0041440217021977,
+   "ratio_least": 0.9972259921855647,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 0.9999687717733583,
+   "a_spread_percent": 2.237464526934622,
+   "b_median": 0.9999923441824083,
+   "delta_percent": 0.002357314519763065,
+   "pair_spread_percent": 2.261800587640983,
+   "ratio_largest": 1.0113929370514254,
+   "ratio_least": 0.9887749311750156,
+   "rounds": 6
+  }
+ },
+ "threshold_percent": {
+  "rate_received": 1.3836059033266013,
+  "send_busy_cores": 4.523601175281966
+ }
+}
