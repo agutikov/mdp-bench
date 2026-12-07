@@ -103,6 +103,10 @@ test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy
             files('../docs/peer-summary-schema.json'), stats_schema, '--only', 'loss_matrix_heavy'],
     depends : [mdp_peer_exe])
 
+# A build folder with an allocator preloaded (tools/builds.py preload): a stand-in peer, nothing compiled.
+test('builds_preload', python, timeout : 120,
+    args : [files('test_builds_preload.py')])
+
 # Builds of clean clones side by side (tools/builds.py): compiles both trees.
 test('builds_heavy', python, timeout : 3600, suite : ['heavy'],
     args : [files('test_builds.py')])

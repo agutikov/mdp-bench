@@ -3,6 +3,7 @@
 
   tools/builds.py make NAME --mdp REV [--bench REV] [--mutations] [--root DIR] [--mdp-repo DIR] [--bench-repo DIR]
   tools/builds.py show BUILD_DIR
+  tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY [--root DIR]
 
 `make` clones the repositories under ROOT/NAME/ (default build/sides/, git-ignored), checks the revisions out detached,
 builds release and prints one line
@@ -17,12 +18,19 @@ With --bench the library of --mdp is built in ROOT/NAME/mdp-build and this repos
 two were two repositories: it has tools/bench_build.sh and src/peer/) and is built with its own script: `bench=own`. Such a
 revision can also be given with --bench; then only its library is built and the peer is that of --bench.
 
+`preload` makes ROOT/NAME/bench-release from a copy of the build folder BUILD_DIR whose `src/peer/mdp_peer` is a script that
+starts the peer of BUILD_DIR with LIBRARY in LD_PRELOAD (an allocator, for instance): the same code with another allocator, as a
+side of a comparison, nothing built and nothing in the sources changed. LIBRARY must exist; the copy is not rebuilt, so it is
+taken with `--no-build`.
+
 A folder that exists is used again when its clones are at the revisions asked for and have no changed tracked file, else
 `make` stops: remove it or take another name. --mutations builds both with -Dmutations=true (a deliberately wrong build,
 switched on by the environment variable MDP_MUTATION; needs --bench).
 """
 import argparse
 import os
+import shlex
+import shutil
 import subprocess
 import sys
 
@@ -119,6 +127,27 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
     return build
 
 
+def preload(name, source, library, root=DEFAULT_ROOT):
+    """The build folder ROOT/NAME/bench-release: a copy of `source` whose peer runs the peer of `source` with `library` preloaded."""
+    source, library = os.path.abspath(source), os.path.abspath(library)
+    peer = os.path.join(source, "src", "peer", "mdp_peer")
+    if not os.access(peer, os.X_OK):
+        raise BuildError("%s is not a build folder with a peer" % source)
+    if not os.path.isfile(library):
+        raise BuildError("%s is not there" % library)
+    top = os.path.abspath(os.path.join(root, name))
+    build = os.path.join(top, "bench-release")
+    if os.path.exists(top):
+        raise BuildError("%s exists: remove the folder or take another name" % top)
+    shutil.copytree(source, build, symlinks=True)
+    wrapper = os.path.join(build, "src", "peer", "mdp_peer")
+    os.remove(wrapper)
+    with open(wrapper, "w", encoding="utf8") as f:
+        f.write("#!/bin/sh\n# mdp_peer of %s with %s preloaded (tools/builds.py preload)\nexec env LD_PRELOAD=%s %s \"$@\"\n" % (source, library, shlex.quote(library), shlex.quote(peer)))
+    os.chmod(wrapper, 0o755)
+    return build
+
+
 def line(name, build):
     side = sides.Side(build)
     return "%s %s build=%s" % (name, sides.describe(side.identity(name)), side.build_dir)
@@ -135,6 +164,11 @@ def main(argv=None):
     m.add_argument("--root", default=DEFAULT_ROOT)
     m.add_argument("--mdp-repo")
     m.add_argument("--bench-repo", default=ROOT)
+    pl = sub.add_parser("preload")
+    pl.add_argument("name")
+    pl.add_argument("--from", dest="source", required=True, metavar="BUILD_DIR")
+    pl.add_argument("--lib", required=True, metavar="LIBRARY")
+    pl.add_argument("--root", default=DEFAULT_ROOT)
     s = sub.add_parser("show")
     s.add_argument("build_dir")
     a = ap.parse_args(argv)
@@ -142,6 +176,8 @@ def main(argv=None):
         if a.command == "make":
             build = make(a.name, a.mdp, a.bench, a.mutations, os.path.abspath(a.root), a.mdp_repo and os.path.abspath(a.mdp_repo), os.path.abspath(a.bench_repo))
             print(line(a.name, build))
+        elif a.command == "preload":
+            print(line(a.name, preload(a.name, a.source, a.lib, os.path.abspath(a.root))))
         else:
             print(line(os.path.basename(os.path.abspath(a.build_dir)), a.build_dir))
     except (BuildError, sides.SideError) as e:
