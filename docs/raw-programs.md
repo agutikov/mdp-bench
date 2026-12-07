@@ -1,7 +1,7 @@
-# The raw programs: `raw_mem`, `raw_mmsg`, `raw_tcp`
+# The raw programs: `raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`
 
 For whoever wants to know what the kernel's path costs on this host before anything is put on it: the memory bus, UDP over the loopback with
-`sendmmsg` / `recvmmsg`, TCP over the loopback with `writev`. They are **simple on purpose**: a busy loop over a pool built before the clock starts, counters,
+`sendmmsg` / `recvmmsg`, TCP over the loopback with `writev`, SCTP over the loopback with `sendmmsg` / `recvmmsg` (message boundaries kept by the transport). They are **simple on purpose**: a busy loop over a pool built before the clock starts, counters,
 one JSON document. They generate no data per datagram, write no header, number, time or checksum, confirm nothing and verify nothing: the sender sends what its
 memory holds, the receiver lets the kernel copy the datagram into a buffer it never reads and counts. What decides the rate is an option, not a decision of the program.
 
@@ -14,6 +14,7 @@ They link nothing of the library and nothing of the peer (`tools/check_baselines
 | `raw_mem MODE` | 0 | blocks and bytes of copy, read or write in memory | 0; 1 when `--verify` finds the memory wrong; 2 for a bad option |
 | `raw_mmsg` | 1a | sender calls, datagrams; receiver calls, empty calls, datagrams; loss = the difference | 0; 1 when a thread failed (the error is in the document); 2 for a bad option |
 | `raw_tcp` | 1b | sender calls, bytes, short writes; receiver reads, bytes; loss = the difference (0 at the end of a stream) | the same |
+| `raw_sctp` | 1s | sender calls, messages, short calls; receiver calls, empty calls, messages, fragments; loss = the difference (0 at the end of an association) | the same |
 
 Every number is **orientation only** until the host is confirmed ([the state of the host](../tools/bench/README.md)); the document records no judgement of its own.
 
@@ -99,7 +100,7 @@ raw_tcp [--iov A[,B[,C]]] [--batch N] [--send-threads S] [--recv-threads R] [--c
 ```
 
 The same shape on a stream, in the process (a listener on the loopback, `--conns` connections). A *message* is 1 to 3 iovecs; a call writes `--batch` messages as one `writev` (or
-`sendmsg`), at most 1024 iovecs. **There is no framing**: the receiver does not know where a message ends, a short write is counted in bytes and the next call starts again from the
+`sendmsg`), at most 1024 iovecs in all; the default `--batch 0` is 512 messages, or as many as 1024 iovecs allow (341 of three iovecs). **There is no framing**: the receiver does not know where a message ends, a short write is counted in bytes and the next call starts again from the
 pool. The receiver reads `--read-bytes` at a time (`spin`: non-blocking). Connections `C` are at most the smaller of the thread counts (default that); sender thread `i` writes
 connection `i mod C` and receiver thread `j` reads it `j mod C`. `--count` is messages per sender thread. At the end the senders shut their connections down and the receivers read
 to the end: **`send.bytes` = `recv.bytes` exactly and `lost` is 0**. The rate of a stream is `recv_messages_per_s` = bytes over the message size. The counters are `send.calls`, `bytes`,
@@ -107,6 +108,29 @@ to the end: **`send.bytes` = `recv.bytes` exactly and `lost` is 0**. The rate of
 
 Worked example: `raw_tcp --iov 4096 --batch 4 --count 100`: a call is 16 384 B, `send.bytes` 409 600 and `recv.bytes` 409 600, `send.calls` 25 when every write is whole (more when one is short),
 `recv.reads` at least 7 (409 600 / 65 536 = 6.25), `lost` 0.
+
+## `raw_sctp`
+
+```
+raw_sctp [--iov A[,B[,C]]] [--batch N] [--send-threads S] [--recv-threads R] [--conns C] [--streams N]
+         [--sndbuf B] [--rcvbuf B] [--nodelay on|off] [--recv-bytes N] [--recv-wait spin|wait]
+         [--send-cpus LIST] [--recv-cpus LIST] [--count N | --duration T] [--warmup T] [--json FILE]
+```
+
+The shape of `raw_mmsg` on SCTP associations of the one-to-one style (`SOCK_STREAM`, `IPPROTO_SCTP`; the kernel's, the header `netinet/sctp.h` of `lksctp-tools`, no library; the
+host needs the `sctp` module, which loads on demand). A *message* is 1 to 3 iovecs of at most 65 535 B in all; **the transport keeps the boundaries**, so a call is `--batch` messages
+as one `sendmmsg` and the receiver takes them with `recvmmsg` into buffers of `--recv-bytes` (default the message) it never reads. With `--streams N` > 1 the messages of the pool
+go round robin over the `N` streams of the association (`SCTP_SNDINFO`); the streams are negotiated at the handshake. `--nodelay on` (the default) is `SCTP_NODELAY`: the transport
+does not wait to bundle. `--conns` is as in `raw_tcp` (default the smaller of the thread counts); sender thread `i` writes association `i mod C`, receiver thread `j` reads it `j mod C`.
+`--count` is messages per sender thread. At the end the senders shut their associations down and the receivers read to the end: **`send.messages` = `recv.messages` and `lost` is 0**.
+A message that arrived in pieces (a buffer smaller than the message) is counted in `recv.fragments`, not in `recv.messages`: an unread message is never counted whole. Counters:
+`send.calls`, `messages`, `bytes`, `partial` (short calls); `recv.calls`, `empty_calls`, `messages`, `fragments`, `bytes`; `window`, `rates`, `cpu`, `cpu_busy` as in `raw_mmsg`.
+
+Worked example: `raw_sctp --iov 1000 --batch 8 --count 100`: `send.messages` 100, `send.bytes` 100 000, `send.calls` 13 (twelve of 8 and one of 4) when no call is short, `recv.messages` 100,
+`recv.fragments` 0, `lost` 0.
+
+SCTP computes a CRC-32c over every packet; on the loopback the kernel does not offload it, so the checksum is part of what the rate measures. Whether the host's network
+interfaces offload it (`ethtool -k IFACE | grep sctp`) matters for a real link and is the owner's to read, not the program's to change.
 
 ## Measuring with them
 
@@ -120,7 +144,7 @@ Worked example: `raw_tcp --iov 4096 --batch 4 --count 100`: a call is 16 384 B, 
 
 ## The ladder
 
-`python3 tools/bench/ladder.py take` takes every rung in turn (`raw_mem`, `raw_mmsg`, `raw_tcp`, iperf2 with the same sizes, `udp_mmsg` and `tcp_framed` as they are, and the
+`python3 tools/bench/ladder.py take` takes every rung in turn (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed` as they are, and the
 quick-set points of the library) with the state of the host before and after each cell, throwing a cell away on which mains power went offline. `ladder.py ab PROGRAM --a ARGS --b ARGS`
 takes two settings alternately and prints the delta of the medians, the ratios within the pairs and their spread; `ladder.py audit` runs the table of techniques of
 `tools/bench/ladder_audit.toml` (each against its base, six rounds, the threshold from the base against itself).

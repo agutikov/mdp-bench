@@ -7,7 +7,8 @@
           0   raw_mem: copy, read and write of blocks of 64 B, 1 KiB and 4 KiB, in memory and in cache, one thread and the best of 1..7
           1a  raw_mmsg: UDP over the loopback, sendmmsg/recvmmsg, one sender and one receiver thread, and 1..4 senders x 1..3 receivers
           1b  raw_tcp: the same on a stream
-          1i  iperf2, the same sizes: separate evidence, held to no verdict of the suite
+          1s  raw_sctp: the same on an SCTP association (message boundaries kept)
+          1i  iperf2 and iperf3 (TCP, SCTP), the same sizes: separate evidence, held to no verdict of the suite
           2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
           3   mdp_peer at the points oneway-4k, oneway-4k-consume, rr-1024, rr-1024-consume of the quick set (needs a clean tree)
   ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--build-b DIR] [--out FILE]
@@ -25,6 +26,7 @@ import json
 import os
 import re
 import shlex
+import signal
 import socket
 import statistics
 import subprocess
@@ -69,6 +71,7 @@ def fingerprint():
     def sh(cmd):
         return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
     return {"kernel": sh("uname -srm"), "cpu": sh("lscpu | sed -n 's/^Model name: *//p'"), "iperf": iperf.find()[1] if shutil_which("iperf") else None,
+            "iperf3": sh("iperf3 --version | head -1") if shutil_which("iperf3") else None, "sctp": sh("cat /proc/sys/net/sctp/max_burst /proc/sys/net/sctp/sctp_mem 2>/dev/null | tr '\\n' ' '"),
             "rmem_max": sh("cat /proc/sys/net/core/rmem_max"), "wmem_max": sh("cat /proc/sys/net/core/wmem_max"),
             "send_cpus": SEND_CPUS, "recv_cpus": RECV_CPUS, "state": host_state()}
 
@@ -221,6 +224,41 @@ def iperf_run(proto, size, seconds, threads=1):
     return out
 
 
+def iperf3_run(proto, size, seconds, threads=1):
+    """iperf3 over the loopback (TCP or SCTP, one message of `size` bytes per write, `threads` parallel streams on the sender CPUs, the server on the
+    first receiver CPU, its JSON). The client's document carries what the server received. Not held to any verdict of the suite."""
+    path = shutil_which("iperf3")
+    if path is None:
+        raise RuntimeError("no iperf3 in PATH")
+    port = free_port()
+    srv_cmd = ["taskset", "-c", str(RECV_CPUS[0]), path, "-s", "-1", "-p", str(port), "-B", LOCAL, "-J"]
+    cli_cmd = ["taskset", "-c", cpu_arg(SEND_CPUS, threads), path, "-c", LOCAL, "-p", str(port), "-J", "-l", str(size), "-t", "%g" % seconds, "-P", str(threads), "-O", "0"]
+    if proto == "sctp":
+        cli_cmd.append("--sctp")
+    else:
+        cli_cmd.append("-N")
+    srv = subprocess.Popen(srv_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    time.sleep(0.5)
+    t0 = time.time()
+    cli = subprocess.Popen(cli_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    busy = busy_window(t0, 1.0, seconds - 0.5, send=SEND_CPUS[:threads], recv=[RECV_CPUS[0]])
+    cout, cerr = cli.communicate(timeout=seconds + 30)
+    try:
+        srv.communicate(timeout=10)
+    except subprocess.TimeoutExpired:
+        srv.terminate()
+        srv.communicate(timeout=10)
+    doc = json.loads(cout) if cout.strip() else {}
+    if "error" in doc or "end" not in doc:
+        raise RuntimeError("iperf3 %s failed: %s" % (proto, (doc.get("error") or cerr).strip()[:200]))
+    end = doc["end"]
+    got, sent = end["sum_received"], end["sum_sent"]
+    return {"command_client": cli_cmd[2:], "command_server": srv_cmd[2:], "version": doc.get("start", {}).get("version"), "streams": threads, "seconds": seconds,
+            "received_per_s": got["bytes"] / size / got["seconds"], "sent_per_s": sent["bytes"] / size / sent["seconds"],
+            "received_gbytes_per_s": got["bytes"] / got["seconds"] / 1e9, "send_busy_cores": busy["send"], "recv_busy_cores": busy["recv"],
+            "cpu_utilization_percent": end.get("cpu_utilization_percent"), "retransmits": sent.get("retransmits")}
+
+
 def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx=()):
     """udp_mmsg or tcp_framed: a receiver and a sender process pinned to one CPU each, as the suite starts them; the rate is the receiver's
     (the delivered messages), the busy share of the two CPUs is read from /proc/stat inside the window."""
@@ -238,7 +276,12 @@ def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx
                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     busy = busy_window(t0, warm + 0.3, warm + seconds - 0.3, send=[SEND_CPUS[0]], recv=[RECV_CPUS[0]])
     tx.communicate(timeout=seconds + 60)
-    rx.communicate(timeout=60)
+    try:
+        rx.communicate(timeout=3)
+    except subprocess.TimeoutExpired:
+        # the stream is not complete (datagrams were lost, so the receiver waits for what never comes): it is stopped, and writes what it has
+        rx.send_signal(signal.SIGINT)
+        rx.communicate(timeout=60)
     rxd, txd = json.load(open(rx_json)), json.load(open(tx_json))
     return {"command": [os.path.basename(exe)] + list(args_tx) + ["--size", str(size)], "rate_received": rxd["msgs_per_s"], "rate_sent": txd["msgs_per_s"],
             "gbytes_received": rxd["payload_gbytes_per_s"], "lost": max(0, txd["tx_messages"] - rxd["rx_messages"]), "verify": txd["verify"],
@@ -265,7 +308,7 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
                 cell["memory_threads"][str(t)] = measured("rung0 memory copy %d %d" % (size, t), lambda t=t: mem_run(progs, "copy", size, t, "256MiB", seconds))
             cell["cache_1"] = measured("rung0 cache copy %d 1" % size, lambda: mem_run(progs, "copy", size, 1, "128KiB", seconds))
             out["rung0"][str(size)] = cell
-    for rung, exe, argsf, grid in (("1a", "raw_mmsg", mmsg_args, True), ("1b", "raw_tcp", tcp_args, True)):
+    for rung, exe, argsf, grid in (("1a", "raw_mmsg", mmsg_args, True), ("1b", "raw_tcp", tcp_args, True), ("1s", "raw_sctp", tcp_args, True)):
         if rung not in rungs:
             continue
         out["rung" + rung] = {}
@@ -284,7 +327,10 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
         out["rung1i"] = {}
         for size in SIZES:
             say("rung 1i, %d B" % size)
-            out["rung1i"][str(size)] = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
+            cell = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
+            for proto in ("tcp", "sctp"):
+                cell["iperf3_" + proto] = measured("rung1i iperf3 %s %d" % (proto, size), lambda proto=proto: iperf3_run(proto, size, seconds + 1.5))
+            out["rung1i"][str(size)] = cell
     if "2" in rungs:
         out["rung2"] = {}
         for size in SIZES:
@@ -367,7 +413,7 @@ DEFAULT_METRICS = {"raw_mmsg": ["rates.recv_datagrams_per_s", "cpu_busy.send.bus
 
 def run_variant(progs, program, args, seconds):
     argv = shlex.split(args)
-    if program in ("raw_mmsg", "raw_tcp"):
+    if program in ("raw_mmsg", "raw_tcp", "raw_sctp"):
         return run_raw(progs.path(program), argv)
     # a pair: "--size N" and the rest are given in ARGS; both processes get the flags that are not about sending
     size = int(argv[argv.index("--size") + 1]) if "--size" in argv else 1024
@@ -481,6 +527,41 @@ def judge(delta, threshold):
     return "within %.1f %%" % threshold
 
 
+def audit_compact(out, table_path):
+    """One row per technique: the delta of the received rate at each size and its verdict (+ better beyond the threshold, - worse beyond, = within)."""
+    import tomllib
+    with open(table_path, "rb") as f:
+        table = tomllib.load(f)
+    docs = {}
+    for fn in sorted(os.listdir(out)):
+        if fn.endswith(".json"):
+            d = json.load(open(os.path.join(out, fn)))
+            docs[(d["name"], d["size"])] = d
+    sizes = table["settings"]["sizes"]
+    lines = ["| Row | Technique | Base | " + " | ".join("%d B" % z for z in sizes) + " | Thresholds | Verdict |", "| --- | --- | --- | " + " | ".join("---" for _ in sizes) + " | --- | --- |"]
+    for e in table["self"] + table["delta"]:
+        cells, thr, marks = [], [], []
+        for z in sizes:
+            d = docs.get((e["name"], z))
+            if d is None:
+                cells.append("not taken")
+                continue
+            rate = d["metrics"][0]
+            sm = d["summary"][rate]
+            ref = docs.get((e.get("base") or e["name"], z))
+            t = (ref["threshold_percent"][rate] if ref else None) or sm["pair_spread_percent"] * SPREAD_FACTOR
+            thr.append("%.1f" % t)
+            if "base" in e:
+                v = judge(sm["delta_percent"], t)
+                marks.append("+" if v.startswith("better") else ("-" if v.startswith("worse") else "="))
+                cells.append("%+.1f %% (%s)" % (sm["delta_percent"], marks[-1]))
+            else:
+                cells.append("spread %.1f %%" % sm["pair_spread_percent"])
+        verdict = "self" if "base" not in e else ("worse beyond at some size" if "-" in marks else ("better beyond at some size, worse at none" if "+" in marks else "within at every size"))
+        lines.append("| `%s` | %s | %s | %s | %s %% | %s |" % (e["name"], e.get("technique", "the base against itself"), "`%s`" % e["base"] if "base" in e else "", " | ".join(cells), " / ".join(thr), verdict))
+    return "\n".join(lines)
+
+
 def audit_report(out, table_path):
     """The markdown table of an audit directory: per delta and size the delta of the received rate, the threshold of its base, the verdict."""
     import tomllib
@@ -523,7 +604,7 @@ def main(argv=None):
     t = sub.add_parser("take")
     t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
-    t.add_argument("--rungs", default="0,1a,1b,1i,2,3")
+    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,3")
     t.add_argument("--seconds", type=float, default=2.0)
     t.add_argument("--merge", action="store_true", help="keep the rungs of the file that this take does not redo")
     a = sub.add_parser("ab")
@@ -546,12 +627,13 @@ def main(argv=None):
     r = sub.add_parser("audit-report")
     r.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
     r.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
+    r.add_argument("--compact", action="store_true", help="one row per technique, the three sizes side by side")
     s = sub.add_parser("show")
     s.add_argument("file")
     args = ap.parse_args(argv)
     try:
         if args.cmd == "audit-report":
-            print(audit_report(args.out, args.table))
+            print(audit_compact(args.out, args.table) if args.compact else audit_report(args.out, args.table))
             return 0
         return {"take": take_main, "ab": ab_main, "audit": audit_main, "show": show_main}[args.cmd](args)
     except PowerLost as e:

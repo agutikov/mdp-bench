@@ -31,7 +31,7 @@ using raw::get;
 struct flags
 {
     std::string iov = "1024";
-    int batch = 32;
+    int batch = 0; // 0: 512 messages, or as many as 1024 iovecs allow
     int send_threads = 1, recv_threads = 1, conns = 0;
     std::string call = "writev";
     uint64_t sndbuf = 0, rcvbuf = 0;
@@ -509,7 +509,7 @@ int main(int argc, char** argv)
     };
     flags f;
     app.add_option("--iov", f.iov, "Sizes of the 1 to 3 iovecs of a message, comma separated")->capture_default_str();
-    app.add_option("--batch", f.batch, "Messages per writev/sendmsg call (iovecs at most 1024)")->capture_default_str();
+    app.add_option("--batch", f.batch, "Messages per writev/sendmsg call, iovecs in all at most 1024 (0: 512, or as many as that allows)")->capture_default_str();
     app.add_option("--send-threads", f.send_threads, "Sender threads")->capture_default_str();
     app.add_option("--recv-threads", f.recv_threads, "Receiver threads")->capture_default_str();
     app.add_option("--conns", f.conns, "Connections (default: the smaller of the thread counts)");
@@ -533,6 +533,9 @@ int main(int argc, char** argv)
     app.add_option("--json", f.json, "The document goes to this file (default: the standard output)");
     CLI11_PARSE(app, argc, argv);
     try {
+        if (f.batch == 0) {
+            f.batch = static_cast<int>(std::min<size_t>(512, 1024 / raw::parse_sizes(f.iov, 3).size()));
+        }
         return run(f);
     } catch (const std::exception& e) {
         fprintf(stderr, "raw_tcp: %s\n", e.what());

@@ -13,6 +13,7 @@ sizes = [64, 1024, 4096]
 [base]
 raw_mmsg = "--duration {seconds} --warmup 0.3s --linger 100ms"
 raw_tcp = "--duration {seconds} --warmup 0.3s"
+raw_sctp = "--duration {seconds} --warmup 0.3s"
 udp_mmsg = "--size {size} --chunk {size}"
 
 # ------------------------------------------------------------------------------------------------ the bases against themselves
@@ -30,12 +31,17 @@ a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 
 [[self]]
 name = "self-tcp-1x1"
 program = "raw_tcp"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
 
 [[self]]
 name = "self-tcp-b128"
 program = "raw_tcp"
 a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+
+[[self]]
+name = "self-tcp-b512"
+program = "raw_tcp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
 
 [[self]]
 name = "self-udp-mmsg"
@@ -237,7 +243,7 @@ name = "tcp-batch-1"
 technique = "messages per writev"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
 b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1"
 
 [[delta]]
@@ -245,7 +251,7 @@ name = "tcp-batch-128"
 technique = "messages per writev"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
 b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
 
 [[delta]]
@@ -253,64 +259,64 @@ name = "tcp-read-16KiB"
 technique = "bytes asked of a read"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --read-bytes 16KiB"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --read-bytes 16KiB --batch 32"
 
 [[delta]]
 name = "tcp-read-1MiB"
 technique = "bytes asked of a read"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --read-bytes 1MiB"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --read-bytes 1MiB --batch 32"
 
 [[delta]]
 name = "tcp-buffers-4MiB"
 technique = "socket buffers of 4 MiB both"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB --rcvbuf 4MiB"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB --rcvbuf 4MiB --batch 32"
 
 [[delta]]
 name = "tcp-nodelay-off"
 technique = "Nagle's algorithm on"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off --batch 32"
 
 [[delta]]
 name = "tcp-sendmsg"
 technique = "sendmsg in place of writev"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --call sendmsg"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --call sendmsg --batch 32"
 
 [[delta]]
 name = "tcp-recv-wait"
 technique = "blocking receive, not a spin"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait --batch 32"
 
 [[delta]]
 name = "tcp-pin-same-core"
 technique = "pinning: both threads on one core"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 2"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 2 --batch 32"
 
 [[delta]]
 name = "tcp-pin-sibling"
 technique = "pinning: the SMT sibling of the sender's core"
 program = "raw_tcp"
 base = "self-tcp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 3"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 32"
+b = "--iov {size} --send-cpus 2 --recv-cpus 3 --batch 32"
 
 # the state after the batch of 128 was kept for raw_tcp: the techniques that overlap it are judged on it
 
@@ -337,6 +343,32 @@ program = "raw_tcp"
 base = "self-tcp-b128"
 a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
 b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128 --read-bytes 16KiB"
+
+# the state after the batch of 512 was kept (the default of raw_tcp)
+
+[[delta]]
+name = "tcp-b512-nodelay-off"
+technique = "Nagle's algorithm on, on the batch of 512"
+program = "raw_tcp"
+base = "self-tcp-b512"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512 --nodelay off"
+
+[[delta]]
+name = "tcp-b512-batch-1024"
+technique = "messages per writev, 1024 on 512 (the most IOV_MAX allows)"
+program = "raw_tcp"
+base = "self-tcp-b512"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1024"
+
+[[delta]]
+name = "tcp-b512-buffers-4MiB"
+technique = "socket buffers of 4 MiB, on the batch of 512"
+program = "raw_tcp"
+base = "self-tcp-b512"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512 --sndbuf 4MiB --rcvbuf 4MiB"
 
 # ------------------------------------------------------------------------------------------------ udp_mmsg (a process each side, the peer's payload verified)
 
@@ -379,3 +411,144 @@ program = "udp_mmsg"
 base = "self-udp-mmsg"
 a = "--batch 32"
 b = "--batch 32 --no-verify"
+
+# ------------------------------------------------------------------------------------------------ raw_sctp
+
+[[self]]
+name = "self-sctp-1x1"
+program = "raw_sctp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+
+[[self]]
+name = "self-sctp-2x2"
+program = "raw_sctp"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
+
+[[delta]]
+name = "sctp-batch-1"
+technique = "messages per call, 1 not 32"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1"
+
+[[delta]]
+name = "sctp-batch-8"
+technique = "messages per call, 8"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 8"
+
+[[delta]]
+name = "sctp-batch-128"
+technique = "messages per call, 128"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+
+[[delta]]
+name = "sctp-buffers-4MiB"
+technique = "socket buffers of 4 MiB"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB --rcvbuf 4MiB"
+
+[[delta]]
+name = "sctp-buffers-512KiB"
+technique = "socket buffers of 512 KiB"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 512KiB --rcvbuf 512KiB"
+
+[[delta]]
+name = "sctp-nodelay-off"
+technique = "Nagle-like bundling on (SCTP_NODELAY off)"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off"
+
+[[delta]]
+name = "sctp-streams-4"
+technique = "four streams, messages round robin"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --streams 4"
+
+[[delta]]
+name = "sctp-recv-wait"
+technique = "blocking receive, not a spin"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait"
+
+[[delta]]
+name = "sctp-iovecs-2"
+technique = "two iovecs per message"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--send-cpus 2 --recv-cpus 10 --iov 20,{rest}"
+
+[[delta]]
+name = "sctp-iovecs-3"
+technique = "three iovecs per message"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--send-cpus 2 --recv-cpus 10 --iov 8,12,{rest}"
+
+[[delta]]
+name = "sctp-recv-bytes-1"
+technique = "receive buffer of one byte (the message is truncated, the kernel copies less)"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-bytes 1"
+
+[[delta]]
+name = "sctp-pin-same-core"
+technique = "pinning: both threads on one core"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 2"
+
+[[delta]]
+name = "sctp-pin-sibling"
+technique = "pinning: the two hyper-threads of one core"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 3"
+
+[[delta]]
+name = "sctp-pin-efficiency-core"
+technique = "pinning: the receiver on an E-core"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 20"
+
+[[delta]]
+name = "sctp-unpinned"
+technique = "no pinning"
+program = "raw_sctp"
+base = "self-sctp-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size}"
+
+[[delta]]
+name = "sctp-2x2-one-assoc"
+technique = "two senders and two receivers on one association"
+program = "raw_sctp"
+base = "self-sctp-2x2"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
+b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --conns 1"
+

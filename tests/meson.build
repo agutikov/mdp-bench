@@ -72,11 +72,11 @@ test('bench', find_program('python3'), timeout : 600,
     args : [files('bench/run_bench_tests.py'), udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe],
     depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
 
-# The raw programs of tools/bench (raw_mem, raw_mmsg, raw_tcp): their counters on counted runs, the worked examples of docs/raw-programs.md, the
+# The raw programs of tools/bench (raw_mem, raw_mmsg, raw_tcp, raw_sctp): their counters on counted runs, the worked examples of docs/raw-programs.md, the
 # roles, sockets and probes, the refusals. Counts only, no timing.
 test('raw_programs', find_program('python3'), timeout : 300,
-    args : [files('bench/test_raw.py'), raw_mem_exe, raw_mmsg_exe, raw_tcp_exe],
-    depends : [raw_mem_exe, raw_mmsg_exe, raw_tcp_exe])
+    args : [files('bench/test_raw.py'), raw_mem_exe, raw_mmsg_exe, raw_tcp_exe, raw_sctp_exe],
+    depends : [raw_mem_exe, raw_mmsg_exe, raw_tcp_exe, raw_sctp_exe])
 
 # The ladder's tool (tools/bench/ladder.py) and the table of its audit: the pairs and their spread, the verdict, the take thrown away when mains power
 # goes offline, the table's rows. No measurement.

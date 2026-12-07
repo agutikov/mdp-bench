@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_raw.py RAW_MEM RAW_MMSG RAW_TCP
+"""test_raw.py RAW_MEM RAW_MMSG RAW_TCP RAW_SCTP
 
 Self-tests of the raw programs of tools/bench (docs/raw-programs.md). Counters only: no verdict reads a rate or a time.
 
@@ -12,7 +12,10 @@ Self-tests of the raw programs of tools/bench (docs/raw-programs.md). Counters o
     sender against a receiver that never reads (the loss is reported, the sender's count is exact), the two roles in two
     processes, UDP_SEGMENT and UDP_GRO (skipped by name when the kernel has none), the refusal of bad options;
   * raw_tcp: the bytes of a counted run, exactly the same at both ends (a stream loses nothing), calls and reads at their
-    bounds, connections shared by threads, both calls, the refusal of bad options.
+    bounds, connections shared by threads, both calls, the refusal of bad options;
+  * raw_sctp: the messages of a counted run (calls = ceil(count / batch), messages = count, the same count at the receiver, every
+    message whole), one to three iovecs, streams, associations shared by threads, spin and wait receive, the refusal of bad options
+    (all skipped by name when the host has no SCTP).
 """
 import json
 import math
@@ -23,7 +26,7 @@ import sys
 import tempfile
 import time
 
-MEM, MMSG, TCP = sys.argv[1:4]
+MEM, MMSG, TCP, SCTP = sys.argv[1:5]
 failures = []
 skipped = []
 
@@ -213,6 +216,13 @@ def tcp_tests():
         check(d["send"]["bytes"] == 409600 and d["recv"]["bytes"] == 409600 and d["lost"] == 0, "tcp example: 409 600 bytes at both ends, nothing lost")
         check(d["send"]["calls"] >= 25 and (d["send"]["calls"] == 25 or d["send"]["partial"] > 0), "tcp example: 25 calls unless a write was short")
         check(d["recv"]["reads"] >= 7, "tcp example: at least 7 reads of 64 KiB")
+    d = run(TCP, "--iov", 1000, "--count", 1100)
+    if d:
+        check(d["config"]["batch"] == 512 and d["send"]["bytes"] == 1100000 == d["recv"]["bytes"], "tcp default batch: 512 messages a call")
+        check(d["send"]["calls"] >= 3, "tcp default batch: 1100 messages are at least 3 calls of 512")
+    d = run(TCP, "--iov", "20,1000,3076", "--count", 50)
+    if d:
+        check(d["config"]["batch"] == 341, "tcp default batch with three iovecs: 341 messages, 1023 iovecs")
     for iov, payload in (("700", 700), ("20,1000", 1020), ("20,1000,3076", 4096)):
         for batch in (1, 5, 300):
             if batch * len(iov.split(",")) > 1024:
@@ -242,11 +252,47 @@ def tcp_tests():
         refused(TCP, *bad)
 
 
+# ---------------------------------------------------------------------------------------------------------------- raw_sctp
+
+def sctp_tests():
+    p = subprocess.run([SCTP, "--iov", "64", "--count", "4"], capture_output=True, text=True, timeout=60)
+    if p.returncode != 0:
+        skipped.append("raw_sctp: " + p.stderr.strip())
+        return
+    d = run(SCTP, "--iov", 1000, "--batch", 8, "--count", 100)
+    if d:
+        check(d["send"]["messages"] == 100 and d["recv"]["messages"] == 100 and d["lost"] == 0, "sctp example: 100 messages at both ends")
+        check(d["send"]["bytes"] == 100000 == d["recv"]["bytes"], "sctp example: 100 000 bytes at both ends")
+        check(d["send"]["calls"] >= 13 and (d["send"]["calls"] == 13 or d["send"]["partial"] > 0), "sctp example: 13 calls (7 of 8, one of 4) unless a call was short")
+        check(d["recv"]["fragments"] == 0, "sctp example: every message arrived whole")
+    for iov, payload in (("700", 700), ("20,1000", 1020), ("20,1000,3076", 4096)):
+        for batch in (1, 5, 64):
+            d = run(SCTP, "--iov", iov, "--batch", batch, "--count", 333)
+            if d:
+                label = "sctp iov %s batch %d" % (iov, batch)
+                check(d["send"]["messages"] == 333 == d["recv"]["messages"] and d["recv"]["bytes"] == 333 * payload, label + ": exact counts")
+    for extra in (["--streams", 4], ["--nodelay", "off"], ["--recv-wait", "wait"], ["--sndbuf", "64KiB", "--rcvbuf", "64KiB"], ["--recv-bytes", "64KiB"]):
+        d = run(SCTP, "--iov", 1000, "--batch", 8, "--count", 200, *extra)
+        if d:
+            check(d["send"]["messages"] == 200 == d["recv"]["messages"] and d["lost"] == 0, "sctp %s: exact counts" % " ".join(map(str, extra)))
+    d = run(SCTP, "--iov", 1000, "--send-threads", 2, "--recv-threads", 2, "--count", 150)
+    if d:
+        check(d["config"]["conns"] == 2 and d["send"]["messages"] == 300 == d["recv"]["messages"], "two associations, two threads each side")
+    d = run(SCTP, "--iov", 1000, "--send-threads", 3, "--recv-threads", 2, "--count", 150)
+    if d:
+        check(d["config"]["conns"] == 2 and d["send"]["messages"] == 450 == d["recv"]["messages"] and d["lost"] == 0, "three senders on two associations")
+    d = run(SCTP, "--iov", 1000, "--duration", "0.3s", "--warmup", 0, "--send-cpus", "2", "--recv-cpus", "4")
+    if d:
+        check(d["lost"] == 0 and d["send"]["messages"] == d["recv"]["messages"] and d["window"]["send_messages"] > 0, "a window: every message delivered")
+    for bad in (["--iov", "1,2,3,4"], ["--iov", 70000], ["--batch", 0], ["--conns", 3], ["--duration", 0], ["--recv-wait", "doze"], ["--nodelay", "x"], ["--streams", 0]):
+        refused(SCTP, *bad)
+
+
 def docs_tests():
     """The page of the programs names every option of every program, and the counters its tables list are in the document."""
     import re
     page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "raw-programs.md")).read()
-    for exe in (MEM, MMSG, TCP):
+    for exe in (MEM, MMSG, TCP, SCTP):
         helptext = subprocess.run([exe, "--help"], capture_output=True, text=True).stdout
         for opt in sorted(set(re.findall(r"^\s+(?:-\w,\s+)?(--[a-z][a-z-]+)", helptext, re.M))):
             if opt != "--help":
@@ -266,6 +312,7 @@ def main():
     mem_tests()
     mmsg_tests()
     tcp_tests()
+    sctp_tests()
     for s in skipped:
         print("SKIPPED: " + s)
     if failures:
