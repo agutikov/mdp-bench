@@ -964,16 +964,24 @@ def render_summary(name, cfg, log):
 
 
 def publish(out, dest):
-    """The small derived files (folded stacks, pictures, summary, json, commands) into dest; the raw folder stays."""
-    import shutil
+    """The small derived files (folded stacks, pictures, summary, json, commands) into dest, the repository's path written as <mdp-bench> (what is
+    committed names no path of the host); the raw folder stays."""
     os.makedirs(dest, exist_ok=True)
+
+    def put(source, name, text=None):
+        if text is None:
+            with open(source, encoding="utf8", errors="surrogateescape") as f:
+                text = f.read()
+        with open(os.path.join(dest, name), "w", encoding="utf8", errors="surrogateescape") as f:
+            f.write(text.replace(ROOT, "<mdp-bench>"))
+
     for f in ("summary.txt", "command.txt", "state.json"):
-        shutil.copy(os.path.join(out, f), os.path.join(dest, f))
-    prof = json.load(open(os.path.join(out, "profile.json")))
-    json.dump(prof, open(os.path.join(dest, "profile.json"), "w"), indent=1, sort_keys=True)
+        put(os.path.join(out, f), f)
+    with open(os.path.join(out, "profile.json"), encoding="utf8") as f:
+        put(None, "profile.json", json.dumps(json.load(f), indent=1, sort_keys=True))
     dd = os.path.join(out, "derived")
     for f in sorted(os.listdir(dd)):
-        shutil.copy(os.path.join(dd, f), os.path.join(dest, f))
+        put(os.path.join(dd, f), f)
 
 
 def main(argv):

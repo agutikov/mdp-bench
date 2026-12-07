@@ -1,0 +1,48 @@
+{
+ "state_start": {
+  "ac_online": true,
+  "platform_profile": "performance",
+  "governor": {
+   "performance": 4
+  },
+  "label": "results, profile=performance, governor=performance",
+  "set_aside": [],
+  "load_average": [
+   2.49,
+   4.05,
+   4.62
+  ],
+  "perf_event_paranoid": 2,
+  "busy_share_of_the_cpus_before": 0.01
+ },
+ "state_between": {
+  "ac_online": true,
+  "platform_profile": "performance",
+  "governor": {
+   "performance": 4
+  },
+  "label": "results, profile=performance, governor=performance",
+  "set_aside": [],
+  "load_average": [
+   2.9,
+   4.06,
+   4.61
+  ],
+  "perf_event_paranoid": 2
+ },
+ "state_end": {
+  "ac_online": true,
+  "platform_profile": "performance",
+  "governor": {
+   "performance": 4
+  },
+  "label": "results, profile=performance, governor=performance",
+  "set_aside": [],
+  "load_average": [
+   2.99,
+   4.06,
+   4.61
+  ],
+  "perf_event_paranoid": 2
+ }
+}
