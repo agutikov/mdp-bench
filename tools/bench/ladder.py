@@ -492,9 +492,17 @@ def ab_main(args):
         with open(args.out, "w") as f:
             json.dump(doc, f, indent=1, sort_keys=True)
             f.write("\n")
+    thresholds = json.load(open(args.threshold_from))["threshold_percent"] if args.threshold_from else {}
     for k, v in doc["summary"].items():
-        print("%s: a %.5g, b %.5g, delta %+.1f %%, pairs %.3f .. %.3f, spread %.1f %%" % (k, v["a_median"], v["b_median"], v["delta_percent"], v["ratio_least"],
-                                                                                        v["ratio_largest"], v["pair_spread_percent"]))
+        verdict = "  " + judge(v["delta_percent"], thresholds[k]) if k in thresholds else ""
+        print("%s: a %.5g, b %.5g, delta %+.1f %%, pairs %.3f .. %.3f, spread %.1f %%%s" % (k, v["a_median"], v["b_median"], v["delta_percent"], v["ratio_least"],
+                                                                                         v["ratio_largest"], v["pair_spread_percent"], verdict))
+        if k in thresholds:
+            doc.setdefault("judged", {})[k] = {"threshold_percent": thresholds[k], "verdict": judge(v["delta_percent"], thresholds[k])}
+    if args.out and thresholds:
+        with open(args.out, "w") as f:
+            json.dump(doc, f, indent=1, sort_keys=True)
+            f.write("\n")
     return 0
 
 
@@ -633,6 +641,7 @@ def main(argv=None):
     a.add_argument("--metric", action="append")
     a.add_argument("--out")
     a.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    a.add_argument("--threshold-from", help="the file of a self-against-self take (audit row): its thresholds judge the deltas")
     a.add_argument("--build-b", help="a build folder for the programs of side B (a change of the program itself against the build of side A)")
     u = sub.add_parser("audit")
     u.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
