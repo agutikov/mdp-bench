@@ -1,0 +1,126 @@
+# The raw programs: `raw_mem`, `raw_mmsg`, `raw_tcp`
+
+For whoever wants to know what the kernel's path costs on this host before anything is put on it: the memory bus, UDP over the loopback with
+`sendmmsg` / `recvmmsg`, TCP over the loopback with `writev`. They are **simple on purpose**: a busy loop over a pool built before the clock starts, counters,
+one JSON document. They generate no data per datagram, write no header, number, time or checksum, confirm nothing and verify nothing: the sender sends what its
+memory holds, the receiver lets the kernel copy the datagram into a buffer it never reads and counts. What decides the rate is an option, not a decision of the program.
+
+They link nothing of the library and nothing of the peer (`tools/check_baselines.sh` holds it). The baselines that speak the peer's payload are
+[`udp_mmsg` and `tcp_framed`](../tools/bench/README.md); the ladder that sets the raw programs, iperf2 and those baselines side by side is taken by
+`tools/bench/ladder.py take` ([The ladder](#the-ladder)).
+
+| Program | Rung | Counts | Exit status |
+| --- | --- | --- | --- |
+| `raw_mem MODE` | 0 | blocks and bytes of copy, read or write in memory | 0; 1 when `--verify` finds the memory wrong; 2 for a bad option |
+| `raw_mmsg` | 1a | sender calls, datagrams; receiver calls, empty calls, datagrams; loss = the difference | 0; 1 when a thread failed (the error is in the document); 2 for a bad option |
+| `raw_tcp` | 1b | sender calls, bytes, short writes; receiver reads, bytes; loss = the difference (0 at the end of a stream) | the same |
+
+Every number is **orientation only** until the host is confirmed ([the state of the host](../tools/bench/README.md)); the document records no judgement of its own.
+
+## `raw_mem`
+
+```
+raw_mem MODE [--size B] [--pool BYTES] [--threads N] [--cpus LIST] [--access seq|random] [--nt]
+             [--count BLOCKS | --duration T] [--warmup T] [--verify] [--json FILE]
+```
+
+`MODE` is `copy`, `read` or `write`. A thread owns a source pool and a destination pool of `--pool` bytes each (default 256 MiB, far beyond the 36 MiB L3; 128 KiB is "in
+cache"), touched once at the start. A **block** is `--size` bytes: copy `memcpy`s it, read sums its 64-bit words (the sum is kept in `read_sink`), write fills it.
+`--access` walks the blocks in order or in a fixed pseudo-random order; `--nt` uses non-temporal stores (the write does not read its line first). `--count` is blocks per thread
+and ends the run exactly; without it the run is a window of `--duration` after `--warmup`. `--cpus` pins thread `i` to the `i`-th CPU of the list (cyclic).
+`--verify` compares the memory afterwards (outside the timed loop). `--json FILE` writes the document there, otherwise it goes to the standard output.
+
+The document: `blocks`, `bytes` (per thread and in total), `window_s`, `blocks_per_s`, `payload_gbytes_per_s`, and the memory traffic the bus carries for it:
+`bus_traffic_per_byte` (copy 2, or 3 when the store reads its line first; read 1; write 1 or 2) and `bus_gbytes_per_s`; `bus_gbytes_per_s_write_allocate` is the pessimistic count.
+
+Worked example: `raw_mem copy --size 1024 --pool 64MiB --threads 2 --count 1000000 --nt` runs 2 x 1 000 000 blocks = 2 048 000 000 bytes over pools of 65 536 blocks (15.26
+passes); the bus carries 2 x that, 4 096 000 000 bytes. The test of the page runs it.
+
+## `raw_mmsg`
+
+```
+raw_mmsg [--role both|send|recv] [--listen HOST:PORT] [--to HOST:PORT]
+         [--iov A[,B[,C]]] [--batch N] [--send-batch N] [--recv-batch N]
+         [--send-threads S] [--recv-threads R] [--tx-sockets K] [--rx-sockets K] [--reuseport]
+         [--connected on|off] [--pool-calls N] [--sndbuf B] [--rcvbuf B] [--send-cpus LIST] [--recv-cpus LIST]
+         [--recv-wait spin|wait] [--recv-bytes N] [--gso SEG] [--gro] [--send-dontwait]
+         [--count N | --duration T] [--warmup T] [--linger T] [--json FILE]
+```
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `--role` | `both`: the loopback, receive sockets first, then the senders; `send`: only senders, to `--to`; `recv`: only receivers on `--listen` (needs `--duration`) | both |
+| `--iov` | sizes of the 1 to 3 iovecs of a datagram; the payload is their sum (at most 65507) | 1024 |
+| `--batch`, `--send-batch`, `--recv-batch` | datagrams per `sendmmsg` / `recvmmsg` call (1 to 1024) | 32 |
+| `--send-threads`, `--recv-threads` | threads on each side | 1, 1 |
+| `--tx-sockets`, `--rx-sockets` | sockets of each side, at most the threads; thread `i` uses socket `i mod K`; a sender socket `t` feeds receive socket `t mod rx-sockets` | one per thread |
+| `--reuseport` | the receive sockets share one port (`SO_REUSEPORT`; the kernel picks the socket by the hash of the addresses and ports of the connection, so a sender stays on one receive socket) | off: a port each |
+| `--connected` | the sender sockets are connected (no address with a datagram) | on |
+| `--pool-calls` | prebuilt calls a sender thread cycles: 1 reuses the memory of one call (cache-resident), more walks more memory | 1 |
+| `--sndbuf`, `--rcvbuf` | `SO_SNDBUF` / `SO_RCVBUF` requested; the document says what the kernel gave (twice, with its bookkeeping, capped by `wmem_max` / `rmem_max`, which are the host's) | the kernel's |
+| `--send-cpus`, `--recv-cpus` | CPU lists, thread `i` on the `i`-th (cyclic); also the CPUs whose busy time is read | not pinned |
+| `--recv-wait` | `spin`: a non-blocking loop; `wait`: blocking `recvmmsg` with `MSG_WAITFORONE` and a 100 ms timeout (so the thread's CPU is its work) | spin |
+| `--recv-bytes` | receive buffer per datagram: smaller than the datagram and the kernel copies less | the payload |
+| `--gso`, `--gro` | probes: `UDP_SEGMENT` (the message of `--iov` is cut into datagrams of that size) and `UDP_GRO` (several datagrams in one received message) | off |
+| `--send-dontwait` | `MSG_DONTWAIT` on every send; a full buffer is counted as `eagain` | off |
+| `--count` | datagrams per sender thread, then stop (a multiple of the datagrams of a message with `--gso`); the rates of the document are then of the whole run | 0: a window |
+| `--duration`, `--warmup` | the window, taken after the warm-up | 3s, 500ms |
+| `--linger` | how long the receivers wait for the queues to empty after the senders stopped | 200ms |
+
+The document: `config` (every option as parsed, the buffers the kernel gave, the ports), `window_s`, then
+
+| Counter | Meaning |
+| --- | --- |
+| `send.calls`, `send.datagrams`, `send.bytes` | calls the kernel accepted, datagrams it took (the sum of the returns), their payload |
+| `send.threads[].partial`, `eagain`, `errors`, `error` | calls that returned fewer than asked; `EAGAIN`/`ENOBUFS` returns (repeated); any other failure (ends the thread, named) |
+| `recv.calls`, `recv.empty_calls`, `recv.datagrams`, `recv.bytes` | `recvmmsg` calls, those that returned nothing, datagrams taken, their payload (derived, or counted with `--gso`/`--gro`) |
+| `lost`, `lost_in_window` | datagrams sent and not counted, over the run and over the window: **the loss is reported, not hidden** |
+| `window.*` | the counters inside the window; `rates.*`: datagrams a second sent and received, payload GB/s, datagrams per call on each side |
+| `cpu`, `cpu_busy` | thread CPU of each side from the thread clocks, and the busy time of the pinned CPUs from `/proc/stat` (**softirq included**: on a loopback the receive half of a send runs in the sender's context and the thread clock does not count it) |
+
+Worked examples (each is a case of `tests/bench/test_raw.py`):
+
+* `raw_mmsg --iov 20,4096 --batch 32 --count 1000`: a datagram is two iovecs, 20 B and 4096 B, payload 4116 B. `send.calls` 32 (31 of 32 datagrams and one of 8), `send.datagrams`
+  1000, `send.bytes` 4 116 000; `recv.datagrams` + `lost` = 1000.
+* `--send-threads 2 --recv-threads 2 --count 500`: two sender sockets, two receive sockets on two ports, sender `i` feeds receive socket `i`; `send.datagrams` 1000, 500 per thread. With
+  `--reuseport` there is one port and the split of the receivers is the kernel's (both senders may land on one receiver); the sum is exact. With `--tx-sockets 1` both senders share
+  a socket; with `--rx-sockets 1` both receivers read one.
+* `--gso 1200 --iov 4800 --batch 8 --count 64`: a message of 4800 B becomes 4 datagrams of 1200 B; 64 datagrams are 16 messages in 2 calls of 8. With `--gro` the receiver may be handed
+  fewer, longer messages; it counts `ceil(length / segment)` of each.
+* `--role send --to 127.0.0.1:PORT --count 20000` against a socket nobody reads: `send.datagrams` is exactly 20000, the socket keeps what fits and drops the rest, and the loss
+  is that socket's (the sender cannot know it).
+
+## `raw_tcp`
+
+```
+raw_tcp [--iov A[,B[,C]]] [--batch N] [--send-threads S] [--recv-threads R] [--conns C] [--call writev|sendmsg]
+        [--sndbuf B] [--rcvbuf B] [--nodelay on|off] [--read-bytes N] [--recv-wait spin|wait]
+        [--send-cpus LIST] [--recv-cpus LIST] [--count N | --duration T] [--warmup T] [--json FILE]
+```
+
+The same shape on a stream, in the process (a listener on the loopback, `--conns` connections). A *message* is 1 to 3 iovecs; a call writes `--batch` messages as one `writev` (or
+`sendmsg`), at most 1024 iovecs. **There is no framing**: the receiver does not know where a message ends, a short write is counted in bytes and the next call starts again from the
+pool. The receiver reads `--read-bytes` at a time (`spin`: non-blocking). Connections `C` are at most the smaller of the thread counts (default that); sender thread `i` writes
+connection `i mod C` and receiver thread `j` reads it `j mod C`. `--count` is messages per sender thread. At the end the senders shut their connections down and the receivers read
+to the end: **`send.bytes` = `recv.bytes` exactly and `lost` is 0**. The rate of a stream is `recv_messages_per_s` = bytes over the message size. The counters are `send.calls`, `bytes`,
+`partial` (short writes) and `recv.reads`, `empty_reads`, `bytes`; `cpu` and `cpu_busy` as above.
+
+Worked example: `raw_tcp --iov 4096 --batch 4 --count 100`: a call is 16 384 B, `send.bytes` 409 600 and `recv.bytes` 409 600, `send.calls` 25 when every write is whole (more when one is short),
+`recv.reads` at least 7 (409 600 / 65 536 = 6.25), `lost` 0.
+
+## Measuring with them
+
+* Mains power online, platform profile and governor `performance`, nothing else running; the host is never changed by the programs (the socket buffers are limited by `rmem_max` /
+  `wmem_max`; `sudo sysctl -w net.core.rmem_max=...` is the owner's command, as is busy polling).
+* Pin the threads (`--send-cpus`, `--recv-cpus`) to performance cores that are not siblings of each other and not CPU 0 (interrupts); on the host of the repository's takes
+  `--send-cpus 2 --recv-cpus 10` is the pair.
+* A spinning receiver is a full core by construction; for the CPU of the receiving work take the same cell with `--recv-wait wait`.
+* Read `lost` and the datagrams per call on both sides with the rate: a receiver that takes one datagram a call is keeping up with a sender that is the bound, and a loss means the buffer
+  was the bound.
+
+## The ladder
+
+`python3 tools/bench/ladder.py take` takes every rung in turn (`raw_mem`, `raw_mmsg`, `raw_tcp`, iperf2 with the same sizes, `udp_mmsg` and `tcp_framed` as they are, and the
+quick-set points of the library) with the state of the host before and after each cell, throwing a cell away on which mains power went offline. `ladder.py ab PROGRAM --a ARGS --b ARGS`
+takes two settings alternately and prints the delta of the medians, the ratios within the pairs and their spread; `ladder.py audit` runs the table of techniques of
+`tools/bench/ladder_audit.toml` (each against its base, six rounds, the threshold from the base against itself).

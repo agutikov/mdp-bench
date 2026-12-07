@@ -15,3 +15,4 @@ configuration keys, statistics) are in [mdp](https://github.com/agutikov/mdp/blo
 | 7 | [metrics/13-verdicts.md](metrics/13-verdicts.md) | user of `mdp_peer` | the seven run verdicts: what each checks, when a run is eligible for goodput claims; fields in [metrics/verdict-fields.md](metrics/verdict-fields.md) and [verdict-schema.json](verdict-schema.json) (*generated* by `tools/gen_verdict_docs.py`) |
 | 8 | [../tools/bench/README.md](../tools/bench/README.md) | whoever measures | from nothing to a sweep's table; the benchmark suite |
 | 9 | [quick-set.md](quick-set.md) | whoever measures | the quick set: eleven points of existing sweeps with short windows, one pass of one build or two builds interleaved, one command (`./run_benchmarks.sh quick`) |
+| 10 | [raw-programs.md](raw-programs.md) | whoever measures | the raw programs `raw_mem`, `raw_mmsg`, `raw_tcp` (rungs 0, 1a, 1b of the ladder of raw limits): options, counters, worked examples, how to measure with them |

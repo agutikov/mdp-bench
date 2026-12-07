@@ -242,7 +242,27 @@ def tcp_tests():
         refused(TCP, *bad)
 
 
+def docs_tests():
+    """The page of the programs names every option of every program, and the counters its tables list are in the document."""
+    import re
+    page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "raw-programs.md")).read()
+    for exe in (MEM, MMSG, TCP):
+        helptext = subprocess.run([exe, "--help"], capture_output=True, text=True).stdout
+        for opt in sorted(set(re.findall(r"^\s+(?:-\w,\s+)?(--[a-z][a-z-]+)", helptext, re.M))):
+            if opt != "--help":
+                check(opt in page, "docs/raw-programs.md names %s of %s" % (opt, os.path.basename(exe)))
+    d = run(MMSG, "--iov", 64, "--count", 64)
+    if d:
+        for counter in ("calls", "datagrams", "bytes"):
+            check(counter in d["send"], "send.%s is in the document" % counter)
+        for counter in ("calls", "empty_calls", "datagrams", "bytes"):
+            check(counter in d["recv"], "recv.%s is in the document" % counter)
+        for key in ("lost", "lost_in_window", "window", "rates", "cpu", "cpu_busy", "config"):
+            check(key in d, "%s is in the document" % key)
+
+
 def main():
+    docs_tests()
     mem_tests()
     mmsg_tests()
     tcp_tests()

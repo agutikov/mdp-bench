@@ -78,6 +78,10 @@ test('raw_programs', find_program('python3'), timeout : 300,
     args : [files('bench/test_raw.py'), raw_mem_exe, raw_mmsg_exe, raw_tcp_exe],
     depends : [raw_mem_exe, raw_mmsg_exe, raw_tcp_exe])
 
+# The ladder's tool (tools/bench/ladder.py) and the table of its audit: the pairs and their spread, the verdict, the take thrown away when mains power
+# goes offline, the table's rows. No measurement.
+test('ladder', find_program('python3'), timeout : 120, args : [files('bench/test_ladder.py')])
+
 # The benchmark runner (tools/bench/run.py): orchestration with a stand-in peer of known behaviour (order, pinning, refusals, power
 # state, dirty flag, cleanup, resume) and a tiny loopback run of each program whose record is validated. Structure only.
 test('bench_runner', find_program('python3'), timeout : 600,

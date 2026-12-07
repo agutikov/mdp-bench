@@ -13,6 +13,7 @@ sizes = [64, 1024, 4096]
 [base]
 raw_mmsg = "--duration {seconds} --warmup 0.3s --linger 100ms"
 raw_tcp = "--duration {seconds} --warmup 0.3s"
+udp_mmsg = "--size {size} --chunk {size}"
 
 # ------------------------------------------------------------------------------------------------ the bases against themselves
 
@@ -30,6 +31,16 @@ a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 
 name = "self-tcp-1x1"
 program = "raw_tcp"
 a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+
+[[self]]
+name = "self-tcp-b128"
+program = "raw_tcp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+
+[[self]]
+name = "self-udp-mmsg"
+program = "udp_mmsg"
+a = "--batch 32"
 
 # ------------------------------------------------------------------------------------------------ raw_mmsg, one sender thread and one receiver thread
 
@@ -300,3 +311,71 @@ program = "raw_tcp"
 base = "self-tcp-1x1"
 a = "--iov {size} --send-cpus 2 --recv-cpus 10"
 b = "--iov {size} --send-cpus 2 --recv-cpus 3"
+
+# the state after the batch of 128 was kept for raw_tcp: the techniques that overlap it are judged on it
+
+[[delta]]
+name = "tcp-b128-nodelay-off"
+technique = "Nagle's algorithm on, on the batch of 128"
+program = "raw_tcp"
+base = "self-tcp-b128"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128 --nodelay off"
+
+[[delta]]
+name = "tcp-b128-batch-512"
+technique = "messages per writev, 512 on 128"
+program = "raw_tcp"
+base = "self-tcp-b128"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 512"
+
+[[delta]]
+name = "tcp-b128-read-16KiB"
+technique = "bytes asked of a read, on the batch of 128"
+program = "raw_tcp"
+base = "self-tcp-b128"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128 --read-bytes 16KiB"
+
+# ------------------------------------------------------------------------------------------------ udp_mmsg (a process each side, the peer's payload verified)
+
+[[delta]]
+name = "udp-batch-1"
+technique = "datagrams per call (the suite's udp_raw)"
+program = "udp_mmsg"
+base = "self-udp-mmsg"
+a = "--batch 32"
+b = "--batch 1"
+
+[[delta]]
+name = "udp-batch-8"
+technique = "datagrams per call"
+program = "udp_mmsg"
+base = "self-udp-mmsg"
+a = "--batch 32"
+b = "--batch 8"
+
+[[delta]]
+name = "udp-batch-128"
+technique = "datagrams per call"
+program = "udp_mmsg"
+base = "self-udp-mmsg"
+a = "--batch 32"
+b = "--batch 128"
+
+[[delta]]
+name = "udp-buffers-1MiB"
+technique = "socket buffers of 1 MiB, not 4 MiB"
+program = "udp_mmsg"
+base = "self-udp-mmsg"
+a = "--batch 32"
+b = "--batch 32 --rcvbuf 1MiB --sndbuf 1MiB"
+
+[[delta]]
+name = "udp-no-verify"
+technique = "probe: no fill and no checksum of the payload (the cost of the verified payload)"
+program = "udp_mmsg"
+base = "self-udp-mmsg"
+a = "--batch 32"
+b = "--batch 32 --no-verify"

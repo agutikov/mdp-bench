@@ -10,7 +10,7 @@
           1i  iperf2, the same sizes: separate evidence, held to no verdict of the suite
           2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
           3   mdp_peer at the points oneway-4k, oneway-4k-consume, rr-1024, rr-1024-consume of the quick set (needs a clean tree)
-  ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--out FILE]
+  ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--build-b DIR] [--out FILE]
         Rounds of two settings of raw_mmsg, raw_tcp or udp_mmsg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
         sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
@@ -379,7 +379,7 @@ def median(v):
     return statistics.median(v)
 
 
-def ab_run(progs, program, a_args, b_args, rounds, seconds, metrics=None, log=sys.stderr):
+def ab_run(progs, program, a_args, b_args, rounds, seconds, metrics=None, log=sys.stderr, progs_b=None):
     """Rounds of two settings, the order flipping every round: {rounds, summary per metric, threshold_percent}."""
     metrics = metrics or DEFAULT_METRICS[program]
     rows = []
@@ -388,7 +388,8 @@ def ab_run(progs, program, a_args, b_args, rounds, seconds, metrics=None, log=sy
         got = {}
         for side in order:
             line = a_args if side == "a" else b_args
-            got[side] = measured("ab %s round %d %s" % (program, r + 1, side), lambda line=line: run_variant(progs, program, line, seconds))
+            who = progs_b if (side == "b" and progs_b is not None) else progs
+            got[side] = measured("ab %s round %d %s" % (program, r + 1, side), lambda line=line, who=who: run_variant(who, program, line, seconds))
         row = {"round": r + 1, "order": "".join(order), "a": {k: path_get(got["a"]["result"], k) for k in metrics},
                "b": {k: path_get(got["b"]["result"], k) for k in metrics}, "lost": {s_: got[s_]["result"].get("lost") for s_ in "ab"},
                "loss_percent": {s_: loss_percent(got[s_]["result"]) for s_ in "ab"},
@@ -419,8 +420,10 @@ def loss_percent(result):
 
 def ab_main(args):
     progs = Programs(os.path.abspath(args.build))
-    doc = ab_run(progs, args.program, args.a, args.b, args.rounds, args.seconds, args.metric)
+    progs_b = Programs(os.path.abspath(args.build_b)) if args.build_b else None
+    doc = ab_run(progs, args.program, args.a, args.b, args.rounds, args.seconds, args.metric, progs_b=progs_b)
     doc["fingerprint"] = fingerprint()
+    doc["build_a"], doc["build_b"] = progs.build, progs_b.build if progs_b else progs.build
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w") as f:
@@ -532,6 +535,7 @@ def main(argv=None):
     a.add_argument("--metric", action="append")
     a.add_argument("--out")
     a.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    a.add_argument("--build-b", help="a build folder for the programs of side B (a change of the program itself against the build of side A)")
     u = sub.add_parser("audit")
     u.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
     u.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
