@@ -146,6 +146,11 @@ public:
             std::string dh, dp;
             bench::split_endpoint(o_.dest[0], dh, dp);
             dest_ = resolve(dh, dp);
+            // One destination for the whole run: a connected socket needs no address with a datagram and no route lookup for each one
+            if (connect(fd_, reinterpret_cast<sockaddr*>(&dest_), sizeof(dest_)) != 0) {
+                throw std::runtime_error("connect " + o_.dest[0] + ": " + strerror(errno));
+            }
+            connected_ = true;
         }
         slot_count_ = static_cast<size_t>(f_.batch);
         slots_.resize(slot_count_);
@@ -250,13 +255,18 @@ private:
                 iov_[2 * i] = { p.hdr.data(), header_size };
                 iov_[2 * i + 1] = { const_cast<std::byte*>(p.data), p.len };
                 mm_[i] = {};
-                mm_[i].msg_hdr.msg_name = &p.to;
-                mm_[i].msg_hdr.msg_namelen = sizeof(p.to);
+                if (!connected_) {
+                    mm_[i].msg_hdr.msg_name = &p.to;
+                    mm_[i].msg_hdr.msg_namelen = sizeof(p.to);
+                }
                 mm_[i].msg_hdr.msg_iov = &iov_[2 * i];
                 mm_[i].msg_hdr.msg_iovlen = 2;
             }
             int r = sendmmsg(fd_, mm_.data(), static_cast<unsigned>(n), MSG_DONTWAIT);
             if (r < 0) {
+                if (errno == ECONNREFUSED) {
+                    continue; // an ICMP error of an earlier datagram, told once by a connected socket: the receiver was not there yet
+                }
                 if (errno == EAGAIN || errno == ENOBUFS || errno == EINTR) {
                     pollfd w{ fd_, POLLOUT, 0 }; // the send buffer is full: wait for room
                     poll(&w, 1, 1);
@@ -307,7 +317,7 @@ private:
             }
             int n = recvmmsg(fd_, rx_mm_.data(), static_cast<unsigned>(rx_mm_.size()), MSG_DONTWAIT, nullptr);
             if (n <= 0) {
-                if (n < 0 && errno != EAGAIN && errno != EINTR) {
+                if (n < 0 && errno != EAGAIN && errno != EINTR && errno != ECONNREFUSED) {
                     fail(std::string("recvmmsg: ") + strerror(errno));
                 }
                 break;
@@ -490,6 +500,7 @@ private:
     bench::account acc_;
     int fd_ = -1;
     sockaddr_in dest_{};
+    bool connected_ = false; // the socket of a sender is connected to its one destination
     std::set<uint64_t> eos_from_; // sources whose end marker was taken
     bool stop_ = false;
     std::string errors_;
