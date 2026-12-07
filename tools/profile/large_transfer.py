@@ -12,7 +12,9 @@ dropped by its socket. What the receiver can take depends on its memory: a reass
 anything above 32 MiB afresh) is faulted in page by page, in 2 MiB pages when the host has them free and in 4 KiB pages when it does not.
 The second is made on purpose here with `prctl(PR_SET_THP_DISABLE)` on the responder: it changes that process only.
 
-Settings of the sender: `off` (`send_segmentation=false`), `default`, `all` (`send_segmentation_max_message` above every message). Every
+Settings: `off` (`send_segmentation=false`), `default`, `all` (`send_segmentation_max_message` above every message), and, for a library
+with the receiving half, `apart` and `all-apart` (`default` and `all` with `receive_coalescing=false`; named with --settings). With
+coalescing the socket's drop counter counts one for a joined message, so the share sent again is the measure of loss across settings. Every
 run is listed, the table shows medians. Orientation only: short windows; the host state is in the document and a run is not made off mains power.
 """
 import argparse
@@ -35,7 +37,9 @@ WORKLOADS = {
     "one-16m": (16 << 20, 4, False),
     "one-48m": (48 << 20, 1, False),
 }
-SETTINGS = {"off": "send_segmentation=false", "default": "", "all": "send_segmentation_max_message=1G"}
+SETTINGS = {"off": "send_segmentation=false", "default": "", "all": "send_segmentation_max_message=1G",
+            "apart": "receive_coalescing=false", "all-apart": "send_segmentation_max_message=1G;receive_coalescing=false"}
+SENDER_SETTINGS = ("off", "default", "all")
 
 
 def read(path):
@@ -108,7 +112,7 @@ COLUMNS = (("GB/s", "gbytes_per_s", "%.3f"), ("sent again, %", None, "%.2f"), ("
 
 
 def report(doc):
-    lines = ["| workload | receiver's pages | sender | %s |" % " | ".join(c[0] for c in COLUMNS), "| --- " * (3 + len(COLUMNS)) + "|"]
+    lines = ["| workload | receiver's pages | setting | %s |" % " | ".join(c[0] for c in COLUMNS), "| --- " * (3 + len(COLUMNS)) + "|"]
     for cell in doc["cells"]:
         runs = cell["runs"]
         row = [cell["workload"], "2 MiB when free" if cell["huge_pages"] else "4 KiB", cell["setting"]]
@@ -126,7 +130,7 @@ def main():
     ap.add_argument("args", nargs="+")
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--workloads", default=",".join(WORKLOADS))
-    ap.add_argument("--settings", default=",".join(SETTINGS))
+    ap.add_argument("--settings", default=",".join(SENDER_SETTINGS))
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     if a.report:

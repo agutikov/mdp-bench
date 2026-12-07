@@ -1,0 +1,62 @@
+# The datagram sizes the quick set does not have: points of 1 KiB datagrams (a path of MTU 1500) and of 8 KiB datagrams (MTU 9000), for a change of
+# what happens per datagram in the kernel. Taken by `./run_benchmarks.sh quick BUILD_A BUILD_B --set tools/bench/quick_datagram_sizes.toml
+# --thresholds tools/bench/quick_thresholds_datagram_sizes.toml`; the format is that of quick.toml. A message is one datagram at every point; the 8 KiB
+# points keep as many bytes open as the 4 KiB points of the quick set.
+
+budget_s = 105.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "oneway-1k"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 1024 }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 KiB, one sender"
+
+[[point]]
+id = "oneway-1k-consume"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 1024, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 KiB, one sender, the peers neither write nor read the payload"
+
+[[point]]
+id = "rr-1k"
+sweep = "reqresp_outstanding_mtu1500"
+value = 1024
+pinned = { size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 1 KiB, 1024 open"
+
+[[point]]
+id = "oneway-8k"
+sweep = "msgsize_iops"
+value = "8KiB"
+pinned = { block_size = "8KiB", outstanding = 512 }
+warmup = "1s"
+duration = "6s"
+what = "one-way 8 KiB, one sender"
+
+[[point]]
+id = "oneway-8k-consume"
+sweep = "msgsize_iops"
+value = "8KiB"
+pinned = { block_size = "8KiB", outstanding = 512, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 8 KiB, one sender, the peers neither write nor read the payload"
+
+[[point]]
+id = "rr-8k"
+sweep = "reqresp_outstanding_mtu9000"
+value = 512
+pinned = { size = "8KiB", block_size = "8KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 8 KiB, 512 open"
