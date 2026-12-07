@@ -86,7 +86,7 @@ public:
             by_due_.erase(k);
             out.push_back({ .word = mdp::wire::make_entry(mdp::wire::entry_received, id), .repeat = r.sends > 0 });
             r.sends++;
-            r.due = now + mdp::backoff(params_.delay, r.sends, params_.max_backoff_doublings);
+            r.due = now + mdp::backoff(params_.repeat_delay, r.sends, params_.max_backoff_doublings);
             by_due_.insert({ r.due, id });
         }
         return out;
@@ -203,6 +203,7 @@ mdp::receiver_window::params window_params()
 {
     mdp::receiver_window::params p;
     p.delay = ms(base_delay);
+    p.repeat_delay = ms(base_delay);
     return p;
 }
 

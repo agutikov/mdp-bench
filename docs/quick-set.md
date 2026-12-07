@@ -83,8 +83,11 @@ round (A, B): (147 000, 151 000), (146 000, 150 000), (148 000, 149 000), (147 5
 * The ratios within the pairs are 1.027, 1.027, 1.007, 1.031 and 1.027: the least 1.007, the largest 1.031 (shown as `1.007 .. 1.031`).
 * The threshold of that metric at that point is read from `tools/bench/quick_thresholds.toml`, at least the noise bound of the
   class. With 5.0 % the delta is `within`; with 2.0 % and a floor of 1.0 % it would be `better, beyond 2 %`.
-* The page prints one such line per point and metric. `--target rr-1024` asks for the keep rule on that point: **kept** when the
-  target's primary metric is `better, beyond` its threshold and no metric of any point is `worse, beyond` its own.
+* The page prints one such line per point and metric, and lists every `worse, beyond` row. `--target rr-1024` asks for the keep
+  rule on that point: **kept** when the target's primary metric is `better, beyond` its threshold and no rate (`messages_per_s`,
+  `payload_gbytes_per_s`) of a throughput point is `worse, beyond` its own. The aim is throughput: CPU, round trips, and the rates of
+  the points with so few requests open that the rate is the inverse of a round trip (`latency = true` in the set file: `rr-1`, `rr-64`)
+  are reported and decide nothing. The exit status follows the same rule.
 
 A pass of one build prints the same rows with the median of the rounds, the least and largest, and the spread (largest minus
 least, over the median) instead of the delta.

@@ -635,7 +635,11 @@ measured alternately in one take. A shape of one internal structure can be tried
 python3 tools/builds.py make before --mdp REV --bench REV      # clean clones at the revisions, built release under build/sides/before/
 python3 tools/builds.py show BUILD_DIR                         # the commits a build folder was built from
 python3 tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY   # the same build with an allocator in LD_PRELOAD, build/sides/NAME/
+python3 tools/builds.py config NAME --from BUILD_DIR --config KEYS    # the same build with library keys added to its peer, build/sides/NAME/
+python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option sender_window=ring   # the library built with a Meson option
 ```
+
+What a side was made with beyond its revisions (`side.json` in its build folder) is part of its name in the pages of the takes.
 
 `make` prints `NAME mdp=<commit> bench=<commit> build=<folder>`. A folder holds `mdp_peer`, `helper_peer` and
 `invariance_driver`. `--mutations` builds a deliberately wrong build (switched on by `MDP_MUTATION`). The tool's own

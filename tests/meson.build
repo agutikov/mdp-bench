@@ -116,6 +116,8 @@ test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy
 # A build folder with an allocator preloaded (tools/builds.py preload): a stand-in peer, nothing compiled.
 test('builds_preload', python, timeout : 120,
     args : [files('test_builds_preload.py')])
+test('builds_config', python, timeout : 120,
+    args : [files('test_builds_config.py')])
 
 # The operating-point table of a take (tools/bench/operating_point.py): the medians read from synthetic run folders.
 test('operating_point', python, timeout : 120,

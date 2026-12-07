@@ -5,6 +5,7 @@ mdp.json), or of one source tree that holds the library and the peer together (a
 What names it is read from the folder's records and the checkouts they point at; nothing is taken from the folder this tool
 runs in.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -68,10 +69,21 @@ class Side:
         """What ab.json says of the side: no path of the host."""
         lib = runner.checkout_state(self.mdp_source)
         own = None if self.bench_source is None else runner.checkout_state(self.bench_source)
-        return {"name": name, "mdp": lib["commit"], "bench": own["commit"] if own else None, "dirty": bool(self.state()["dirty"]),
+        said = {"name": name, "mdp": lib["commit"], "bench": own["commit"] if own else None, "dirty": bool(self.state()["dirty"]),
                 "address": self.state()["address"]}
+        try:
+            with open(os.path.join(self.build_dir, "side.json"), encoding="utf8") as f:
+                said["made_with"] = json.load(f)   # tools/builds.py: Meson options, library keys, a preloaded library
+        except OSError:
+            pass
+        else:
+            # two settings of one build are two sides: a take's directory and the thresholds of a build against itself tell them apart
+            said["address"] += "+" + hashlib.sha1(json.dumps(said["made_with"], sort_keys=True).encode()).hexdigest()[:8]
+        return said
 
 
 def describe(identity):
-    """`mdp=<12> bench=<12|own>[ dirty]` of an identity."""
-    return "mdp=%s bench=%s%s" % (identity["mdp"][:12], identity["bench"][:12] if identity["bench"] else "own", " DIRTY" if identity["dirty"] else "")
+    """`mdp=<12> bench=<12|own>[ KEY=<what the side was made with>][ dirty]` of an identity."""
+    made = identity.get("made_with") or {}
+    extra = "".join(" %s=%s" % (k, ",".join(v) if isinstance(v, list) else v) for k, v in sorted(made.items()))
+    return "mdp=%s bench=%s%s%s" % (identity["mdp"][:12], identity["bench"][:12] if identity["bench"] else "own", extra, " DIRTY" if identity["dirty"] else "")

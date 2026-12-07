@@ -4,6 +4,7 @@
 # A point is the point `value` of the sweep `sweep` with `pinned` overrides of what the sweep pins (the same parameters, the same
 # traffic generator: the peer's); `warmup` is inside `duration`, as in a sweep file.
 # Every point whose purpose is not another size has 4 KiB messages and 4 KiB blocks.
+# A point with `latency = true` has so few requests open that its rate is the inverse of a round trip: the page reports it and judges nothing by it.
 # A point with `consume_only = "on"` is taken with a peer that neither writes nor reads the payload (`mdp_peer --consume-only`): rate and CPU only.
 
 # The budget is about 100 s: the ten points of the first set come to 96.2 s by the bound below, the eleventh adds 5 s and its run's overhead.
@@ -13,6 +14,7 @@ process_overhead_s = 0.2      # each process beyond the two
 
 [[point]]
 id = "rr-1"
+latency = true
 sweep = "reqresp_outstanding_mtu9000"
 value = 1
 warmup = "1s"
@@ -21,6 +23,7 @@ what = "request/response, 4 KiB, 1 request open"
 
 [[point]]
 id = "rr-64"
+latency = true
 sweep = "reqresp_outstanding_mtu9000"
 value = 64
 warmup = "1s"

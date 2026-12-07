@@ -90,7 +90,8 @@ def test_datagram_sizes_set():
 SET_POINTS = ["oneway-4k", "rr-1024"]
 STATE = {"ac_online": True, "platform_profile": "performance", "governor": {"performance": 8}, "orientation_only": False, "reasons": [], "load_average": [0.2, 0.5, 0.9]}
 SIDE = {"a": "a" * 40, "b": "b" * 40}
-POINT = {"oneway-4k": ("msgsize_iops", "iops", "size", 4096, 4096, "uni"), "rr-1024": ("reqresp_outstanding_mtu9000", "reqresp", "outstanding", 1024, 4096, "reqresp")}
+POINT = {"oneway-4k": ("msgsize_iops", "iops", "size", 4096, 4096, "uni"), "rr-1024": ("reqresp_outstanding_mtu9000", "reqresp", "outstanding", 1024, 4096, "reqresp"),
+         "rr-1": ("reqresp_outstanding_mtu9000", "reqresp", "outstanding", 1, 4096, "reqresp")}
 
 
 def write_take(directory, rates, same=False, missing=()):
@@ -163,6 +164,14 @@ def test_report(tmp):
     text, status = page(bad, noise, tn, ["oneway-4k"])
     check("## Worse beyond the threshold" in text and "* rr-1024 messages_per_s: -10.0 % (threshold 6 %)" in text and "**not kept**" in text and status == 1,
           "a point worse beyond its threshold keeps a change that is better elsewhere from being kept (exit %d): %s" % (status, text[:1500]))
+    # what is not a throughput rate is listed and decides nothing: CPU and the round trip of rr-1024 are worse here (the records' CPU time is fixed,
+    # so a lower rate of the same CPU is more CPU a unit), and so is the rate of the latency point rr-1
+    other = os.path.join(tmp, "other")
+    write_take(other, {"oneway-4k": rates([400000] * 3, [440000] * 3), "rr-1": rates([60000] * 3, [40000] * 3, [9437] * 3, [18874] * 3)})
+    text, status = page(other, noise, tn, ["oneway-4k"])
+    check("## Worse beyond the threshold" in text and "* rr-1 messages_per_s: -33.3 %" in text and "* rr-1 rtt_p99_us: +100.0 %" in text,
+          "every worse row is listed: " + text[:1500])
+    check("**kept**" in text and status == 0, "a latency point and a round trip decide nothing (exit %d): %s" % (status, text[:1500]))
     # one build
     one = os.path.join(tmp, "one")
     write_take(one, {"oneway-4k": rates([400000, 404000, 396000], [400000] * 3)})

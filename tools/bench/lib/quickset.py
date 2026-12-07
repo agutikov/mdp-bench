@@ -42,6 +42,7 @@ NAMES = ab.NAMES
 VARIANT = ab.VARIANT
 HISTOGRAM_STEP_PERCENT = 12.5
 SPREAD_FACTOR = 2.0            # the keep threshold of a metric of a point: this many times its spread in takes of a build against itself
+RATES = ("messages_per_s", "payload_gbytes_per_s")   # the metrics a change is judged by
 LOWER_IS_BETTER = ("cpu_ns_per_unit", "rtt_p50_us", "rtt_p99_us", "rtt_p999_us")
 LATENCY = ("rtt_p99_us", "rtt_p999_us")
 
@@ -60,6 +61,7 @@ class Point:
         self.id, self.sweep, self.value, self.what = raw["id"], raw["sweep"], raw["value"], raw["what"]
         self.pinned = dict(raw.get("pinned", {}))
         self.optional = bool(raw.get("optional", False))   # taken only when named (`--points`): not in the pass, not in its bound
+        self.latency = bool(raw.get("latency", False))     # so few requests open that its rate is the inverse of a round trip: reported, not judged
         try:
             self.warmup_s, self.duration_s = sw.parse_seconds(raw["warmup"]), sw.parse_seconds(raw["duration"])
         except ValueError as e:
@@ -368,8 +370,8 @@ def judge(delta, metric, threshold):
 
 
 def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()):
-    """(lines, exit status): the page of a directory. Exit status 0; 1 when a metric of a point is `worse` beyond its threshold or the targets named are
-    not all `better` beyond theirs; 2 damaged or a point without a counted run."""
+    """(lines, exit status): the page of a directory. Exit status 0; 1 when a rate of a throughput point is `worse` beyond its threshold or the targets
+    named are not all `better` beyond theirs; 2 damaged or a point without a counted run. Every `worse` row is listed whatever it is of."""
     doc = load(directory)
     _, every = load_set(set_path)
     points = [p for p in every if p.id in doc["points"]]
@@ -378,6 +380,7 @@ def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()
     table = read_thresholds(thresholds if thresholds is not None else THRESHOLDS)
     two = doc["b"] is not None
     problems, rows, worse, target_results = [], [], [], []
+    judged = []   # the worse rows that count: a rate (RATES) of a point that is not a latency point
     wanted = {}
     for t in targets:
         pid, _, metric = t.partition(":")
@@ -412,6 +415,8 @@ def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()
                 m["judgement"] = judge(m["delta"], metric, m["threshold"])
                 if m["judgement"].startswith("worse"):
                     worse.append((p.id, metric, m))
+                    if metric in RATES and not p.latency:
+                        judged.append((p.id, metric, m))
                 if p.id in wanted and (wanted[p.id] or ag.PRIMARY[klass]) == metric:
                     target_results.append((p.id, metric, m))
             row["metrics"].append(m)
@@ -428,8 +433,9 @@ def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()
     if worse:
         lines += ["## Worse beyond the threshold", ""] + ["* %s %s: %+.1f %% (threshold %g %%)" % (pid, metric, m["delta"], m["threshold"]) for pid, metric, m in worse] + [""]
     if wanted:
-        kept = all(m["judgement"].startswith("better") for _p, _m, m in target_results) and len(target_results) == len(wanted) and not worse
-        lines += ["## Keep rule", "", "targets: %s; each must be `better` beyond its threshold and no metric of any point `worse` beyond its own: **%s**" % (
+        kept = all(m["judgement"].startswith("better") for _p, _m, m in target_results) and len(target_results) == len(wanted) and not judged
+        lines += ["## Keep rule", "", "targets: %s; each must be `better` beyond its threshold and no rate of a throughput point `worse` beyond its own "
+                  "(CPU, round trips and the rates of the latency points are reported and decide nothing): **%s**" % (
             ", ".join(sorted(wanted)), "kept" if kept else "not kept"), ""]
         for pid, metric, m in target_results:
             lines.append("* %s %s: %+.1f %%, %s" % (pid, metric, m["delta"], m["judgement"]))
@@ -455,7 +461,7 @@ def report(directory, set_path=SET, thresholds=None, noise_path=None, targets=()
     outs = [(p.id, n, r, why) for p in points for n, r, why in data.left_out(p.id)]
     if outs:
         lines += ["", "## Runs left out", "", "| point | side | round | why |", "| --- | --- | --- | --- |"] + ["| %s | %s | %d | %s |" % (a, b, c, d.replace("|", "/")) for a, b, c, d in outs]
-    status = 2 if problems else 1 if worse or (wanted and not kept) else 0
+    status = 2 if problems else 1 if judged or (wanted and not kept) else 0
     return lines, status
 
 

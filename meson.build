@@ -45,7 +45,14 @@ if mdp_build != ''
     endif
     # build/include/mdp/ of the mdp build holds copies of the public headers and nothing else
     mdp_headers_dep = declare_dependency(compile_args : ['-I' + mdp_build / 'include'], dependencies : [spdlog_dep])
-    mdp_dep = declare_dependency(dependencies : [mdp_headers_dep, cxx.find_library('mdp', dirs : [mdp_build / 'src' / 'mdp'])])
+    # A library built with another allocator (its option `allocator`): the program has to link it as well, before the C library.
+    allocator_link_args = []
+    if described[4] != 'system'
+        allocator_libraries = {'jemalloc' : 'jemalloc', 'tcmalloc' : 'tcmalloc_minimal', 'mimalloc' : 'mimalloc'}
+        allocator_link_args = ['-Wl,--push-state,--no-as-needed', '-l' + allocator_libraries[described[4]], '-Wl,--pop-state']
+    endif
+    mdp_dep = declare_dependency(dependencies : [mdp_headers_dep, cxx.find_library('mdp', dirs : [mdp_build / 'src' / 'mdp'])],
+        link_args : allocator_link_args)
 else
     if get_option('mutations')
         error('-Dmutations=true needs -Dmdp_build=<an mdp build configured with -Dmutations=true>')
