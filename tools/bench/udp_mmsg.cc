@@ -299,13 +299,10 @@ private:
         }
     }
 
-    // Takes what has arrived, waiting up to `timeout_ms` for the first datagram.
+    // Takes what has arrived, waiting up to `timeout_ms` for the first datagram: the socket is read first and waited on only when it is empty
     void service(int timeout_ms)
     {
-        pollfd p{ fd_, POLLIN, 0 };
-        if (poll(&p, 1, timeout_ms) <= 0) {
-            return;
-        }
+        bool waited = false;
         for (int round = 0; round < 16 && !stop_; round++) {
             for (size_t i = 0; i < rx_mm_.size(); i++) {
                 rx_iov_[i] = { rx_buf_.get() + i * rx_stride_, rx_stride_ };
@@ -319,6 +316,14 @@ private:
             if (n <= 0) {
                 if (n < 0 && errno != EAGAIN && errno != EINTR && errno != ECONNREFUSED) {
                     fail(std::string("recvmmsg: ") + strerror(errno));
+                }
+                if (round == 0 && !waited && !stop_) {
+                    waited = true;
+                    pollfd p{ fd_, POLLIN, 0 };
+                    if (poll(&p, 1, timeout_ms) > 0) {
+                        round = -1; // something came: read it
+                        continue;
+                    }
                 }
                 break;
             }
