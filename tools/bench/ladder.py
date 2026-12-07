@@ -273,6 +273,7 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
             say("rung %s, %d B" % (rung, size))
             cell = {"spin": measured("rung%s %d spin 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, seconds=seconds))),
                     "wait": measured("rung%s %d wait 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--recv-wait", "wait"], seconds=seconds))),
+                    "spin_batch1": measured("rung%s %d spin 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1"], seconds=seconds))),
                     "grid": {}}
             for s in (1, 2, 3, 4):
                 for r in (1, 2, 3):
