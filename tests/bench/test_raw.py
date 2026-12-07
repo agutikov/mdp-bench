@@ -265,13 +265,18 @@ def sctp_tests():
         check(d["send"]["bytes"] == 100000 == d["recv"]["bytes"], "sctp example: 100 000 bytes at both ends")
         check(d["send"]["calls"] >= 13 and (d["send"]["calls"] == 13 or d["send"]["partial"] > 0), "sctp example: 13 calls (7 of 8, one of 4) unless a call was short")
         check(d["recv"]["fragments"] == 0, "sctp example: every message arrived whole")
+        check(set(d["sctp_stack"]) == {"fast_retransmits", "t3_retransmits", "t3_expireds", "delayed_sack_expireds"}, "sctp: the counters of the stack are in the document")
+        check(d["config"]["sndbuf_requested"] == 4 << 20 and d["config"]["rcvbuf_requested"] == 4 << 20, "sctp: the buffers default to 4 MiB")
+    d = run(SCTP, "--iov", 1000, "--batch", 8, "--count", 100, "--recv-bytes", 100)
+    if d:
+        check(d["recv"]["messages"] == 100 and d["recv"]["fragments"] == 900 and d["lost"] == 0, "sctp pieces: 100 messages read as 1000 pieces, 900 of them not the last")
     for iov, payload in (("700", 700), ("20,1000", 1020), ("20,1000,3076", 4096)):
         for batch in (1, 5, 64):
             d = run(SCTP, "--iov", iov, "--batch", batch, "--count", 333)
             if d:
                 label = "sctp iov %s batch %d" % (iov, batch)
                 check(d["send"]["messages"] == 333 == d["recv"]["messages"] and d["recv"]["bytes"] == 333 * payload, label + ": exact counts")
-    for extra in (["--streams", 4], ["--nodelay", "off"], ["--recv-wait", "wait"], ["--sndbuf", "64KiB", "--rcvbuf", "64KiB"], ["--recv-bytes", "64KiB"]):
+    for extra in (["--streams", 4], ["--nodelay", "on"], ["--recv-wait", "wait"], ["--sndbuf", "64KiB", "--rcvbuf", "64KiB"], ["--recv-bytes", "64KiB"]):
         d = run(SCTP, "--iov", 1000, "--batch", 8, "--count", 200, *extra)
         if d:
             check(d["send"]["messages"] == 200 == d["recv"]["messages"] and d["lost"] == 0, "sctp %s: exact counts" % " ".join(map(str, extra)))

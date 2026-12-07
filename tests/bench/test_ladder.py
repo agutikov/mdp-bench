@@ -67,6 +67,21 @@ def test_measured():
         ladder.host_state = real
 
 
+def test_stalled():
+    """A cell on which an SCTP retransmission timer expired is taken again; on the last attempt it is kept, with the reason."""
+    real = ladder.host_state
+    try:
+        ladder.host_state = fake_state([True] * 20)
+        results = [{"sctp_stack": {"t3_expireds": 1}}, {"sctp_stack": {"t3_expireds": 0}}]
+        m = ladder.measured("x", lambda: results.pop(0), log=open(os.devnull, "w"))
+        check(m["attempts"] == 2 and m["result"]["sctp_stack"]["t3_expireds"] == 0 and "retransmission timer" in m["discarded"][0]["why"], "a cell with a stall is taken again")
+        m = ladder.measured("x", lambda: {"sctp_stack": {"t3_expireds": 2}}, attempts=2, log=open(os.devnull, "w"))
+        check(m["attempts"] == 2 and m["orientation_only"] and any("retransmission timer" in r for r in m["reasons"]), "the last attempt is kept and says it holds a stall")
+        check(not ladder.sctp_stalled({"rates": {}}) and not ladder.sctp_stalled(None), "a result without the counters is not a stall")
+    finally:
+        ladder.host_state = real
+
+
 def test_ab():
     # a stand-in program: run_variant answers from a table, B is 10 % above A with a spread of 2 % in the pairs
     values = {"a": [100.0, 102.0, 98.0, 101.0, 99.0, 100.0], "b": [110.0, 111.0, 109.0, 112.0, 108.0, 110.0]}
@@ -131,6 +146,7 @@ def test_table():
 
 def main():
     test_measured()
+    test_stalled()
     test_ab()
     test_judge()
     test_paths_and_lists()

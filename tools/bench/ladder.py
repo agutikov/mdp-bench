@@ -12,7 +12,7 @@
           2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
           3   mdp_peer at the points oneway-4k, oneway-4k-consume, rr-1024, rr-1024-consume of the quick set (needs a clean tree)
   ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--build-b DIR] [--out FILE]
-        Rounds of two settings of raw_mmsg, raw_tcp or udp_mmsg (ARGS is the command line after the program), one after the other, the
+        Rounds of two settings of raw_mmsg, raw_tcp, raw_sctp or udp_mmsg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
         sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
   ladder.py audit [--only NAMES] [--sizes LIST]    the rows of ladder_audit.toml, each against its base at every size, into results/ladder/audit
@@ -81,6 +81,10 @@ def shutil_which(name):
     return shutil.which(name)
 
 
+def sctp_stalled(result):
+    return isinstance(result, dict) and result.get("sctp_stack", {}).get("t3_expireds", 0) > 0
+
+
 def measured(label, fn, attempts=4, log=sys.stderr):
     """fn() -> result, taken with the host state read before and after; thrown away and taken again when mains power was offline."""
     discarded = []
@@ -96,8 +100,16 @@ def measured(label, fn, attempts=4, log=sys.stderr):
             discarded.append({"attempt": attempt, "why": "mains power went offline during the take"})
             print("ladder: %s: discarded (mains power offline), taking again" % label, file=log)
             continue
+        extra = []
+        if sctp_stalled(result):
+            # an SCTP retransmission timer ran out inside the run: the window holds a stall of the timer's length, not the rate of the path
+            if attempt < attempts:
+                discarded.append({"attempt": attempt, "why": "an SCTP retransmission timer expired in the run"})
+                print("ladder: %s: discarded (SCTP retransmission timer expired), taking again" % label, file=log)
+                continue
+            extra = ["an SCTP retransmission timer expired in this cell (a stall in the window)"]
         return {"label": label, "result": result, "before": before, "after": after, "attempts": attempt, "discarded": discarded,
-                "orientation_only": before["orientation_only"] or after["orientation_only"], "reasons": sorted(set(before["reasons"] + after["reasons"]))}
+                "orientation_only": before["orientation_only"] or after["orientation_only"] or bool(extra), "reasons": sorted(set(before["reasons"] + after["reasons"] + extra))}
     raise PowerLost("%s: mains power offline in %d attempts" % (label, attempts))
 
 
@@ -318,6 +330,10 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
                     "wait": measured("rung%s %d wait 1x1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--recv-wait", "wait"], seconds=seconds))),
                     "spin_batch1": measured("rung%s %d spin 1x1 batch 1" % (rung, size), lambda: run_raw(progs.path(exe), argsf(size, 1, 1, ["--batch", "1"], seconds=seconds))),
                     "grid": {}}
+            if rung == "1a":  # the kernel's own batching of datagrams, a line of its own: eight datagrams a message, optionally coalesced at the receiver
+                for name, extra in (("gso", ["--gso", str(size)]), ("gso_gro", ["--gso", str(size), "--gro"])):
+                    args = mmsg_args(size * 8, 1, 1, ["--batch", "4"] + extra, seconds=seconds)
+                    cell[name] = measured("rung%s %d %s 1x1" % (rung, size, name), lambda args=args: run_raw(progs.path(exe), args))
             for s in (1, 2, 3, 4):
                 for r in (1, 2, 3):
                     cell["grid"]["%dx%d" % (s, r)] = measured("rung%s %d grid %dx%d" % (rung, size, s, r),
@@ -408,6 +424,7 @@ def path_get(d, path):
 
 
 DEFAULT_METRICS = {"raw_mmsg": ["rates.recv_datagrams_per_s", "cpu_busy.send.busy_cores"], "raw_tcp": ["rates.recv_messages_per_s", "cpu_busy.send.busy_cores"],
+                   "raw_sctp": ["rates.recv_messages_per_s", "cpu_busy.send.busy_cores"],
                    "udp_mmsg": ["rate_received", "send_busy_cores"], "tcp_framed": ["rate_received", "send_busy_cores"]}
 
 
@@ -608,7 +625,7 @@ def main(argv=None):
     t.add_argument("--seconds", type=float, default=2.0)
     t.add_argument("--merge", action="store_true", help="keep the rungs of the file that this take does not redo")
     a = sub.add_parser("ab")
-    a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "udp_mmsg", "tcp_framed"])
+    a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "raw_sctp", "udp_mmsg", "tcp_framed"])
     a.add_argument("--a", required=True)
     a.add_argument("--b", required=True)
     a.add_argument("--rounds", type=int, default=6)

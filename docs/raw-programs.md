@@ -120,14 +120,17 @@ raw_sctp [--iov A[,B[,C]]] [--batch N] [--send-threads S] [--recv-threads R] [--
 The shape of `raw_mmsg` on SCTP associations of the one-to-one style (`SOCK_STREAM`, `IPPROTO_SCTP`; the kernel's, the header `netinet/sctp.h` of `lksctp-tools`, no library; the
 host needs the `sctp` module, which loads on demand). A *message* is 1 to 3 iovecs of at most 65 535 B in all; **the transport keeps the boundaries**, so a call is `--batch` messages
 as one `sendmmsg` and the receiver takes them with `recvmmsg` into buffers of `--recv-bytes` (default the message) it never reads. With `--streams N` > 1 the messages of the pool
-go round robin over the `N` streams of the association (`SCTP_SNDINFO`); the streams are negotiated at the handshake. `--nodelay on` (the default) is `SCTP_NODELAY`: the transport
-does not wait to bundle. `--conns` is as in `raw_tcp` (default the smaller of the thread counts); sender thread `i` writes association `i mod C`, receiver thread `j` reads it `j mod C`.
+go round robin over the `N` streams of the association (`SCTP_SNDINFO`); the streams are negotiated at the handshake. `--nodelay` is `SCTP_NODELAY`: `off` (the default) lets the stack bundle chunks into
+packets, `on` sends each chunk at once; bundling gives two to three times the rate at 64 B, 1 KiB and 4 KiB on the host of the repository's takes. `--conns` is as in `raw_tcp` (default the smaller of the thread counts); sender thread `i` writes association `i mod C`, receiver thread `j` reads it `j mod C`.
 `--count` is messages per sender thread. At the end the senders shut their associations down and the receivers read to the end: **`send.messages` = `recv.messages` and `lost` is 0**.
-A message that arrived in pieces (a buffer smaller than the message) is counted in `recv.fragments`, not in `recv.messages`: an unread message is never counted whole. Counters:
-`send.calls`, `messages`, `bytes`, `partial` (short calls); `recv.calls`, `empty_calls`, `messages`, `fragments`, `bytes`; `window`, `rates`, `cpu`, `cpu_busy` as in `raw_mmsg`.
+A message is counted in `recv.messages` when a piece carries the end-of-record flag; the pieces before it (a `--recv-bytes` smaller than the message) are counted in `recv.fragments`. Counters:
+`send.calls`, `messages`, `bytes`, `partial` (short calls); `recv.calls`, `empty_calls`, `messages`, `fragments`, `bytes`; `window`, `rates`, `cpu`, `cpu_busy` as in `raw_mmsg`, and `sctp_stack`: the differences over the run of `FastRetransmits`, `T3Retransmits`, `T3RtxExpireds` and `DelaySackExpireds` of `/proc/net/sctp/snmp`
+(host-wide; nothing else should use SCTP while it runs). **The buffers default to 4 MiB** (`--sndbuf 0 --rcvbuf 0` is the kernel's default): at the default window the receiver drops, the sender
+retransmits and waits out a retransmission timer (the minimum is a second, `net.sctp.rto_min`), so a run was either about 570 000 messages a second at 1 KiB or a fraction of that. A non-zero
+`t3_expireds` says the window holds such a stall. The kernel caps the buffers at `rmem_max` / `wmem_max` (the owner's to raise).
 
 Worked example: `raw_sctp --iov 1000 --batch 8 --count 100`: `send.messages` 100, `send.bytes` 100 000, `send.calls` 13 (twelve of 8 and one of 4) when no call is short, `recv.messages` 100,
-`recv.fragments` 0, `lost` 0.
+`recv.fragments` 0, `lost` 0; with `--recv-bytes 100` the same run reads each message in ten pieces: `recv.messages` 100 and `recv.fragments` 900.
 
 SCTP computes a CRC-32c over every packet; on the loopback the kernel does not offload it, so the checksum is part of what the rate measures. Whether the host's network
 interfaces offload it (`ethtool -k IFACE | grep sctp`) matters for a real link and is the owner's to read, not the program's to change.

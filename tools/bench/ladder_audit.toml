@@ -412,143 +412,355 @@ base = "self-udp-mmsg"
 a = "--batch 32"
 b = "--batch 32 --no-verify"
 
-# ------------------------------------------------------------------------------------------------ raw_sctp
+# ------------------------------------------------------------------------------------------------ raw_sctp, the kernel's default buffers
+# (the first take: at the default window the receiver drops, the sender waits out a retransmission timer, and a run is either about 570 000 messages a second or a
+# fraction of that: the self rows' spread is the size of that effect; the buffers of 4 MiB took it away and are the default of the program)
 
 [[self]]
 name = "self-sctp-1x1"
 program = "raw_sctp"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[self]]
 name = "self-sctp-2x2"
 program = "raw_sctp"
-a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-batch-1"
 technique = "messages per call, 1 not 32"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-batch-8"
 technique = "messages per call, 8"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 8"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 8 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-batch-128"
 technique = "messages per call, 128"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-buffers-4MiB"
 technique = "socket buffers of 4 MiB"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB --rcvbuf 4MiB"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 4MiB --rcvbuf 4MiB --nodelay on"
 
 [[delta]]
 name = "sctp-buffers-512KiB"
 technique = "socket buffers of 512 KiB"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 512KiB --rcvbuf 512KiB"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 512KiB --rcvbuf 512KiB --nodelay on"
 
 [[delta]]
 name = "sctp-nodelay-off"
 technique = "Nagle-like bundling on (SCTP_NODELAY off)"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off --sndbuf 0 --rcvbuf 0"
 
 [[delta]]
 name = "sctp-streams-4"
 technique = "four streams, messages round robin"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --streams 4"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --streams 4 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-recv-wait"
 technique = "blocking receive, not a spin"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-iovecs-2"
 technique = "two iovecs per message"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--send-cpus 2 --recv-cpus 10 --iov 20,{rest}"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--send-cpus 2 --recv-cpus 10 --iov 20,{rest} --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-iovecs-3"
 technique = "three iovecs per message"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--send-cpus 2 --recv-cpus 10 --iov 8,12,{rest}"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--send-cpus 2 --recv-cpus 10 --iov 8,12,{rest} --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-recv-bytes-1"
-technique = "receive buffer of one byte (the message is truncated, the kernel copies less)"
+technique = "receive buffer of one byte: each message is read in 1-byte pieces (a probe of what the pieces cost)"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-bytes 1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-bytes 1 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-pin-same-core"
 technique = "pinning: both threads on one core"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 2"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 2 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-pin-sibling"
 technique = "pinning: the two hyper-threads of one core"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 3"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 3 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-pin-efficiency-core"
 technique = "pinning: the receiver on an E-core"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size} --send-cpus 2 --recv-cpus 20"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 20 --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-unpinned"
 technique = "no pinning"
 program = "raw_sctp"
 base = "self-sctp-1x1"
-a = "--iov {size} --send-cpus 2 --recv-cpus 10"
-b = "--iov {size}"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --sndbuf 0 --rcvbuf 0 --nodelay on"
 
 [[delta]]
 name = "sctp-2x2-one-assoc"
 technique = "two senders and two receivers on one association"
 program = "raw_sctp"
 base = "self-sctp-2x2"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --sndbuf 0 --rcvbuf 0 --nodelay on"
+b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --conns 1 --sndbuf 0 --rcvbuf 0 --nodelay on"
+
+
+# ------------------------------------------------------------------------------------------------ raw_sctp, buffers of 4 MiB (the program's default)
+
+[[self]]
+name = "self-sctpb-1x1"
+program = "raw_sctp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+
+[[self]]
+name = "self-sctpb-2x2"
+program = "raw_sctp"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --nodelay on"
+
+[[delta]]
+name = "sctpb-batch-1"
+technique = "messages per call, 1 not 32"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1 --nodelay on"
+
+[[delta]]
+name = "sctpb-batch-8"
+technique = "messages per call, 8"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 8 --nodelay on"
+
+[[delta]]
+name = "sctpb-batch-128"
+technique = "messages per call, 128"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128 --nodelay on"
+
+[[delta]]
+name = "sctpb-buffers-512KiB"
+technique = "socket buffers of 512 KiB"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 512KiB --rcvbuf 512KiB --nodelay on"
+
+[[delta]]
+name = "sctpb-buffers-default"
+technique = "the kernel's default buffers (what the first take had)"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0 --nodelay on"
+
+[[delta]]
+name = "sctpb-nodelay-off"
+technique = "SCTP_NODELAY off"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay off"
+
+[[delta]]
+name = "sctpb-streams-4"
+technique = "four streams, messages round robin"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --streams 4 --nodelay on"
+
+[[delta]]
+name = "sctpb-recv-wait"
+technique = "blocking receive, not a spin"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait --nodelay on"
+
+[[delta]]
+name = "sctpb-iovecs-3"
+technique = "three iovecs per message"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--send-cpus 2 --recv-cpus 10 --iov 8,12,{rest} --nodelay on"
+
+[[delta]]
+name = "sctpb-pin-sibling"
+technique = "pinning: the two hyper-threads of one core"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --send-cpus 2 --recv-cpus 3 --nodelay on"
+
+[[delta]]
+name = "sctpb-unpinned"
+technique = "no pinning"
+program = "raw_sctp"
+base = "self-sctpb-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+b = "--iov {size} --nodelay on"
+
+[[delta]]
+name = "sctpb-2x2-one-assoc"
+technique = "two senders and two receivers on one association"
+program = "raw_sctp"
+base = "self-sctpb-2x2"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --nodelay on"
+b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --conns 1 --nodelay on"
+
+[[delta]]
+name = "sctpb-2x2-streams-4"
+technique = "two and two, four streams"
+program = "raw_sctp"
+base = "self-sctpb-2x2"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --nodelay on"
+b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --streams 4 --nodelay on"
+
+
+# ------------------------------------------------------------------------------------------------ raw_sctp, buffers of 4 MiB and bundling on (the program's defaults)
+
+[[self]]
+name = "self-sctpc-1x1"
+program = "raw_sctp"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+
+[[self]]
+name = "self-sctpc-2x2"
+program = "raw_sctp"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
+
+[[delta]]
+name = "sctpc-nodelay-on"
+technique = "SCTP_NODELAY on (the state before)"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --nodelay on"
+
+[[delta]]
+name = "sctpc-batch-1"
+technique = "messages per call, 1 not 32"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 1"
+
+[[delta]]
+name = "sctpc-batch-128"
+technique = "messages per call, 128"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --batch 128"
+
+[[delta]]
+name = "sctpc-recv-wait"
+technique = "blocking receive, not a spin"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --recv-wait wait"
+
+[[delta]]
+name = "sctpc-streams-4"
+technique = "four streams, messages round robin"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --streams 4"
+
+[[delta]]
+name = "sctpc-iovecs-3"
+technique = "three iovecs per message"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--send-cpus 2 --recv-cpus 10 --iov 8,12,{rest}"
+
+[[delta]]
+name = "sctpc-unpinned"
+technique = "no pinning"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size}"
+
+[[delta]]
+name = "sctpc-buffers-default"
+technique = "the kernel's default buffers"
+program = "raw_sctp"
+base = "self-sctpc-1x1"
+a = "--iov {size} --send-cpus 2 --recv-cpus 10"
+b = "--iov {size} --send-cpus 2 --recv-cpus 10 --sndbuf 0 --rcvbuf 0"
+
+[[delta]]
+name = "sctpc-2x2-one-assoc"
+technique = "two senders and two receivers on one association"
+program = "raw_sctp"
+base = "self-sctpc-2x2"
 a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
 b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --conns 1"
+
+[[delta]]
+name = "sctpc-2x2-nodelay-on"
+technique = "two and two, SCTP_NODELAY on"
+program = "raw_sctp"
+base = "self-sctpc-2x2"
+a = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12"
+b = "--iov {size} --send-threads 2 --recv-threads 2 --send-cpus 2,4 --recv-cpus 10,12 --nodelay on"
 

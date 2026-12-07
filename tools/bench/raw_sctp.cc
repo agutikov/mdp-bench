@@ -31,8 +31,8 @@ struct flags
     std::string iov = "1024";
     int batch = 32;
     int send_threads = 1, recv_threads = 1, conns = 0, streams = 1;
-    uint64_t sndbuf = 0, rcvbuf = 0;
-    std::string nodelay = "on";
+    uint64_t sndbuf = 4 << 20, rcvbuf = 4 << 20; // the loss-free size: the audit of the buffers (the default windows drop and wait out a retransmission timer)
+    std::string nodelay = "off"; // chunks are bundled into packets: the audit of SCTP_NODELAY, two to three times the rate
     std::string recv_wait = "spin";
     uint64_t recv_bytes = 0;
     std::string send_cpus, recv_cpus;
@@ -246,6 +246,38 @@ snapshot take(const std::deque<tx_stat>& tx, const std::deque<rx_stat>& rx, cons
     return s;
 }
 
+// The host-wide counters of the SCTP stack that say a window was too small: retransmissions and expired retransmission timers. Nothing else of the host should
+// use SCTP while a program runs, so the difference over the run is the run's.
+struct sctp_counters
+{
+    uint64_t fast_retransmits = 0, t3_expireds = 0, t3_retransmits = 0, delayed_sack_expireds = 0;
+};
+
+sctp_counters read_counters()
+{
+    sctp_counters c;
+    FILE* f = fopen("/proc/net/sctp/snmp", "r");
+    if (f == nullptr) {
+        return c;
+    }
+    char name[128];
+    unsigned long long v = 0;
+    while (fscanf(f, "%127s %llu", name, &v) == 2) {
+        const std::string n = name;
+        if (n == "SctpFastRetransmits") {
+            c.fast_retransmits = v;
+        } else if (n == "SctpT3RtxExpireds") {
+            c.t3_expireds = v;
+        } else if (n == "SctpT3Retransmits") {
+            c.t3_retransmits = v;
+        } else if (n == "SctpDelaySackExpireds") {
+            c.delayed_sack_expireds = v;
+        }
+    }
+    fclose(f);
+    return c;
+}
+
 void sleep_ns(int64_t ns)
 {
     std::this_thread::sleep_for(std::chrono::nanoseconds(ns));
@@ -377,6 +409,7 @@ int run(const flags& f)
     }
 
     snapshot s0, s1;
+    const sctp_counters k0 = read_counters();
     ctl.go.store(true, std::memory_order_release);
     if (f.count != 0) {
         s0 = take(txs, rxs, c);
@@ -408,6 +441,7 @@ int run(const flags& f)
         t.join();
     }
 
+    const sctp_counters k1 = read_counters();
     const double w = static_cast<double>(s1.t - s0.t) / 1e9;
     uint64_t tx_m = 0, tx_c = 0, tx_p = 0, rx_m = 0, rx_c = 0, rx_e = 0, rx_f = 0;
     for (const tx_stat& s : txs) {
@@ -447,6 +481,9 @@ int run(const flags& f)
     j.end_array();
     j.end();
     j.kv("lost", tx_m >= rx_m ? tx_m - rx_m : 0);
+    j.begin("sctp_stack"); // host-wide counters over the whole run: a retransmission means a window was too small and the rate has a stall in it
+    j.kv("fast_retransmits", k1.fast_retransmits - k0.fast_retransmits).kv("t3_retransmits", k1.t3_retransmits - k0.t3_retransmits);
+    j.kv("t3_expireds", k1.t3_expireds - k0.t3_expireds).kv("delayed_sack_expireds", k1.delayed_sack_expireds - k0.delayed_sack_expireds).end();
     j.begin("window").kv("send_messages", win_tx).kv("send_calls", s1.tx_calls - s0.tx_calls).kv("recv_messages", win_rx);
     j.kv("recv_calls", s1.rx_calls - s0.rx_calls).kv("recv_empty_calls", s1.rx_empty - s0.rx_empty).end();
     j.begin("rates");
@@ -515,9 +552,9 @@ int main(int argc, char** argv)
     app.add_option("--recv-threads", f.recv_threads, "Receiver threads")->capture_default_str();
     app.add_option("--conns", f.conns, "Associations (default: the smaller of the thread counts)");
     app.add_option("--streams", f.streams, "Streams of an association (messages go round robin over them)")->capture_default_str();
-    app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested (0: the default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
-    app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested (0: the default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
-    app.add_option("--nodelay", f.nodelay, "SCTP_NODELAY: on or off")->capture_default_str();
+    app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested (0: the kernel's default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
+    app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested (0: the kernel's default)")->transform(CLI::AsSizeValue(false))->capture_default_str();
+    app.add_option("--nodelay", f.nodelay, "SCTP_NODELAY: on (every chunk at once) or off (the stack bundles chunks into packets)")->capture_default_str();
     app.add_option("--recv-wait", f.recv_wait, "spin (non-blocking loop) or wait (blocking, MSG_WAITFORONE)")->capture_default_str();
     app.add_option("--recv-bytes", f.recv_bytes, "Receive buffer per message (default: the payload)")->transform(CLI::AsSizeValue(false));
     app.add_option("--send-cpus", f.send_cpus, "CPU list for the sender threads (cyclic); empty: not pinned");
