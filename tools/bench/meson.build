@@ -13,3 +13,9 @@ udp_mmsg_exe = executable('udp_mmsg', 'udp_mmsg.cc',
 tcp_framed_exe = executable('tcp_framed', 'tcp_framed.cc',
     cpp_args : werror_args,
     dependencies : [bench_dep])
+
+# The raw programs of the ladder of raw limits (docs/raw-programs.md): memory, UDP with sendmmsg/recvmmsg, TCP with writev. A busy
+# loop over a pool and counters; they link nothing of the library and nothing of bench_common.
+raw_mem_exe = executable('raw_mem', 'raw_mem.cc', cpp_args : werror_args, dependencies : [thread_dep])
+raw_mmsg_exe = executable('raw_mmsg', 'raw_mmsg.cc', cpp_args : werror_args, dependencies : [thread_dep])
+raw_tcp_exe = executable('raw_tcp', 'raw_tcp.cc', cpp_args : werror_args, dependencies : [thread_dep])

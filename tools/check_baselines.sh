@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails if a baseline program (tools/bench: udp_mmsg, tcp_framed) depends on the library: it may include no header of
+# Fails if a baseline program (tools/bench: udp_mmsg, tcp_framed, raw_mem, raw_mmsg, raw_tcp) depends on the library: it may include no header of
 # include/mdp but histogram.h (the estimator of the percentiles, a value type), see the public headers only, link
 # nothing of libmdp, and call no function of namespace mdp but the histogram's. The baselines are what MDP is measured against.
 #   check_baselines.sh [BUILD_DIR]     a build folder of this repository (default build)
@@ -23,7 +23,7 @@ bad=$(grep -rnoE 'mdp::[A-Za-z_]+' tools/bench --include='*.cc' --include='*.h' 
 # 3. the build: the public headers only, and the link line names no libmdp
 [ -f "$bd/build.ninja" ] || { echo "check_baselines: $bd/build.ninja missing (build first)" >&2; exit 2; }
 mdp_build=$(tools/mdp_tree.py build "$bd")
-for exe in udp_mmsg tcp_framed; do
+for exe in udp_mmsg tcp_framed raw_mem raw_mmsg raw_tcp; do
     cmds=$(ninja -C "$bd" -t commands "tools/bench/$exe")
     if grep -qE 'libmdp(\.so|\.a)|-lmdp( |$)|src/mdp/' <<<"$cmds"; then
         fail "$exe links or compiles against the library"

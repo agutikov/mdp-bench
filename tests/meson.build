@@ -72,6 +72,12 @@ test('bench', find_program('python3'), timeout : 600,
     args : [files('bench/run_bench_tests.py'), udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe],
     depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
 
+# The raw programs of tools/bench (raw_mem, raw_mmsg, raw_tcp): their counters on counted runs, the worked examples of docs/raw-programs.md, the
+# roles, sockets and probes, the refusals. Counts only, no timing.
+test('raw_programs', find_program('python3'), timeout : 300,
+    args : [files('bench/test_raw.py'), raw_mem_exe, raw_mmsg_exe, raw_tcp_exe],
+    depends : [raw_mem_exe, raw_mmsg_exe, raw_tcp_exe])
+
 # The benchmark runner (tools/bench/run.py): orchestration with a stand-in peer of known behaviour (order, pinning, refusals, power
 # state, dirty flag, cleanup, resume) and a tiny loopback run of each program whose record is validated. Structure only.
 test('bench_runner', find_program('python3'), timeout : 600,
