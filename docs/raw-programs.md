@@ -132,8 +132,8 @@ retransmits and waits out a retransmission timer (the minimum is a second, `net.
 Worked example: `raw_sctp --iov 1000 --batch 8 --count 100`: `send.messages` 100, `send.bytes` 100 000, `send.calls` 13 (twelve of 8 and one of 4) when no call is short, `recv.messages` 100,
 `recv.fragments` 0, `lost` 0; with `--recv-bytes 100` the same run reads each message in ten pieces: `recv.messages` 100 and `recv.fragments` 900.
 
-SCTP computes a CRC-32c over every packet; on the loopback the kernel does not offload it, so the checksum is part of what the rate measures. Whether the host's network
-interfaces offload it (`ethtool -k IFACE | grep sctp`) matters for a real link and is the owner's to read, not the program's to change.
+SCTP carries a CRC-32c in every packet. On the loopback the kernel's interface offers the checksum offload (`ethtool -k lo`: `tx-checksum-sctp: on [fixed]`), so it is not computed there: a
+real link may cost more per packet, and whether its interface offloads it (`ethtool -k IFACE | grep sctp`) is for the owner to read; the program changes nothing of the host.
 
 ## Measuring with them
 

@@ -189,7 +189,10 @@ def mmsg_args(size, senders, receivers, extra=(), seconds=2.0):
 
 
 def tcp_args(size, senders, receivers, extra=(), seconds=2.0):
-    return mmsg_args(size, senders, receivers, extra, seconds)
+    """The same window and pins for the stream programs and raw_sctp, which have no --linger (nothing is lost on a stream or an association)."""
+    args = mmsg_args(size, senders, receivers, extra, seconds)
+    i = args.index("--linger")
+    return args[:i] + args[i + 2:]
 
 
 def iperf_run(proto, size, seconds, threads=1):
@@ -236,7 +239,7 @@ def iperf_run(proto, size, seconds, threads=1):
     return out
 
 
-def iperf3_run(proto, size, seconds, threads=1):
+def iperf3_run(proto, size, seconds, threads=1, window=None):
     """iperf3 over the loopback (TCP or SCTP, one message of `size` bytes per write, `threads` parallel streams on the sender CPUs, the server on the
     first receiver CPU, its JSON). The client's document carries what the server received. Not held to any verdict of the suite."""
     path = shutil_which("iperf3")
@@ -246,9 +249,11 @@ def iperf3_run(proto, size, seconds, threads=1):
     srv_cmd = ["taskset", "-c", str(RECV_CPUS[0]), path, "-s", "-1", "-p", str(port), "-B", LOCAL, "-J"]
     cli_cmd = ["taskset", "-c", cpu_arg(SEND_CPUS, threads), path, "-c", LOCAL, "-p", str(port), "-J", "-l", str(size), "-t", "%g" % seconds, "-P", str(threads), "-O", "0"]
     if proto == "sctp":
-        cli_cmd.append("--sctp")
+        cli_cmd.append("--sctp")  # no -N: iperf3's own setting, the stack bundles (the raw program's default too)
     else:
         cli_cmd.append("-N")
+    if window:
+        cli_cmd += ["-w", window]
     srv = subprocess.Popen(srv_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     time.sleep(0.5)
     t0 = time.time()
@@ -302,12 +307,14 @@ def pair_run(progs, name, args_tx, args_rx, size, seconds, extra_tx=(), extra_rx
 
 # ------------------------------------------------------------------------------------------------------------ the take
 
-def take_rungs(progs, rungs, seconds, log=sys.stderr):
+def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
     out = {"schema": 1, "fingerprint": fingerprint(), "sizes": list(SIZES), "seconds": seconds}
 
     def say(msg):
         print("ladder: " + msg, file=log)
         log.flush()
+        if checkpoint:
+            checkpoint(out)  # what is taken so far, so that a crash of a later cell does not lose the hour before it
 
     if "0" in rungs:
         out["rung0"] = {}
@@ -344,8 +351,9 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
         for size in SIZES:
             say("rung 1i, %d B" % size)
             cell = {proto: measured("rung1i %s %d" % (proto, size), lambda proto=proto: iperf_run(proto, size, seconds + 1.5)) for proto in ("tcp", "udp")}
-            for proto in ("tcp", "sctp"):
-                cell["iperf3_" + proto] = measured("rung1i iperf3 %s %d" % (proto, size), lambda proto=proto: iperf3_run(proto, size, seconds + 1.5))
+            # SCTP twice: with the window of the raw program (-w 4M) and with iperf3's own defaults, which at the kernel's buffers stall on this host (the evaluation page)
+            for key, proto, window in (("iperf3_tcp", "tcp", None), ("iperf3_sctp", "sctp", "4M"), ("iperf3_sctp_default", "sctp", None)):
+                cell[key] = measured("rung1i %s %d" % (key, size), lambda proto=proto, window=window: iperf3_run(proto, size, seconds + 1.5, window=window))
             out["rung1i"][str(size)] = cell
     if "2" in rungs:
         out["rung2"] = {}
@@ -364,7 +372,12 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr):
 def take_main(args):
     progs = Programs(os.path.abspath(args.build))
     rungs = args.rungs.split(",")
-    doc = take_rungs(progs, rungs, args.seconds)
+    os.makedirs(args.out, exist_ok=True)
+
+    def checkpoint(partial):
+        with open(os.path.join(args.out, "ladder.partial.json"), "w") as f:
+            json.dump(partial, f, sort_keys=True)
+    doc = take_rungs(progs, rungs, args.seconds, checkpoint=checkpoint)
     if "3" in rungs:
         doc["rung3"] = take_rung3(args)
     os.makedirs(args.out, exist_ok=True)
@@ -376,6 +389,9 @@ def take_main(args):
     with open(path, "w") as f:
         json.dump(doc, f, indent=1, sort_keys=True)
         f.write("\n")
+    partial = os.path.join(args.out, "ladder.partial.json")
+    if os.path.exists(partial):
+        os.remove(partial)
     print(path)
     return 0
 
