@@ -1,0 +1,122 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "04382f4fd48985d9dd3a93ead6109e127b1f6a1c",
+  "bench": "8e4f9d8ed32d881d04ca8bb29c6dce348740d0d2",
+  "dirty": false,
+  "address": "04382f4fd48985d9dd3a93ead6109e127b1f6a1c/8e4f9d8ed32d881d04ca8bb29c6dce348740d0d2"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "e05920a06da33a72da8b992b9d3a11b800a3db86",
+  "bench": "8e4f9d8ed32d881d04ca8bb29c6dce348740d0d2",
+  "dirty": false,
+  "address": "e05920a06da33a72da8b992b9d3a11b800a3db86/8e4f9d8ed32d881d04ca8bb29c6dce348740d0d2"
+ },
+ "schema": 1,
+ "points": [
+  "peers-16"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/s18-gso-final/mdp-bench/build/bench-release",
+    "build/sides/s18-gro/mdp-bench/build/bench-release",
+    "--set",
+    "tools/bench/quick_peers_long.toml",
+    "--no-build",
+    "--rounds",
+    "4",
+    "--out",
+    "runs/s18-gro-peers-30s"
+   ],
+   "tools": "3fead37b359dc9177847c921020e51e71e62b1d0+dirty-ee65e7c9",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     2.29,
+     4.77,
+     4.46
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     7.62,
+     6.73,
+     5.44
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 84.7
+    },
+    {
+     "round": 2,
+     "seconds": 86.4
+    },
+    {
+     "round": 3,
+     "seconds": 81.2
+    },
+    {
+     "round": 4,
+     "seconds": 78.2
+    }
+   ],
+   "pairs": [
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r1.cba8e256e1",
+     "b": "unoptimized.peers=16.r1.0e30d74c89"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r2.017cc405ad",
+     "b": "unoptimized.peers=16.r2.1d6b35ac1c"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r3.05c66b6eb4",
+     "b": "unoptimized.peers=16.r3.2d790ece1f"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r4.67ba9176ef",
+     "b": "unoptimized.peers=16.r4.7f5084d38b"
+    }
+   ]
+  }
+ ]
+}

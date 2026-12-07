@@ -107,6 +107,18 @@ The rate of `oneway-4k-consume` is a weak detector by its own spread, like `peer
 `rr-1024-consume` are the points to read for a smaller one. Two points are weak detectors by their own spread: `peers-16` (16 senders on one set of CPUs) and `mixed` (a transfer in the
 way of the requests) move by tens of percent between runs, so only a large effect shows there.
 
+## Other datagram sizes
+
+The points above send datagrams of 4 KiB. A change of what happens to a datagram in the kernel is also taken at 1 KiB datagrams (a path of MTU 1500) and 8 KiB
+datagrams (MTU 9000): `tools/bench/quick_datagram_sizes.toml`, six points (one-way, one-way consume-only and request/response of each size), with thresholds of
+their own, from one take of a build against itself of six rounds (`results/build-pair/quick-set/datagram-sizes-self`). One take is a thin basis: a spread seen
+once may be wider the next time, and a delta near a threshold is retaken.
+
+    ./run_benchmarks.sh quick BUILD_A BUILD_B --rounds 6 --out DIR --set tools/bench/quick_datagram_sizes.toml --thresholds tools/bench/quick_thresholds_datagram_sizes.toml
+
+A third set has one point, `peers-16` with a window of 30 s (`tools/bench/quick_peers_long.toml`): in the 7 s above the run ends while the sender's queue and the
+confirmation entries are still filling, `bounded_memory` then fails in some runs of an unchanged library, and the long window tells that from memory that keeps growing.
+
 ## Measured cost
 
 Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in

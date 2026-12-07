@@ -70,6 +70,22 @@ def test_set():
           "every threshold of tools/bench/quick_thresholds.toml names a point of the set and a metric the page judges")
 
 
+def test_datagram_sizes_set():
+    doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_datagram_sizes.toml"))
+    for p in points:
+        prm = next(r for r in __import__("plan").expand(p.sweep_of(run_tool.load_sweep)) if r["variant"] == q.VARIANT)["params"]
+        want = 1024 if "-1k" in p.id else 8192
+        check((prm["size"], prm["block_size"]) == (want, want), "%s: one datagram of %d bytes a message, got %s" % (p.id, want, (prm["size"], prm["block_size"])))
+        check((prm["consume_only"] == "on") == p.id.endswith("-consume"), "%s: the parameter consume_only is %s" % (p.id, prm["consume_only"]))
+    bound = q.planned_bound(doc, points, run_tool.load_sweep)
+    check(bound <= doc["budget_s"], "datagram sizes: the bound of a pass, %.1f s, is inside the budget of %g s" % (bound, doc["budget_s"]))
+    got = q.read_thresholds(os.path.join(ROOT, "tools", "bench", "quick_thresholds_datagram_sizes.toml"))
+    check(got and {pid for pid, _ in got} == {p.id for p in points}, "every point of the set of datagram sizes has thresholds of its own")
+    doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_peers_long.toml"))
+    check([p.id for p in points] == ["peers-16"] and points[0].duration_s == 30 and q.planned_bound(doc, points, run_tool.load_sweep) <= doc["budget_s"],
+          "the long window of peers-16: one point, 30 s, inside its budget")
+
+
 # ------------------------------------------------------------------------------------------------------------------ report
 SET_POINTS = ["oneway-4k", "rr-1024"]
 STATE = {"ac_online": True, "platform_profile": "performance", "governor": {"performance": 8}, "orientation_only": False, "reasons": [], "load_average": [0.2, 0.5, 0.9]}
@@ -227,6 +243,7 @@ def main():
         return 77
     with tempfile.TemporaryDirectory(prefix="test-quick-") as tmp:
         test_set()
+        test_datagram_sizes_set()
         test_report(tmp)
         test_dry_run(tmp)
         if peer:

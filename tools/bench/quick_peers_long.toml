@@ -1,0 +1,16 @@
+# The point `peers-16` of the quick set with a window of 30 s. In the 7 s of the quick set the run ends while the sender's queue and the confirmation entries are
+# still filling, and `bounded_memory`, which fits the resident memory over the last third of a run, then fails in some runs of an unchanged library; the long
+# window tells that from memory that keeps growing. Taken by `./run_benchmarks.sh quick BUILD_A BUILD_B --set tools/bench/quick_peers_long.toml --rounds 4`.
+
+budget_s = 100.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "peers-16"
+sweep = "peers_iops"
+value = 16
+pinned = { size = "4KiB", block_size = "4KiB" }
+warmup = "1s"
+duration = "30s"
+what = "one-way 4 KiB, 16 senders to one receiver, a window of 30 s"

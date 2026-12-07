@@ -1,0 +1,99 @@
+# The keep thresholds of the quick set: 2 times the largest spread of the pair ratios of a build against itself, per point and metric.
+# Taken by `run_benchmarks.sh quick --derive DIR...`; read with a floor (the class's noise bound, a histogram bucket for a round-trip percentile).
+# Host state of the takes: AC on, profile performance, governor performance x4, load 0.45/0.61/0.91
+
+[[threshold]]
+point = "oneway-1k"
+metric = "cpu_ns_per_unit"
+percent = 1.8
+spread = 0.9              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-1k"
+metric = "messages_per_s"
+percent = 3.0
+spread = 1.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-1k-consume"
+metric = "cpu_ns_per_unit"
+percent = 4.3
+spread = 2.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-1k-consume"
+metric = "messages_per_s"
+percent = 4.1
+spread = 2.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1k"
+metric = "cpu_ns_per_unit"
+percent = 1.4
+spread = 0.7              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1k"
+metric = "messages_per_s"
+percent = 3.2
+spread = 1.6              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1k"
+metric = "rtt_p999_us"
+percent = 42.2
+spread = 21.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-1k"
+metric = "rtt_p99_us"
+percent = 25.8
+spread = 12.9              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-8k"
+metric = "cpu_ns_per_unit"
+percent = 0.6
+spread = 0.3              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-8k"
+metric = "messages_per_s"
+percent = 3.4
+spread = 1.7              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-8k-consume"
+metric = "cpu_ns_per_unit"
+percent = 24.8
+spread = 12.4              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "oneway-8k-consume"
+metric = "messages_per_s"
+percent = 54.5
+spread = 27.2              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-8k"
+metric = "cpu_ns_per_unit"
+percent = 3.0
+spread = 1.5              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-8k"
+metric = "messages_per_s"
+percent = 1.5
+spread = 0.7              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-8k"
+metric = "rtt_p999_us"
+percent = 64.3
+spread = 32.1              # the largest spread seen, in 6 pairs of 1 take
+
+[[threshold]]
+point = "rr-8k"
+metric = "rtt_p99_us"
+percent = 16.7
+spread = 8.3              # the largest spread seen, in 6 pairs of 1 take
