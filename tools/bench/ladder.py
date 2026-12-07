@@ -14,6 +14,8 @@
         Rounds of two settings of raw_mmsg, raw_tcp or udp_mmsg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
         sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
+  ladder.py audit [--only NAMES] [--sizes LIST]    the rows of ladder_audit.toml, each against its base at every size, into results/ladder/audit
+  ladder.py audit-report                           the table of those files, the verdict of each against the threshold of its base
   ladder.py show FILE      the one-line figures of a take or of an ab file
 
 Orientation only: short windows, one repeat per cell. The programs are looked for in --build (default build/bench-release).
@@ -376,47 +378,129 @@ def median(v):
     return statistics.median(v)
 
 
-def ab_main(args):
-    progs = Programs(os.path.abspath(args.build))
-    metrics = args.metric or DEFAULT_METRICS[args.program]
-    rounds = []
-    for r in range(args.rounds):
+def ab_run(progs, program, a_args, b_args, rounds, seconds, metrics=None, log=sys.stderr):
+    """Rounds of two settings, the order flipping every round: {rounds, summary per metric, threshold_percent}."""
+    metrics = metrics or DEFAULT_METRICS[program]
+    rows = []
+    for r in range(rounds):
         order = ("a", "b") if r % 2 == 0 else ("b", "a")
-        row = {"round": r + 1, "order": "".join(order)}
-
-        def one(side):
-            argsline = args.a if side == "a" else args.b
-            return run_variant(progs, args.program, argsline, args.seconds)
         got = {}
         for side in order:
-            m = measured("ab %s round %d %s" % (args.program, r + 1, side), lambda side=side: one(side))
-            got[side] = m
-        row["a"] = {k: path_get(got["a"]["result"], k) for k in metrics}
-        row["b"] = {k: path_get(got["b"]["result"], k) for k in metrics}
-        row["state"] = {"a": got["a"]["before"]["reasons"], "b": got["b"]["before"]["reasons"]}
-        row["lost"] = {s: got[s]["result"].get("lost") for s in "ab"}
-        rounds.append(row)
-        print("round %d (%s): %s" % (r + 1, row["order"], " | ".join("%s a=%.4g b=%.4g" % (k, row["a"][k], row["b"][k]) for k in metrics)), file=sys.stderr)
+            line = a_args if side == "a" else b_args
+            got[side] = measured("ab %s round %d %s" % (program, r + 1, side), lambda line=line: run_variant(progs, program, line, seconds))
+        row = {"round": r + 1, "order": "".join(order), "a": {k: path_get(got["a"]["result"], k) for k in metrics},
+               "b": {k: path_get(got["b"]["result"], k) for k in metrics}, "lost": {s_: got[s_]["result"].get("lost") for s_ in "ab"},
+               "loss_percent": {s_: loss_percent(got[s_]["result"]) for s_ in "ab"},
+               "orientation_reasons": sorted(set(got["a"]["reasons"] + got["b"]["reasons"])), "discarded": got["a"]["discarded"] + got["b"]["discarded"]}
+        rows.append(row)
+        print("round %d (%s): %s" % (r + 1, row["order"], " | ".join("%s a=%.4g b=%.4g" % (k, row["a"][k], row["b"][k]) for k in metrics)), file=log)
     summary = {}
     for k in metrics:
-        a = [x["a"][k] for x in rounds]
-        b = [x["b"][k] for x in rounds]
+        a = [x["a"][k] for x in rows]
+        b = [x["b"][k] for x in rows]
         ratios = [y / x for x, y in zip(a, b) if x]
         summary[k] = {"a_median": median(a), "b_median": median(b), "delta_percent": (median(b) / median(a) - 1) * 100 if median(a) else None,
                       "ratio_least": min(ratios), "ratio_largest": max(ratios), "pair_spread_percent": (max(ratios) - min(ratios)) * 100,
                       "a_spread_percent": (max(a) - min(a)) / median(a) * 100, "rounds": len(a)}
-    doc = {"schema": 1, "program": args.program, "a": args.a, "b": args.b, "rounds": rounds, "summary": summary, "metrics": metrics, "seconds": args.seconds,
-           "self": args.a == args.b, "threshold_percent": {k: SPREAD_FACTOR * v["pair_spread_percent"] for k, v in summary.items()},
-           "fingerprint": fingerprint()}
+    return {"schema": 1, "program": program, "a": a_args, "b": b_args, "rounds": rows, "summary": summary, "metrics": metrics, "seconds": seconds,
+            "self": a_args == b_args, "threshold_percent": {k: SPREAD_FACTOR * v["pair_spread_percent"] for k, v in summary.items()},
+            "loss_percent_median": {s_: median([x["loss_percent"][s_] for x in rows]) for s_ in "ab"}}
+
+
+def loss_percent(result):
+    """Of the datagrams the sender put in the window, those the receiver did not count (a pair of processes: of the messages sent)."""
+    if "window" in result:
+        sent = result["window"].get("send_datagrams") or 0
+        return 100.0 * result.get("lost_in_window", 0) / sent if sent else 0.0
+    sent = result.get("rate_sent") or 0
+    return 100.0 * max(0.0, sent - result.get("rate_received", 0)) / sent if sent else 0.0
+
+
+def ab_main(args):
+    progs = Programs(os.path.abspath(args.build))
+    doc = ab_run(progs, args.program, args.a, args.b, args.rounds, args.seconds, args.metric)
+    doc["fingerprint"] = fingerprint()
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w") as f:
             json.dump(doc, f, indent=1, sort_keys=True)
             f.write("\n")
-    for k, v in summary.items():
+    for k, v in doc["summary"].items():
         print("%s: a %.5g, b %.5g, delta %+.1f %%, pairs %.3f .. %.3f, spread %.1f %%" % (k, v["a_median"], v["b_median"], v["delta_percent"], v["ratio_least"],
                                                                                         v["ratio_largest"], v["pair_spread_percent"]))
     return 0
+
+
+# ------------------------------------------------------------------------------------------------------------ the audit
+
+def audit_main(args):
+    """The rows of ladder_audit.toml: each delta against its base at every size, six rounds, the threshold from the base's own rounds against itself."""
+    import tomllib
+    with open(args.table, "rb") as f:
+        table = tomllib.load(f)
+    st = table["settings"]
+    progs = Programs(os.path.abspath(args.build))
+    out = args.out
+    os.makedirs(out, exist_ok=True)
+    only = set(args.only.split(",")) if args.only else None
+    sizes = [int(x) for x in args.sizes.split(",")] if args.sizes else st["sizes"]
+
+    def fill(text, size):
+        return text.format(size=size, rest=size - 20, size8=size * 8, seconds="%gs" % st["seconds"])
+    entries = [dict(d, kind="self") for d in table.get("self", [])] + [dict(d, kind="delta") for d in table.get("delta", [])]
+    for e in entries:
+        if only and e["name"] not in only:
+            continue
+        for size in sizes:
+            path = os.path.join(out, "%s.%d.json" % (e["name"], size))
+            if os.path.exists(path) and not args.force:
+                continue
+            base = fill(table["base"][e["program"]], size)
+            a = base + " " + fill(e.get("a", ""), size)
+            b = a if e["kind"] == "self" else base + " " + fill(e["b"], size)
+            print("audit: %s %d" % (e["name"], size), file=sys.stderr)
+            doc = ab_run(progs, e["program"], a, b, st["rounds"], st["seconds"])
+            doc.update({"name": e["name"], "size": size, "base": e.get("base"), "why": e.get("why", ""), "technique": e.get("technique", "")})
+            with open(path, "w") as f:
+                json.dump(doc, f, indent=1, sort_keys=True)
+                f.write("\n")
+    return 0
+
+
+def judge(delta, threshold):
+    if delta is None:
+        return "no number"
+    if delta >= threshold:
+        return "better, beyond %.1f %%" % threshold
+    if delta <= -threshold:
+        return "worse, beyond %.1f %%" % threshold
+    return "within %.1f %%" % threshold
+
+
+def audit_report(out, table_path):
+    """The markdown table of an audit directory: per delta and size the delta of the received rate, the threshold of its base, the verdict."""
+    import tomllib
+    with open(table_path, "rb") as f:
+        table = tomllib.load(f)
+    docs = {}
+    for fn in sorted(os.listdir(out)):
+        if fn.endswith(".json") and fn != "audit.json":
+            d = json.load(open(os.path.join(out, fn)))
+            docs[(d["name"], d["size"])] = d
+    lines = ["| delta | program | base | size | rate A | rate B | delta | threshold | verdict | sender cores A / B | loss A / B |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    selfs = {(d["name"], d["size"]): d for d in docs.values() if d["self"]}
+    for (name, size), d in sorted(docs.items(), key=lambda kv: (not kv[1]["self"], kv[0][0], kv[0][1])):
+        rate = d["metrics"][0]
+        cpu = d["metrics"][1] if len(d["metrics"]) > 1 else None
+        sm = d["summary"][rate]
+        ref = selfs.get((d.get("base") or name, size))
+        thr = ref["threshold_percent"][rate] if ref else sm["pair_spread_percent"] * SPREAD_FACTOR
+        verdict = "self: spread %.1f %%, threshold %.1f %%" % (sm["pair_spread_percent"], thr) if d["self"] else judge(sm["delta_percent"], thr)
+        cores = "%.2f / %.2f" % (d["summary"][cpu]["a_median"], d["summary"][cpu]["b_median"]) if cpu else ""
+        lines.append("| %s | %s | %s | %d | %.0f | %.0f | %+.1f %% | %.1f %% | %s | %s | %.2f / %.2f %% |" % (
+            name, d["program"], d.get("base") or "", size, sm["a_median"], sm["b_median"], sm["delta_percent"], thr, verdict, cores,
+            d["loss_percent_median"]["a"], d["loss_percent_median"]["b"]))
+    return "\n".join(lines)
 
 
 def show_main(args):
@@ -447,11 +531,24 @@ def main(argv=None):
     a.add_argument("--metric", action="append")
     a.add_argument("--out")
     a.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    u = sub.add_parser("audit")
+    u.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
+    u.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
+    u.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
+    u.add_argument("--only")
+    u.add_argument("--sizes")
+    u.add_argument("--force", action="store_true")
+    r = sub.add_parser("audit-report")
+    r.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
+    r.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
     s = sub.add_parser("show")
     s.add_argument("file")
     args = ap.parse_args(argv)
     try:
-        return {"take": take_main, "ab": ab_main, "show": show_main}[args.cmd](args)
+        if args.cmd == "audit-report":
+            print(audit_report(args.out, args.table))
+            return 0
+        return {"take": take_main, "ab": ab_main, "audit": audit_main, "show": show_main}[args.cmd](args)
     except PowerLost as e:
         print("ladder: " + str(e), file=sys.stderr)
         return 3
