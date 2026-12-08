@@ -108,8 +108,7 @@ struct options
     bool verify = true;
     bool consume_only = false; // load messages are neither written nor read: counted only (implies verify off)
 
-    int cpu_sender = -1;
-    int cpu_receiver = -1;
+    int cpu_engine = -1;
     std::vector<int> cpu_app;
 
     std::string log_level;         // empty: the library default

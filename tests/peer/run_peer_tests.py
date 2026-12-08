@@ -728,23 +728,23 @@ def task_info(pid):
 @scenario
 def affinity():
     cpus = sorted(os.sched_getaffinity(0))
-    a, b, c = cpus[0], cpus[1 % len(cpus)], cpus[2 % len(cpus)]
+    a, c = cpus[0], cpus[1 % len(cpus)]
     r = receiver("aff_r", 1)
-    s = Peer("aff_s", ["--dest", r.dest(), "--rate", "1000msg/s", "--duration", "2500ms", "--cpu-sender", str(a), "--cpu-receiver", str(b), "--cpu-app", str(c)])
+    s = Peer("aff_s", ["--dest", r.dest(), "--rate", "1000msg/s", "--duration", "2500ms", "--cpu-engine", str(a), "--cpu-app", str(c)])
     time.sleep(1.2)
     tasks = task_info(s.p.pid)
     s.wait()
     r.wait()
     clean(s, "affinity sender")
-    want = {"mdp-send": a, "mdp-recv": b, "peer-gen": c, "peer-rx": c, "peer-evt": c, "main": c}
+    want = {"mdp-engine": a, "peer-gen": c, "peer-rx": c, "peer-evt": c, "main": c}
     for comm, cpu in want.items():
         threads = tasks.get(comm, [])
         check(len(threads) >= 1, "affinity: no thread named %s in %s" % (comm, sorted(tasks)))
         for allowed, processor in threads:
             check(allowed == str(cpu), "affinity: %s allowed on %s, expected %s" % (comm, allowed, cpu))
             check(processor == cpu, "affinity: %s last ran on %s, expected %s" % (comm, processor, cpu))
-    check(s.summary["cpu_threads_known"] and s.summary["cpu_send_thread_s"] >= 0 and s.summary["cpu_app_threads_s"] >= 0 and s.summary["cpu_user_s"] + s.summary["cpu_system_s"] > 0, "affinity: per-thread cpu reported")
-    bad = run_peer("aff_bad", ["--cpu-sender", "60000"])
+    check(s.summary["cpu_threads_known"] and s.summary["cpu_engine_thread_s"] >= 0 and s.summary["cpu_app_threads_s"] >= 0 and s.summary["cpu_user_s"] + s.summary["cpu_system_s"] > 0, "affinity: per-thread cpu reported")
+    bad = run_peer("aff_bad", ["--cpu-engine", "60000"])
     check(bad.rc == 2 and "cpu" in bad.out.lower(), "affinity: a CPU that does not exist is refused: %r" % bad.out[-200:])
 
 

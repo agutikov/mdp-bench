@@ -198,16 +198,15 @@ def run_original(peer, secs, rcpu, scpu, tmp):
 
 def run_current(peer, secs, size, rcpu, scpu, rapp, sapp, sargs, rargs, tmp):
     rp, sp = free_port(), free_port()
-    r0, r1 = cpus_of(rcpu)[:2]
-    s0, s1 = cpus_of(scpu)[:2]
+    r0, s0 = cpus_of(rcpu)[0], cpus_of(scpu)[0]  # the engine of each side; the original has two threads there
     rj, sj = os.path.join(tmp, "r.json"), os.path.join(tmp, "s.json")
     for f in (rj, sj):
         if os.path.exists(f):
             os.remove(f)
-    rcmd = [peer, "--listen", "127.0.0.1:%d" % rp, "--cpu-receiver", str(r0), "--cpu-sender", str(r1), "--cpu-app", rapp,
+    rcmd = [peer, "--listen", "127.0.0.1:%d" % rp, "--cpu-engine", str(r0), "--cpu-app", rapp,
             "--expect-sources", "1", "--log-level", "warn", "--quiet", "--json", rj] + shlex.split(rargs)
-    scmd = [peer, "--listen", "127.0.0.1:%d" % sp, "--dest", "127.0.0.1:%d" % rp, "--cpu-receiver", str(s0),
-            "--cpu-sender", str(s1), "--cpu-app", sapp, "--size", str(size), "--duration", "%gs" % secs, "--warmup", "1s",
+    scmd = [peer, "--listen", "127.0.0.1:%d" % sp, "--dest", "127.0.0.1:%d" % rp, "--cpu-engine", str(s0),
+            "--cpu-app", sapp, "--size", str(size), "--duration", "%gs" % secs, "--warmup", "1s",
             "--log-level", "warn", "--quiet", "--json", sj] + shlex.split(sargs)
     rlog, slog = open(os.path.join(tmp, "r.out"), "w"), open(os.path.join(tmp, "s.out"), "w")
     u0 = udp_counters()
@@ -231,7 +230,7 @@ def run_current(peer, secs, size, rcpu, scpu, rapp, sapp, sargs, rargs, tmp):
     u1 = udp_counters()
     rlog.close()
     slog.close()
-    res = {"busy": busy_share(a, b, [r0, r1] + cpus_of(rapp) + [s0, s1] + cpus_of(sapp)), "udp": udp_delta(u0, u1), "rss": rss,
+    res = {"busy": busy_share(a, b, [r0] + cpus_of(rapp) + [s0] + cpus_of(sapp)), "udp": udp_delta(u0, u1), "rss": rss,
            "exit": (s.returncode, r.returncode), "cmd": (rcmd, scmd)}
     try:
         sd, rd = json.load(open(sj)), json.load(open(rj))

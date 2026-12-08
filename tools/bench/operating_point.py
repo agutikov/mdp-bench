@@ -60,9 +60,9 @@ def read_run(folder):
         observed = coll["process"]["observed_s"]
         threads = {t["name"]: t for t in coll["process"]["threads"]}
         out[(role, "rate")] = summary["primary_value"]
-        for thread in ("mdp-recv", "mdp-send"):
-            t = threads.get(thread, {})
-            out[(role, thread + " busy")] = t.get("cpu_s", 0.0) / observed
+        for thread in ("mdp-engine", "mdp-recv", "mdp-send"):  # a build has the engine, or the other two
+            if thread in threads:
+                out[(role, thread + " busy")] = threads[thread]["cpu_s"] / observed
         out[(role, "application busy")] = sum(t["cpu_s"] for n, t in threads.items() if n.startswith("peer-") or n == "mdp_peer") / observed
         io = summary["stats"]["io"]
         out[(role, "datagrams per recvmmsg")] = io["recvmmsg_datagrams"] / max(io["recvmmsg_calls"], 1)
@@ -107,7 +107,8 @@ def main(argv=None):
     sides = collect(a.take)
     wanted = [p for p in a.points.split(",") if p] or list(dict.fromkeys(POINTS.values()))
     rows = [("rate", "rate"), ("datagrams per recvmmsg", "datagrams per recvmmsg"), ("recvmmsg calls a second", "recvmmsg calls a second"),
-            ("datagrams per sendmmsg", "datagrams per sendmmsg"), ("mdp-recv busy", "mdp-recv busy"), ("mdp-send busy", "mdp-send busy"),
+            ("datagrams per sendmmsg", "datagrams per sendmmsg"), ("mdp-engine busy", "mdp-engine busy"),
+            ("mdp-recv busy", "mdp-recv busy"), ("mdp-send busy", "mdp-send busy"),
             ("application busy", "application busy"), ("pending_transmissions mean", "pending transmissions, mean"),
             ("pending_transmissions max", "pending transmissions, largest"), ("pending_confirmations mean", "pending confirmations, mean"),
             ("pending_confirmations max", "pending confirmations, largest"), ("delivery_queue_length mean", "delivery queue, mean"),

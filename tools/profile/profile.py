@@ -537,7 +537,7 @@ def pick_numbers(s):
     c = (s.get("stats") or {}).get("counters", {})
     io = (s.get("stats") or {}).get("io", {})
     keep = {k: s.get(k) for k in ("role", "msgs_per_s", "tx_messages", "rx_messages", "requests_sent", "responses_received", "cpu_user_s", "cpu_system_s",
-                                  "cpu_ns_per_msg", "cpu_recv_thread_s", "cpu_send_thread_s", "cpu_app_threads_s", "send_queue_full_retries",
+                                  "cpu_ns_per_msg", "cpu_engine_thread_s", "cpu_app_threads_s", "send_queue_full_retries",
                                   "retransmitted_bytes_share", "request_recovery_ms", "rtt_us_p50", "confirm_us_p50", "tx_packets_per_s", "rx_packets_per_s",
                                   "reassembly_bytes_peak", "verification_clean", "late_sends", "schedule_lag_max_us") if k in s}
     for k in ("retransmissions_data", "retransmissions_confirmation", "tx_data_packets", "rx_queue_full", "blocks_dropped_limit", "datagrams_dropped"):

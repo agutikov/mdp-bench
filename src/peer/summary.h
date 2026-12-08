@@ -15,7 +15,7 @@
 // definition that the code and the generator of the schema read
 
 // Changes with any field added, removed or renamed.
-#define MDP_PEER_SUMMARY_SCHEMA_VERSION 4
+#define MDP_PEER_SUMMARY_SCHEMA_VERSION 5
 
 // clang-format off
 
@@ -100,8 +100,7 @@
     X(cpu_ns_per_msg, d, "nanoseconds per message", "", "Process CPU nanoseconds per message sent plus message received, over the window") \
     X(cpu_ns_per_byte, d, "nanoseconds per byte", "", "Process CPU nanoseconds per payload byte sent plus received, over the window") \
     X(cpu_threads_known, b, "flag", "", "Per-thread CPU times were available (/proc)") \
-    X(cpu_recv_thread_s, d, "seconds", "", "CPU time of the library receiver thread, seconds (clock tick resolution)") \
-    X(cpu_send_thread_s, d, "seconds", "", "CPU time of the library sender thread, seconds") \
+    X(cpu_engine_thread_s, d, "seconds", "", "CPU time of the library's engine thread, seconds (clock tick resolution)") \
     X(cpu_app_threads_s, d, "seconds", "", "CPU time of the peer's own threads, seconds") \
     MDP_PEER_HISTOGRAM(X, confirm, "Time from send() to the received confirmation,", "") \
     MDP_PEER_HISTOGRAM(X, confirm_intended, "Open loop: time from the intended send time to the received confirmation (no samples in a closed loop),", "") \

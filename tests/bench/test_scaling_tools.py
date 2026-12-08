@@ -67,6 +67,10 @@ def test_figures():
     text, second = scaling.saturation_text([g])
     check(text.startswith("none (highest: resp/mdp-send 0.50)"), "0.50 is not saturated, the highest is named: %s" % text)
     check(second.startswith("CPU budget") or second.startswith("resp/mdp-recv"), "a second is named: %s" % second)
+    check(scaling.library_utilization([f]) == "0.2 / 0.9", "a build with two library threads: receive and send: %s" % scaling.library_utilization([f]))
+    h = scaling.figures(record(resp_threads=(("mdp-engine", 9.0),)))
+    check(h["engine"] == 0.9 and h["top"] == (0.9, "resp/mdp-engine") and scaling.library_utilization([h]) == "0.9",
+          "a build with one library thread, the engine, 9 s of 10: %r" % ((h["engine"], h["top"]),))
 
 
 def test_states_are_points():

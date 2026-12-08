@@ -11,7 +11,7 @@ run against it: an unknown field, a missing field or a value of the wrong kind i
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 4, statistics 14, verdicts 2, collectors 1, fingerprint 1.
+Versions of the parts: summary 5, statistics 14, verdicts 2, collectors 1, fingerprint 1.
 
 ## `run.json`
 
@@ -168,7 +168,7 @@ a key marked optional is absent when it has no value, and every figure may be un
 | `process.cpu_s` | number | seconds |  | CPU time (user plus system) at the last sample |
 | `process.threads` | list | list | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | every thread seen: name, tid, CPU, context switches, faults, first and last sample |
 | `process.threads[].tid` | integer | integer |  | thread id |
-| `process.threads[].name` | text | text |  | thread name (mdp-send, mdp-recv, peer-gen, peer-rx, peer-evt) |
+| `process.threads[].name` | text | text |  | thread name (mdp-engine, peer-gen, peer-rx, peer-evt; mdp-send and mdp-recv in a build of the layout before) |
 | `process.threads[].cpu_s` | number | seconds |  | CPU time (user plus system) at the last sample |
 | `process.threads[].user_s` | number | seconds |  | user CPU time of the thread |
 | `process.threads[].system_s` | number | seconds |  | system CPU time of the thread |

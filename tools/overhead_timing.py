@@ -95,11 +95,11 @@ def run_once(peer, extra, count, outstanding, use_perf):
             c = ["perf", "stat", "-x,", "-e", EVENTS, "-o", os.path.join(work, name + ".perf")] + c
         return c
 
-    rx = subprocess.Popen(cmd("rx", ["--listen", "127.0.0.1:%d" % port, "--cpu-receiver", "0", "--cpu-sender", "2",
+    rx = subprocess.Popen(cmd("rx", ["--listen", "127.0.0.1:%d" % port, "--cpu-engine", "0",
                                       "--cpu-app", "4", "--expect-sources", "1"]),
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.5)
-    tx = subprocess.Popen(cmd("tx", ["--dest", "127.0.0.1:%d" % port, "--cpu-receiver", "6", "--cpu-sender", "8",
+    tx = subprocess.Popen(cmd("tx", ["--dest", "127.0.0.1:%d" % port, "--cpu-engine", "6",
                                       "--cpu-app", "10", "--size", "1KiB", "--count", str(count),
                                       "--outstanding", str(outstanding)]),
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

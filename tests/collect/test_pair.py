@@ -48,7 +48,7 @@ class Pair(unittest.TestCase):
             self.assertTrue(proc["available"], name)
             names = {t["name"] for t in proc["threads"]}
             # the threads that live as long as the process (the generator thread may end between two samples)
-            self.assertTrue({"mdp-send", "mdp-recv", "peer-rx"} <= names, "%s: %s" % (name, names))
+            self.assertTrue({"mdp-engine", "peer-rx"} <= names, "%s: %s" % (name, names))
             self.assertGreater(proc["cpu_s"], 0)
             self.assertGreater(proc["rss_peak_bytes"], 0)
             self.assertGreater(proc["voluntary_ctxt_switches"], 0)
@@ -80,7 +80,7 @@ class Pair(unittest.TestCase):
         self.assertTrue(record["verdicts"]["eligible"])
         self.assertEqual(record["series"]["rows"], len(series.splitlines()) - 1)
         text = run_collected.report(self.results, fp)
-        self.assertIn("thread mdp-recv", text)
+        self.assertIn("thread mdp-engine", text)
         self.assertIn("host counters over the run", text)
 
 

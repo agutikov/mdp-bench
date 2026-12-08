@@ -31,19 +31,21 @@ import sys
 
 # (category, pattern over the folded stack); the first that matches takes the sample
 RULES = [
+    ("idle: looking for work", r"engine_idle|spin_pause|wait_for_work"),
     ("clock reads", r"clock_gettime|steady_clock::now|system_clock::now"),
     ("allocation and free", r"operator_new|operator_delete|(^|;)(cfree|free|malloc|realloc|calloc)(;|$)|default_delete|__new_allocator<>::(de)?allocate|"
                             r"_M_allocate_node|_M_deallocate_node|tcmalloc|tc_new|tc_delete|_M_release;\[(libc|libtcmalloc)"),
-    ("wake-ups and waits", r"pthread_cond_|condition_variable|__condvar|__gthread_cond|notify_one|notify_all|send_wake|futex|nanosleep|sleep_for"),
+    ("wake-ups and waits", r"pthread_cond_|condition_variable|__condvar|__gthread_cond|notify_one|notify_all|send_wake|engine_wake|sleepers|ppoll|eventfd|futex|nanosleep|sleep_for"),
     ("lock and unlock", r"pthread_mutex|__gthread_mutex|std::mutex::|__lll_lock"),
     ("statistics", r"count_rx|count_tx|count_taken|count_decided|count_sent|(^|;)mdp::add(;|$)|latency_set|histogram|time_outcome|recovery|trace_ring|note_anomalies"),
     ("copies", r"__copy_or_move|__copy_move|memcpy|memmove|__copy_fn|char_traits<>::copy"),
     ("shared_ptr counts", r"_Sp_counted_base|__shared_count|__shared_ptr|shared_ptr<>|__exchange_and_add"),
+    ("queues between threads", r"spsc_queue|message_states_table|engine_lock|take_send_queue"),
     ("confirmations", r"handle_confirm_msg|on_entries|publish_events|push_event|sender_prepare_service_messages|sstate_prepare_confirmations|"
                       r"encode_confirmation|for_each_entry|receiver_window::poll|on_watermark|::observe"),
     ("containers and lookups", r"receiver_window|sender_window|pending_ring|pending_map|peer_table|peer_for|get_peer|std::deque|_Deque|_Rb_tree|std::map<>|id_table"),
     ("datagrams: parse, build, hand over", r"mdp::wire|sstate_|sender_build_batch|sstate_group|handle_datagram|handle_data_msg|handle_rcvd_msgs|collect_tx|"
-                                           r"send_segmented|receiver_thread|sender_thread|filter_rx"),
+                                           r"send_segmented|receive_step|send_round|engine_turn|engine_loop|receiver_thread|sender_thread|filter_rx"),
     ("library calls: other", r"mdp::"),
     ("the application", r"."),
 ]
@@ -123,7 +125,8 @@ def render(rate, threads, table, tap):
                  "on CPU or waiting for a mutex"]
     else:
         rows += ["kernel, together", "on CPU, together"]
-    order = [("req", "peer-gen"), ("req", "mdp-send"), ("resp", "mdp-recv"), ("resp", "peer-rx"), ("resp", "mdp-send"), ("req", "mdp-recv"), ("req", "peer-evt")]
+    order = [("req", "peer-gen"), ("req", "mdp-engine"), ("req", "mdp-send"), ("resp", "mdp-recv"), ("resp", "mdp-engine"), ("resp", "peer-rx"),
+             ("resp", "mdp-send"), ("req", "mdp-recv"), ("req", "peer-evt")]
     cols = [k for k in order if k in table] + [k for k in threads if k not in order]
     out = ["messages a second over the counter window: %.0f (%.0f ns a message); ns a message:" % (rate, 1e9 / rate), "",
            "| | " + " | ".join("%s %s" % k for k in cols) + " | all |", "| --- |" + " --- |" * (len(cols) + 1)]

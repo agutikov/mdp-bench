@@ -134,7 +134,7 @@ def thread_backwards(run):
 
 def rename_thread(run):
     for t in col(run)["process"]["threads"]:
-        if t["name"] == "mdp-recv":
+        if t["name"] == "mdp-engine":
             t["name"] = "other"
 
 
@@ -199,7 +199,7 @@ MUTATIONS = {
                                                     ("retransmitted bytes not counted", lambda r: set_(counters(r), "tx_decided_retransmission_bytes", 0))]),
     "decided_counters_consistent": ("drop_4k", [("a dropped datagram not counted as decided", lambda r: bump(counters(r), "tx_decided_packets", -1)),
                                                  ("more retransmissions decided than datagrams", lambda r: set_(counters(r), "tx_decided_retransmission_packets", counters(r)["tx_decided_packets"] + 1))]),
-    "cpu_threads_le_process": ("uni_4k", [("a thread above the process", lambda r: set_(summ(r, "sender"), "cpu_recv_thread_s", 100.0))]),
+    "cpu_threads_le_process": ("uni_4k", [("a thread above the process", lambda r: set_(summ(r, "sender"), "cpu_engine_thread_s", 100.0))]),
     "reassembly_within_limit": ("large_drop", [("peak above the limit", lambda r: set_(summ(r, "receiver"), "reassembly_bytes_peak", 16 * 1024 * 1024 + 1))]),
     "cpu_per_msg_per_byte": ("uni_4k", [("per message figure doubled", lambda r: summ(r, "sender").__setitem__("cpu_ns_per_msg", summ(r, "sender")["cpu_ns_per_msg"] * 2))]),
     "cpu_per_message_handled": ("reqresp_4k", [

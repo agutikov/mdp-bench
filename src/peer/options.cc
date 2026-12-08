@@ -591,8 +591,7 @@ std::unique_ptr<CLI::App> make_app(options& o, raw_args& r)
         ->transform(duration);
 
     const char* cpu = "CPU";
-    app->add_option("--cpu-sender", o.cpu_sender, "Pin the library sender thread")->group(cpu);
-    app->add_option("--cpu-receiver", o.cpu_receiver, "Pin the library receiver thread")->group(cpu);
+    app->add_option("--cpu-engine", o.cpu_engine, "Pin the library engine thread")->group(cpu);
     app->add_option("--cpu-app", r.cpu_app, "Pin the application threads (e.g. 2 or 2,3 or 2-3)")
         ->group(cpu)
         ->check(syntax("LIST", [](const std::string& s) { parse_cpu_list(s); }));

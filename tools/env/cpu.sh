@@ -211,7 +211,7 @@ plan_up() {
     if [ -n "${pinned// /}" ]; then
         list=$(tr -s ' ' ',' <<<"${pinned% }")
         note "isolation of CPUs $list: kernel command line (bootloader, reboot): isolcpus=domain,managed_irq,$list nohz_full=$list rcu_nocbs=$list"
-        note "pin flags: mdp_peer${sender_cpu:+ --cpu-sender $sender_cpu}${receiver_cpu:+ --cpu-receiver $receiver_cpu}${app_cpu:+ --cpu-app $app_cpu}; other programs: taskset -c $list COMMAND"
+        note "pin flags: ${sender_cpu:+the sending mdp_peer --cpu-engine $sender_cpu; }${receiver_cpu:+the receiving mdp_peer --cpu-engine $receiver_cpu; }mdp_peer${app_cpu:+ --cpu-app $app_cpu}; other programs: taskset -c $list COMMAND"
         note "check afterwards: $env_self --isolated $list${sender_cpu:+ --sender-cpu $sender_cpu}${receiver_cpu:+ --receiver-cpu $receiver_cpu} check"
     fi
     if [ -n "$dev" ]; then
