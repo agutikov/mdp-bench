@@ -21,11 +21,11 @@ Every message the application received is what a peer sent: magic, size, the pay
 
 ### `unique_delivery`
 
-Every message of every source was delivered once and none is missing: the receiver keeps, per source and kind, a sequence bitmap (everything below `next` seen, the set of those above it) and the end marker's count. $\text{rx\_duplicates} = 0$ and $\text{rx\_missing} = 0$, where a missing message is a sequence number up to the announced end (or, without an end marker, up to the highest seen) that never arrived intact. `unavailable` without verification (the sequences are not tracked), `not_applicable` without load.
+Every message of every source was delivered once and none is missing: the receiver keeps, per source and kind, a sequence bitmap (everything below `next` seen, the set of those above it) and the end marker's count. $\text{rx\_duplicates} = 0$ and $\text{rx\_missing} = 0$, where a missing message is a sequence number up to the announced end (or, without an end marker, up to the highest seen) that never arrived intact. `unavailable` when the sequences are not tracked (`sequence_checked` false), `not_applicable` without load. They are tracked with verification on and, without it, in the consume-only of `--api batch`, which reads the number of a message and nothing else (a window of $2^{20}$ numbers per source); there `integrity` stays unavailable.
 
 - **Unit:** verdict
 - **Measured:** peer (the receiver)
-- **Names:** `verify`, `receives_load`, `rx_duplicates`, `rx_missing`, `rx_verified`
+- **Names:** `sequence_checked`, `verify`, `receives_load`, `rx_duplicates`, `rx_missing`, `rx_verified`
 - **Status:** available
 - **Cost:** a set of sequence numbers per source, bounded by the messages in flight
 - **Check:** `verdict_rules`, `verdict_fixtures`, `verdict_mutations`, `verdicts_consistent`

@@ -15,6 +15,10 @@ mutation must pass every verdict (an unmutated run in the mutation build is a co
   stall_drain         at the sender    the confirmation of every 100th message never reaches the  eventual_completion, loss_accounting
                                        application
 
+skip_dedup and stall_drain also run with the traffic on the batch calls (--api batch at both ends), where the outcomes
+come from batch_sender::completed(); skip_dedup once more in consume-only, where the receiver reads the number of a
+message and nothing else (integrity is unavailable there, in the control too).
+
 No timing is asserted: a run ends when its messages are counted, and the verdicts are functions of counts and progress.
 """
 import json
@@ -71,9 +75,10 @@ class Peer:
         return self.p.returncode
 
 
-def run_pair(name, sender_args, mutation=None, target=None):
+def run_pair(name, sender_args, mutation=None, target=None, receiver_args=()):
     """A receiver and a sender; `mutation` is on at `target` (sender or receiver). Returns the exit codes and the verify_run report."""
-    rx = Peer(name + "_rx", ["--expect-sources", "1", "--duration", "60s"], mutation if target == "receiver" else None)
+    rx = Peer(name + "_rx", ["--expect-sources", "1", "--duration", "60s"] + list(receiver_args),
+              mutation if target == "receiver" else None)
     tx = Peer(name + "_tx", ["--dest", rx.dest()] + sender_args, mutation if target == "sender" else None)
     codes = {"sender": tx.wait(), "receiver": rx.wait()}
     report, ok = verify_run.check_run([tx.verdicts, rx.verdicts], PEER, [tx.json, rx.json])
@@ -94,30 +99,47 @@ MUTATIONS = {
                     {"eventual_completion", "loss_accounting"}, {"eventual_completion", "loss_accounting"}, None),
 }
 
-for mutation, (target, caught_at, args, must, may, control_verdict) in MUTATIONS.items():
-    print("== %s (on at the %s, caught at the %s)" % (mutation, target, caught_at))
+BATCH = ["--api", "batch"]
+UNREAD = BATCH + ["--consume-only"]
+SKIP_DEDUP, STALL_DRAIN = MUTATIONS["skip_dedup"], MUTATIONS["stall_drain"]
+# (the mutation, what the case is called, the arguments of both peers added to the receiver's and the sender's, the row)
+CASES = [(name, name, [], row) for name, row in MUTATIONS.items()] + [
+    ("skip_dedup", "skip_dedup_batch", BATCH, SKIP_DEDUP),
+    ("skip_dedup", "skip_dedup_batch_unread", UNREAD, SKIP_DEDUP),
+    ("stall_drain", "stall_drain_batch", BATCH, STALL_DRAIN),
+]
+
+for mutation, case, both, (target, caught_at, args, must, may, control_verdict) in CASES:
+    print("== %s (on at the %s, caught at the %s)" % (case, target, caught_at))
     other = "receiver" if caught_at == "sender" else "sender"
+    args = args + both
+    judged = both != UNREAD  # consume-only checks no payload: the run is claimed by nobody
     # control: the same scenario, the same build, the mutation not selected
-    codes, report, ok, docs = run_pair(mutation + "_control", args)
-    check(ok, "%s control: the documents disagree with the rules or the summaries: %s" % (mutation, report["errors"]))
-    check(codes == {"sender": 0, "receiver": 0}, "%s control: exit statuses %s" % (mutation, codes))
-    check(report["eligible"], "%s control: not eligible: %s" % (mutation, report["verdicts"]))
+    codes, report, ok, docs = run_pair(case + "_control", args, receiver_args=both)
+    check(ok, "%s control: the documents disagree with the rules or the summaries: %s" % (case, report["errors"]))
+    check(codes == {"sender": 0, "receiver": 0}, "%s control: exit statuses %s" % (case, codes))
+    if judged:
+        check(report["eligible"], "%s control: not eligible: %s" % (case, report["verdicts"]))
+    else:
+        got = docs["receiver"]["verdicts"]
+        check(got["unique_delivery"]["status"] == "pass" and got["integrity"]["status"] == "unavailable",
+              "%s control: %s" % (case, got))
     for peer_name, d in docs.items():
-        check(not d["failed"], "%s control: %s failed %s" % (mutation, peer_name, d["failed"]))
+        check(not d["failed"], "%s control: %s failed %s" % (case, peer_name, d["failed"]))
     if control_verdict:
         for peer_name, d in docs.items():
             check(d["verdicts"][control_verdict]["status"] == "pass", "%s control: %s %s is %s" % (
-                mutation, peer_name, control_verdict, d["verdicts"][control_verdict]))
+                case, peer_name, control_verdict, d["verdicts"][control_verdict]))
     # mutated
-    codes, report, ok, docs = run_pair(mutation, args, mutation, target)
+    codes, report, ok, docs = run_pair(case, args, mutation, target, both)
     failed = set(docs[caught_at]["failed"])
     print("   failed: %s   exit statuses: %s   run %s" % (sorted(failed), codes, "ELIGIBLE" if report["eligible"] else "ineligible"))
-    check(ok, "%s: the documents disagree with the rules or the summaries: %s" % (mutation, report["errors"]))
-    check(must <= failed, "%s: not caught by %s (failed: %s)" % (mutation, sorted(must - failed), sorted(failed)))
-    check(failed <= may, "%s: failed %s, which does not plausibly follow (allowed: %s)" % (mutation, sorted(failed - may), sorted(may)))
-    check(not report["eligible"], "%s: the run is still eligible for goodput claims" % mutation)
-    check(codes[caught_at] == 1, "%s: exit status of the peer that catches it is %s" % (mutation, codes[caught_at]))
-    check(not docs[other]["failed"] and codes[other] == 0, "%s: the other peer failed %s (exit %s)" % (mutation, docs[other]["failed"], codes[other]))
+    check(ok, "%s: the documents disagree with the rules or the summaries: %s" % (case, report["errors"]))
+    check(must <= failed, "%s: not caught by %s (failed: %s)" % (case, sorted(must - failed), sorted(failed)))
+    check(failed <= may, "%s: failed %s, which does not plausibly follow (allowed: %s)" % (case, sorted(failed - may), sorted(may)))
+    check(not report["eligible"], "%s: the run is still eligible for goodput claims" % case)
+    check(codes[caught_at] == 1, "%s: exit status of the peer that catches it is %s" % (case, codes[caught_at]))
+    check(not docs[other]["failed"] and codes[other] == 0, "%s: the other peer failed %s (exit %s)" % (case, docs[other]["failed"], codes[other]))
 
 print("run_mutations: %d failures" % len(failures))
 sys.exit(1 if failures else 0)

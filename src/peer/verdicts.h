@@ -28,7 +28,7 @@
 // definition that the code and the generator of the schema read
 
 // Changes with any field added, removed or renamed.
-#define MDP_VERDICT_SCHEMA_VERSION 2
+#define MDP_VERDICT_SCHEMA_VERSION 3
 
 // clang-format off
 
@@ -47,12 +47,13 @@
 #define MDP_EVIDENCE_FIELDS(X) \
     X(role, s, "sender, receiver or both, as in the summary") \
     X(verify, b, "Payload verification was on") \
+    X(sequence_checked, b, "The sequence number of every load message received was checked: with verification on, or in the batch mode's consume-only, which reads the number and nothing else") \
     X(receives_load, b, "The peer receives load messages (role receiver or both): integrity and unique_delivery apply") \
     X(completion_defined, b, "The run has an end to reach: the peer sends, or waits for expected sources") \
     X(expect_sources, u, "Sources expected to announce their end (--expect-sources, 0: none)") \
     X(expected_sources_met, b, "Every expected source announced its end and everything it announced arrived") \
     X(rx_messages, u, "Messages the application received from the library, all kinds") \
-    X(rx_verified, u, "Good load messages received, once each") \
+    X(rx_verified, u, "Good load messages received, once each (without a checked sequence: every one)") \
     X(rx_mismatches, u, "Messages that failed verification") \
     X(rx_duplicates, u, "Good messages received more than once") \
     X(rx_control, u, "End-of-stream markers received, first copies") \

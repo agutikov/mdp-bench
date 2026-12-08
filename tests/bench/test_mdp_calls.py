@@ -3,9 +3,10 @@
 
 Every way of sending, learning the outcome and receiving ends with every message delivered exactly once; a run in which the
 library may not send again and datagrams are dropped says that it does not. And mdp_calls covers the library's whole
-interface: every public member function of mdp::context (include/mdp/context.h of the tree of mdp) is on the data path of a
-traffic run or timed by --idle, and it names no function that the header does not have. A function the library gains fails
-this test until it is measured.
+interface: every public member function of mdp::context (include/mdp/context.h of the tree of mdp), of mdp::batch_sender
+and of mdp::batch_receiver (include/mdp/batch.h) is on the data path of a traffic run or timed by --idle, and it names no
+function that the headers do not have. A function the library gains fails this test until it is measured. (Of the batch
+classes the constructors, which only the library calls, and the move assignment are not functions of the interface.)
 """
 import json
 import os
@@ -14,7 +15,9 @@ import subprocess
 import sys
 
 PROGRAM = sys.argv[1]
-HEADER = os.path.join(os.environ["MDP_SOURCE"], "include", "mdp", "context.h")
+HEADERS = os.path.join(os.environ["MDP_SOURCE"], "include", "mdp")
+# (the header, the class, what its functions are called by here)
+CLASSES = [("context.h", "context", ""), ("batch.h", "batch_sender", "batch_sender::"), ("batch.h", "batch_receiver", "batch_receiver::")]
 failures = []
 
 CASES = [
@@ -32,6 +35,12 @@ CASES = [
     "--send batch --done states --recv poll --window 100",
     "--consume-ns 2000 --window 2000 --config max_rx_queue=256",
     "--drop 100",
+    "--send claim",
+    "--recv take",
+    "--send claim --recv take",
+    "--send claim --recv take --window 100",
+    "--send claim --recv take --consume-ns 2000 --window 2000 --config max_rx_queue=256",
+    "--send claim --recv take --drop 100",
 ]
 
 
@@ -40,11 +49,11 @@ def check(name, ok, detail=""):
         failures.append("%s %s" % (name, detail))
 
 
-def declared():
-    """The public member functions of class context as "name(parameter names)"."""
-    with open(HEADER, encoding="utf8") as f:
+def declared(header, cls, prefix):
+    """The public member functions of class `cls` as "name(parameter names)", after `prefix`."""
+    with open(os.path.join(HEADERS, header), encoding="utf8") as f:
         text = f.read()
-    body = text[text.index("class context\n"):]
+    body = text[text.index("class %s\n" % cls):]
     body = body[body.index("public:") + len("public:"):body.index("private:")]
     body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
     body = re.sub(r"//[^\n]*", " ", body)
@@ -70,7 +79,9 @@ def declared():
                 current += c
         parameters.append(current)
         names = [p.split("=")[0].split()[-1] for p in parameters if p.strip()]
-        out.add("%s(%s)" % (name, ", ".join(names)))
+        if prefix and (name == cls or name.startswith("operator")):
+            continue
+        out.add("%s%s(%s)" % (prefix, name, ", ".join(names)))
     return out
 
 
@@ -107,10 +118,13 @@ if doc:
     check("--idle ends", code == 0, str(code))
     measured |= {row["function"] for row in doc["calls"].values()}
 
-functions = declared()
-check("the header was read", len(functions) > 20, str(sorted(functions)))
-check("every function of context.h is measured", not functions - measured, str(sorted(functions - measured)))
-check("only functions of context.h are named", not measured - functions, str(sorted(measured - functions)))
+functions = set()
+for header, cls, prefix in CLASSES:
+    of_class = declared(header, cls, prefix)
+    check("%s was read from %s" % (cls, header), len(of_class) > (20 if cls == "context" else 2), str(sorted(of_class)))
+    functions |= of_class
+check("every function of the interface is measured", not functions - measured, str(sorted(functions - measured)))
+check("only functions of the interface are named", not measured - functions, str(sorted(measured - functions)))
 
 for f in failures:
     print("FAILED " + f)

@@ -763,6 +763,7 @@ int account::finish(const finish_info& f)
     peer::run_evidence ev;
     ev.role = s.role;
     ev.verify = o_.verify;
+    ev.sequence_checked = o_.verify;
     ev.receives_load = s.role != "sender";
     ev.completion_defined = o_.sends() || o_.expect_sources > 0;
     ev.expect_sources = static_cast<uint64_t>(o_.expect_sources);

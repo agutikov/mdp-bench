@@ -6,7 +6,7 @@
   "x-parts": {
     "summary": 5,
     "stats": 14,
-    "verdicts": 2,
+    "verdicts": 3,
     "collectors": 1,
     "fingerprint": 1
   },
@@ -393,7 +393,7 @@
     },
     "messages_delivered": {
       "unit": "messages",
-      "description": "Messages handed to the application by receive()",
+      "description": "Messages handed to the application by receive() or batch_receiver::take()",
       "definition": [
         "metrics/11-stability.md#throughput_variance",
         "metrics/13-verdicts.md#loss_accounting"
@@ -444,7 +444,7 @@
     },
     "messages_dropped_at_stop": {
       "unit": "messages",
-      "description": "Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive()"
+      "description": "Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive() or take()"
     },
     "messages_datagram_exceeds_mtu": {
       "unit": "messages",
@@ -647,7 +647,7 @@
     },
     "delivery_queue_length": {
       "unit": "messages",
-      "description": "Received messages waiting for receive()",
+      "description": "Received messages waiting for receive() or take(), the views taken and not released, and what receive() took behind them",
       "definition": [
         "metrics/08-resources.md#queue_peak",
         "metrics/12-internal-state.md#delivery_queue_length",
@@ -3307,7 +3307,7 @@
         "messages_delivered": {
           "type": "integer",
           "minimum": 0,
-          "description": "Messages handed to the application by receive()"
+          "description": "Messages handed to the application by receive() or batch_receiver::take()"
         },
         "messages_confirmed": {
           "type": "integer",
@@ -3342,7 +3342,7 @@
         "messages_dropped_at_stop": {
           "type": "integer",
           "minimum": 0,
-          "description": "Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive()"
+          "description": "Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive() or take()"
         },
         "messages_datagram_exceeds_mtu": {
           "type": "integer",
@@ -3564,7 +3564,7 @@
         "delivery_queue_length": {
           "type": "integer",
           "minimum": 0,
-          "description": "Received messages waiting for receive()"
+          "description": "Received messages waiting for receive() or take(), the views taken and not released, and what receive() took behind them"
         }
       }
     },
@@ -3642,7 +3642,7 @@
         },
         "receive_wait": {
           "$ref": "#/$defs/stats_latency_summary",
-          "description": "Messages returned by receive(): entry into the receive queue to the return of receive()"
+          "description": "Messages handed out by receive() or take(): entry into the receive queue to the return of the call"
         }
       }
     },
@@ -3821,7 +3821,7 @@
       }
     },
     "verdicts": {
-      "x-schema-version": 2,
+      "x-schema-version": 3,
       "x-verdicts": [
         "integrity",
         "unique_delivery",
@@ -3844,7 +3844,7 @@
       "properties": {
         "verdict_schema": {
           "type": "integer",
-          "const": 2,
+          "const": 3,
           "description": "Version of this document layout"
         },
         "eligible": {
@@ -4061,6 +4061,7 @@
           "required": [
             "role",
             "verify",
+            "sequence_checked",
             "receives_load",
             "completion_defined",
             "expect_sources",
@@ -4114,6 +4115,10 @@
               "type": "boolean",
               "description": "Payload verification was on"
             },
+            "sequence_checked": {
+              "type": "boolean",
+              "description": "The sequence number of every load message received was checked: with verification on, or in the batch mode's consume-only, which reads the number and nothing else"
+            },
             "receives_load": {
               "type": "boolean",
               "description": "The peer receives load messages (role receiver or both): integrity and unique_delivery apply"
@@ -4138,7 +4143,7 @@
             },
             "rx_verified": {
               "type": "integer",
-              "description": "Good load messages received, once each",
+              "description": "Good load messages received, once each (without a checked sequence: every one)",
               "minimum": 0
             },
             "rx_mismatches": {

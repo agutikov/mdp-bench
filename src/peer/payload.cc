@@ -179,6 +179,21 @@ void build(std::span<std::byte> out, header h, bool verify)
     }
 }
 
+void mark(std::span<std::byte> out, uint64_t seq)
+{
+    put64(out.data() + offset_magic, magic);
+    put64(out.data() + offset_seq, seq);
+}
+
+bool read_mark(std::span<const std::byte> in, uint64_t& seq)
+{
+    if (in.size() < header_size || get64(in.data() + offset_magic) != magic) {
+        return false;
+    }
+    seq = get64(in.data() + offset_seq);
+    return true;
+}
+
 problem check(std::span<const std::byte> in, bool verify, header& h)
 {
     if (in.size() < header_size) {

@@ -2,7 +2,7 @@
 
 Generated from `src/peer/verdicts.h` by `tools/gen_verdict_docs.py`; do not edit.
 
-Schema version 2. `mdp_peer --verdicts PATH` writes one JSON object: `verdict_schema`, `eligible`,
+Schema version 3. `mdp_peer --verdicts PATH` writes one JSON object: `verdict_schema`, `eligible`,
 `failed`, `unavailable`, `verdicts` (one object with a `status` and a `detail` per verdict) and `evidence`, the
 numbers the verdicts are a function of, with the `series` of samples. `mdp_peer --evaluate PATH` reads the
 evidence of such a document and prints the verdicts again; `tools/verify_run.py` does that after a run and
@@ -30,12 +30,13 @@ A status is one of `pass`, `fail`, `unavailable` (could not be judged: nothing i
 | --- | --- | --- |
 | `role` | string | sender, receiver or both, as in the summary |
 | `verify` | boolean | Payload verification was on |
+| `sequence_checked` | boolean | The sequence number of every load message received was checked: with verification on, or in the batch mode's consume-only, which reads the number and nothing else |
 | `receives_load` | boolean | The peer receives load messages (role receiver or both): integrity and unique_delivery apply |
 | `completion_defined` | boolean | The run has an end to reach: the peer sends, or waits for expected sources |
 | `expect_sources` | integer | Sources expected to announce their end (--expect-sources, 0: none) |
 | `expected_sources_met` | boolean | Every expected source announced its end and everything it announced arrived |
 | `rx_messages` | integer | Messages the application received from the library, all kinds |
-| `rx_verified` | integer | Good load messages received, once each |
+| `rx_verified` | integer | Good load messages received, once each (without a checked sequence: every one) |
 | `rx_mismatches` | integer | Messages that failed verification |
 | `rx_duplicates` | integer | Good messages received more than once |
 | `rx_control` | integer | End-of-stream markers received, first copies |

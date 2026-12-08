@@ -452,12 +452,15 @@ CLI::Validator syntax(const std::string& name, F parse)
 }
 
 // What the command line fills before it is turned into `options`.
+constexpr size_t largest_batch = 4096; // --batch-size
+
 struct raw_args
 {
     std::vector<std::string> dests;
     std::string listen;
     std::string cpu_app;
     std::string pattern = "uni";
+    std::string api = "calls";
     std::vector<std::string> script;
 };
 
@@ -568,6 +571,19 @@ std::unique_ptr<CLI::App> make_app(options& o, raw_args& r)
         ->group(load)
         ->capture_default_str()
         ->check(CLI::IsMember({ "uni", "bi", "reqresp" }));
+
+    app->add_option(
+           "--api",
+           r.api,
+           "The library's calls the traffic goes through: calls (send, receive, poll_events) or batch (claim, commit and "
+           "completed; take and release; messages of one datagram, patterns uni and bi)")
+        ->group(load)
+        ->capture_default_str()
+        ->check(CLI::IsMember({ "calls", "batch" }));
+    app->add_option("--batch-size", o.batch_size, "--api batch: messages written and committed by one call, at most")
+        ->group(load)
+        ->capture_default_str()
+        ->check(CLI::Range(size_t{ 1 }, largest_batch));
 
     const char* verification = "Verification";
     app->add_flag(
@@ -687,6 +703,7 @@ options parse_options(int argc, const char* const argv[], bool& help)
         o.dests.push_back(parse_destination(d));
     }
     o.pat = pattern_of(r.pattern);
+    o.batch_calls = r.api == "batch";
     if (o.consume_only) {
         o.verify = false; // there are no bytes to check
     }

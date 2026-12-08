@@ -66,6 +66,12 @@ enum class problem : uint8_t
     bad_fill,
 };
 
+// Writes the mark (the magic) and the sequence number of a message and nothing else; out.size() is at least header_size.
+void mark(std::span<std::byte> out, uint64_t seq);
+
+// The sequence number of a message that carries the mark; false when it does not.
+bool read_mark(std::span<const std::byte> in, uint64_t& seq);
+
 // Parses and, when `verify`, checks size, checksum and fill. `h` is filled when
 // the header could be read (problem other than too_short / bad_magic).
 problem check(std::span<const std::byte> in, bool verify, header& h);

@@ -3,19 +3,22 @@
 // The traffic run (the default): two processes, one mdp::context each, 1 KiB messages one way over the loopback with
 // --window messages not yet completed. The sender writes the message's id into the first 8 bytes and learns how each ended;
 // the receiver reads them and records them in a ledger, so a run is good only when every message sent arrived exactly once.
-// Which calls are used is chosen: --send (one send() a message, send_batch(), send() to a list of peers), --done (events
-// waited for or polled, or message_state() / message_states() asked), --recv (waited for, polled, one message a call).
+// Which calls are used is chosen: --send (one send() a message, send_batch(), send() to a list of peers, or claim() and
+// commit() of mdp/batch.h, where the id is all the application writes of a slot), --done (events waited for or polled,
+// message_state() / message_states() asked, or completed() of the batch sender), --recv (receive() waited for, polled or
+// one message a call, or take() and release()).
 // Reported: messages a second, calls a message, the CPU time of every thread of both processes for a message, read in
 // the window, and what the run repaired (datagrams sent again, messages dropped at a full delivery queue), counted over
 // the whole run. --drop loses datagrams on purpose, --consume-ns makes the receiving application slow. Pin the whole run
 // with taskset; the threads are not pinned here.
 //
-// --idle: every member function of mdp::context that is not the data path, timed one call at a time on a context with one
-// connected peer and no traffic.
+// --idle: every member function of mdp::context and of the classes of mdp/batch.h that is not the data path, timed one
+// call at a time on a context with one connected peer and no traffic.
 
 #include "delivery_ledger.h"
 #include "raw_common.h"
 
+#include "mdp/batch.h"
 #include "mdp/context.h"
 
 #include <CLI/CLI.hpp>
@@ -37,6 +40,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string>
 #include <thread>
@@ -55,9 +59,9 @@ uint64_t now()
 
 struct options
 {
-    std::string send = "one";         // one | batch | list
-    std::string done = "events-wait"; // events-wait | events-poll | state | states
-    std::string recv = "wait";        // wait | poll | one
+    std::string send = "one";         // one | batch | list | claim
+    std::string done = "events-wait"; // events-wait | events-poll | state | states | completed
+    std::string recv = "wait";        // wait | poll | one | take
     std::string config;               // keys of both contexts
     bool filter = false;              // a packet filter that lets everything through
     uint64_t drop = 0;                // the receiver's filter drops every Nth data datagram
@@ -131,7 +135,7 @@ struct window_reading
 struct call_counts
 {
     std::atomic<uint64_t> send{ 0 }, poll_events{ 0 }, message_state{ 0 }, message_states{ 0 }, receive{ 0 },
-        stats_snapshot{ 0 };
+        stats_snapshot{ 0 }, claim{ 0 }, commit{ 0 }, completed{ 0 }, take{ 0 }, release{ 0 };
     [[nodiscard]] std::map<std::string, uint64_t> read() const
     {
         return { { "send", raw::get(send) },
@@ -139,7 +143,12 @@ struct call_counts
                  { "message_state", raw::get(message_state) },
                  { "message_states", raw::get(message_states) },
                  { "receive", raw::get(receive) },
-                 { "stats_snapshot", raw::get(stats_snapshot) } };
+                 { "stats_snapshot", raw::get(stats_snapshot) },
+                 { "claim", raw::get(claim) },
+                 { "commit", raw::get(commit) },
+                 { "completed", raw::get(completed) },
+                 { "take", raw::get(take) },
+                 { "release", raw::get(release) } };
     }
 };
 
@@ -282,27 +291,53 @@ void receiver(const options& o, int from_parent, int to_parent)
     const std::chrono::milliseconds wait(o.recv == "poll" ? 0 : 20);
     const size_t most = o.recv == "one" ? 1 : 256;
     std::vector<mdp::received_message> got;
+    std::optional<mdp::batch_receiver> views;
+    if (o.recv == "take") {
+        views = ctx.open_receiver();
+    }
     uint64_t sent = 0, damaged = 0, turns = 0, next_snapshot = 0;
     bool know_sent = false;
     uint64_t give_up = 0;
-    while (true) {
-        got.clear();
-        ctx.receive(got, most, wait);
-        raw::bump(calls.receive, 1);
-        for (const auto& m : got) {
-            uint64_t stamp = 0;
-            if (m.payload.size() == message_bytes) {
-                std::memcpy(&stamp, m.payload.data(), sizeof(stamp));
-            }
-            damaged += stamp != m.id ? 1 : 0;
-            ledger->record(stamp);
+    const auto arrived = [&](mdp::msg_id id, std::span<const std::byte> payload) {
+        uint64_t stamp = 0;
+        if (payload.size() == message_bytes) {
+            std::memcpy(&stamp, payload.data(), sizeof(stamp));
         }
+        damaged += stamp != id ? 1 : 0;
+        ledger->record(stamp);
+    };
+    const auto work = [&](size_t messages) {
         if (o.consume_ns != 0) {
-            for (const uint64_t until = now() + o.consume_ns * got.size(); now() < until;) {
+            for (const uint64_t until = now() + o.consume_ns * messages; now() < until;) {
             }
+        }
+    };
+    while (true) {
+        size_t n = 0;
+        if (views) {
+            const auto taken = views->take(most, wait);
+            raw::bump(calls.take, 1);
+            n = taken.size();
+            for (const auto& v : taken) {
+                arrived(v.id, v.payload);
+            }
+            work(n);
+            if (n != 0) {
+                views->release(n);
+                raw::bump(calls.release, 1);
+            }
+        } else {
+            got.clear();
+            ctx.receive(got, most, wait);
+            raw::bump(calls.receive, 1);
+            n = got.size();
+            for (const auto& m : got) {
+                arrived(m.id, m.payload.cspan());
+            }
+            work(n);
         }
         // the pipe and the clock are looked at now and then, not at every turn of a polling application
-        if (!got.empty() && ++turns % 64 != 0) {
+        if (n != 0 && ++turns % 64 != 0) {
             continue;
         }
         if (o.snapshot_ms != 0 && now() >= next_snapshot) {
@@ -341,6 +376,9 @@ public:
         for (size_t i = 0; i < batch_size; i++) {
             outgoing_.push_back({ .peers = std::span<const mdp::peer_id>(&peer_, 1), .payload = message(i) });
         }
+        if (o.send == "claim") {
+            slots_ = ctx.open_sender(peer);
+        }
     }
 
     [[nodiscard]] uint64_t sent() const { return next_ - 1; }
@@ -355,7 +393,11 @@ public:
     {
         while (outstanding() < o_.window && next_ <= last) {
             const uint64_t room = std::min<uint64_t>(o_.window - outstanding(), last - next_ + 1);
-            if (o_.send == "batch") {
+            if (o_.send == "claim") {
+                if ((room < batch_size && room != last - next_ + 1) || !commit(std::min<uint64_t>(batch_size, room))) {
+                    return;
+                }
+            } else if (o_.send == "batch") {
                 if (room < batch_size && room != last - next_ + 1) {
                     return;
                 }
@@ -390,7 +432,15 @@ public:
     // Learns how messages ended.
     void complete()
     {
-        if (o_.done == "events-wait" || o_.done == "events-poll") {
+        if (o_.done == "completed") {
+            const std::chrono::milliseconds wait(outstanding() != 0 ? 20 : 0);
+            const size_t n = slots_->completed(ranges_, wait);
+            raw::bump(calls.completed, 1);
+            for (size_t i = 0; i < n; i++) {
+                completed_ += ranges_[i].count;
+                not_delivered_ += ranges_[i].outcome != mdp::event_type::delivered ? ranges_[i].count : 0;
+            }
+        } else if (o_.done == "events-wait" || o_.done == "events-poll") {
             events_.clear();
             const std::chrono::milliseconds wait(o_.done == "events-wait" && outstanding() != 0 ? 20 : 0);
             ctx_.poll_events(events_, o_.window, wait);
@@ -426,6 +476,33 @@ public:
     }
 
 private:
+    // claim() and commit() of `n` messages; false when the library had no room or refused.
+    bool commit(size_t n)
+    {
+        const mdp::claim_result claim = slots_->claim(n);
+        raw::bump(calls.claim, 1);
+        if (claim.slots.empty()) {
+            refused_++;
+            return false;
+        }
+        for (size_t i = 0; i < claim.slots.size(); i++) {
+            const uint64_t id = next_ + i;
+            std::memcpy(claim.slots[i].data, &id, sizeof(id));
+            claim.slots[i].size = message_bytes;
+        }
+        const mdp::commit_result done = slots_->commit(claim.slots.size());
+        raw::bump(calls.commit, 1);
+        if (done.status != mdp::send_status::ok) {
+            refused_++;
+            return false;
+        }
+        if (done.first != next_) {
+            throw std::runtime_error("ids to one peer are not 1, 2, 3 ... in the order of the calls");
+        }
+        next_ += done.count;
+        return true;
+    }
+
     std::span<std::byte> message(size_t i) { return { payloads_.data() + i * message_bytes, message_bytes }; }
     void stamp(size_t i, uint64_t id) { std::memcpy(message(i).data(), &id, sizeof(id)); }
 
@@ -459,6 +536,8 @@ private:
     std::vector<mdp::outgoing_message> outgoing_;
     std::vector<mdp::event> events_;
     std::vector<mdp::msg_id> ids_;
+    std::optional<mdp::batch_sender> slots_;
+    std::array<mdp::completion, 64> ranges_{};
     uint64_t next_ = 1, completed_ = 0, not_delivered_ = 0, refused_ = 0;
 };
 
@@ -480,16 +559,20 @@ void write_side(raw::json& j, const char* side, const window_reading& d, uint64_
     j.end().end();
 }
 
-// The member functions of mdp::context a traffic run calls on its data path, "|" between them.
+// The member functions a traffic run calls on its data path, "|" between them: those of mdp::context by their names, those
+// of the classes of mdp/batch.h with the class before them.
 std::string functions_of(const options& o)
 {
-    std::string f = o.send == "batch"  ? "send_batch(messages)"
-                    : o.send == "list" ? "send(peers, payload)"
-                                       : "send(peer, payload)";
-    f += o.done == "state"    ? "|message_state(peer, id)"
-         : o.done == "states" ? "|message_states(peer, ids)"
-                              : "|poll_events(out, max, timeout)";
-    f += "|receive(out, max, timeout)";
+    std::string f = o.send == "batch"   ? "send_batch(messages)"
+                    : o.send == "list"  ? "send(peers, payload)"
+                    : o.send == "claim" ? "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)"
+                                        : "send(peer, payload)";
+    f += o.done == "state"       ? "|message_state(peer, id)"
+         : o.done == "states"    ? "|message_states(peer, ids)"
+         : o.done == "completed" ? "|batch_sender::completed(out, timeout)"
+                                 : "|poll_events(out, max, timeout)";
+    f += o.recv == "take" ? "|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)"
+                          : "|receive(out, max, timeout)";
     if (o.snapshot_ms != 0) {
         f += "|stats_snapshot()";
     }
@@ -752,6 +835,53 @@ int idle(const options& o)
     rows.back().ns /= 2;
     time("reset_peer(address)", "a new run toward the peer", o.count != 0 ? 3 : 1000, [&] { (void)ctx.reset_peer(there); });
 
+    // the batch calls beside their data path
+    {
+        std::optional<mdp::batch_sender> out;
+        std::optional<mdp::batch_receiver> in;
+        std::array<mdp::completion, 64> ranges{};
+        const uint64_t k = n / 100 + 1;
+        std::array<uint64_t, 4> life_of{};
+        for (uint64_t i = 0; i < k; i++) {
+            const uint64_t a = now();
+            out = ctx.open_sender(peer);
+            const uint64_t b = now();
+            out.reset();
+            const uint64_t c = now();
+            in = ctx.open_receiver();
+            const uint64_t d = now();
+            in.reset();
+            life_of[0] += b - a;
+            life_of[1] += c - b;
+            life_of[2] += d - c;
+            life_of[3] += now() - d;
+        }
+        const std::array<std::pair<const char*, const char*>, 4> names{ { { "open_sender(peer)", "" },
+                                                                          { "batch_sender::~batch_sender()", "no slot held" },
+                                                                          { "open_receiver()", "" },
+                                                                          { "batch_receiver::~batch_receiver()",
+                                                                            "no view held" } } };
+        for (size_t i = 0; i < names.size(); i++) {
+            rows.push_back({ .function = names[i].first,
+                             .note = names[i].second,
+                             .ns = static_cast<double>(life_of[i]) / static_cast<double>(k),
+                             .calls = k });
+        }
+        out = ctx.open_sender(peer);
+        in = ctx.open_receiver();
+        if (!out || !in) {
+            throw std::runtime_error("open_sender, open_receiver");
+        }
+        time("batch_sender::capacity()", "", n, [&] { (void)out->capacity(); });
+        time("batch_sender::peer()", "", n, [&] { (void)out->peer(); });
+        time("batch_sender::claim(want)", "62 slots held already", n / 10 + 1, [&] { (void)out->claim(batch_size); });
+        time("batch_sender::commit(n)", "0 slots", n, [&] { (void)out->commit(0); });
+        time("batch_sender::completed(out, timeout)", "timeout 0, nothing awaited", n, [&] { (void)out->completed(ranges); });
+        time("batch_receiver::take(max, timeout)", "timeout 0, nothing there", n, [&] { (void)in->take(256); });
+        time("batch_receiver::release(n)", "nothing held", n, [&] { (void)in->release(256); });
+        time("batch_receiver::held()", "", n, [&] { (void)in->held(); });
+    }
+
     // stop with the drain sequence, with one connected peer and nothing pending
     const auto stops = [&](const char* function, const char* note, const std::function<void(mdp::context&)>& stop) {
         const uint64_t k = o.count != 0 ? 2 : 20;
@@ -806,14 +936,19 @@ int parse_and_run(int argc, char** argv)
 {
     CLI::App app{ "mdp_calls: what the calls of the library cost, 1 KiB one way (docs/raw-programs.md)" };
     options o;
-    app.add_option("--send", o.send, "one: send(peer, payload); batch: send_batch() of 62; list: send(peers, payload)")
-        ->check(CLI::IsMember({ "one", "batch", "list" }))
+    app.add_option(
+           "--send",
+           o.send,
+           "one: send(peer, payload); batch: send_batch() of 62; list: send(peers, payload); claim: claim() and commit() "
+           "of 62 slots")
+        ->check(CLI::IsMember({ "one", "batch", "list", "claim" }))
         ->capture_default_str();
-    app.add_option("--done", o.done, "how the sender learns that a message ended")
-        ->check(CLI::IsMember({ "events-wait", "events-poll", "state", "states" }))
+    app.add_option(
+           "--done", o.done, "how the sender learns that a message ended (completed: with --send claim, and then always)")
+        ->check(CLI::IsMember({ "events-wait", "events-poll", "state", "states", "completed" }))
         ->capture_default_str();
-    app.add_option("--recv", o.recv, "wait or poll for up to 256 messages, or one message a call")
-        ->check(CLI::IsMember({ "wait", "poll", "one" }))
+    app.add_option("--recv", o.recv, "wait or poll for up to 256 messages, one message a call, or take() views of up to 256")
+        ->check(CLI::IsMember({ "wait", "poll", "one", "take" }))
         ->capture_default_str();
     app.add_option("--config", o.config, "configuration keys of both contexts, key=value;...");
     app.add_flag("--filter", o.filter, "both contexts have a packet filter that lets everything through");
@@ -827,6 +962,12 @@ int parse_and_run(int argc, char** argv)
     app.add_flag("--idle", o.idle, "time the calls that are not the data path");
     app.add_option("--json", o.json, "write the document here (the standard output without it)");
     CLI11_PARSE(app, argc, argv);
+    if (o.send == "claim" && app.count("--done") == 0) {
+        o.done = "completed"; // committed messages make no events
+    }
+    if ((o.send == "claim") != (o.done == "completed")) {
+        throw std::runtime_error("--done completed goes with --send claim, and --send claim with no other --done");
+    }
     if (o.count >= ledger_ids) {
         throw std::runtime_error("--count is too large");
     }

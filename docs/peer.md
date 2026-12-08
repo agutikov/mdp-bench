@@ -88,6 +88,25 @@ deterministically). `--pattern`:
 Both profiles report both classes of numbers in every run; the profile names the
 one that is primary.
 
+## The library's calls
+
+`--api` says which of the library's calls the traffic goes through; neither is the library's default way
+([api.md](https://github.com/agutikov/mdp/blob/master/docs/api.md#the-batch-calls)). The two ends of a run need not use the same one, and what is
+delivered and how it ends is the same.
+
+| | `--api calls` (default) | `--api batch` |
+| --- | --- | --- |
+| sending | one `send()` a message, from the peer's buffer | `claim()` up to `--batch-size` (62) slots, write the messages into them, `commit()` |
+| clock | read for every message | read once a batch |
+| outcomes | an event a message, taken by the event thread | ranges of ids from `completed()`, read by the generator and, when it has ended, by the main thread: there is no event thread |
+| receiving | `receive()`, up to 256 messages that are the peer's own | `take(256)` views, `release()` |
+| latency | every message | one message in 64: `confirm_*` from the send times the sender keeps, `oneway_*` from the time it writes into those messages |
+| patterns, sizes | all | `uni` and `bi`; a message is one datagram, so `--size` is at most the block size |
+
+Every id committed is checked to have exactly one outcome: one that has none stays outstanding (`loss_accounting`, `eventual_completion`), a second one
+fails the run (`no_library_failure`). `--outstanding` bounds the messages in flight as in the other mode. With several destinations the weights apply to
+batches. Counters of the summary that speak of `send()` count committed messages here, `send_queue_full_retries` the claims that found no room.
+
 ## Verification
 
 On by default (`--no-verify` turns it off). Every message carries the test
@@ -132,11 +151,14 @@ statistics, the series of the memory verdict.
   marker, the one message of the mode whose bytes are written and read (once per source, with the number of messages sent).
 * The roles stand for what a header would say. A peer with destinations (`--dest`) receives the responses of a request/response run, a peer without receives the
   requests; the n-th response from a destination closes request number n to it. One process is not both.
-* **Not checked:** the bytes (`integrity`: unavailable) and the sequence numbers (`unique_delivery`: unavailable); the run is not eligible for goodput claims and its
-  rate is a wire rate. **Checked:** every identity of `loss_accounting`, and the drain waits until the messages counted equal the number the end markers announced
+* **Not checked:** the bytes (`integrity`: unavailable) and, with `--api calls`, the sequence numbers (`unique_delivery`: unavailable); the run is not eligible for
+  goodput claims and its rate is a wire rate.
+* **With `--api batch`** there is no buffer to hand over as it is: the sender writes the magic and the sequence number (16 bytes) into each slot and leaves the rest as it
+  finds it, and the receiver reads those 16 bytes and checks every number of every source against a window of 2^20: `unique_delivery` is judged. A load message
+  without the magic (from a peer in `--api calls`) is counted unchecked and leaves it unavailable. **Checked:** every identity of `loss_accounting`, and the drain waits until the messages counted equal the number the end markers announced
   (`eventual_completion`). A message carries no timestamp, so there are no `oneway_*` and no `rtt_*` samples (`rtt_count` is 0).
-* The summary has no field of the mode (that would be a new version of every record written since); the verdict document says `verify` false, and the command line of the
-  process is in the run's record. The scenarios of `tests/peer/` check the mode (`consume_only`); the invariance comparison stays on the writing peer.
+* The summary has no field of the mode, nor of `--api` (that would be a new version of every record written since); the verdict document says `verify` false and
+  `sequence_checked`, and the command line of the process is in the run's record. The scenarios of `tests/peer/` check the mode (`consume_only`); the invariance comparison stays on the writing peer.
 
 ## Draining, exit status
 
@@ -212,7 +234,7 @@ has its own: they change speed and memory, not what is delivered, and the two pe
 ## CPU placement
 
 `--cpu-engine` sets the library key `engine_cpu`; `--cpu-app` pins the peer's own
-threads (the main thread, the generator, the receiving and the event thread) to a
+threads (the main thread, the generator, the receiving and, with `--api calls`, the event thread) to a
 list such as `2` or `2-3`. Threads are named `mdp-engine`, `peer-gen`, `peer-rx`,
 `peer-evt`.
 

@@ -107,6 +107,8 @@ struct options
     pattern pat = pattern::uni;
     bool verify = true;
     bool consume_only = false; // load messages are neither written nor read: counted only (implies verify off)
+    bool batch_calls = false;  // --api batch: the calls of mdp/batch.h instead of send(), receive() and poll_events()
+    size_t batch_size = 62;    // --batch-size: slots asked of one claim()
 
     int cpu_engine = -1;
     std::vector<int> cpu_app;

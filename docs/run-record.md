@@ -11,7 +11,7 @@ run against it: an unknown field, a missing field or a value of the wrong kind i
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 5, statistics 14, verdicts 2, collectors 1, fingerprint 1.
+Versions of the parts: summary 5, statistics 14, verdicts 3, collectors 1, fingerprint 1.
 
 ## `run.json`
 
@@ -100,14 +100,14 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `blocks_oversized` | datagrams |  | Blocks of a new message dropped because it exceeds max_message_size |
 | `blocks_dropped_limit` | datagrams |  | Blocks of a new message dropped unconfirmed because max_incomplete_messages or max_reassembly_bytes was reached |
 | `reassemblies_expired` | messages |  | Incomplete messages released after reassembly_timeout without a new block |
-| `messages_delivered` | messages | [`throughput_variance`](metrics/11-stability.md#throughput_variance), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages handed to the application by receive() |
+| `messages_delivered` | messages | [`throughput_variance`](metrics/11-stability.md#throughput_variance), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages handed to the application by receive() or batch_receiver::take() |
 | `messages_confirmed` | messages | [`messages_confirmed`](metrics/02-goodput.md#messages_confirmed), [`delivery_confirmation_time`](metrics/03-latency.md#delivery_confirmation_time), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages we sent that the peer confirmed (event delivered) |
 | `messages_timed_out` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages abandoned after the retransmission limit |
 | `messages_peer_restarted` | messages | [`messages_given_up`](metrics/05-reliability.md#messages_given_up), [`retry_count`](metrics/06-recovery.md#retry_count), [`loss_accounting`](metrics/13-verdicts.md#loss_accounting) | Messages ended because the peer started a new run before confirming them (outcome unknown) |
 | `messages_refused_by_peer` | messages | [`retry_count`](metrics/06-recovery.md#retry_count) | Messages ended because the peer was closing and refused them (known not delivered: the peer did not store them) |
 | `messages_refused_closing` | messages |  | Data datagrams of new messages refused while this instance is closing: not stored, not confirmed (a retransmission counts again) |
 | `peers_refused_closing` | events |  | Datagrams from an address with no peer record dropped while this instance is closing: no record is made, nothing is sent |
-| `messages_dropped_at_stop` | messages |  | Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive() |
+| `messages_dropped_at_stop` | messages |  | Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive() or take() |
 | `messages_datagram_exceeds_mtu` | messages | [`retry_count`](metrics/06-recovery.md#retry_count) | Messages ended because a datagram to the peer was larger than the path MTU (outcome unknown) |
 | `datagrams_refused_mtu` | datagrams |  | Datagrams the kernel refused as larger than the path MTU (EMSGSIZE): not sent, never fragmented |
 | `peers_refused_mtu` | events |  | Times a peer was refused for data because the largest datagram does not fit the path to it (connect(), first contact, or a datagram refused by the kernel) |
@@ -136,7 +136,7 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `pending_confirmations` | entries | [`pending_confirmations`](metrics/12-internal-state.md#pending_confirmations), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Confirmation entries we owe the peer: not yet passed by its watermark |
 | `incomplete_messages` | messages | [`queue_peak`](metrics/08-resources.md#queue_peak), [`incomplete_messages`](metrics/12-internal-state.md#incomplete_messages), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Messages being reassembled (received in part, not complete) |
 | `reassembly_bytes` | bytes | [`reassembly_memory`](metrics/08-resources.md#reassembly_memory), [`reassembly_bytes`](metrics/12-internal-state.md#reassembly_bytes), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Memory held by the messages being reassembled: message sizes and bitmaps |
-| `delivery_queue_length` | messages | [`queue_peak`](metrics/08-resources.md#queue_peak), [`delivery_queue_length`](metrics/12-internal-state.md#delivery_queue_length), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Received messages waiting for receive() |
+| `delivery_queue_length` | messages | [`queue_peak`](metrics/08-resources.md#queue_peak), [`delivery_queue_length`](metrics/12-internal-state.md#delivery_queue_length), [`bounded_memory`](metrics/13-verdicts.md#bounded_memory) | Received messages waiting for receive() or take(), the views taken and not released, and what receive() took behind them |
 | `ccmid` | message id | [`ccmid`](metrics/12-internal-state.md#ccmid), [`pccmid`](metrics/12-internal-state.md#pccmid) | Watermark we announce to the peer: every message id up to it is confirmed, given up or refused (complete_confirmed_msg_id) |
 | `pccmid` | message id | [`pccmid`](metrics/12-internal-state.md#pccmid) | Watermark announced by the peer (peers_complete_confirmed_msg_id) |
 | `path_mtu` | bytes |  | MTU in bytes of the route to the peer, as found at connect() or at the first datagram from it; 0 when not known |

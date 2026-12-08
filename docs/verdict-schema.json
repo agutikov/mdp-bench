@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "mdp_peer verdicts (--verdicts, --evaluate)",
   "x-generated-by": "tools/gen_verdict_docs.py from src/peer/verdicts.h; do not edit",
-  "x-schema-version": 2,
+  "x-schema-version": 3,
   "x-verdicts": [
     "integrity",
     "unique_delivery",
@@ -25,7 +25,7 @@
   "properties": {
     "verdict_schema": {
       "type": "integer",
-      "const": 2,
+      "const": 3,
       "description": "Version of this document layout"
     },
     "eligible": {
@@ -242,6 +242,7 @@
       "required": [
         "role",
         "verify",
+        "sequence_checked",
         "receives_load",
         "completion_defined",
         "expect_sources",
@@ -295,6 +296,10 @@
           "type": "boolean",
           "description": "Payload verification was on"
         },
+        "sequence_checked": {
+          "type": "boolean",
+          "description": "The sequence number of every load message received was checked: with verification on, or in the batch mode's consume-only, which reads the number and nothing else"
+        },
         "receives_load": {
           "type": "boolean",
           "description": "The peer receives load messages (role receiver or both): integrity and unique_delivery apply"
@@ -319,7 +324,7 @@
         },
         "rx_verified": {
           "type": "integer",
-          "description": "Good load messages received, once each",
+          "description": "Good load messages received, once each (without a checked sequence: every one)",
           "minimum": 0
         },
         "rx_mismatches": {

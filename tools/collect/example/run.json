@@ -859,7 +859,7 @@
     }
    },
    "verdicts": {
-    "verdict_schema": 2,
+    "verdict_schema": 3,
     "eligible": true,
     "failed": [],
     "unavailable": [],
@@ -896,6 +896,7 @@
     "evidence": {
      "role": "both",
      "verify": true,
+     "sequence_checked": true,
      "receives_load": true,
      "completion_defined": true,
      "expect_sources": 0,
@@ -1799,7 +1800,7 @@
     }
    },
    "verdicts": {
-    "verdict_schema": 2,
+    "verdict_schema": 3,
     "eligible": true,
     "failed": [],
     "unavailable": [
@@ -1838,6 +1839,7 @@
     "evidence": {
      "role": "receiver",
      "verify": true,
+     "sequence_checked": true,
      "receives_load": true,
      "completion_defined": true,
      "expect_sources": 1,

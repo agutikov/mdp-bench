@@ -30,6 +30,7 @@ run_evidence clean_receiver()
     run_evidence e;
     e.role = "receiver";
     e.verify = true;
+    e.sequence_checked = true;
     e.receives_load = true;
     e.completion_defined = true;
     e.expect_sources = 1;
@@ -208,12 +209,26 @@ void unavailable_and_not_applicable()
     // Verification off: nothing was checked, nothing is claimed; the run is not eligible, the exit status stays 0.
     run_evidence e = clean_receiver();
     e.verify = false;
+    e.sequence_checked = false;
     auto d = evaluate(e);
     CHECK_EQ(status(d, "integrity"), "unavailable");
     CHECK_EQ(status(d, "unique_delivery"), "unavailable");
     CHECK(!d.eligible);
     CHECK_EQ(exit_status_of(d), 0);
     CHECK_EQ(d.unavailable.size(), size_t{ 2 });
+
+    // The sequence numbers read and nothing else: the delivery is judged, the payloads are not.
+    e = clean_receiver();
+    e.verify = false;
+    d = evaluate(e);
+    CHECK_EQ(status(d, "integrity"), "unavailable");
+    CHECK_EQ(status(d, "unique_delivery"), "pass");
+    CHECK(!d.eligible);
+    e.rx_duplicates = 3;
+    e.rx_messages += 3;
+    e.lib_messages_delivered += 3;
+    d = evaluate(e);
+    CHECK_EQ(status(d, "unique_delivery"), "fail");
 
     // A receiver that waits for nobody has no end to reach.
     e = clean_receiver();

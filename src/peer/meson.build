@@ -9,7 +9,7 @@ peer_common = static_library('mdp_peer_common',
 peer_common_dep = declare_dependency(link_with : peer_common, include_directories : include_directories('.'))
 
 peer_core = static_library('mdp_peer_core',
-    ['options.cc', 'series.cc', 'runner.cc'],
+    ['options.cc', 'series.cc', 'batch_load.cc', 'runner.cc'],
     cpp_args : src_args + mutation_args,
     link_with : peer_common,
     dependencies : external_deps + [mdp_headers_dep])

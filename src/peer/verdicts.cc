@@ -76,7 +76,7 @@ verdict_result unique_delivery(const run_evidence& e)
     if (!e.receives_load) {
         return make(not_applicable, "this peer receives no load messages");
     }
-    if (!e.verify) {
+    if (!e.sequence_checked) {
         return make(unavailable, "payload verification is off: the sequences are not tracked");
     }
     std::vector<std::string> why;

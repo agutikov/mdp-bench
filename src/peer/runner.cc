@@ -1,7 +1,9 @@
 #include "runner.h"
 
+#include "batch_load.h"
 #include "cpu.h"
 #include "id_table.h"
+#include "mdp/batch.h"
 #include "mdp/buffer.h"
 #include "mdp/config.h"
 #include "mdp/context.h"
@@ -24,6 +26,7 @@
 #include <spdlog/spdlog.h>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <csignal>
@@ -41,6 +44,7 @@
 #include <optional>
 #include <random>
 #include <set>
+#include <span>
 #include <stdexcept>
 #include <string>
 #include <system_error>
@@ -71,6 +75,7 @@ constexpr std::chrono::milliseconds linger_step{ 5 };     // a turn of the wait 
 constexpr std::chrono::milliseconds stop_budget{ 2000 };  // each part of the library's stop sequence
 constexpr int64_t interrupted_drain_ns = 2 * ns_per_s;    // what is left of a drain once the user interrupts
 constexpr int64_t gauge_sample_ns = 20 * ns_per_ms;       // between two looks at the gauges that have a peak
+constexpr size_t completion_ranges = 64;                  // --api batch: ranges of outcomes one completed() takes
 
 // Open loop: a wait longer than this is slept, but for a margin; a message that leaves this late is counted.
 constexpr int64_t shortest_sleep_ns = 300 * ns_per_us;
@@ -213,6 +218,27 @@ private:
     void announce_end(mdp::buffer& scratch);
     void receive_loop();
     void event_loop();
+    // --api batch (batch_load.h): the same load through the calls of mdp/batch.h, with no event thread; the thread that
+    // sends reads the outcomes, and the main thread once the generation has ended
+    void open_batch_calls();
+    void generate_batch();
+    size_t batch_wanted(int64_t n, int64_t intended, double interval_ns) const;
+    size_t send_batch(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now);
+    void fill_slot(mdp::send_slot& slot, size_t size, uint64_t seq, int64_t now) const;
+    void count_sent(destination_state& d,
+                    size_t to,
+                    mdp::msg_id first,
+                    size_t count,
+                    int64_t now,
+                    int64_t intended,
+                    double interval_ns);
+    void note_lag(int64_t lag);
+    void collect_outcomes(std::chrono::milliseconds wait);
+    void take_outcomes(batch_destination& to, const mdp::completion& range, int64_t now);
+    void announce_end_batch();
+    void receive_batch_loop();
+    void on_views(std::span<const mdp::received_view> views);
+    bool take_view(const mdp::received_view& v, int64_t now);
     // handling
     void on_message(const mdp::received_message& m);
     void take_unread(const mdp::received_message& m, int64_t now);
@@ -274,6 +300,14 @@ private:
     std::unique_ptr<mdp::loss_filter> filter_;
     std::unique_ptr<mdp::context> ctx_;
     std::vector<destination_state> dests_;
+    // --api batch: a sender for each destination (as dests_), the receiver, the messages committed that have no outcome,
+    // what a consume-only receiver knows of the numbers and how many messages carried none
+    std::vector<batch_destination> batch_dests_;
+    std::optional<mdp::batch_receiver> batch_receiver_;
+    std::vector<uint32_t> batch_sizes_; // of the slots being committed
+    std::atomic<uint64_t> batch_outstanding_{ 0 };
+    number_check numbers_;
+    uint64_t rx_unmarked_ = 0;
 
     verifier verifier_;
     state_printer printer_;
@@ -505,6 +539,15 @@ void runner::setup()
 
     derive_pace(bulk);
     configure_library(sender);
+    if (opt_.batch_calls) {
+        if (opt_.pat == pattern::reqresp) {
+            throw std::invalid_argument("--api batch: the patterns are uni and bi");
+        }
+        if (sender && sizes_.max() > cfg_.block_size) {
+            throw std::invalid_argument("--api batch: a message is one datagram, so --size is at most the block size, " +
+                                        std::to_string(cfg_.block_size));
+        }
+    }
     derive_answer_sizes();
     install_faults();
     cfg_.on_error = [this](const mdp::error& e) { fail("library stopped: " + e.message); };
@@ -611,7 +654,7 @@ void runner::tick(int64_t now, bool force)
 size_t runner::pending() const
 {
     std::scoped_lock lock(tm_);
-    return pending_count_ + req_open_count_;
+    return pending_count_ + req_open_count_ + batch_outstanding_;
 }
 
 // A message reached its final outcome at the library (confirmed or given up).
@@ -790,6 +833,17 @@ destination_state& runner::next_destination(double total_weight)
     return dests_[pick];
 }
 
+// Open loop: a message left `lag` behind its intended time.
+void runner::note_lag(int64_t lag)
+{
+    if (lag > late_send_ns) {
+        late_sends_++;
+    }
+    uint64_t prev = lag_max_ns_.load();
+    while (std::cmp_greater(lag, prev) && !lag_max_ns_.compare_exchange_weak(prev, static_cast<uint64_t>(lag))) {
+    }
+}
+
 // One message of the load, due at `intended` (0 in a closed loop), to `d`; false when it was not sent.
 bool runner::send_load(destination_state& d, size_t size, int64_t intended, mdp::buffer& scratch)
 {
@@ -806,13 +860,7 @@ bool runner::send_load(destination_state& d, size_t size, int64_t intended, mdp:
         }
     }
     if (open) {
-        const int64_t lag = now_ns() - intended;
-        if (lag > late_send_ns) {
-            late_sends_++;
-        }
-        uint64_t prev = lag_max_ns_.load();
-        while (std::cmp_greater(lag, prev) && !lag_max_ns_.compare_exchange_weak(prev, static_cast<uint64_t>(lag))) {
-        }
+        note_lag(now_ns() - intended);
     }
     if (!send_one(d.peer, h, size, scratch, true, intended)) {
         room_.release();
@@ -898,6 +946,359 @@ void runner::generate()
     }
     announce_end(scratch);
     gen_done_ = true;
+}
+
+void runner::open_batch_calls()
+{
+    batch_receiver_ = ctx_->open_receiver();
+    if (!batch_receiver_) {
+        throw std::runtime_error("--api batch: no receiver");
+    }
+    // room for twice the messages the library lets wait, so that the table does not grow in a run
+    size_t slots = id_table<committed_message>::initial_slots;
+    while (slots < 2 * cfg_.max_enqueued_messages) {
+        slots *= 2;
+    }
+    batch_dests_.reserve(dests_.size());
+    for (const auto& d : dests_) {
+        auto sender = ctx_->open_sender(d.peer);
+        if (!sender) {
+            throw std::invalid_argument("--api batch: --dest " + d.name + " is given twice");
+        }
+        batch_dests_.emplace_back(std::move(*sender), slots);
+    }
+    batch_sizes_.reserve(opt_.batch_size);
+}
+
+// One slot written: the whole test payload, or in consume-only the mark and the number and nothing else.
+void runner::fill_slot(mdp::send_slot& slot, size_t size, uint64_t seq, int64_t now) const
+{
+    slot.size = static_cast<uint32_t>(size);
+    const std::span<std::byte> out(slot.data, size);
+    if (consume_only_) {
+        payload::mark(out, seq);
+        return;
+    }
+    payload::header h;
+    h.k = payload::kind::data;
+    h.src = id_;
+    h.seq = seq;
+    h.send_ts = latency_sampled(seq) ? static_cast<uint64_t>(now) : 0;
+    payload::build(out, h, verify_);
+}
+
+// The books of `count` messages committed to destination `to` as ids from `first`; their sizes are in batch_sizes_.
+void runner::count_sent(destination_state& d,
+                        size_t to,
+                        mdp::msg_id first,
+                        size_t count,
+                        int64_t now,
+                        int64_t intended,
+                        double interval_ns)
+{
+    uint64_t bytes = 0;
+    uint32_t largest = 0;
+    for (size_t k = 0; k < count; k++) {
+        committed_message m;
+        m.size = batch_sizes_[k];
+        m.load = true;
+        if (rate_msgs_ > 0) {
+            const int64_t due = intended + static_cast<int64_t>(static_cast<double>(k) * interval_ns);
+            note_lag(now - due);
+            m.intended_ns = latency_sampled(d.seq + 1 + k) ? due : 0;
+        }
+        m.sent_ns = latency_sampled(d.seq + 1 + k) ? now : 0;
+        batch_dests_[to].pending.insert(first + k, m);
+        bytes += m.size;
+        largest = std::max(largest, m.size);
+    }
+    d.seq += count;
+    batch_outstanding_ += count;
+    tx_msgs_ += count;
+    tx_bytes_ += bytes;
+    app_sent_ += count;
+    note_size(largest);
+}
+
+// Claims up to `want` slots of destination `to`, writes a message into each and commits them; the messages sent (0: no
+// room, or the library refused, which fails the run).
+size_t runner::send_batch(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now)
+{
+    destination_state& d = dests_[to];
+    const mdp::claim_result claim = batch_dests_[to].sender.claim(want);
+    if (claim.slots.empty()) {
+        if (claim.status != mdp::send_status::queue_full) {
+            fail(std::string("claim failed: ") + mdp::to_string(claim.status));
+        }
+        return 0;
+    }
+    batch_sizes_.clear();
+    for (size_t k = 0; k < claim.slots.size(); k++) {
+        const auto size = static_cast<size_t>(sizes_.sample(rng));
+        fill_slot(claim.slots[k], size, d.seq + 1 + k, now);
+        batch_sizes_.push_back(static_cast<uint32_t>(size));
+    }
+    const mdp::commit_result done = batch_dests_[to].sender.commit(batch_sizes_.size());
+    if (done.status != mdp::send_status::ok) {
+        fail(std::string("commit failed: ") + mdp::to_string(done.status));
+    }
+    count_sent(d, to, done.first, done.count, now, intended, interval_ns);
+    return done.count;
+}
+
+void runner::take_outcomes(batch_destination& to, const mdp::completion& range, int64_t now)
+{
+    const bool delivered = range.outcome == mdp::event_type::delivered;
+    uint64_t ended = 0;
+    uint64_t load = 0;
+    uint64_t bytes = 0;
+    for (mdp::msg_id id = range.first; id < range.first + range.count; id++) {
+        const std::optional<committed_message> m = to.pending.take(id);
+        if (!m) {
+            fail("an outcome for message " + std::to_string(id) + ", which none was awaited for");
+            continue;
+        }
+        ended++;
+        if (!m->load) {
+            continue;
+        }
+        load++;
+        bytes += m->size;
+        if (delivered && m->sent_ns != 0) {
+            confirm_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - m->sent_ns)));
+            if (m->intended_ns != 0) {
+                confirm_intended_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - m->intended_ns)));
+            }
+        }
+    }
+    batch_outstanding_ -= ended;
+    if (delivered) {
+        app_confirmed_ += ended;
+        tx_conf_ += load;
+        tx_conf_bytes_ += bytes;
+        if (load != 0) {
+            last_tx_conf_ns_ = now;
+        }
+    } else if (range.outcome == mdp::event_type::refused_by_peer) {
+        tx_refused_ += ended;
+    } else if (range.outcome == mdp::event_type::peer_restarted) {
+        tx_peer_restarted_ += ended;
+    } else {
+        tx_timed_out_ += ended;
+    }
+}
+
+// Every outcome there is to read; with a `wait`, waits that long for the first of one destination that owes one.
+void runner::collect_outcomes(std::chrono::milliseconds wait)
+{
+    std::array<mdp::completion, completion_ranges> ranges{};
+    for (auto& to : batch_dests_) {
+        for (;;) {
+            const size_t n = to.sender.completed(ranges, to.pending.size() != 0 ? wait : std::chrono::milliseconds(0));
+            if (n == 0) {
+                break;
+            }
+            wait = std::chrono::milliseconds(0);
+            const int64_t now = now_ns();
+            for (size_t i = 0; i < n; i++) {
+                take_outcomes(to, ranges[i], now);
+            }
+            if (n < ranges.size()) {
+                break;
+            }
+        }
+    }
+}
+
+// How many messages the next batch asks for, when `n` were sent and the next one was due at `intended` (open loop): up to
+// --batch-size, no more than --count has left, than are due by now, or than --outstanding allows (0: that bound is
+// reached).
+size_t runner::batch_wanted(int64_t n, int64_t intended, double interval_ns) const
+{
+    size_t want = opt_.batch_size;
+    if (have_count_) {
+        want = std::min(want, static_cast<size_t>(count_ - n));
+    }
+    if (rate_msgs_ > 0) {
+        const auto behind = static_cast<double>(std::max<int64_t>(0, now_ns() - intended)) / interval_ns;
+        want = std::min(want, static_cast<size_t>(behind) + 1);
+    }
+    if (outstanding_ > 0) {
+        const int64_t room = outstanding_ - static_cast<int64_t>(batch_outstanding_.load());
+        want = std::min(want, static_cast<size_t>(std::max<int64_t>(0, room)));
+    }
+    return want;
+}
+
+void runner::announce_end_batch()
+{
+    for (size_t to = 0; to < dests_.size(); to++) {
+        mdp::claim_result claim;
+        while (!failed_ && !ctx_->failed()) {
+            claim = batch_dests_[to].sender.claim(1);
+            if (!claim.slots.empty() || claim.status != mdp::send_status::queue_full) {
+                break;
+            }
+            collect_outcomes(tick_wait);
+        }
+        if (claim.slots.empty()) {
+            if (!failed_ && claim.status != mdp::send_status::ok) {
+                fail(std::string("claim failed: ") + mdp::to_string(claim.status));
+            }
+            return;
+        }
+        payload::header h;
+        h.k = payload::kind::eos;
+        h.src = id_;
+        h.send_ts = static_cast<uint64_t>(now_ns());
+        h.ref_seq = dests_[to].seq;
+        claim.slots[0].size = payload::header_size;
+        payload::build(std::span<std::byte>(claim.slots[0].data, payload::header_size), h, verify_);
+        const mdp::commit_result done = batch_dests_[to].sender.commit(1);
+        if (done.status != mdp::send_status::ok) {
+            fail(std::string("commit failed: ") + mdp::to_string(done.status));
+            return;
+        }
+        batch_dests_[to].pending.insert(done.first, committed_message{ .size = payload::header_size });
+        batch_outstanding_++;
+        app_sent_++;
+        note_size(payload::header_size);
+        eos_sent_++;
+    }
+}
+
+void runner::generate_batch()
+{
+    name_this_thread("peer-gen");
+    std::mt19937_64 rng(opt_.seed);
+    const double total_weight =
+        std::ranges::fold_left(dests_, 0.0, [](double sum, const destination_state& d) { return sum + d.weight; });
+    const double interval_ns = rate_msgs_ > 0 ? ns_per_s_d / rate_msgs_ : 0;
+
+    const int64_t t0 = now_ns();
+    gen_start_ns_ = t0;
+    warm_at_ns_ = t0 + warmup_ns_;
+    start_snap_ = take_snapshot();
+    maybe_begin_window(t0);
+
+    int64_t n = 0;
+    while (!stop_gen_ && !failed_) {
+        collect_outcomes(std::chrono::milliseconds(0));
+        const int64_t now = now_ns(); // the one reading of a batch
+        maybe_begin_window(now);
+        if (have_count_ && n >= count_) {
+            break;
+        }
+        const std::optional<int64_t> intended = await_due(t0, now, n, interval_ns);
+        if (!intended) {
+            break;
+        }
+        const size_t want = batch_wanted(n, *intended, interval_ns);
+        if (want == 0) {
+            collect_outcomes(tick_wait);
+            continue;
+        }
+        if (stop_gen_ || failed_) {
+            break;
+        }
+        const auto to = static_cast<size_t>(&next_destination(total_weight) - dests_.data());
+        const size_t sent = send_batch(to, want, *intended, interval_ns, rng, rate_msgs_ > 0 ? now_ns() : now);
+        if (sent == 0) {
+            if (failed_ || ctx_->failed()) {
+                break;
+            }
+            queue_full_retries_++;
+            collect_outcomes(tick_wait);
+            continue;
+        }
+        n += static_cast<int64_t>(sent);
+        sample_series(false);
+    }
+    gen_end_ns_ = now_ns();
+    if (n > 0 && have_duration_ && (!have_count_ || n < count_)) {
+        w1_ = take_snapshot(); // the window ends with the generation
+    }
+    announce_end_batch();
+    gen_done_ = true;
+}
+
+// One view of a received message; true when it is a good load message that was not received before.
+bool runner::take_view(const mdp::received_view& v, int64_t now)
+{
+    const std::span<const std::byte> in = v.payload;
+    if (consume_only_ && in.size() != payload::header_size) {
+        uint64_t number = 0;
+        if (!payload::read_mark(in, number)) {
+            rx_unmarked_++; // from a peer that does not number what it sends
+            return true;
+        }
+        return numbers_.take(v.peer, number);
+    }
+    payload::header h;
+    const verdict r = verifier_.check(v.peer, in, h);
+    if (r == verdict::mismatch) {
+        if (mismatch_logged_++ < mismatches_logged) {
+            log_->warn("verification failed: message {} from peer {} ({} bytes)", v.id, v.peer, in.size());
+        }
+        return false;
+    }
+    if (r == verdict::control && consume_only_ && numbers_.end(v.peer, h.ref_seq)) {
+        consume_announced_ += h.ref_seq;
+        consume_ended_++;
+    }
+    if (r != verdict::ok) {
+        return false;
+    }
+    if (h.send_ts != 0) {
+        oneway_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - static_cast<int64_t>(h.send_ts))));
+    }
+    return true;
+}
+
+void runner::on_views(std::span<const mdp::received_view> views)
+{
+    const int64_t now = now_ns(); // the one reading of a batch
+    uint64_t good = 0;
+    uint64_t bytes = 0;
+    size_t largest = 0;
+    for (const auto& v : views) {
+        largest = std::max(largest, v.payload.size());
+        if (take_view(v, now)) {
+            good++;
+            bytes += v.payload.size();
+        }
+    }
+    rx_messages_ += views.size();
+    note_size(largest);
+    if (good != 0) {
+        int64_t expected = 0;
+        first_rx_ns_.compare_exchange_strong(expected, now);
+        last_rx_ns_ = now;
+        maybe_begin_window(now);
+        rx_ok_ += good;
+        rx_bytes_ += bytes;
+    }
+    sample_series(false);
+}
+
+void runner::receive_batch_loop()
+{
+    name_this_thread("peer-rx");
+    if (!batch_receiver_) {
+        return; // open_batch_calls() made it
+    }
+    mdp::batch_receiver& in = *batch_receiver_;
+    for (;;) {
+        const std::span<const mdp::received_view> views = in.take(messages_per_receive, notified_wait);
+        if (views.empty()) {
+            if (stop_rx_) {
+                return;
+            }
+            continue;
+        }
+        on_views(views);
+        in.release(views.size());
+    }
 }
 
 void runner::flush_jobs()
@@ -1005,7 +1406,9 @@ void runner::on_message(const mdp::received_message& m)
         }
         return;
     }
-    oneway_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - static_cast<int64_t>(h.send_ts))));
+    if (h.send_ts != 0) { // a sender on the batch calls writes its time into one message in latency_sample_every
+        oneway_hist_.record(static_cast<uint64_t>(std::max<int64_t>(0, now - static_cast<int64_t>(h.send_ts))));
+    }
     if (h.k == payload::kind::request) {
         std::scoped_lock lock(jobs_m_);
         const size_t answer = answer_sizes_ ? static_cast<size_t>(answer_sizes_->sample(answer_rng_)) : m.payload.size();
@@ -1081,10 +1484,14 @@ void runner::receive_loop()
 
 void runner::start_threads()
 {
-    evt_thread_ = std::thread([this] { event_loop(); });
-    rx_thread_ = std::thread([this] { receive_loop(); });
+    if (opt_.batch_calls) {
+        rx_thread_ = std::thread([this] { receive_batch_loop(); });
+    } else {
+        evt_thread_ = std::thread([this] { event_loop(); });
+        rx_thread_ = std::thread([this] { receive_loop(); });
+    }
     if (!dests_.empty()) {
-        gen_thread_ = std::thread([this] { generate(); });
+        gen_thread_ = std::thread([this] { opt_.batch_calls ? generate_batch() : generate(); });
     } else {
         gen_done_ = true;
         run_start_ns_ = now_ns();
@@ -1331,8 +1738,10 @@ run_evidence runner::gather_evidence(const summary& s,
     ev.app_refused = tx_refused_;
     {
         std::scoped_lock lock(tm_);
-        ev.outstanding_at_stop = pending_count_;
+        ev.outstanding_at_stop = pending_count_ + batch_outstanding_;
     }
+    // consume-only on the batch calls reads the number of every message, unless one came that carries none
+    ev.sequence_checked = verify_ || (consume_only_ && opt_.batch_calls && rx_unmarked_ == 0);
     ev.requests_sent = requests_sent_;
     ev.responses_received = responses_received_;
     ev.lib_messages_delivered = st.counters.messages_delivered;
@@ -1384,8 +1793,12 @@ summary runner::build_summary(const mdp::stats& st, std::vector<source_row>& row
         vt.messages = rx_messages_;
         vt.ok = rx_ok_;
         vt.ok_bytes = rx_bytes_;
+        vt.duplicates += numbers_.duplicates();
     }
-    const stream_counts n = describe_streams(vt, rows);
+    stream_counts n = describe_streams(vt, rows);
+    if (consume_only_ && opt_.batch_calls) {
+        n.missing += numbers_.missing();
+    }
     describe_run(s);
     count_messages(s, vt, n);
     const bool from_rx = measure_rates(s);
@@ -1412,6 +1825,7 @@ void runner::finish()
     // Everything pending resolved or the drain timed out; keep answering a little.
     const auto linger_end = now_ns() + opt_.linger_ns;
     while (now_ns() < linger_end && !failed_) {
+        collect_outcomes(std::chrono::milliseconds(0));
         tick(now_ns(), false);
         std::this_thread::sleep_for(linger_step);
     }
@@ -1526,6 +1940,7 @@ void runner::drain()
     const int64_t drain_deadline = now_ns() + opt_.drain_timeout_ns;
     drain_completed_ = false;
     while (!failed_ && !ctx_->failed()) {
+        collect_outcomes(std::chrono::milliseconds(0)); // --api batch: the generator has ended, its outcomes are read here
         const int64_t now = now_ns();
         tick(now, false);
         bool jobs_empty = false;
@@ -1556,7 +1971,10 @@ void runner::stop_library_and_threads()
     stop_rx_ = true;
     rx_thread_.join();
     stop_evt_ = true;
-    evt_thread_.join();
+    if (evt_thread_.joinable()) {
+        evt_thread_.join();
+    }
+    collect_outcomes(std::chrono::milliseconds(0));
     if (const auto e = ctx_->last_error(); e && !failed_) {
         fail("library stopped: " + e->message);
     }
@@ -1631,6 +2049,9 @@ int runner::run()
     ctx_->start();
     id_ = opt_.id ? *opt_.id : ctx_->local_endpoint().port();
     connect_destinations();
+    if (opt_.batch_calls) {
+        open_batch_calls();
+    }
     if (!opt_.cpu_app.empty()) {
         pin_this_thread(opt_.cpu_app);
     }
