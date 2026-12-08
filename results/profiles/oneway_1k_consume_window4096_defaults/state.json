@@ -8,9 +8,9 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   4.12,
-   4.36,
-   3.61
+   3.18,
+   2.85,
+   3.49
   ],
   "perf_event_paranoid": 2,
   "busy_share_of_the_cpus_before": 0.0
@@ -24,9 +24,9 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   4.23,
-   4.37,
-   3.62
+   3.36,
+   2.91,
+   3.5
   ],
   "perf_event_paranoid": 2
  },
@@ -39,9 +39,9 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   4.23,
-   4.37,
-   3.62
+   3.36,
+   2.91,
+   3.5
   ],
   "perf_event_paranoid": 2
  }
