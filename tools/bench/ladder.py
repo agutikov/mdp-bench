@@ -457,11 +457,12 @@ def prepare(args, rungs, revs):
     sides = {"jemalloc": {"bench_options": ["allocator=jemalloc"]}, "tcmalloc": {"bench_options": ["allocator=tcmalloc"]},
              "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]},
              "probe": {"mdp_rev": "experiment/profile-probes"}}
-    for name, how in sides.items():
+    for name, how in sides.items() if "k" in rungs else ():
         print("ladder: build %s" % name, file=sys.stderr, flush=True)
         out[name] = side.make("%s-%s" % (tag, name), how.get("mdp_rev", mdp_rev), bench_rev, mdp_options=how.get("mdp_options", ()),
                               bench_options=how.get("bench_options", ()))
-    shell(["ninja", "-C", out["tcmalloc"], "tools/mdp_calls/mdp_calls"], stdout=subprocess.DEVNULL)
+    if "k" in rungs:
+        shell(["ninja", "-C", out["tcmalloc"], "tools/mdp_calls/mdp_calls"], stdout=subprocess.DEVNULL)
     if "f" in rungs:
         shell([os.path.join(ROOT, "tools", "bench_build.sh")], stdout=subprocess.DEVNULL, env=dict(os.environ, BENCH_CPP_ARGS="-g"))
         nohist = os.path.join(ROOT, "build", "sides", tag + "-nohist")
@@ -476,8 +477,10 @@ def write(path, doc):
         f.write("\n")
 
 
-def take_profile(folders, revs):
-    """The waits first (their runs are kept in runs/, which is not committed), then the profile, published, with the waits beside it."""
+def take_profile(folders):
+    """The waits first (their runs are kept in runs/, which is not committed), then the profile, published, with the waits beside it.
+    The runs of the waits are the quick runner's, which counts only runs of a tree with no changed tracked file: this is taken before
+    anything of the take is written."""
     tap = os.path.join(ROOT, "runs", "ladder-tap")
     published = os.path.join(ROOT, "results", "profiles", PROFILE)
     shutil.rmtree(tap, ignore_errors=True)
@@ -496,6 +499,8 @@ def take_main(args):
     revs = revisions(args.allow_dirty)
     folders = prepare(args, rungs, revs)
     progs = Programs(folders["main"])
+    if "f" in rungs:
+        take_profile(folders)
 
     def checkpoint(name):
         return lambda partial: write(os.path.join(args.out, name + ".partial.json"), partial)
@@ -535,8 +540,6 @@ def take_main(args):
     if "p" in rungs:
         shell([sys.executable, os.path.join(ROOT, "tools", "profile", "probe_pairs.py"), progs.path("mdp_peer"), "--rounds", "3",
                "--config", "checksum=off", "--json", os.path.join(args.out, "pairs.json")], stdout=subprocess.DEVNULL)
-    if "f" in rungs:
-        take_profile(folders, revs)
     return 0
 
 
