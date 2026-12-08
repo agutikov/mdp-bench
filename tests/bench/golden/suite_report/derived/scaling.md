@@ -8,7 +8,7 @@ command: `python3 tools/bench/scaling.py <DATA>/runs reqresp_cores cores_iops`
 
 ### `reqresp_cores` (varied `cores`)
 
-| cores | variant | state | runs | achieved /s (spread) | per source /s | jain (lowest) | smallest / largest over mean | cpu ns / msg | budget util (CPUs) | library recv / send thread util | first saturated | second | verdicts failed (runs) |
+| cores | variant | state | runs | achieved /s (spread) | per source /s | jain (lowest) | smallest / largest over mean | cpu ns / msg | budget util (CPUs) | library thread util (engine, or recv / send) | first saturated | second | verdicts failed (runs) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | tcp_framed | profile=balanced, governor=powersave | 5 | 28855 (2.5%) | 2.886e+04 | 1 (1) | 1 / 1 | 12115 | - (4) | - / - | - | - | none |
 | 4 | tcp_framed | profile=balanced, governor=powersave | 5 | 86995 (3.7%) | 8.699e+04 | 1 (1) | 1 / 1 | 11975 | - (4) | - / - | - | - | none |
@@ -19,7 +19,7 @@ command: `python3 tools/bench/scaling.py <DATA>/runs reqresp_cores cores_iops`
 
 ### `cores_iops` (varied `cores`)
 
-| cores | variant | state | runs | achieved /s (spread) | per source /s | jain (lowest) | smallest / largest over mean | cpu ns / msg | budget util (CPUs) | library recv / send thread util | first saturated | second | verdicts failed (runs) |
+| cores | variant | state | runs | achieved /s (spread) | per source /s | jain (lowest) | smallest / largest over mean | cpu ns / msg | budget util (CPUs) | library thread util (engine, or recv / send) | first saturated | second | verdicts failed (runs) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | tcp_framed | profile=balanced, governor=powersave | 5 | 2.9555e+05 (1.3%) | 2.956e+05 | 1 (1) | 1 / 1 | 11976 | - (4) | - / - | - | - | none |
 | 4 | tcp_framed | profile=balanced, governor=powersave | 5 | 6.0119e+05 (2.7%) | 6.012e+05 | 1 (1) | 1 / 1 | 12175 | - (4) | - / - | - | - | none |

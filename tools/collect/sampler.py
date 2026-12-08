@@ -3,7 +3,7 @@
 A Sampler reads /proc/<pid> every `interval` seconds from a thread of the collector until the process is gone or
 `stop()` is called. The totals are those of the last successful sample, so they trail the exit of the process by up to
 one interval; a thread that lived and died between two samples is not seen. The CPU of a thread is kept after it
-exits (the last value seen). Names: the library's threads are `mdp-send` and `mdp-recv`, the peer's own `peer-*`.
+exits (the last value seen). Names: the library's thread is `mdp-engine`, the peer's own are `peer-*`.
 """
 import threading
 import time

@@ -3,7 +3,7 @@
  *
  *   MDP_TAP_DIR   a file <pid>-tap.json is written there when the process ends
  *
- * Per thread (the name the thread gave itself, e.g. mdp-send, mdp-recv, peer-gen):
+ * Per thread (the name the thread gave itself, e.g. mdp-engine, peer-gen):
  *   sendmmsg, recvmmsg   calls, the datagrams asked for and returned (counts by value), the wall time of a call (counts by power
  *                        of two, sum), the thread's own CPU time inside the call (sum): wall above CPU is time spent blocked
  *   cond waits           pthread_cond_wait, _timedwait, _clockwait: calls, those that timed out, the wall time of each kind

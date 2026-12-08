@@ -36,7 +36,7 @@ FIELDS = {
     "cpu_share": ("cores", "cpu_s over observed_s: CPU seconds per second (a thread above 1 is impossible)"),
     "threads": ("list", "every thread seen: name, tid, CPU, context switches, faults, first and last sample"),
     "tid": ("integer", "thread id"),
-    "name": ("text", "thread name (mdp-send, mdp-recv, peer-gen, peer-rx, peer-evt)"),
+    "name": ("text", "thread name (mdp-engine, peer-gen, peer-rx, peer-evt; mdp-send and mdp-recv in a build of the layout before)"),
     "user_s": ("seconds", "user CPU time of the thread"),
     "system_s": ("seconds", "system CPU time of the thread"),
     "first_seen_s": ("seconds", "time of the first sample that saw the thread"),

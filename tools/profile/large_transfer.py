@@ -99,7 +99,7 @@ def run(build, workload, setting, huge_pages):
         counters = x["stats"]["counters"]
         out = {"gbytes_per_s": x["payload_gbytes_per_s"], "data_datagrams": counters["tx_data_packets"],
                "sent_again": counters["retransmissions_data"], "receive_drops": receive_drops() - before,
-               "receive_thread_cpu_s": r["cpu_recv_thread_s"], "send_thread_cpu_s": x["cpu_send_thread_s"],
+               "receiver_engine_cpu_s": r["cpu_engine_thread_s"], "sender_engine_cpu_s": x["cpu_engine_thread_s"],
                "exit": [x["exit_status"], r["exit_status"]]}
         if with_requests:
             q = load("req")

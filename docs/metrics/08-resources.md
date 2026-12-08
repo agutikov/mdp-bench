@@ -2,7 +2,7 @@
 
 CPU, memory and queues the run uses: per-thread CPU, resident memory, allocations and the sizes of the library's queues.
 
-CPU times of the peer's process come from `getrusage`; per-thread times from `/proc/self/task/*/stat` at clock tick resolution (10 ms). The threads are named `mdp-send`, `mdp-recv` (the library's) and `peer-gen`, `peer-rx`, `peer-evt` (the peer's own).
+CPU times of the peer's process come from `getrusage`; per-thread times from `/proc/self/task/*/stat` at clock tick resolution (10 ms). The threads are named `mdp-engine` (the library's) and `peer-gen`, `peer-rx`, `peer-evt` (the peer's own).
 
 The collectors (`tools/collect`, see [conventions](00-conventions.md)) attach to a running process from outside and read `/proc/<pid>` every `interval_s` (50 ms by default): CPU, resident memory, context switches and faults of every thread, as a series and as totals. The totals are those of the last sample, which trails the exit of the process by up to one interval; a thread that exits between two samples keeps the last value seen. A source that cannot be read gives `available: false` and a reason, never a 0.
 
@@ -23,7 +23,7 @@ CPU seconds of each thread over the run as a share of one core: $c_\text{thread}
 
 - **Unit:** cores (CPU seconds per second)
 - **Measured:** peer (summary, over the run); external (`/proc/<pid>/task/*/stat`, per thread and over time)
-- **Names:** `cpu_recv_thread_s`, `cpu_send_thread_s`, `cpu_app_threads_s`, `cpu_threads_known`, `run_s`, `threads`, `cpu_share`, `observed_s`, `series`, `cpu_by_thread_name_s`
+- **Names:** `cpu_engine_thread_s`, `cpu_app_threads_s`, `cpu_threads_known`, `run_s`, `threads`, `cpu_share`, `observed_s`, `series`, `cpu_by_thread_name_s`
 - **Status:** available
 - **Cost:** one read of `/proc` per thread per sample (50 ms)
 - **Check:** `cpu_threads_le_process`, `thread_cpu_series_consistent`

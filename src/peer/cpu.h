@@ -28,8 +28,7 @@ process_cpu process_cpu_now();
 struct thread_cpu
 {
     bool known = false;
-    double recv_s = 0;
-    double send_s = 0;
+    double engine_s = 0;
     double app_s = 0;
 };
 thread_cpu thread_cpu_now();

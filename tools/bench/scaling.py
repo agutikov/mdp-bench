@@ -15,7 +15,7 @@ read runs of the run's own value, taken from the run records under RUNS_DIR and 
                     (`extras.py` computes it, so the tables agree)
   utilization       of a thread: its CPU seconds over the seconds the collector watched it (`collectors.process.threads`), 1 is one hardware thread
                     busy all the time. Of the budget: the CPU of all processes over (the CPUs the run was pinned to times the longest observation).
-                    The library's threads are `mdp-recv` and `mdp-send`; the peer's own (verifying, sampling) threads are the others; a baseline
+                    The library's thread is `mdp-engine` (an older build has two, `mdp-recv` and `mdp-send`); the peer's own (verifying, sampling) threads are the others; a baseline
                     has one thread
   first saturated   the resource with the highest utilization, among the budget and every thread of every process, **if it is at or above
                     0.85** ("saturated"); otherwise "none" and the highest is named, which is then a rate held down by something that is not CPU
@@ -43,7 +43,7 @@ from lib import aggregate as ag  # noqa: E402
 TOLERATED = ("power_state", "collector_missing")
 SATURATED = 0.85
 MIB = 1048576.0
-LIBRARY_THREADS = ("mdp-recv", "mdp-send")
+LIBRARY_THREADS = ("mdp-engine", "mdp-recv", "mdp-send")
 
 
 def read(run):
@@ -122,7 +122,7 @@ def figures(record):
     out["second"] = second
     lib = [u for u, n in threads if n.split("/", 1)[1] in LIBRARY_THREADS]
     out["lib_max"] = max(lib) if lib else None
-    for key, thread in (("recv", "mdp-recv"), ("send", "mdp-send")):
+    for key, thread in (("engine", "mdp-engine"), ("recv", "mdp-recv"), ("send", "mdp-send")):
         v = [u for u, n in threads if n.endswith("/" + thread)]
         out[key] = max(v) if v else None
     # the table of the responder(s)
@@ -155,6 +155,14 @@ def figures(record):
 def med(v):
     v = [x for x in v if x is not None]
     return statistics.median(v) if v else None
+
+
+def library_utilization(f):
+    """The busiest engine thread of a run, or the busiest receive and send thread of a build that has the two."""
+    engine = med([x["engine"] for x in f])
+    if engine is not None:
+        return fmt(engine, 2)
+    return "%s / %s" % (fmt(med([x["recv"] for x in f]), 2), fmt(med([x["send"] for x in f]), 2))
 
 
 def fmt(x, digits=4):
@@ -237,7 +245,7 @@ def table(runs_dir, sweep, variants):
         return ["(no read run of %s under %s)" % (sweep, runs_dir), ""]
     first = next(iter(pts.values()))
     head = [first["param"], "variant", "state", "runs", "achieved /s (spread)", "per source /s", "jain (lowest)", "smallest / largest over mean", "cpu ns / msg", "budget util (CPUs)",
-            "library recv / send thread util", "first saturated", "second", "verdicts failed (runs)"]
+            "library thread util (engine, or recv / send)", "first saturated", "second", "verdicts failed (runs)"]
     out = ["### `%s` (varied `%s`)\n" % (sweep, first["param"]), "| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for key in order(pts):
         p = pts[key]
@@ -249,7 +257,7 @@ def table(runs_dir, sweep, variants):
                  fmt(med([x["per_source"] for x in f]), 4), "%s (%s)" % (fmt(med(js), 4), fmt(min(js, default=None), 4)),
                  "%s / %s" % (fmt(med([x["lo"] for x in f]), 3), fmt(med([x["hi"] for x in f]), 3)), fmt(med([x["cpu_ns"] for x in f]), 5),
                  "%s (%s)" % (fmt(med([x["budget"] for x in f]), 2), fmt(med([x["cpus"] for x in f]), 3)),
-                 "%s / %s" % (fmt(med([x["recv"] for x in f]), 2), fmt(med([x["send"] for x in f]), 2)), sat, sec, failed_text(f)]
+                 library_utilization(f), sat, sec, failed_text(f)]
         out.append("| " + " | ".join(cells) + " |")
     out.append("")
     return out

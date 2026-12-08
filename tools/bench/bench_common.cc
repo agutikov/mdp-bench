@@ -727,8 +727,7 @@ int account::finish(const finish_info& f)
     s.cpu_user_s = static_cast<double>(cpu.user_ns) / 1e9;
     s.cpu_system_s = static_cast<double>(cpu.system_ns) / 1e9;
     s.cpu_threads_known = thr.known;
-    s.cpu_recv_thread_s = thr.recv_s;
-    s.cpu_send_thread_s = thr.send_s;
+    s.cpu_engine_thread_s = thr.engine_s;
     s.cpu_app_threads_s = thr.app_s;
 
     auto fill = [](const mdp::histogram& h,

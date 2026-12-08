@@ -4,7 +4,7 @@
   "x-generated-by": "tools/gen_run_schema.py from the schemas of its parts and tools/collect/fields.py; do not edit",
   "x-schema-version": 4,
   "x-parts": {
-    "summary": 4,
+    "summary": 5,
     "stats": 14,
     "verdicts": 2,
     "collectors": 1,
@@ -1829,7 +1829,7 @@
       }
     },
     "summary": {
-      "x-schema-version": 4,
+      "x-schema-version": 5,
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1899,8 +1899,7 @@
         "cpu_ns_per_msg",
         "cpu_ns_per_byte",
         "cpu_threads_known",
-        "cpu_recv_thread_s",
-        "cpu_send_thread_s",
+        "cpu_engine_thread_s",
         "cpu_app_threads_s",
         "confirm_count",
         "confirm_us_mean",
@@ -1958,7 +1957,7 @@
           "description": "Summary schema version",
           "x-unit": "version",
           "minimum": 0,
-          "const": 4
+          "const": 5
         },
         "tool": {
           "type": "string",
@@ -2453,17 +2452,9 @@
             "metrics/08-resources.md#cpu_utilization_thread"
           ]
         },
-        "cpu_recv_thread_s": {
+        "cpu_engine_thread_s": {
           "type": "number",
-          "description": "CPU time of the library receiver thread, seconds (clock tick resolution)",
-          "x-unit": "seconds",
-          "x-definition": [
-            "metrics/08-resources.md#cpu_utilization_thread"
-          ]
-        },
-        "cpu_send_thread_s": {
-          "type": "number",
-          "description": "CPU time of the library sender thread, seconds",
+          "description": "CPU time of the library's engine thread, seconds (clock tick resolution)",
           "x-unit": "seconds",
           "x-definition": [
             "metrics/08-resources.md#cpu_utilization_thread"
@@ -3639,7 +3630,7 @@
       "properties": {
         "queue_wait": {
           "$ref": "#/$defs/stats_latency_summary",
-          "description": "Messages the peer confirmed: send() call to the start of the sender-thread round that took the message from the queue for its first datagram (the call itself if it came later)"
+          "description": "Messages the peer confirmed: send() call to the start of the round of sends that took the message from the queue for its first datagram (the call itself if it came later)"
         },
         "confirm": {
           "$ref": "#/$defs/stats_latency_summary",
@@ -4523,7 +4514,7 @@
                       },
                       "name": {
                         "type": "string",
-                        "description": "thread name (mdp-send, mdp-recv, peer-gen, peer-rx, peer-evt)",
+                        "description": "thread name (mdp-engine, peer-gen, peer-rx, peer-evt; mdp-send and mdp-recv in a build of the layout before)",
                         "x-unit": "text"
                       },
                       "cpu_s": {

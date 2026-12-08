@@ -211,10 +211,10 @@ has its own: they change speed and memory, not what is delivered, and the two pe
 
 ## CPU placement
 
-`--cpu-sender` and `--cpu-receiver` set the library keys `sender_cpu` and
-`receiver_cpu`; `--cpu-app` pins the peer's own threads (the main thread, the
-generator, the receiving and the event thread) to a list such as `2` or `2-3`.
-Threads are named `mdp-send`, `mdp-recv`, `peer-gen`, `peer-rx`, `peer-evt`.
+`--cpu-engine` sets the library key `engine_cpu`; `--cpu-app` pins the peer's own
+threads (the main thread, the generator, the receiving and the event thread) to a
+list such as `2` or `2-3`. Threads are named `mdp-engine`, `peer-gen`, `peer-rx`,
+`peer-evt`.
 
 ## Faults
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""frame_shares.py PROFILE_FOLDER: the inclusive share of the samples of each library thread (`mdp-recv`, `mdp-send`; requester and
-responder) in the frames of a few patterns, and each pattern's share of the CPU per request or message: the share of the samples
-times the thread's user time over the busy time (user + system) of all threads of both processes, the four threads added.
+"""frame_shares.py PROFILE_FOLDER: the inclusive share of the samples of each library thread (`mdp-engine`, or `mdp-recv` and `mdp-send`;
+requester and responder) in the frames of a few patterns, and each pattern's share of the CPU per request or message: the share of the samples
+times the thread's user time over the busy time (user + system) of all threads of both processes, the library threads added.
 Reads `summary.txt` and `derived/*.folded` of a folder of `profile.py run`. The patterns are those of the tables of the candidate
 briefs (window frames, node containers, allocation, locks, copies, `shared_ptr` counts, counters, `peer_for`, clock reads).
 The last line is of every thread of both processes, the application's included (the payload is copied in `send()` of the caller's
@@ -26,8 +26,10 @@ pats = {'receiver_window': r'receiver_window::', 'rw::poll': r'receiver_window::
 acc = {k: 0.0 for k in pats}
 print(d, 'total busy (all threads, both processes) %.3f' % total)
 for role in ('req', 'resp'):
-    for th in ('mdp-recv', 'mdp-send'):
+    for th in ('mdp-engine', 'mdp-recv', 'mdp-send'):
         f = os.path.join(d, 'derived', '%s-%s.folded' % (role, th))
+        if (role, th) not in rows or not os.path.exists(f):
+            continue
         r = [(l.rsplit(' ', 1)[0], int(l.rsplit(' ', 1)[1])) for l in open(f) if l.strip()]
         tot = sum(c for _, c in r)
         u = rows[(role, th)][0]
@@ -37,7 +39,7 @@ for role in ('req', 'resp'):
             acc[k] += sh * u / total
             out.append('%s %.1f' % (k, 100 * sh))
         print('%-5s %-9s samples %5d user %.3f: %s' % (role, th, tot, u, ' | '.join(out)))
-print('share of CPU per request (four library threads, user, %): ' + ', '.join('%s %.1f' % (k, 100 * v) for k, v in acc.items()))
+print('share of CPU per request (the library threads, user, %): ' + ', '.join('%s %.1f' % (k, 100 * v) for k, v in acc.items()))
 
 # every thread, the application's too: allocation and release of the payload buffers
 alloc_leaf = re.compile(r'(^|;)(operator_new|operator_delete|cfree|free|malloc|_int_free|_int_malloc)(;|$)')

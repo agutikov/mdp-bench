@@ -2,7 +2,7 @@
 
 Generated from `src/peer/summary.h` by `tools/gen_peer_schema.py`; do not edit.
 
-Schema version 4. `mdp_peer --json PATH` writes one JSON object with these fields, a
+Schema version 5. `mdp_peer --json PATH` writes one JSON object with these fields, a
 `sources` array (one entry per stream received) and `stats` (the library statistics, see
 [statistics.md](https://github.com/agutikov/mdp/blob/master/docs/statistics.md)); `--summary-csv PATH` writes a header and one row of the flat fields in
 this order. The machine-readable form is [peer-summary-schema.json](peer-summary-schema.json).
@@ -79,8 +79,7 @@ the clocks of two processes: it means something only when both ran on one host.
 | `cpu_ns_per_msg` | number | nanoseconds per message | [`cpu_ns_per_message`](metrics/09-cpu-efficiency.md#cpu_ns_per_message), [`cpu_ns_per_payload_byte`](metrics/09-cpu-efficiency.md#cpu_ns_per_payload_byte), [`cpu_per_request`](metrics/09-cpu-efficiency.md#cpu_per_request), [`messages_per_s_per_core`](metrics/09-cpu-efficiency.md#messages_per_s_per_core) | Process CPU nanoseconds per message sent plus message received, over the window |
 | `cpu_ns_per_byte` | number | nanoseconds per byte | [`cpu_ns_per_payload_byte`](metrics/09-cpu-efficiency.md#cpu_ns_per_payload_byte) | Process CPU nanoseconds per payload byte sent plus received, over the window |
 | `cpu_threads_known` | boolean | flag | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | Per-thread CPU times were available (/proc) |
-| `cpu_recv_thread_s` | number | seconds | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | CPU time of the library receiver thread, seconds (clock tick resolution) |
-| `cpu_send_thread_s` | number | seconds | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | CPU time of the library sender thread, seconds |
+| `cpu_engine_thread_s` | number | seconds | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | CPU time of the library's engine thread, seconds (clock tick resolution) |
 | `cpu_app_threads_s` | number | seconds | [`cpu_utilization_thread`](metrics/08-resources.md#cpu_utilization_thread) | CPU time of the peer's own threads, seconds |
 | `confirm_count` | integer | samples | [`confirmation_time`](metrics/03-latency.md#confirmation_time), [`tail_confirmation_time`](metrics/04-tail-latency.md#tail_confirmation_time) | Time from send() to the received confirmation, samples |
 | `confirm_us_mean` | number | microseconds | [`confirmation_time`](metrics/03-latency.md#confirmation_time) | Time from send() to the received confirmation, mean, microseconds |

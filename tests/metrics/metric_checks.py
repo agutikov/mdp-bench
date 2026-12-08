@@ -631,11 +631,11 @@ def cpu_threads_le_process(run):
         if not s["cpu_threads_known"]:
             continue
         seen = True
-        threads = s["cpu_recv_thread_s"] + s["cpu_send_thread_s"] + s["cpu_app_threads_s"]
+        threads = s["cpu_engine_thread_s"] + s["cpu_app_threads_s"]
         proc = s["cpu_user_s"] + s["cpu_system_s"]
         if threads > proc + 4 * TICK_S:
             bad.append("%s: threads %.3f s above the process %.3f s" % (p["name"], threads, proc))
-        for k in ("cpu_recv_thread_s", "cpu_send_thread_s"):
+        for k in ("cpu_engine_thread_s",):
             if s[k] > s["run_s"] + 2 * TICK_S:
                 bad.append("%s: %s %.3f s above the run %.3f s" % (p["name"], k, s[k], s["run_s"]))
     need(seen, "per-thread CPU unavailable")
@@ -1125,7 +1125,7 @@ def thread_cpu_series_consistent(run):
         n = len(proc["threads"])
         tick = TICK_S * (n + 1)
         names = {t["name"] for t in proc["threads"]}
-        for need_name in ("mdp-send", "mdp-recv"):
+        for need_name in ("mdp-engine",):
             if need_name not in names:
                 bad.append("%s: no thread %s among %s" % (w, need_name, sorted(names)))
         if sum(t["cpu_s"] for t in proc["threads"]) > proc["cpu_s"] + tick:
@@ -1149,7 +1149,7 @@ def thread_cpu_series_consistent(run):
         if abs(own - proc["cpu_s"]) > slack:
             bad.append("%s: process CPU %.3f s collected, %.3f s by the peer itself (slack %.3f)" % (w, proc["cpu_s"], own, slack))
         if s["cpu_threads_known"]:
-            for key, name in (("cpu_recv_thread_s", "mdp-recv"), ("cpu_send_thread_s", "mdp-send")):
+            for key, name in (("cpu_engine_thread_s", "mdp-engine"),):
                 mine = sum(t["cpu_s"] for t in proc["threads"] if t["name"] == name)
                 if abs(mine - s[key]) > 4 * TICK_S + 0.15 * max(mine, s[key]) + 2 * proc["interval_s"]:
                     bad.append("%s: %s %.3f s collected, %.3f s by the peer" % (w, name, mine, s[key]))
@@ -1175,9 +1175,9 @@ def context_switches_consistent(run):
                 bad.append("%s: %s is not the sum over the threads" % (w, k))
         if C(p)["tx_packets"] + C(p)["rx_packets"] > 0 and proc["voluntary_ctxt_switches"] + proc["involuntary_ctxt_switches"] == 0:
             bad.append("%s: datagrams were exchanged and no context switch was counted" % w)
-        recv = [t for t in proc["threads"] if t["name"] == "mdp-recv"]
-        if recv and IO(p)["recvmmsg_calls"] > 0 and proc["voluntary_ctxt_switches"] == 0:
-            bad.append("%s: the receiver thread made %d calls and never blocked" % (w, IO(p)["recvmmsg_calls"]))
+        engine = [t for t in proc["threads"] if t["name"] == "mdp-engine"]
+        if engine and IO(p)["recvmmsg_calls"] > 0 and proc["voluntary_ctxt_switches"] == 0:
+            bad.append("%s: the engine made %d receive calls and no thread ever blocked" % (w, IO(p)["recvmmsg_calls"]))
     need(seen, "no context switches collected")
     return bad
 

@@ -177,14 +177,13 @@ def main():
         s = subprocess.Popen(["taskset", "-c", a.scpu, peer, "127.0.0.1", str(sp), "127.0.0.1", str(rp)],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
-        r0, r1 = cmp.cpus_of(a.rcpu)[:2]
-        s0, s1 = cmp.cpus_of(a.scpu)[:2]
-        r = subprocess.Popen([peer, "--listen", "127.0.0.1:%d" % rp, "--cpu-receiver", str(r0), "--cpu-sender", str(r1), "--cpu-app",
+        r0, s0 = cmp.cpus_of(a.rcpu)[0], cmp.cpus_of(a.scpu)[0]  # the engine of each side
+        r = subprocess.Popen([peer, "--listen", "127.0.0.1:%d" % rp, "--cpu-engine", str(r0), "--cpu-app",
                               a.rapp, "--expect-sources", "1", "--log-level", "warn", "--quiet"] + shlex.split(a.current_rargs),
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(0.3)
-        s = subprocess.Popen([peer, "--listen", "127.0.0.1:%d" % sp, "--dest", "127.0.0.1:%d" % rp, "--cpu-receiver", str(s0),
-                              "--cpu-sender", str(s1), "--cpu-app", a.sapp, "--size", str(a.size), "--duration", "%gs" % total,
+        s = subprocess.Popen([peer, "--listen", "127.0.0.1:%d" % sp, "--dest", "127.0.0.1:%d" % rp, "--cpu-engine", str(s0),
+                              "--cpu-app", a.sapp, "--size", str(a.size), "--duration", "%gs" % total,
                               "--log-level", "warn", "--quiet"] + shlex.split(a.current_args),
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.5)

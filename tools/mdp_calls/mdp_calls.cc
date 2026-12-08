@@ -681,8 +681,8 @@ int idle(const options& o)
                          .calls = lives });
     };
     life("context(cfg)", "socket, buffers", spent[0]);
-    life("start()", "the two threads", spent[1]);
-    life("stop(drain_timeout)", "timeout 0, no peer: join the threads", spent[2]);
+    life("start()", "the engine thread", spent[1]);
+    life("stop(drain_timeout)", "timeout 0, no peer: join the thread", spent[2]);
     life("~context()", "after stop()", spent[3]);
 
     mdp::context other(make_config(o, true));

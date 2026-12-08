@@ -388,11 +388,8 @@ void runner::configure_library(bool sender)
     if (opt_.sockbuf) {
         cfg_.socket_receive_buffer = cfg_.socket_send_buffer = *opt_.sockbuf;
     }
-    if (opt_.cpu_receiver >= 0) {
-        cfg_.receiver_cpu = opt_.cpu_receiver;
-    }
-    if (opt_.cpu_sender >= 0) {
-        cfg_.sender_cpu = opt_.cpu_sender;
+    if (opt_.cpu_engine >= 0) {
+        cfg_.engine_cpu = opt_.cpu_engine;
     }
     if (opt_.block_size) {
         if (mentioned("block_size")) {
@@ -1253,8 +1250,7 @@ void runner::measure_costs(summary& s) const
     s.cpu_user_s = static_cast<double>(cpu.user_ns) / ns_per_s_d;
     s.cpu_system_s = static_cast<double>(cpu.system_ns) / ns_per_s_d;
     s.cpu_threads_known = threads_at_end_.known;
-    s.cpu_recv_thread_s = threads_at_end_.recv_s;
-    s.cpu_send_thread_s = threads_at_end_.send_s;
+    s.cpu_engine_thread_s = threads_at_end_.engine_s;
     s.cpu_app_threads_s = threads_at_end_.app_s;
 
     // The histogram of one summary kind: samples, mean and percentiles in microseconds.

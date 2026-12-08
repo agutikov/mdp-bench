@@ -100,10 +100,8 @@ thread_cpu thread_cpu_now()
             }
         }
         const double s = static_cast<double>(utime + stime) / tick;
-        if (comm == "mdp-recv") {
-            out.recv_s += s;
-        } else if (comm == "mdp-send") {
-            out.send_s += s;
+        if (comm == "mdp-engine") {
+            out.engine_s += s;
         } else {
             out.app_s += s;
         }
