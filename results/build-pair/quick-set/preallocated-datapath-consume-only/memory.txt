@@ -1,0 +1,11 @@
+Resident memory of this take: the peak in the bounded_memory verdict of every run, median over rounds, MiB.
+Re-taken by the command of quick.md; the verdicts are in the run folders (NAME.verdicts.json).
+
+bounded_memory before: pass 24
+bounded_memory after: pass 24
+
+sweep and point                                                process    before    after
+msgsize_iops size=4096                                         receiver     21.2     26.4
+msgsize_iops size=4096                                         sender       16.5     15.1
+reqresp_outstanding_mtu9000 outstanding=1024                   receiver     22.7     24.5
+reqresp_outstanding_mtu9000 outstanding=1024                   sender       23.0     24.9
