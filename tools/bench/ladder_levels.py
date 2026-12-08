@@ -109,7 +109,8 @@ def raw_mdp_cases():
     ]
 
 
-SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8192"]  # the slow consumer of mdp_calls
+# The slow consumer of mdp_calls. The window is above the library's default of messages open to a peer (max_enqueued_messages), so the key is set to it.
+SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8192;max_enqueued_messages=16384"]
 
 
 def calls_cases():
@@ -152,7 +153,7 @@ def peer_cases():
         c("rr-writing", "library", "request/response, writing and checking (requests/s)", pattern="reqresp", consume=False),
         c("window256", "window", "256 messages open", window=256),
         c("window1024", "window", "1024 open", window=1024),
-        c("window16384", "window", "16384 open", window=16384),
+        c("window16384", "window", "16384 open (max_enqueued_messages=16384: the default is 8192)", window=16384, config="max_enqueued_messages=16384"),
         c("writing-1024", "window", "writing, 1024 open", window=1024, consume=False),
         c("cpus7", "window", "both processes on seven CPUs instead of four", cpus=LIBRARY_CPUS_7),
         c("keys", "further", KEYS, config=KEYS),
@@ -166,7 +167,7 @@ def peer_cases():
         c("no-coalescing", "offloads", "receive_coalescing=false", config="receive_coalescing=false"),
         c("no-offloads", "offloads", "both off", config="send_segmentation=false;receive_coalescing=false"),
         c("window-map", "keys", "meson option sender_window=map (the default is ring)", build="map"),
-        c("clock-call", "keys", "receive_clock=call", config="receive_clock=call"),
+        c("clock-datagram", "keys", "receive_clock=datagram (the default is call)", config="receive_clock=datagram"),
         c("no-peer-counters", "keys", "peer_traffic_counters=false", config="peer_traffic_counters=false"),
         c("wait-no-gather", "keys", "send_wait=no_gather", config="send_wait=no_gather"),
         c("wait-short", "keys", "send_wait=gather_after_short_wait, send_wait_interval=50us", config="send_wait=gather_after_short_wait;send_wait_interval=50us"),
@@ -175,7 +176,7 @@ def peer_cases():
         c("pause50us", "keys", "send_wait_pause=50us", config="send_wait_pause=50us"),
         c("pause500us", "keys", "send_wait_pause=500us", config="send_wait_pause=500us"),
         c("pause2ms", "keys", "send_wait_pause=2ms", config="send_wait_pause=2ms"),
-        c("from-payload", "keys", "send_from_payload=true", config="send_from_payload=true"),
+        c("from-payload", "keys", "send_from_payload=true (blocks only: nothing to a message of one datagram)", config="send_from_payload=true"),
         c("rx-gather50us", "keys", "receive_gather_pause=50us", config="receive_gather_pause=50us"),
         c("rx-gather200us", "keys", "receive_gather_pause=200us", config="receive_gather_pause=200us"),
         c("rx-gather1ms", "keys", "receive_gather_pause=1000us", config="receive_gather_pause=1000us"),
