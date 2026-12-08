@@ -104,6 +104,8 @@ endif
 
 subdir('src/peer')
 subdir('tools/bench')
+subdir('tools/raw_mdp')
+subdir('tools/mdp_calls')
 subdir('tools/microbench')
 
 if mdp_source != ''

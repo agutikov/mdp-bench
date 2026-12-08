@@ -1,11 +1,12 @@
-# The raw programs: `raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`
+# The raw programs: `raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`; `raw_mdp` and `mdp_calls`
 
 For whoever wants to know what the kernel's path costs on this host before anything is put on it: the memory bus, UDP over the loopback with
 `sendmmsg` / `recvmmsg`, TCP over the loopback with `writev`, SCTP over the loopback with `sendmmsg` / `recvmmsg` (message boundaries kept by the transport). They are **simple on purpose**: a busy loop over a pool built before the clock starts, counters,
 one JSON document. They generate no data per datagram, write no header, number, time or checksum, confirm nothing and verify nothing: the sender sends what its
 memory holds, the receiver lets the kernel copy the datagram into a buffer it never reads and counts. What decides the rate is an option, not a decision of the program.
 
-They link nothing of the library and nothing of the peer (`tools/check_baselines.sh` holds it). The baselines that speak the peer's payload are
+The four of the kernel's path link nothing of the library and nothing of the peer (`tools/check_baselines.sh` holds it). Two further programs stand between them and the
+library: [`raw_mdp`](#raw_mdp) has the library's wire format and windows and nothing else of it, and [`mdp_calls`](#mdp_calls) is a smallest application of the library. The baselines that speak the peer's payload are
 [`udp_mmsg` and `tcp_framed`](../tools/bench/README.md); the ladder that sets the raw programs, iperf2 and those baselines side by side is taken by
 `tools/bench/ladder.py take` ([The ladder](#the-ladder)).
 
@@ -15,6 +16,9 @@ They link nothing of the library and nothing of the peer (`tools/check_baselines
 | `raw_mmsg` | 1a | sender calls, datagrams; receiver calls, empty calls, datagrams; loss = the difference | 0; 1 when a thread failed (the error is in the document); 2 for a bad option |
 | `raw_tcp` | 1b | sender calls, bytes, short writes; receiver reads, bytes; loss = the difference (0 at the end of a stream) | the same |
 | `raw_sctp` | 1s | sender calls, messages, short calls; receiver calls, empty calls, messages, fragments; loss = the difference (0 at the end of an association) | the same |
+
+| `raw_mdp` | | messages delivered, the time of every thread by what it did, the delivery accounting | 0; 1 when a message did not arrive exactly once; 2 for a bad option or a failure |
+| `mdp_calls` | | messages delivered, calls a message, CPU time of every thread, the delivery accounting; with `--idle` the time of a call | the same |
 
 Every number is **orientation only** until the host is confirmed ([the state of the host](../tools/bench/README.md)); the document records no judgement of its own.
 
@@ -135,6 +139,78 @@ Worked example: `raw_sctp --iov 1000 --batch 8 --count 100`: `send.messages` 100
 
 SCTP carries a CRC-32c in every packet. On the loopback the kernel's interface offers the checksum offload (`ethtool -k lo`: `tx-checksum-sctp: on [fixed]`), so it is not computed there: a
 real link may cost more per packet, and whether its interface offloads it (`ethtool -k IFACE | grep sctp`) is for the owner to read; the program changes nothing of the host.
+
+## `raw_mdp`
+
+One pair over the loopback in one process: the library's header and confirmation codec, its sender window (retention, retransmission deadlines, watermark) and its receiver window
+(duplicate detection, confirmation entries and their repeats), linked from `libmdp`; one peer a side, messages of 1 KiB and one block; no connect, hello, stop or restart, no queues
+between threads but what a form says. It answers what the protocol itself costs on the kernel's path, and what each piece a library puts around it adds. x86 only (it reads the time
+stamp counter).
+
+```
+raw_mdp [--form inline|threads] [--split-tx] [--split-rx] [--protocol on|off]
+        [--tx-copy] [--rx-view] [--rx-copy] [--fill stamp|full] [--clock batch|datagram] [--stats batch|datagram]
+        [--heap] [--lock] [--events] [--events-batch] [--checksum]
+        [--segments N] [--calls N] [--flight N] [--span N] [--announce N] [--conf-min N]
+        [--drop N] [--early N] [--rto-ms MS] [--ring N] [--consume-ns NS] [--slow hold|drop] [--idle spin|sleep]
+        [--count N | --duration T] [--warmup T] [--cpus LIST] [--json FILE]
+```
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `--form` | `inline`: one thread a side is the application and the protocol. `threads`: an application thread and a protocol thread that owns all protocol state and the socket, joined by single-producer single-consumer rings | inline |
+| `--split-tx`, `--split-rx` | threads: one more thread that only calls `sendmmsg`, or only `recvmmsg` | off |
+| `--protocol` | `off`: the header is written and read, nothing is kept, confirmed or sent again (inline only) | on |
+| `--tx-copy`, `--rx-view`, `--rx-copy` | the application's bytes are copied into the datagram slot; (inline) the message is read where it was received, not copied out; (threads) the application copies each message into a buffer of its own | off |
+| `--fill` | `stamp`: 8 bytes of a message are written and read; `full`: all of it | stamp |
+| `--clock`, `--stats` | a clock read, and the counters of instance and peer (relaxed atomic adds), once a batch or for every datagram | batch |
+| `--heap`, `--lock`, `--events`, `--events-batch` | for every message: an allocation on both sides; an uncontended mutex on both sides; an event in a queue under a mutex with a notification (or all events of one read under one lock) | off |
+| `--checksum` | CRC-32C of every datagram | off |
+| `--segments`, `--calls` | datagrams to one `UDP_SEGMENT` message; messages to one `sendmmsg` | 62, 8 |
+| `--flight`, `--span`, `--announce`, `--conf-min` | datagrams unconfirmed at most; ids ahead of the watermark at most (the send slots); the watermark is sent every so many ids; entries that wait before confirmations go while data keeps coming | 2048, 8192, 1024, 0 |
+| `--drop`, `--early`, `--rto-ms` | the receiver drops every Nth data datagram; an id is sent again at once when ids so far above it are confirmed (0: only by the timer); the retransmission timeout | 0, 0, 200 |
+| `--ring`, `--consume-ns`, `--slow` | the delivery ring; the consumer takes so long a message; a ring over half full holds the confirmations back (`hold`), or a message that finds it full is dropped unconfirmed (`drop`) | 16384, 0, hold |
+| `--idle` | a protocol thread with nothing to do spins, or sleeps on its socket (100 us) | spin |
+| `--count` | messages, then end; without it a window of `--duration` after `--warmup` | 0, 3s, 1s |
+| `--cpus` | the CPUs of the threads tx-protocol, rx-protocol, tx-app, rx-app, tx-send, rx-drain in this order | not pinned |
+
+The document: `config`; `rates` (messages a second in the window, datagrams a call on each side, confirmation datagrams a message); `accounting` (`all_once` with `sent`, `delivered`,
+`missing`, `repeated`, `foreign`, `damaged`, `timed_out`); `loss` (datagrams injected and dropped by the kernel, sent again by the timer and early, duplicates, a full delivery ring);
+and for every thread `busy` (the share of its time it found something to do), `ns` (that time for a delivered message) and `ns` split into `app`, `intake`, `build`, `send`, `recv`,
+`handle`, `confirm`, `timer`. **`all_once` is the verdict**: every id from 1 to `sent` reached the consumer exactly once. With `--protocol off` nothing is sent again, so loss shows
+there and the exit status does not depend on it.
+
+Worked examples (cases of `tests/bench/test_raw_mdp.py`): `raw_mdp --count 20000` ends with `sent` = `delivered` = 20000 and `all_once`; `raw_mdp --count 20000 --drop 100 --early 64`
+the same with 1 datagram in 100 dropped and repaired; `raw_mdp --count 1000 --protocol off --drop 10` reports `missing` 100, `delivered` 900 and `all_once` false.
+
+## `mdp_calls`
+
+Two processes with one `mdp::context` each, through the public headers only: messages of 1 KiB one way with `--window` of them not completed. The sender writes the id into the first
+8 bytes, the receiver reads them and records them.
+
+```
+mdp_calls [--send one|batch|list] [--done events-wait|events-poll|state|states] [--recv wait|poll|one]
+          [--config KEYS] [--filter] [--drop N] [--snapshot-ms MS] [--window N]
+          [--count N | --duration T] [--warmup T] [--json FILE]
+mdp_calls --idle [--config KEYS] [--count N] [--json FILE]
+```
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `--send` | `send(peer, payload)`; `send_batch()` of 62; `send(peers, payload)` with a list of one | one |
+| `--done` | how the sender learns that a message ended: `poll_events()` waiting or polling, `message_state()` of the oldest, `message_states()` of the 62 oldest | events-wait |
+| `--recv` | `receive()` of up to 256 waiting or polling, or of one message a call | wait |
+| `--config`, `--filter`, `--drop` | configuration keys of both contexts; a packet filter that lets everything through; (the receiver's filter) every Nth data datagram is dropped | none |
+| `--snapshot-ms` | both applications also call `stats_snapshot()` this often | 0 |
+| `--window` | messages not completed | 4096 |
+| `--idle` | no traffic: every member function of `mdp::context` that is not the data path, timed on a context with one connected peer; `--count` is then the calls of each | off |
+
+The document of a traffic run: `config`, `functions`, `rates`, `accounting` (`all_once`: every message sent arrived exactly once and every one ended as delivered) and for each
+process `cpu_ns_per_message` of every thread (`app`, `mdp-recv`, `mdp-send`; `/proc/self/task/*/schedstat`, inside the window) and `calls_per_message`. `--idle`: `calls`, each with
+`function`, `note`, `ns` and how often it was called. The threads are not pinned: pin the run with `taskset`.
+
+`tests/bench/test_mdp_calls.py` holds the accounting and that **every public member function of `mdp::context` is measured by this program**: a function the library gains fails the
+test until it has its run or its row.
 
 ## Measuring with them
 

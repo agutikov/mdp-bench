@@ -144,7 +144,7 @@ inline void pin_this_thread(int cpu)
 {
     cpu_set_t set;
     CPU_ZERO(&set);
-    CPU_SET(cpu, &set);
+    CPU_SET(static_cast<size_t>(cpu), &set);
     if (sched_setaffinity(0, sizeof(set), &set) != 0) {
         throw std::runtime_error("cannot pin to CPU " + std::to_string(cpu));
     }

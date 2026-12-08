@@ -85,6 +85,18 @@ test('raw_programs', find_program('python3'), timeout : 300,
     args : [files('bench/test_raw.py'), raw_mem_exe, raw_mmsg_exe, raw_tcp_exe, raw_sctp_exe],
     depends : [raw_mem_exe, raw_mmsg_exe, raw_tcp_exe, raw_sctp_exe])
 
+# The accounting by which raw_mdp and mdp_calls say that every message arrived exactly once, and raw_mdp itself on counted
+# runs over its forms, its switches and injected loss. No timing is read.
+test('delivery_ledger', executable('test_delivery_ledger', 'test_delivery_ledger.cc',
+    include_directories : include_directories('../tools/bench'), cpp_args : werror_args), timeout : 60)
+if is_variable('raw_mdp_exe')
+    test('raw_mdp', find_program('python3'), timeout : 600,
+        args : [files('bench/test_raw_mdp.py'), raw_mdp_exe], depends : [raw_mdp_exe])
+endif
+# mdp_calls: every message once on counted runs, and every member function of mdp::context measured by it.
+test('mdp_calls', find_program('python3'), timeout : 600,
+    args : [files('bench/test_mdp_calls.py'), mdp_calls_exe], depends : [mdp_calls_exe])
+
 # The ladder's tool (tools/bench/ladder.py) and the table of its audit: the pairs and their spread, the verdict, the take thrown away when mains power
 # goes offline, the table's rows. No measurement.
 test('ladder', find_program('python3'), timeout : 120, args : [files('bench/test_ladder.py')])
