@@ -7,8 +7,8 @@
 A setting is the value of the environment variable MDP_PROBE for both processes, its own commas written `+` (`none` for a build that
 reads no such variable, or for the probe build as it is). The variable is read only by a library built from the branch experiment/profile-probes of mdp
 (`tools/builds.py make NAME --mdp experiment/profile-probes --bench REV`), which can slow one place of the data path by a given time
-(delay_send, delay_tx, delay_rx, delay_take, delay_event, in nanoseconds a message), signal its queues once a receive batch
-(notify_batch=1) or drop the per-datagram counters (no_counters=1): src/mdp/probe.h there. Rounds are interleaved over the settings;
+(delay_send, delay_tx, delay_rx, delay_take, delay_event, in nanoseconds a message) or drop the per-datagram counters
+(no_counters=1): src/mdp/probe.h there. Rounds are interleaved over the settings;
 each is a take of the quick runner in OUT/SETTING.rN. `report` prints the median rate per point and setting, with the least and the
 largest, and the change against `none`. Orientation only, as everything the quick runner takes.
 """

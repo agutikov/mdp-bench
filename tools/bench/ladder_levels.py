@@ -193,7 +193,6 @@ def peer_cases():
         c("hold0", "keys", "confirmation_hold_percent=0", config="confirmation_hold_percent=0"),
         c("reports0", "keys", "blocks_per_progress_report=0", config="blocks_per_progress_report=0"),
         c("probe-none", "probe", "the probe build as it is", build="probe"),
-        c("probe-notify", "probe", "its queues signalled once a receive batch instead of once a message", build="probe", env={"MDP_PROBE": "notify_batch=1"}),
         c("probe-no-counters", "probe", "its per-datagram counters dropped", build="probe", env={"MDP_PROBE": "no_counters=1"}),
     ]
     for key, label, consume, pattern in (("consume-4k", "one way, consuming", True, "uni"), ("writing-4k", "one way, writing and checking", False, "uni"),
