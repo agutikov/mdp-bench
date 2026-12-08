@@ -19,10 +19,30 @@ assert(cxx.has_header('CLI/CLI.hpp'), 'CLI11 required, please install e.g. "apt 
 
 external_deps = [thread_dep, spdlog_dep]
 
+# ------------------------------------------------------------------------------------------------------ the allocator
+# The meson option allocator: which malloc the programs that run the library use, a choice of the application. It takes the
+# place of the C library's only when it is searched before it, and a program refers to none of its names, so it is linked
+# whether or not the linker sees a use (tests/test_allocator.py).
+allocator_link_args = []
+allocator = get_option('allocator')
+if allocator != 'system'
+    if get_option('b_sanitize') != 'none'
+        error('-Dallocator=' + allocator + ': a sanitizer replaces malloc itself; build with -Dallocator=system')
+    endif
+    allocator_names = {
+        'jemalloc' : ['jemalloc', 'jemalloc'],
+        'tcmalloc' : ['libtcmalloc_minimal', 'tcmalloc_minimal'],
+        'mimalloc' : ['mimalloc', 'mimalloc'],
+    }
+    allocator_dep = dependency(allocator_names[allocator][0], required : true)
+    allocator_link_args = ['-L' + allocator_dep.get_variable(pkgconfig : 'libdir'),
+        '-Wl,--push-state,--no-as-needed', '-l' + allocator_names[allocator][1], '-Wl,--pop-state']
+endif
+
 # ------------------------------------------------------------------------------------------------------ the library
 # mdp is built on its own and named here: -Dmdp_build=<its build folder>, or an installed mdp.
 #   mdp_headers_dep  the public headers only (the baselines may see nothing else, and link none of the library)
-#   mdp_dep          the headers and the library
+#   mdp_dep          the headers and the library, and the allocator
 mdp_build = get_option('mdp_build')
 mdp_source = get_option('mdp_source')
 if mdp_source != '' and not fs.is_absolute(mdp_source)
@@ -45,20 +65,15 @@ if mdp_build != ''
     endif
     # build/include/mdp/ of the mdp build holds copies of the public headers and nothing else
     mdp_headers_dep = declare_dependency(compile_args : ['-I' + mdp_build / 'include'], dependencies : [spdlog_dep])
-    # A library built with another allocator (its option `allocator`): the program has to link it as well, before the C library.
-    allocator_link_args = []
-    if described[4] != 'system'
-        allocator_libraries = {'jemalloc' : 'jemalloc', 'tcmalloc' : 'tcmalloc_minimal', 'mimalloc' : 'mimalloc'}
-        allocator_link_args = ['-Wl,--push-state,--no-as-needed', '-l' + allocator_libraries[described[4]], '-Wl,--pop-state']
-    endif
     mdp_dep = declare_dependency(dependencies : [mdp_headers_dep, cxx.find_library('mdp', dirs : [mdp_build / 'src' / 'mdp'])],
         link_args : allocator_link_args)
 else
     if get_option('mutations')
         error('-Dmutations=true needs -Dmdp_build=<an mdp build configured with -Dmutations=true>')
     endif
-    mdp_dep = dependency('mdp')
-    mdp_headers_dep = mdp_dep.partial_dependency(compile_args : true, includes : true)
+    installed_mdp = dependency('mdp')
+    mdp_dep = declare_dependency(dependencies : [installed_mdp], link_args : allocator_link_args)
+    mdp_headers_dep = installed_mdp.partial_dependency(compile_args : true, includes : true)
 endif
 
 # what the tools and tests read to find the library again (tools/mdp_tree.py)

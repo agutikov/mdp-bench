@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """builds.py: builds of the library and its peer side by side, each of clean clones at given revisions.
 
-  tools/builds.py make NAME --mdp REV [--bench REV] [--mdp-option KEY=VALUE ...] [--mutations] [--root DIR] [--mdp-repo DIR] [--bench-repo DIR]
+  tools/builds.py make NAME --mdp REV [--bench REV] [--mdp-option KEY=VALUE ...] [--bench-option KEY=VALUE ...] [--mutations]
+                       [--root DIR] [--mdp-repo DIR] [--bench-repo DIR]
   tools/builds.py show BUILD_DIR
   tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY [--root DIR]
   tools/builds.py config NAME --from BUILD_DIR --config KEYS [--root DIR]
@@ -28,7 +29,8 @@ taken with `--no-build`.
 library keys KEYS (`key=value` separated by `;`) added to its `--config`, over a key the harness gave there: the same build at another
 setting of the library, as a side of a comparison.
 
---mdp-option gives the library's build a Meson option (`sender_window=ring`, `allocator=tcmalloc`); needs --bench.
+--mdp-option gives the library's build a Meson option (`sender_window=map`), --bench-option the build of this repository
+(`allocator=tcmalloc`: the allocator linked into the peer); both need --bench.
 
 What a side was made with, beyond its revisions, is written to `side.json` in its build folder and is part of its name in the takes.
 
@@ -97,6 +99,18 @@ def configure(build, source, *options):
         run(["meson", "setup", build, source, "--buildtype=release"] + list(options))
 
 
+def same_options(build, record, asked, flag):
+    """Writes into the file `record` the options a build folder is asked with; stops when `build` was configured with others."""
+    text = "".join(o + "\n" for o in asked)
+    if os.path.isfile(os.path.join(build, "build.ninja")):
+        with open(record, encoding="utf8") if os.path.isfile(record) else io.StringIO() as f:
+            if f.read() != text:
+                raise BuildError("%s was configured with other %s values: remove the folder or take another name" % (build, flag))
+    os.makedirs(os.path.dirname(record), exist_ok=True)
+    with open(record, "w", encoding="utf8") as f:
+        f.write(text)
+
+
 def write_side(build, **said):
     """side.json of a build folder: what it was made with beyond the revisions (lib/sides.py reads it)."""
     path = os.path.join(build, "side.json")
@@ -111,7 +125,7 @@ def write_side(build, **said):
             f.write("\n")
 
 
-def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_repo=None, bench_repo=ROOT, mdp_options=()):
+def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_repo=None, bench_repo=ROOT, mdp_options=(), bench_options=()):
     """The build folder."""
     mdp_repo = mdp_repo or mdp_tree.source()
     if mdp_repo is None:
@@ -121,12 +135,13 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
     own_peer = has(mdp_repo, commit, "src/peer/meson.build")
     lib_source = os.path.join(top, "mdp")
     options = ["-Dmutations=true"] if mutations else []
-    mdp_options = sorted(mdp_options)
-    if any("=" not in o for o in mdp_options):
-        raise BuildError("--mdp-option takes KEY=VALUE: %s" % " ".join(mdp_options))
+    mdp_options, bench_options = sorted(mdp_options), sorted(bench_options)
+    for flag, given in (("--mdp-option", mdp_options), ("--bench-option", bench_options)):
+        if any("=" not in o for o in given):
+            raise BuildError("%s takes KEY=VALUE: %s" % (flag, " ".join(given)))
+        if given and bench_rev is None:
+            raise BuildError("%s needs --bench REV" % flag)
     if bench_rev is None:
-        if mdp_options:
-            raise BuildError("--mdp-option needs --bench REV")
         if not own_peer:
             raise BuildError("%s of mdp holds no peer of its own: give --bench REV" % mdp_rev)
         if mutations:
@@ -141,25 +156,19 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
         clone(mdp_repo, commit, lib_source)
         lib = os.path.join(top, "mdp-build")
         quiet = [] if own_peer else ["-Dtests=false", "-Dexamples=false"]
-        chosen = os.path.join(top, "mdp-options")
-        asked = "".join(o + "\n" for o in mdp_options)
-        if os.path.isfile(os.path.join(lib, "build.ninja")):
-            with open(chosen, encoding="utf8") if os.path.isfile(chosen) else io.StringIO() as f:
-                if f.read() != asked:
-                    raise BuildError("%s was configured with other --mdp-option values: remove the folder or take another name" % lib)
-        with open(chosen, "w", encoding="utf8") as f:
-            f.write(asked)
+        source = os.path.join(top, "mdp-bench")
+        build = os.path.join(source, "build", "bench-release")
+        same_options(lib, os.path.join(top, "mdp-options"), mdp_options, "--mdp-option")
+        same_options(build, os.path.join(top, "bench-options"), bench_options, "--bench-option")
         configure(lib, lib_source, *quiet, *options, *["-D" + o for o in mdp_options])
         run(["ninja", "-C", lib] + (["src/mdp/libmdp.so"] if own_peer else []))
-        source = os.path.join(top, "mdp-bench")
         clone(bench_repo, bench_commit, source)
-        build = os.path.join(source, "build", "bench-release")
-        configure(build, source, "-Dmdp_build=" + lib, *options)
+        configure(build, source, "-Dmdp_build=" + lib, *options, *["-D" + o for o in bench_options])
         targets = ["src/peer/mdp_peer", "tests/helper_peer"]
         if has(bench_repo, bench_commit, "tools/invariance/driver.cc"):
             targets.append("tests/invariance_driver")
         run(["ninja", "-C", build] + targets)
-        write_side(build, mdp_options=list(mdp_options))
+        write_side(build, mdp_options=mdp_options, bench_options=bench_options)
     for dest in (lib_source, os.path.join(top, "mdp-bench")):
         if os.path.isdir(os.path.join(dest, ".git")):
             unchanged(dest)  # the build changed no tracked file
@@ -253,6 +262,7 @@ def main(argv=None):
     m.add_argument("--bench", metavar="REV")
     m.add_argument("--mutations", action="store_true")
     m.add_argument("--mdp-option", action="append", default=[], metavar="KEY=VALUE")
+    m.add_argument("--bench-option", action="append", default=[], metavar="KEY=VALUE")
     m.add_argument("--root", default=DEFAULT_ROOT)
     m.add_argument("--mdp-repo")
     m.add_argument("--bench-repo", default=ROOT)
@@ -271,7 +281,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if a.command == "make":
-            build = make(a.name, a.mdp, a.bench, a.mutations, os.path.abspath(a.root), a.mdp_repo and os.path.abspath(a.mdp_repo), os.path.abspath(a.bench_repo), a.mdp_option)
+            build = make(a.name, a.mdp, a.bench, a.mutations, os.path.abspath(a.root), a.mdp_repo and os.path.abspath(a.mdp_repo), os.path.abspath(a.bench_repo), a.mdp_option, a.bench_option)
             print(line(a.name, build))
         elif a.command == "config":
             print(line(a.name, config(a.name, a.source, a.config, os.path.abspath(a.root))))

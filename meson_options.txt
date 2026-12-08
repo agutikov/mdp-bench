@@ -4,6 +4,8 @@ option('mdp_source', type : 'string', value : '',
     description : 'Source tree of mdp, for the tests and tools that read it; empty: the one mdp_build was configured from')
 option('mutations', type : 'boolean', value : false,
     description : 'Test build: compile the mutations of the verification tests (tests/mutation) into mdp_peer; mdp_build must have been configured with -Dmutations=true')
+option('allocator', type : 'combo', choices : ['system', 'jemalloc', 'tcmalloc', 'mimalloc'], value : 'system',
+    description : 'The allocator linked into mdp_peer and the other programs that run the library: system = the C library\'s; the others must be installed (found by pkg-config) and replace malloc for the whole process')
 option('count_allocs', type : 'boolean', value : false,
     description : 'Test build: also build the preloadable allocation counter (tests/collect)')
 option('src_warnings', type : 'combo', choices : ['off', 'gate', 'review'], value : 'off',

@@ -636,7 +636,8 @@ python3 tools/builds.py make before --mdp REV --bench REV      # clean clones at
 python3 tools/builds.py show BUILD_DIR                         # the commits a build folder was built from
 python3 tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY   # the same build with an allocator in LD_PRELOAD, build/sides/NAME/
 python3 tools/builds.py config NAME --from BUILD_DIR --config KEYS    # the same build with library keys added to its peer, build/sides/NAME/
-python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option sender_window=ring   # the library built with a Meson option
+python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option sender_window=map     # the library built with a Meson option
+python3 tools/builds.py make NAME --mdp REV --bench REV --bench-option allocator=tcmalloc  # the peer built with a Meson option of this tree
 ```
 
 What a side was made with beyond its revisions (`side.json` in its build folder) is part of its name in the pages of the takes.
@@ -645,7 +646,8 @@ What a side was made with beyond its revisions (`side.json` in its build folder)
 `invariance_driver`. `--mutations` builds a deliberately wrong build (switched on by `MDP_MUTATION`). The tool's own
 header says what a revision of the library that holds its own peer takes. `preload` copies a build folder and makes its
 `mdp_peer` a script that starts the original with LIBRARY preloaded (jemalloc, tcmalloc, mimalloc where installed): the same code
-with another allocator, taken as a side with `quick --no-build`; `tests/test_builds_preload.py` holds it.
+with another allocator, taken as a side with `quick --no-build`; `tests/test_builds_preload.py` holds it. A peer that links its
+allocator is a side of `make --bench-option allocator=NAME` (the build option `allocator`, [README](../../README.md), "Build").
 
 ## Invariance: does it still do the same?
 

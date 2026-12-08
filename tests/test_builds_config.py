@@ -51,8 +51,16 @@ def main():
         check(made == {"config": "send_wait=no_gather;checksum=off"}, "side.json names the keys: %s" % made)
         name = sides.describe({"mdp": "a" * 40, "bench": "b" * 40, "dirty": False, "made_with": made})
         check(name == "mdp=aaaaaaaaaaaa bench=bbbbbbbbbbbb config=send_wait=no_gather;checksum=off", "the side is called by them: " + name)
-        name = sides.describe({"mdp": "a" * 40, "bench": None, "dirty": True, "made_with": {"mdp_options": ["allocator=tcmalloc"]}})
-        check(name == "mdp=aaaaaaaaaaaa bench=own mdp_options=allocator=tcmalloc DIRTY", "and by the options: " + name)
+        name = sides.describe({"mdp": "a" * 40, "bench": None, "dirty": True,
+                               "made_with": {"mdp_options": ["sender_window=map"], "bench_options": ["allocator=tcmalloc"]}})
+        check(name == "mdp=aaaaaaaaaaaa bench=own bench_options=allocator=tcmalloc mdp_options=sender_window=map DIRTY", "and by the options: " + name)
+        for what, kw in (("a bench option without '='", {"bench_rev": "HEAD", "bench_options": ["allocator"]}),
+                         ("a bench option without --bench", {"bench_options": ["allocator=tcmalloc"]})):
+            try:
+                builds.make("bad", "HEAD", root=root, mdp_repo=ROOT, **kw)
+                check(False, what + " is refused")
+            except builds.BuildError as e:
+                check("--bench-option" in str(e), what + " is refused with its reason: " + str(e))
         for what, keys in (("no pairs", " "), ("a word without '='", "send_wait")):
             try:
                 builds.config("bad", source, keys, root)

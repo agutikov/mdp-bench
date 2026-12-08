@@ -3,8 +3,8 @@
 
   tools/mdp_tree.py source [BUILD_DIR]     print the source tree
   tools/mdp_tree.py build [BUILD_DIR]      print the build folder
-  tools/mdp_tree.py describe MDP_BUILD     print the source tree, the `mutations` option, the sanitizer, the real path and the
-                                           `allocator` option of an mdp build folder
+  tools/mdp_tree.py describe MDP_BUILD     print the source tree, the `mutations` option, the sanitizer and the real path of an mdp
+                                           build folder
 
 A build folder of this repository records both in `mdp.json` (written by meson.build from -Dmdp_build / -Dmdp_source). A tool asks, in
 this order: the mdp.json of the build folder it was given; the environment (MDP_SOURCE, MDP_BUILD); the mdp.json of `build/` here;
@@ -72,7 +72,7 @@ def describe(mdp_build):
     sanitize = options.get("b_sanitize") or "none"
     if isinstance(sanitize, list):
         sanitize = ",".join(sanitize) or "none"
-    return top, bool(options.get("mutations")), sanitize, options.get("allocator") or "system"
+    return top, bool(options.get("mutations")), sanitize
 
 
 def main(argv):
@@ -83,12 +83,11 @@ def main(argv):
         print(found)
         return 0
     if len(argv) == 2 and argv[0] == "describe":
-        top, mutations, sanitize, allocator = describe(argv[1])
+        top, mutations, sanitize = describe(argv[1])
         print(top)
         print("true" if mutations else "false")
         print(sanitize)
         print(os.path.realpath(argv[1]))
-        print(allocator)
         return 0
     print(__doc__, file=sys.stderr)
     return 2

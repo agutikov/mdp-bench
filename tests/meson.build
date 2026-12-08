@@ -25,6 +25,13 @@ invariance_driver = executable('invariance_driver', '../tools/invariance/driver.
     cpp_args : werror_args,
     dependencies : external_deps + [mdp_dep, mdp_tests_dep])
 
+# The meson option allocator: it is the one the calls of malloc and free of these programs go to. A sanitizer defines them itself.
+if get_option('b_sanitize') == 'none'
+    test('allocator', python, timeout : 120,
+        args : [files('test_allocator.py'), get_option('allocator'), mdp_peer_exe, helper_peer, invariance_driver],
+        depends : [mdp_peer_exe, helper_peer, invariance_driver])
+endif
+
 # That command: how it reads and compares, and a build against itself over a part of its scenarios.
 test('invariance_equal', python, timeout : 600,
     args : [files('invariance/test_equal.py'), meson.project_build_root()],

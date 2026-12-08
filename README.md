@@ -22,6 +22,13 @@ meson setup build -Dmdp_build=../mdp/build && ninja -C build     # a relative md
 meson test -C build --no-suite heavy
 ```
 
+The allocator is the application's choice, here the build of this tree: `-Dallocator=jemalloc|tcmalloc|mimalloc` links the
+named one (found by `pkg-config`; it must be installed) into `mdp_peer` and the other programs that run the library, where it
+replaces `malloc` for the whole process; `system`, the default, is the C library's. The test `allocator` reads where the
+dynamic loader sends `malloc` and `free` and fails when they are not that allocator's. A sanitizer build keeps `system`. How an
+allocator keeps memory that one thread allocates and another frees differs between them: watch the resident size with many
+peers.
+
 Without `-Dmdp_build` an installed mdp is used (`dependency('mdp')`). The benchmark scripts build both trees themselves
 (`tools/bench_build.sh`: the library in `build/mdp-release`, this tree in `build/bench-release`), taking the library's
 sources from the mdp source tree.
@@ -42,6 +49,7 @@ A tool run by hand finds the library the same way (`tools/mdp_tree.py`): the bui
 
 C++23, Meson and Ninja, spdlog, Glaze, CLI11; Python 3.11 or later; matplotlib at the version of
 `tools/requirements.txt` for the plots. Optional, each reported as unavailable when absent: `perf`, iperf2, `shellcheck`.
+Optional, only for `-Dallocator=`: jemalloc, tcmalloc (`libtcmalloc_minimal`), mimalloc.
 
 ## Documentation
 
