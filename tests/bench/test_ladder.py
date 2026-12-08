@@ -7,6 +7,7 @@ every row names a program and a base that exist. Nothing here reads a clock or t
 """
 import json
 import os
+import re
 import sys
 import tomllib
 
@@ -15,6 +16,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "bench"))
 import ladder  # noqa: E402
+import ladder_levels  # noqa: E402
 
 failures = []
 
@@ -144,7 +146,83 @@ def test_table():
                 row[key].format(size=64, rest=44, size8=512, seconds="1s")
 
 
+def config_keys():
+    """The keys of the library's configuration, read from the header of the tree of mdp."""
+    source = os.environ.get("MDP_SOURCE")
+    if not source:
+        return None
+    with open(os.path.join(source, "include", "mdp", "config.h"), encoding="utf8") as f:
+        return set(re.findall(r"^\s*X\((\w+),", f.read(), flags=re.M))
+
+
+def test_levels_list():
+    every = ladder_levels.cases()
+    check(len({c.key for c in every}) == len(every), "every level has a key of its own")
+    keys = config_keys()
+    for c in every:
+        text = c.how.get("config", "")
+        if c.kind == "calls" and "--config" in c.how["args"]:
+            text = c.how["args"][c.how["args"].index("--config") + 1]
+        for pair in text.split(";") if text else []:
+            check("=" in pair and (keys is None or pair.split("=")[0] in keys), "%s: %s is a key of the library" % (c.key, pair))
+    check(keys is None or len(keys) > 30, "the keys of the library were read")
+    peers = [c for c in every if c.kind == "peer"]
+    check(all(c.how["size"] == (4096 if c.group == "library4k" else 1024) for c in peers), "the size of a peer's case is that of its group")
+    check(all(c.how["build"] in ("main", "jemalloc", "tcmalloc", "mimalloc", "map", "probe") for c in peers), "a case names a build the take makes")
+
+
+def test_levels_rounds():
+    """The rounds are interleaved over the cases, and a case that fails is recorded and the others are taken."""
+    order = []
+
+    class FakeRunner:
+        def __init__(self, *args):
+            pass
+
+        def run(self, case):
+            order.append(case.key)
+            if case.key == "udp":
+                raise RuntimeError("no such thing in " + ladder_levels.ROOT + os.sep + "build")
+            return {"rate": 1.0}
+
+    class FakeLadder:
+        wait_for_quiet = staticmethod(lambda: 0.0)
+
+        @staticmethod
+        def measured(label, fn, log=None):
+            return {"result": fn(), "before": {"load": [0.0]}, "reasons": [], "discarded": []}
+
+    real = ladder_levels.Runner
+    try:
+        ladder_levels.Runner = FakeRunner
+        doc = ladder_levels.take({}, FakeLadder, rounds=2, only={"mem", "udp"}, log=open(os.devnull, "w"))
+    finally:
+        ladder_levels.Runner = real
+    check(order == ["mem", "udp", "mem", "udp"], "one round after the other: %s" % order)
+    cases = {c["key"]: c for c in doc["cases"]}
+    check(len(cases["mem"]["runs"]) == 2 and not cases["mem"]["failed"], "the runs of a case")
+    check(not cases["udp"]["runs"] and len(cases["udp"]["failed"]) == 2 and ladder_levels.ROOT not in cases["udp"]["failed"][0]["why"],
+          "a failed run is recorded, without the place of the tree")
+    check("idle" not in doc, "the calls beside the data path are taken with the whole list or by name")
+
+
+def test_quiet():
+    real, real_sleep = ladder.hostenv.busy_share, ladder.time.sleep
+    try:
+        shares = [0.5, 0.3, 0.02, 0.9]
+        ladder.hostenv.busy_share = lambda cpus, seconds=0.5: shares.pop(0)
+        ladder.time.sleep = lambda s: None
+        check(ladder.wait_for_quiet() == 0.02 and shares == [0.9], "a cell waits until its CPUs are quiet")
+        shares[:] = [0.5] * 3
+        check(ladder.wait_for_quiet(tries=3) == 0.5, "and is taken with the share it has after the last try")
+    finally:
+        ladder.hostenv.busy_share, ladder.time.sleep = real, real_sleep
+
+
 def main():
+    test_levels_list()
+    test_levels_rounds()
+    test_quiet()
     test_measured()
     test_stalled()
     test_ab()

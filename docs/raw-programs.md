@@ -217,14 +217,25 @@ test until it has its run or its row.
 * Mains power online, platform profile and governor `performance`, nothing else running; the host is never changed by the programs (the socket buffers are limited by `rmem_max` /
   `wmem_max`; `sudo sysctl -w net.core.rmem_max=...` is the owner's command, as is busy polling).
 * Pin the threads (`--send-cpus`, `--recv-cpus`) to performance cores that are not siblings of each other and not CPU 0 (interrupts); on the host of the repository's takes
-  `--send-cpus 2 --recv-cpus 10` is the pair.
+  `--send-cpus 2 --recv-cpus 4` is the pair.
 * A spinning receiver is a full core by construction; for the CPU of the receiving work take the same cell with `--recv-wait wait`.
 * Read `lost` and the datagrams per call on both sides with the rate: a receiver that takes one datagram a call is keeping up with a sender that is the bound, and a loss means the buffer
   was the bound.
 
 ## The ladder
 
-`python3 tools/bench/ladder.py take` takes every rung in turn (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed` as they are, and the
-quick-set points of the library) with the state of the host before and after each cell, throwing a cell away on which mains power went offline. `ladder.py ab PROGRAM --a ARGS --b ARGS`
-takes two settings alternately and prints the delta of the medians, the ratios within the pairs and their spread; `ladder.py audit` runs the table of techniques of
-`tools/bench/ladder_audit.toml` (each against its base, six rounds, the threshold from the base against itself).
+`python3 tools/bench/ladder.py take` takes everything the ladder of raw limits is made of, in one command: it first builds what it needs from the committed trees (this build, the builds with
+each allocator, with `sender_window=map`, with the probes of two costs, and with symbols for the profile), so that nothing is built while it measures; then
+
+* the rungs at 64 B, 1 KiB and 4 KiB (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp` with their grids of threads, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed`):
+  `results/ladder/ladder.json`;
+* the **levels** at 1 KiB, and the library at 4 KiB: the raw path with segmentation and coalescing, `raw_mdp` with its switches, `mdp_calls`, `mdp_peer` over its settings, every case under the
+  same conditions, three rounds one after the other (the list and the conditions: `tools/bench/ladder_levels.py`): `results/ladder/levels.json`;
+* the totals of many pairs and of many senders into one receiver (`tools/profile/probe_pairs.py`): `results/ladder/pairs.json`;
+* where the library's time goes at one way 1 KiB: the profile `oneway_1k_consume_window4096_defaults` of `tools/profile/configs_1k.toml` with the waits of `tools/profile/send_side.py`,
+  under `results/profiles/`.
+
+Mains power is read before and after each cell and a cell that saw it offline is thrown away; before a cell of the levels the run waits while something else keeps the CPUs busy, and records the
+share. Nothing else should run meanwhile. `--rungs k --only s-reliable,keys --merge` takes chosen cases or groups again into the committed file.
+`ladder.py ab PROGRAM --a ARGS --b ARGS` takes two settings alternately and prints the delta of the medians, the ratios within the pairs and their spread; `ladder.py audit` runs the table of
+techniques of `tools/bench/ladder_audit.toml` (each against its base, six rounds, the threshold from the base against itself).

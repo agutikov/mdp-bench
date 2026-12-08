@@ -2,15 +2,21 @@
 """ladder.py: the ladder of raw limits of this host, and the interleaved comparison of two settings of a raw program.
 
   ladder.py take [--out DIR] [--build DIR] [--rungs LIST] [--seconds S]
-        One take of every rung, each with the host state before and after it (a take on which mains power went offline is thrown
-        away and taken again). Writes DIR/ladder.json (default results/ladder). The rungs:
+        One take of everything the ladder is made of, each cell with the host state before and after it (a take on which mains
+        power went offline is thrown away and taken again). Builds what it needs from the committed trees first, so that nothing is
+        built while it measures. Writes DIR/ladder.json, DIR/levels.json and DIR/pairs.json (default results/ladder) and the
+        profile under results/profiles. The rungs:
           0   raw_mem: copy, read and write of blocks of 64 B, 1 KiB and 4 KiB, in memory and in cache, one thread and the best of 1..7
           1a  raw_mmsg: UDP over the loopback, sendmmsg/recvmmsg, one sender and one receiver thread, and 1..4 senders x 1..3 receivers
           1b  raw_tcp: the same on a stream
           1s  raw_sctp: the same on an SCTP association (message boundaries kept)
           1i  iperf2 and iperf3 (TCP, SCTP), the same sizes: separate evidence, held to no verdict of the suite
           2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
-          3   mdp_peer at the points oneway-4k, oneway-4k-consume, rr-1024, rr-1024-consume of the quick set (needs a clean tree)
+          k   the levels at 1 KiB, three rounds, one set of conditions: raw UDP and the others, raw_mdp, mdp_calls, mdp_peer,
+              and mdp_peer at 4 KiB (the list and the conditions: ladder_levels.py)
+          p   the totals of many one-way pairs and of many senders into one receiver (tools/profile/probe_pairs.py)
+          f   where the library's time goes at one way 1 KiB, consuming: a profile (tools/profile/profile.py) and the waits for
+              mutexes and kernel calls (tools/profile/send_side.py)
   ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--build-b DIR] [--out FILE]
         Rounds of two settings of raw_mmsg, raw_tcp, raw_sctp or udp_mmsg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
@@ -19,13 +25,15 @@
   ladder.py audit-report                           the table of those files, the verdict of each against the threshold of its base
   ladder.py show FILE      the one-line figures of a take or of an ab file
 
-Orientation only: short windows, one repeat per cell. The programs are looked for in --build (default build/bench-release).
+Orientation only: short windows; one run a cell for rungs 0 to 2, three for k. The programs are looked for in --build (default
+build/bench-release).
 """
 import argparse
 import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import socket
 import statistics
@@ -39,14 +47,18 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 from lib import hostenv  # noqa: E402
 import iperf  # noqa: E402
+import ladder_levels  # noqa: E402
 
 SIZES = (64, 1024, 4096)
-SEND_CPUS = [2, 4, 6, 8]           # performance cores, no two siblings, not CPU 0 (interrupts)
-RECV_CPUS = [10, 12, 14]
+SEND_CPUS = [2, 6, 8, 10]          # performance cores, no two siblings, not CPU 0 (interrupts); one sender and one receiver
+RECV_CPUS = [4, 12, 14]            # are on CPUs 2 and 4, as in every other cell of the ladder
 ALL_CPUS = SEND_CPUS + RECV_CPUS
 LOCAL = "127.0.0.1"
 SPREAD_FACTOR = 2.0                # the keep threshold: this many times the largest spread of the pair ratios of a setting against itself
-POINTS = ("oneway-4k", "oneway-4k-consume", "rr-1024", "rr-1024-consume")
+PROFILE = "oneway_1k_consume_window4096_defaults"   # of tools/profile/configs_1k.toml
+TAP_POINT = "consume-4096"                          # of tools/profile/probe_1k.toml: the same point, for the waits
+NO_HISTOGRAMS = "latency_histograms=false;recovery_histograms=false"
+QUIET_SHARE = 0.10                 # a cell of the levels waits while more than this of its CPUs is busy with something else
 
 
 class PowerLost(Exception):
@@ -77,7 +89,6 @@ def fingerprint():
 
 
 def shutil_which(name):
-    import shutil
     return shutil.which(name)
 
 
@@ -92,6 +103,17 @@ def median_of_three(label, fn):
     best = dict(cells[1])
     best["runs"] = [c["result"]["received_per_s"] for c in cells]
     return best
+
+
+def wait_for_quiet(tries=10):
+    """The busy share of the CPUs of the ladder just before a cell, waited for while it is above QUIET_SHARE."""
+    share = None
+    for _ in range(tries):
+        share = hostenv.busy_share(ALL_CPUS, 0.3)
+        if share is None or share <= QUIET_SHARE:
+            break
+        time.sleep(2)
+    return share
 
 
 def measured(label, fn, attempts=4, log=sys.stderr):
@@ -394,67 +416,128 @@ def take_rungs(progs, rungs, seconds, log=sys.stderr, checkpoint=None):
     return out
 
 
-def take_main(args):
-    progs = Programs(os.path.abspath(args.build))
-    rungs = args.rungs.split(",")
-    os.makedirs(args.out, exist_ok=True)
+def git(tree, *args):
+    return subprocess.run(["git", "-C", tree] + list(args), capture_output=True, text=True, check=True).stdout.strip()
 
-    def checkpoint(partial):
-        with open(os.path.join(args.out, "ladder.partial.json"), "w") as f:
-            json.dump(partial, f, sort_keys=True)
-    doc = take_rungs(progs, rungs, args.seconds, checkpoint=checkpoint)
-    if "3" in rungs:
-        doc["rung3"] = take_rung3(args)
-    os.makedirs(args.out, exist_ok=True)
-    path = os.path.join(args.out, "ladder.json")
-    if os.path.exists(path) and args.merge:
-        old = json.load(open(path))
-        old.update(doc)
-        doc = old
+
+def mdp_source():
+    return subprocess.run([os.path.join(ROOT, "tools", "mdp_tree.py"), "source"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def shell(argv, **kw):
+    """Runs a tool of the take with its output on the terminal; a failure ends the take."""
+    print("ladder: " + " ".join(os.path.relpath(a, ROOT) if a.startswith(ROOT) else a for a in argv), file=sys.stderr, flush=True)
+    status = subprocess.run(argv, cwd=ROOT, **kw).returncode
+    if status != 0:
+        raise SystemExit("ladder: %s ended with status %d" % (os.path.basename(argv[0]), status))
+
+
+def revisions(allow_dirty=False):
+    """{"mdp": commit, "bench": commit} of the trees a take is built from: with no changed tracked file."""
+    out = {}
+    for name, tree in (("mdp", mdp_source()), ("bench", ROOT)):
+        changed = git(tree, "status", "--porcelain", "--untracked-files=no")
+        if changed and not allow_dirty:
+            raise SystemExit("ladder: %s has changed tracked files; a take is of committed trees:\n%s" % (name, changed))
+        out[name] = git(tree, "rev-parse", "HEAD") + ("+changed" if changed else "")
+    return out
+
+
+def prepare(args, rungs, revs):
+    """Every build the take needs, made before it measures anything: {name: build folder}."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import builds as side
+    shell([os.path.join(ROOT, "tools", "bench_build.sh")], stdout=subprocess.DEVNULL)
+    shell(["ninja", "-C", args.build], stdout=subprocess.DEVNULL)
+    out = {"main": os.path.abspath(args.build)}
+    if not {"k", "f"} & set(rungs):
+        return out
+    mdp_rev, bench_rev = revs["mdp"].split("+")[0], revs["bench"].split("+")[0]
+    tag = "ladder-%s-%s" % (mdp_rev[:8], bench_rev[:8])
+    sides = {"jemalloc": {"bench_options": ["allocator=jemalloc"]}, "tcmalloc": {"bench_options": ["allocator=tcmalloc"]},
+             "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]},
+             "probe": {"mdp_rev": "experiment/profile-probes"}}
+    for name, how in sides.items():
+        print("ladder: build %s" % name, file=sys.stderr, flush=True)
+        out[name] = side.make("%s-%s" % (tag, name), how.get("mdp_rev", mdp_rev), bench_rev, mdp_options=how.get("mdp_options", ()),
+                              bench_options=how.get("bench_options", ()))
+    shell(["ninja", "-C", out["tcmalloc"], "tools/mdp_calls/mdp_calls"], stdout=subprocess.DEVNULL)
+    if "f" in rungs:
+        shell([os.path.join(ROOT, "tools", "bench_build.sh")], stdout=subprocess.DEVNULL, env=dict(os.environ, BENCH_CPP_ARGS="-g"))
+        nohist = os.path.join(ROOT, "build", "sides", tag + "-nohist")
+        shutil.rmtree(nohist, ignore_errors=True)
+        out["nohist"] = side.config(tag + "-nohist", out["main"], NO_HISTOGRAMS)
+    return out
+
+
+def write(path, doc):
     with open(path, "w") as f:
         json.dump(doc, f, indent=1, sort_keys=True)
         f.write("\n")
-    partial = os.path.join(args.out, "ladder.partial.json")
-    if os.path.exists(partial):
-        os.remove(partial)
-    print(path)
+
+
+def take_profile(folders, revs):
+    """The waits first (their runs are kept in runs/, which is not committed), then the profile, published, with the waits beside it."""
+    tap = os.path.join(ROOT, "runs", "ladder-tap")
+    published = os.path.join(ROOT, "results", "profiles", PROFILE)
+    shutil.rmtree(tap, ignore_errors=True)
+    tools = os.path.join(ROOT, "tools", "profile")
+    shell([sys.executable, os.path.join(tools, "send_side.py"), "take", folders["nohist"], tap, "--set", os.path.join(tools, "probe_1k.toml"),
+           "--points", TAP_POINT, "--rounds", "3"])
+    shell([sys.executable, os.path.join(tools, "profile.py"), "run", PROFILE, "--configs", os.path.join(tools, "configs_1k.toml"),
+           "--out", os.path.join("runs", "profiles", PROFILE), "--force", "--publish", os.path.join("results", "profiles", PROFILE)])
+    shell([sys.executable, os.path.join(tools, "send_side.py"), "report", tap, "--points", TAP_POINT, "--json", os.path.join(published, "tap.json")],
+          stdout=subprocess.DEVNULL)
+
+
+def take_main(args):
+    rungs = args.rungs.split(",")
+    os.makedirs(args.out, exist_ok=True)
+    revs = revisions(args.allow_dirty)
+    folders = prepare(args, rungs, revs)
+    progs = Programs(folders["main"])
+
+    def checkpoint(name):
+        return lambda partial: write(os.path.join(args.out, name + ".partial.json"), partial)
+
+    def finish(name, doc):
+        write(os.path.join(args.out, name + ".json"), doc)
+        partial = os.path.join(args.out, name + ".partial.json")
+        if os.path.exists(partial):
+            os.remove(partial)
+        print(os.path.join(args.out, name + ".json"))
+
+    if {"0", "1a", "1b", "1s", "1i", "2"} & set(rungs):
+        doc = take_rungs(progs, rungs, args.seconds, checkpoint=checkpoint("ladder"))
+        doc["revisions"] = revs
+        path = os.path.join(args.out, "ladder.json")
+        if os.path.exists(path) and args.merge:
+            old = json.load(open(path))
+            old.update(doc)
+            doc = old
+        finish("ladder", doc)
+    if "k" in rungs:
+        only = set(args.only.split(",")) if args.only else None
+        print_of = fingerprint()
+        doc = ladder_levels.take(folders, sys.modules[__name__], rounds=args.rounds, only=only, checkpoint=checkpoint("levels"))
+        doc["fingerprint"], doc["revisions"] = print_of, revs
+        doc["revisions"]["probe"] = git(mdp_source(), "rev-parse", "experiment/profile-probes")
+        doc["state_end"] = host_state()
+        path = os.path.join(args.out, "levels.json")
+        if only and os.path.exists(path) and args.merge:
+            old = json.load(open(path))
+            fresh = {c["key"]: c for c in doc["cases"]}
+            old["cases"] = [fresh.pop(c["key"], c) for c in old["cases"]] + list(fresh.values())
+            if "idle" in doc:
+                old["idle"] = doc["idle"]
+            doc = old
+        finish("levels", doc)
+    if "p" in rungs:
+        shell([sys.executable, os.path.join(ROOT, "tools", "profile", "probe_pairs.py"), progs.path("mdp_peer"), "--rounds", "3",
+               "--config", "checksum=off", "--json", os.path.join(args.out, "pairs.json")], stdout=subprocess.DEVNULL)
+    if "f" in rungs:
+        take_profile(folders, revs)
     return 0
-
-
-def take_rung3(args):
-    """The quick-set points of the library, taken by the quick runner of this tree (it refuses a dirty tree: the run is left out and says so)."""
-    out_dir = os.path.join(tempfile.mkdtemp(prefix="ladder_quick_"), "q")
-
-    def one():
-        cmd = [os.path.join(ROOT, "run_benchmarks.sh"), "quick", os.path.abspath(args.build), "--only", ",".join(POINTS), "--out", out_dir]
-        p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
-        cmd = [os.path.relpath(c, ROOT) if os.path.isabs(c) and c.startswith(ROOT) else c for c in cmd]  # recorded relative to the tree
-        if p.returncode not in (0,):
-            raise RuntimeError("quick exited %d: %s" % (p.returncode, (p.stdout + p.stderr)[-400:]))
-        doc = json.load(open(os.path.join(out_dir, "quick.json")))
-        return {"command": cmd, "quick": quick_points(out_dir, doc), "page": open(os.path.join(out_dir, "quick.md")).read()}
-
-    def retry():
-        subprocess.run(["rm", "-rf", out_dir])
-        return one()
-    return measured("rung3 quick points", retry, attempts=3)
-
-
-def quick_points(out_dir, doc):
-    """{point: {metric: median}} of the counted runs of side a of the take."""
-    from lib import quickset as q
-    _, every = q.load_set()
-    points = [p for p in every if p.id in doc["points"]]
-    data = q.Data(out_dir, q.load(out_dir), points)
-    res = {}
-    for p in points:
-        klass = data.klass(p.id)
-        res[p.id] = {}
-        for metric in q.metrics_of(klass) if klass else ():
-            vals = data.values(p.id, "a", metric)
-            if vals:
-                res[p.id][metric] = {"median": statistics.median(vals), "n": len(vals)}
-    return res
 
 
 # ------------------------------------------------------------------------------------------------------------ interleaved comparison
@@ -671,9 +754,12 @@ def main(argv=None):
     t = sub.add_parser("take")
     t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
-    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,3")
+    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,k,p,f")
     t.add_argument("--seconds", type=float, default=2.0)
-    t.add_argument("--merge", action="store_true", help="keep the rungs of the file that this take does not redo")
+    t.add_argument("--merge", action="store_true", help="keep the rungs and cases of the files that this take does not redo")
+    t.add_argument("--rounds", type=int, default=ladder_levels.ROUNDS, help="rounds of the levels")
+    t.add_argument("--only", help="cases or groups of the levels, by name (ladder_levels.py)")
+    t.add_argument("--allow-dirty", action="store_true", help="for trying the tool: take from trees with changed files")
     a = sub.add_parser("ab")
     a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "raw_sctp", "udp_mmsg", "tcp_framed"])
     a.add_argument("--a", required=True)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""probe_pairs.py PEER [--pairs N,N] [--fanin N,N] [--rounds N] [--json FILE]: one-way 1 KiB, consumed, with many connections at once.
+"""probe_pairs.py PEER [--pairs N,N] [--fanin N,N] [--rounds N] [--config KEYS] [--json FILE]: one-way 1 KiB, consumed, with many connections at once.
 
 Two shapes, both over loopback, unpinned (the scheduler places the threads on all CPUs of the host), checksum off:
 
   pairs   N independent pairs of processes, each one sender and one receiver, 4096 messages open each; the total is the sum
   fanin   N senders into one receiving process, 1024 messages open each; the total is what the one receiver counted
 
-Every run is 1 s of warm-up and 5 s of window. A take for orientation: nothing is pinned, no run record is written, no verdict is
+Every run is 1 s of warm-up and 5 s of window, the library with --config (default: both histograms on, as the quick set runs). A take for orientation: nothing is pinned, no run record is written, no verdict is
 read beyond the exit status; the least, median and largest total of the rounds are printed with the share of bytes sent again.
 """
 import argparse
@@ -31,9 +31,9 @@ def ports(n):
     return out
 
 
-def one(peer, shape, n, folder):
+def one(peer, shape, n, folder, config=CONFIG):
     """(messages a second, largest share of bytes sent again) of one run, or an exception that names the peer that failed."""
-    common = [peer, "--log-level", "warn", "--quiet", "--block-size", "1KiB", "--config", CONFIG, "--consume-only", "--pattern", "uni"]
+    common = [peer, "--log-level", "warn", "--quiet", "--block-size", "1KiB", "--config", config, "--consume-only", "--pattern", "uni"]
     receivers = n if shape == "pairs" else 1
     free = ports(receivers + n)
     procs, reports = [], []
@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--pairs", default="1,2,4,8")
     ap.add_argument("--fanin", default="1,2,4,8")
     ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--config", default=CONFIG, help="the keys of the library of every process")
     ap.add_argument("--json", help="write the readings here too")
     a = ap.parse_args()
     shapes = [(s, int(n)) for s, arg in (("pairs", a.pairs), ("fanin", a.fanin)) for n in arg.split(",") if n]
@@ -84,7 +85,7 @@ def main():
             print("round %d" % (r + 1), file=sys.stderr, flush=True)
             for shape, n in shapes:
                 try:
-                    runs[(shape, n)].append(one(a.peer, shape, n, folder))
+                    runs[(shape, n)].append(one(a.peer, shape, n, folder, a.config))
                 except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError) as e:
                     failed += 1
                     print("left out: %s" % e, file=sys.stderr, flush=True)
@@ -103,7 +104,7 @@ def main():
                                                                 max(totals) / 1e3, len(totals), max(g for _, g in got)))
     if a.json:
         with open(a.json, "w", encoding="utf8") as f:
-            json.dump({"cpus": os.cpu_count(), "runs": rows}, f, indent=1)
+            json.dump({"cpus": os.cpu_count(), "config": a.config, "runs": rows}, f, indent=1)
             f.write("\n")
     return 1 if failed else 0
 

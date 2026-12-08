@@ -42,3 +42,12 @@ what = "oneway_1k_consume_keys with 4096 open (a peer built with -Dallocator=tcm
 issues = []
 point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"' }
 config = "send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call"
+
+[oneway_1k_consume_window4096_defaults]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "one-way 1 KiB, consumed, 4096 open, the library at its defaults (both histograms off): the library's row of the ladder of raw limits, thread by thread"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"' }
+config = "latency_histograms=false;recovery_histograms=false"

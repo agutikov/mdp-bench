@@ -429,10 +429,10 @@ the rules are written. Exit status: 0 written and no verdict failed, 1 a verdict
   The version of iperf is in the fingerprint (`tools.iperf`) and in `library_config`.
 * A message is one `send()` or `receive()` of the application; `cpu_ns_per_msg` counts the responses a responder sends.
 
-The ladder: `ladder.py take` takes the raw programs, iperf2, `udp_mmsg`, `tcp_framed` and the quick-set points of the library in one go, each cell with the host state before and after it
-(a cell on which mains power went offline is thrown away and taken again) into `results/ladder/ladder.json`; `ladder.py ab` and `ladder.py audit` compare two settings of a raw
-program alternately, six rounds, and judge the delta against twice the largest spread of the same setting against itself (`ladder_audit.toml`). The page that reads the take against
-the memory-bus ceiling is made in the repository that holds the model.
+The ladder: `ladder.py take` takes everything the ladder of raw limits is made of in one command (the raw programs and the baselines, `raw_mdp`, `mdp_calls`, `mdp_peer` over its
+settings, a profile; what and under which conditions: [raw-programs.md](../../docs/raw-programs.md#the-ladder)), each cell with the host state before and after it (a cell on which mains
+power went offline is thrown away and taken again) into `results/ladder/`; `ladder.py ab` and `ladder.py audit` compare two settings of a raw program alternately, six rounds, and judge
+the delta against twice the largest spread of the same setting against itself (`ladder_audit.toml`). The page that reads the takes is made in the repository that holds the memory model.
 
 Numbers from a laptop on the `balanced` profile are orientation only.
 
