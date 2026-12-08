@@ -5,8 +5,10 @@
 // the receiver reads them and records them in a ledger, so a run is good only when every message sent arrived exactly once.
 // Which calls are used is chosen: --send (one send() a message, send_batch(), send() to a list of peers), --done (events
 // waited for or polled, or message_state() / message_states() asked), --recv (waited for, polled, one message a call).
-// Reported: messages a second, calls a message, and the CPU time of every thread of both processes for a message, read in
-// the window. Pin the whole run with taskset; the threads are not pinned here.
+// Reported: messages a second, calls a message, the CPU time of every thread of both processes for a message, read in
+// the window, and what the run repaired (datagrams sent again, messages dropped at a full delivery queue), counted over
+// the whole run. --drop loses datagrams on purpose, --consume-ns makes the receiving application slow. Pin the whole run
+// with taskset; the threads are not pinned here.
 //
 // --idle: every member function of mdp::context that is not the data path, timed one call at a time on a context with one
 // connected peer and no traffic.
@@ -59,6 +61,7 @@ struct options
     std::string config;               // keys of both contexts
     bool filter = false;              // a packet filter that lets everything through
     uint64_t drop = 0;                // the receiver's filter drops every Nth data datagram
+    uint64_t consume_ns = 0;          // the receiving application spends this long on every message
     unsigned snapshot_ms = 0;         // both applications also call stats_snapshot() this often
     uint64_t window = 4096;
     uint64_t count = 0;
@@ -87,6 +90,17 @@ mdp::config make_config(const options& o, bool receiver)
         };
     }
     return cfg;
+}
+
+// The datagrams of the run sent again before their timer; a library without such a counter has sent none so.
+template<class Counters>
+uint64_t resent_early(const Counters& c)
+{
+    if constexpr (requires { c.retransmissions_early; }) {
+        return c.retransmissions_early;
+    } else {
+        return 0;
+    }
 }
 
 // ---- the CPU time of the threads ---------------------------------------------------------------------------------------
@@ -283,6 +297,10 @@ void receiver(const options& o, int from_parent, int to_parent)
             damaged += stamp != m.id ? 1 : 0;
             ledger->record(stamp);
         }
+        if (o.consume_ns != 0) {
+            for (const uint64_t until = now() + o.consume_ns * got.size(); now() < until;) {
+            }
+        }
         // the pipe and the clock are looked at now and then, not at every turn of a polling application
         if (!got.empty() && ++turns % 64 != 0) {
             continue;
@@ -307,6 +325,8 @@ void receiver(const options& o, int from_parent, int to_parent)
         std::to_string(ledger->complete(sent) ? 1 : 0) + " " + std::to_string(ledger->first_arrivals()) + " " +
             std::to_string(ledger->missing(sent)) + " " + std::to_string(ledger->repeated()) + " " +
             std::to_string(ledger->foreign()) + " " + std::to_string(damaged));
+    const mdp::counters c = ctx.stats_snapshot().counters;
+    put(to_parent, std::to_string(c.rx_queue_full) + " " + std::to_string(c.filter_rx_dropped));
     in.need(); // the sender is done with this process's confirmations
 }
 
@@ -550,6 +570,10 @@ int traffic(const options& o)
         v = std::stoull(ledger_line.substr(at));
         at = ledger_line.find(' ', at) + 1;
     }
+    const std::string dropped_line = in.need();
+    const uint64_t queue_full = std::stoull(dropped_line),
+                   filtered = std::stoull(dropped_line.substr(dropped_line.find(' ') + 1));
+    const mdp::counters mine = ctx.stats_snapshot().counters;
     put(down[1], "done");
     int status = 0;
     waitpid(child, &status, 0);
@@ -568,6 +592,7 @@ int traffic(const options& o)
         .kv("config", o.config)
         .kv("filter", o.filter)
         .kv("drop", o.drop)
+        .kv("consume_ns", o.consume_ns)
         .kv("snapshot_ms", o.snapshot_ms)
         .kv("window", o.window)
         .kv("count", o.count)
@@ -588,6 +613,12 @@ int traffic(const options& o)
         .kv("completed", app.completed())
         .kv("ended_not_delivered", app.not_delivered())
         .kv("refused_by_send", app.refused())
+        .end();
+    j.begin("repair")
+        .kv("injected", filtered)
+        .kv("resent", mine.retransmissions_data)
+        .kv("resent_early", resent_early(mine))
+        .kv("queue_full", queue_full)
         .end();
     if (o.count == 0) {
         write_side(j, "sender", own, messages);
@@ -787,6 +818,7 @@ int parse_and_run(int argc, char** argv)
     app.add_option("--config", o.config, "configuration keys of both contexts, key=value;...");
     app.add_flag("--filter", o.filter, "both contexts have a packet filter that lets everything through");
     app.add_option("--drop", o.drop, "the receiver's filter drops every Nth data datagram");
+    app.add_option("--consume-ns", o.consume_ns, "the receiving application spends this long on every message");
     app.add_option("--snapshot-ms", o.snapshot_ms, "both applications also call stats_snapshot() this often");
     app.add_option("--window", o.window, "messages not yet completed")->check(CLI::PositiveNumber)->capture_default_str();
     app.add_option("--count", o.count, "messages to send, then end (0: a window of --duration); with --idle: calls of each");

@@ -109,6 +109,9 @@ def raw_mdp_cases():
     ]
 
 
+SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8192"]  # the slow consumer of mdp_calls
+
+
 def calls_cases():
     def c(key, label, args=(), build="main", group="api"):
         return Case("c-" + key, group, label, "calls", args=list(args), build=build)
@@ -127,6 +130,12 @@ def calls_cases():
         c("checksum", "with checksum=crc32c", ["--config", "checksum=crc32c"]),
         c("snapshot", "with stats_snapshot() every millisecond on both sides", ["--snapshot-ms", "1"]),
         c("keys-tcmalloc", "the base with the settings that go further and tcmalloc", ["--config", KEYS], build="tcmalloc"),
+        c("loss100", "one data datagram in 100 dropped by the receiver", ["--drop", "100"], group="repair"),
+        c("loss100-timer", "the same, early_retransmission_distance=0", ["--drop", "100", "--config", "early_retransmission_distance=0"], group="repair"),
+        c("loss10000", "one in 10000 dropped", ["--drop", "10000"], group="repair"),
+        c("loss10000-timer", "the same, early_retransmission_distance=0", ["--drop", "10000", "--config", "early_retransmission_distance=0"], group="repair"),
+        c("slow", "an application that takes 1 us a message, 16384 open, max_rx_queue=8192", SLOW, group="repair"),
+        c("slow-drop", "the same, confirmation_hold_percent=0", SLOW[:-1] + [SLOW[-1] + ";confirmation_hold_percent=0"], group="repair"),
     ]
 
 
@@ -175,6 +184,14 @@ def peer_cases():
         c("span524288", "keys", "max_enqueued_packets=524288", config="max_enqueued_packets=524288"),
         c("round64", "keys", "max_data_datagrams_per_peer=64 (the default is 32)", config="max_data_datagrams_per_peer=64"),
         c("checksum", "keys", "checksum=crc32c", config="checksum=crc32c"),
+        c("flight0", "keys", "max_datagrams_in_flight=0 (no limit; the default is 2048)", config="max_datagrams_in_flight=0"),
+        c("flight512", "keys", "max_datagrams_in_flight=512", config="max_datagrams_in_flight=512"),
+        c("flight1024", "keys", "max_datagrams_in_flight=1024", config="max_datagrams_in_flight=1024"),
+        c("flight8192", "keys", "max_datagrams_in_flight=8192", config="max_datagrams_in_flight=8192"),
+        c("announce0", "keys", "watermark_announce_ids=0 (the watermark on the timer only)", config="watermark_announce_ids=0"),
+        c("early0", "keys", "early_retransmission_distance=0", config="early_retransmission_distance=0"),
+        c("hold0", "keys", "confirmation_hold_percent=0", config="confirmation_hold_percent=0"),
+        c("reports0", "keys", "blocks_per_progress_report=0", config="blocks_per_progress_report=0"),
         c("probe-none", "probe", "the probe build as it is", build="probe"),
         c("probe-notify", "probe", "its queues signalled once a receive batch instead of once a message", build="probe", env={"MDP_PROBE": "notify_batch=1"}),
         c("probe-no-counters", "probe", "its per-datagram counters dropped", build="probe", env={"MDP_PROBE": "no_counters=1"}),
@@ -305,6 +322,7 @@ class Runner:
         return {"rate": doc["rates"]["messages_per_s"], "send_ns": sum(sides["sender"].values()), "recv_ns": sum(sides["receiver"].values()),
                 "threads": {"%s/%s" % (side, n): v for side, t in sides.items() for n, v in t.items()},
                 "calls": {side: doc[side]["calls_per_message"] for side in sides}, "functions": doc["functions"],
+                "repair": doc["repair"], "delivered": doc["accounting"]["delivered"],
                 "all_once": doc["accounting"]["all_once"], "exit": status, "command": ["mdp_calls"] + case.how["args"], "build": case.how["build"]}
 
     def run_peer(self, case):

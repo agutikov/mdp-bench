@@ -190,7 +190,7 @@ Two processes with one `mdp::context` each, through the public headers only: mes
 
 ```
 mdp_calls [--send one|batch|list] [--done events-wait|events-poll|state|states] [--recv wait|poll|one]
-          [--config KEYS] [--filter] [--drop N] [--snapshot-ms MS] [--window N]
+          [--config KEYS] [--filter] [--drop N] [--consume-ns NS] [--snapshot-ms MS] [--window N]
           [--count N | --duration T] [--warmup T] [--json FILE]
 mdp_calls --idle [--config KEYS] [--count N] [--json FILE]
 ```
@@ -201,13 +201,16 @@ mdp_calls --idle [--config KEYS] [--count N] [--json FILE]
 | `--done` | how the sender learns that a message ended: `poll_events()` waiting or polling, `message_state()` of the oldest, `message_states()` of the 62 oldest | events-wait |
 | `--recv` | `receive()` of up to 256 waiting or polling, or of one message a call | wait |
 | `--config`, `--filter`, `--drop` | configuration keys of both contexts; a packet filter that lets everything through; (the receiver's filter) every Nth data datagram is dropped | none |
+| `--consume-ns` | the receiving application spends this long on every message it received (a busy wait) | 0 |
 | `--snapshot-ms` | both applications also call `stats_snapshot()` this often | 0 |
 | `--window` | messages not completed | 4096 |
 | `--idle` | no traffic: every member function of `mdp::context` that is not the data path, timed on a context with one connected peer; `--count` is then the calls of each | off |
 
 The document of a traffic run: `config`, `functions`, `rates`, `accounting` (`all_once`: every message sent arrived exactly once and every one ended as delivered) and for each
 process `cpu_ns_per_message` of every thread (`app`, `mdp-recv`, `mdp-send`; `/proc/self/task/*/schedstat`, inside the window) and `calls_per_message`. `--idle`: `calls`, each with
-`function`, `note`, `ns` and how often it was called. The threads are not pinned: pin the run with `taskset`.
+`function`, `note`, `ns` and how often it was called. A traffic run also has `repair`, counted over the whole run: `injected` (datagrams the receiver's filter dropped), `resent`
+(data datagrams sent again), `resent_early` (of those, before their timer; 0 with a library that has no such counter) and `queue_full` (messages dropped at a full delivery
+queue). The threads are not pinned: pin the run with `taskset`.
 
 `tests/bench/test_mdp_calls.py` holds the accounting and that **every public member function of `mdp::context` is measured by this program**: a function the library gains fails the
 test until it has its run or its row.

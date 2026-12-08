@@ -83,6 +83,11 @@ SIZES = {
     "max_closing_datagrams_per_peer": (1, 64, 65536),
     "max_rx_held_datagrams": (1, 64, 16777216),
     "max_backoff_doublings": (0, 3, 16),
+    "max_datagrams_in_flight": (1, 256, 16777216),
+    "watermark_announce_ids": (1, 64, 16777216),
+    "early_retransmission_distance": (1, 8, 16777216),
+    "confirmation_hold_percent": (1, 25, 100),
+    "blocks_per_progress_report": (1, 64, 16777216),
 }
 
 

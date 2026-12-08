@@ -30,6 +30,8 @@ CASES = [
     "--config message_trace_capacity=4096;checksum=crc32c",
     "--snapshot-ms 1",
     "--send batch --done states --recv poll --window 100",
+    "--consume-ns 2000 --window 2000 --config max_rx_queue=256",
+    "--drop 100",
 ]
 
 
@@ -91,6 +93,8 @@ for case in CASES:
     check("%r: counts" % case, a["sent"] == a["delivered"] == a["completed"] == 5000 and not any(
         a[k] for k in ("missing", "repeated", "foreign", "damaged", "ended_not_delivered")), str(a))
     measured |= set(doc["functions"].split("|"))
+    r = doc["repair"]
+    check("%r: repair counts" % case, (r["injected"] > 0) == ("--drop" in case) and (r["injected"] == 0 or r["resent"] >= r["injected"]), str(r))
 
 code, doc = run(["--count", "2000", "--drop", "10", "--config", "retransmission_retry_limit=0;packet_retransmission_timeout=20ms"])
 if doc:
