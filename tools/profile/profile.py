@@ -226,7 +226,7 @@ def event_list(plan):
 # --------------------------------------------------------------------------------------------------------- /proc snapshots
 
 def snapshot(children):
-    """{(process, tid): {comm, user, system, vol, invol}} of every thread of every process, user and system in seconds."""
+    """{(process, tid): {comm, user, system, faults, vol, invol}} of every thread of every process, user and system in seconds."""
     out = {}
     for name, child in children.items():
         pid = child.pid
@@ -244,13 +244,13 @@ def snapshot(children):
                 continue
             rest = stat[stat.rindex(")") + 2:].split()
             ctx = dict(re.findall(r"^(voluntary_ctxt_switches|nonvoluntary_ctxt_switches):\s+(\d+)", status, re.M))
-            out[(name, int(tid))] = {"comm": comm, "user": int(rest[11]) / CLK, "system": int(rest[12]) / CLK,
+            out[(name, int(tid))] = {"comm": comm, "user": int(rest[11]) / CLK, "system": int(rest[12]) / CLK, "faults": int(rest[7]),
                                      "vol": int(ctx.get("voluntary_ctxt_switches", 0)), "invol": int(ctx.get("nonvoluntary_ctxt_switches", 0))}
     return out
 
 
 def delta(before, after, seconds):
-    """Per thread over a window: busy share (user, system), context switches per second."""
+    """Per thread over a window: busy share (user, system), minor page faults and context switches per second."""
     rows = []
     for key in sorted(after, key=lambda k: (k[0], k[1])):
         a, b = after[key], before.get(key)
@@ -258,9 +258,33 @@ def delta(before, after, seconds):
             continue
         du, ds = a["user"] - b["user"], a["system"] - b["system"]
         rows.append({"process": key[0], "tid": key[1], "thread": a["comm"], "user": round(du / seconds, 4), "system": round(ds / seconds, 4),
-                     "busy": round((du + ds) / seconds, 4), "vol_per_s": round((a["vol"] - b["vol"]) / seconds, 1),
+                     "busy": round((du + ds) / seconds, 4), "faults_per_s": round((a.get("faults", 0) - b.get("faults", 0)) / seconds, 1), "vol_per_s": round((a["vol"] - b["vol"]) / seconds, 1),
                      "invol_per_s": round((a["invol"] - b["invol"]) / seconds, 1)})
     return rows
+
+
+CPU_FIELDS = ("user", "nice", "system", "idle", "iowait", "irq", "softirq", "steal")
+
+
+def cpu_snapshot(cpus):
+    """{cpu: {field: ticks}} of /proc/stat for the CPUs of the job."""
+    out = {}
+    for line in (read_text("/proc/stat") or "").splitlines():
+        f = line.split()
+        m = re.fullmatch(r"cpu(\d+)", f[0]) if f else None
+        if m and int(m.group(1)) in cpus:
+            out[int(m.group(1))] = dict(zip(CPU_FIELDS, (int(x) for x in f[1:])))
+    return out
+
+
+def cpu_delta(before, after, seconds):
+    """CPUs' worth of each kind of time over a window, the job's CPUs added. The interrupt time (irq, softirq) is not part of
+    any thread's user or system time on a kernel with IRQ time accounting."""
+    out = {k: 0.0 for k in CPU_FIELDS}
+    for cpu, a in after.items():
+        for k in CPU_FIELDS:
+            out[k] += (a.get(k, 0) - before.get(cpu, a).get(k, 0)) / CLK / seconds
+    return {k: round(v, 4) for k, v in out.items()}
 
 
 class RssSampler(threading.Thread):
@@ -630,6 +654,7 @@ def run_job(name, cfg, a):
         time.sleep(max(0.0, warm - (time.monotonic() - t0)))
         # window 1: counters (nothing else perturbs the processes)
         snap0 = snapshot(ex.children)
+        cpu0 = cpu_snapshot(set(hostenv.parse_cpulist(cpu_text)))
         win = {"stat": [round(time.monotonic() - t0, 2), None], "record": [None, None]}
         if pplan["ok"]:
             argv, counters, why = run_perf_stat(ex.children, stat_s, pplan, raw)
@@ -639,6 +664,7 @@ def run_job(name, cfg, a):
             time.sleep(stat_s)
             sections["counters"] = {"unavailable": pplan["why"]}
         snap1 = snapshot(ex.children)
+        sections["cpus_counter_window"] = cpu_delta(cpu0, cpu_snapshot(set(hostenv.parse_cpulist(cpu_text))), stat_s)
         win["stat"][1] = win["record"][0] = round(time.monotonic() - t0, 2)
         sections["threads_counters_window"] = delta(snap0, snap1, stat_s)
         # window 2: samples
@@ -846,7 +872,7 @@ def group_rows(rows):
     out = []
     for (g, thread), rs in sorted(groups.items()):
         n = len(rs)
-        out.append({"process": g, "thread": thread, "threads": n, "busy": sum(r["busy"] for r in rs) / n, "busy_max": max(r["busy"] for r in rs),
+        out.append({"process": g, "thread": thread, "threads": n, "faults_per_s": sum(r.get("faults_per_s", 0) for r in rs) / n, "busy": sum(r["busy"] for r in rs) / n, "busy_max": max(r["busy"] for r in rs),
                     "user": sum(r["user"] for r in rs) / n, "system": sum(r["system"] for r in rs) / n,
                     "vol_per_s": sum(r["vol_per_s"] for r in rs) / n, "invol_per_s": sum(r["invol_per_s"] for r in rs) / n})
     return out
@@ -890,12 +916,16 @@ def render_summary(name, cfg, log):
     for note in log.get("cpu_notes") or []:
         L.append("note: " + note + (" (a lane of the suite's parallel pass: never a result)" if log.get("parallel", 1) > 1 else ""))
     L += ["", "threads over the counter window (no sampling running; a role with several processes: the mean and the largest of its threads):",
-          "busy share of one CPU, user + system, context switches per second",
-          "%-8s %-14s %4s %7s %7s %6s %6s %9s %9s" % ("role", "thread", "n", "busy", "max", "user", "system", "vol/s", "invol/s")]
+          "busy share of one CPU, user + system (interrupt time is not in it), minor page faults and context switches per second",
+          "%-8s %-14s %4s %7s %7s %6s %6s %9s %9s %9s" % ("role", "thread", "n", "busy", "max", "user", "system", "faults/s", "vol/s", "invol/s")]
     for r in group_rows(log["threads_counters_window"]):
         if r["busy"] >= 0.005 or r["vol_per_s"] >= 10:
-            L.append("%-8s %-14s %4d %7.3f %7.3f %6.3f %6.3f %9.0f %9.0f" % (r["process"], r["thread"], r["threads"], r["busy"], r["busy_max"], r["user"],
-                                                                         r["system"], r["vol_per_s"], r["invol_per_s"]))
+            L.append("%-8s %-14s %4d %7.3f %7.3f %6.3f %6.3f %9.0f %9.0f %9.0f" % (r["process"], r["thread"], r["threads"], r["busy"], r["busy_max"], r["user"],
+                                                                              r["system"], r["faults_per_s"], r["vol_per_s"], r["invol_per_s"]))
+    cp = log.get("cpus_counter_window")
+    if cp:
+        L += ["", "the job's CPUs over the same window (/proc/stat, CPUs' worth): user %.3f, system %.3f, irq %.3f, softirq %.3f, idle %.3f" % (
+            cp["user"] + cp["nice"], cp["system"], cp["irq"], cp["softirq"], cp["idle"])]
     c = log.get("counters", {})
     if c and "unavailable" not in c:
         L += ["", "hardware counters per thread (user space), over the same window: IPC, branch misses and cache misses per 1000 instructions"]

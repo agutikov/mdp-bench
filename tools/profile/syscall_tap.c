@@ -9,6 +9,8 @@
  *   cond waits           pthread_cond_wait, _timedwait, _clockwait: calls, those that timed out, the wall time of each kind
  *   sleeps               nanosleep, clock_nanosleep: calls, wall time
  *   mutex                pthread_mutex_lock: calls, those that found the lock held (trylock failed) and the time they waited
+ *   mutex sites          the same waits by the place that asked for the lock (the object and the offset of the return address), for
+ *                        addr2line: which mutex a thread waited for
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -29,6 +31,7 @@
 enum
 {
     max_threads = 128,
+    max_sites = 48,
     lin_bins = 1100,
     log_bins = 48
 };
@@ -47,6 +50,11 @@ struct call
     struct lg wall;
     uint64_t cpu_sum, errors, eagain;
 };
+struct site
+{
+    void* pc;
+    uint64_t n, ns;
+};
 struct thr
 {
     char name[32];
@@ -58,6 +66,7 @@ struct thr
     struct lg sleep;
     uint64_t mutex_calls, mutex_contended;
     struct lg mutex_wait;
+    struct site sites[max_sites];
     unsigned seen;
 };
 
@@ -300,8 +309,18 @@ int pthread_mutex_lock(pthread_mutex_t* m)
     }
     const uint64_t w0 = mono();
     const int r = real_lock(m);
+    const uint64_t waited = mono() - w0;
     t->mutex_contended++;
-    lg_add(&t->mutex_wait, mono() - w0);
+    lg_add(&t->mutex_wait, waited);
+    void* pc = __builtin_return_address(0);
+    for (int i = 0; i < max_sites; i++) {
+        if (t->sites[i].pc == pc || t->sites[i].pc == NULL) {
+            t->sites[i].pc = pc;
+            t->sites[i].n++;
+            t->sites[i].ns += waited;
+            break;
+        }
+    }
     return r;
 }
 
@@ -372,6 +391,19 @@ __attribute__((destructor)) static void tap_end(void)
         put_lg(f, "sleep", &t->sleep);
         fprintf(f, "\"mutex_calls\":%llu,\"mutex_contended\":%llu,", (unsigned long long)t->mutex_calls, (unsigned long long)t->mutex_contended);
         put_lg(f, "mutex_wait", &t->mutex_wait);
+        fprintf(f, "\"mutex_sites\":[");
+        for (int s = 0; s < max_sites && t->sites[s].pc != NULL; s++) {
+            Dl_info info;
+            const int known = dladdr(t->sites[s].pc, &info) != 0 && info.dli_fname != NULL;
+            fprintf(f,
+                    "%s{\"object\":\"%s\",\"offset\":%llu,\"n\":%llu,\"ns\":%llu}",
+                    s ? "," : "",
+                    known ? info.dli_fname : "?",
+                    (unsigned long long)(known ? (uintptr_t)t->sites[s].pc - (uintptr_t)info.dli_fbase : 0),
+                    (unsigned long long)t->sites[s].n,
+                    (unsigned long long)t->sites[s].ns);
+        }
+        fprintf(f, "],");
         fprintf(f, "\"end\":0}");
     }
     fprintf(f, "]}\n");

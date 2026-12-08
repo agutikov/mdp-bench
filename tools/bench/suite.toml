@@ -1134,6 +1134,11 @@ reason = "the readings of what bounds the one-way points, of the kernel's datagr
 command = "python3 tools/profile/send_side.py take BUILD runs/diagnosis; python3 tools/profile/send_side.py report runs/diagnosis --json results/send-side/diagnosis.json > results/send-side/diagnosis.md (results/send-side/diagnosis-after.json and results/send-side/diagnosis-after.md: the same of a later build); python3 tools/profile/raw_reference.py BUILD results/send-side/raw-reference.json; python3 tools/profile/large_transfer.py BUILD results/send-side/large-transfer.json; python3 tools/profile/large_transfer.py BUILD results/send-side/large-transfer-coalescing.json --settings default,apart,all,all-apart"
 
 [[out]]
+id = "oneway-1k-profiles"
+reason = "the profiles of the one-way 1 KiB points and the readings beside them take builds of their own (tcmalloc, a tap on the system calls, a build with debug information, a probe build): taken by hand, no sweep or item of the suite"
+command = "python3 tools/profile/profile.py run NAME --configs tools/profile/configs_1k.toml --publish results/profiles/NAME, NAME of results/profiles/oneway_1k_consume, results/profiles/oneway_1k, results/profiles/oneway_1k_consume_keys, results/profiles/oneway_1k_consume_window4096, results/profiles/oneway_1k_consume_keys_window4096 (the jobs with keys: --peer of a build that links tcmalloc); beside them python3 tools/profile/send_side.py take and report, tools/profile/cost_split.py, tools/profile/probe_rates.py and tools/profile/probe_pairs.py, whose readings are the .json files of those folders"
+
+[[out]]
 id = "not-tested"
 reason = "no sweep, tool or driver: framed TCP batching, cork and nodelay; udp_mmsg at 16 and 64 MiB; a TCP socket buffer above 128 KiB; one-way sizes between 1 KiB and 1 MiB; the message completion time as a distribution; a step-down of the offered load; fairness between unequal sources; N independent pairs on their own cores; eviction under load and a returning evicted peer; a reorder window beyond the timer; Gilbert-Elliott burst loss"
 command = "not tested"

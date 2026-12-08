@@ -1,0 +1,44 @@
+# Profile jobs of the one-way 1 KiB points. Not items of the benchmark suite (the jobs with `keys` need a build that links tcmalloc):
+# `profile.py run NAME --configs tools/profile/configs_1k.toml`, in the format of configs.toml.
+
+[oneway_1k_consume]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "one-way 1 KiB in 1 KiB blocks, 1024 open, 4 CPUs, the peers neither write nor read the payload (the point oneway-1k-consume of the datagram sizes' set): which thread bounds the rate and where its time per message goes"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '1024', consume_only = '"on"' }
+
+[oneway_1k]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "one-way 1 KiB in 1 KiB blocks, 1024 open, 4 CPUs, the peers write and check the payload (the point oneway-1k)"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '1024' }
+
+[oneway_1k_consume_keys]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "oneway-1k-consume with send_wait=gather_after_round, peer_traffic_counters=false, receive_clock=call (taken with a build that links tcmalloc: --peer)"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '1024', consume_only = '"on"' }
+config = "send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call"
+
+[oneway_1k_consume_window4096]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "oneway-1k-consume with 4096 open instead of 1024: the rate when the closed loop's window is not what holds it"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"' }
+
+[oneway_1k_consume_keys_window4096]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "oneway_1k_consume_keys with 4096 open (a build that links tcmalloc: --peer)"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"' }
+config = "send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call"

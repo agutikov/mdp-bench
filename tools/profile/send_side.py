@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """send_side.py: what bounds a one-way point when no thread of the library is saturated, read from a take.
 
-  tools/profile/send_side.py take BUILD OUT [--points ID,ID...] [--rounds N] [--tap-build BUILD]
+  tools/profile/send_side.py take BUILD OUT [--points ID,ID...] [--rounds N] [--set FILE]
   tools/profile/send_side.py report OUT [--points ID,ID...] [--json FILE]
 
 `take` runs the quick-set points (default `oneway-4k`, `oneway-4k-consume`, `rr-1024-consume`) of BUILD, a build of
 `tools/builds.py`, N rounds each (3), with the socket tap (`syscall_tap.c`, preloaded by a copy of the build) and a sampler of the
-receiver's socket queue and drops (`/proc/net/udp`, every 20 ms); BUILD may be a counting build of the library (`MDP_COUNT_DIR`,
+receiver's socket queue and drops (`/proc/net/udp`, every 20 ms); `--set` names another file of points (`tools/bench/quick_datagram_sizes.toml`: the
+1 KiB points); BUILD may be a counting build of the library (`MDP_COUNT_DIR`,
 written by the threads when they end), then the report also has the rounds, phases, waits and queue depths of the send thread.
 `report` reads what `take` wrote and prints one table per point: the medians over the rounds, one row per measurement of the
 diagnosis table .
@@ -18,6 +19,7 @@ import csv
 import glob
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -73,7 +75,8 @@ def take(args):
         sampler.start()
         try:
             subprocess.run(
-                [os.path.join(ROOT, "run_benchmarks.sh"), "quick", tapped_build, "--no-build", "--only", point, "--rounds", str(args.rounds), "--out", os.path.join(pdir, "quick")],
+                [os.path.join(ROOT, "run_benchmarks.sh"), "quick", tapped_build, "--no-build", "--only", point, "--rounds", str(args.rounds), "--out", os.path.join(pdir, "quick")]
+                + (["--set", os.path.abspath(args.set)] if args.set else []),
                 check=True,
                 env=env,
             )
@@ -223,6 +226,22 @@ def count_file(pdir, pid, what):
     return load(p) if os.path.exists(p) else None
 
 
+def site_name(obj, offset, cache={}):
+    """The function that asked for a lock at `offset` of `obj` (addr2line, the return address less one): the innermost frame of the
+    inline chain that is not the standard library's lock."""
+    if (obj, offset) not in cache:
+        name = "?"
+        if os.path.exists(obj) and offset:
+            r = subprocess.run(["addr2line", "-e", obj, "-i", "-f", "-C", hex(offset - 1)], capture_output=True, text=True)
+            lines = r.stdout.splitlines()
+            for function, where in zip(lines[0::2], lines[1::2]):
+                if not re.match(r"(std::|__gthread|__gnu_cxx|pthread)", function) and "/include/c++/" not in where:
+                    name = re.sub(r"\(.*", "", function.replace("(anonymous namespace)::", ""))
+                    break
+        cache[(obj, offset)] = name
+    return cache[(obj, offset)]
+
+
 def tap_metrics(pdir, req, resp):
     m = {}
     for role, p in (("req", req), ("resp", resp)):
@@ -256,6 +275,13 @@ def tap_metrics(pdir, req, resp):
                     m["%s.%s.cond_waits_s" % (role, n)] = t["cond_calls"] / observed
                     m["%s.%s.cond_timeout_share" % (role, n)] = t["cond_timeouts"] / t["cond_calls"]
                     m["%s.%s.cond_wait_share" % (role, n)] = (t["cond_woken"]["sum"] + t["cond_timed_out"]["sum"]) / 1e9 / observed
+                waits = {}
+                for site in t.get("mutex_sites", []):
+                    where = site_name(site["object"], site["offset"])
+                    waits[where] = waits.get(where, 0.0) + site["ns"] / 1e9 / observed
+                for where, share in waits.items():
+                    if share >= 0.005:
+                        m["%s.%s.mutex_wait_at.%s" % (role, n, where)] = share
                 if t["mutex_contended"] and t["mutex_calls"]:
                     m["%s.%s.mutex_contended_share" % (role, n)] = t["mutex_contended"] / t["mutex_calls"]
                     m["%s.%s.mutex_wait_share" % (role, n)] = t["mutex_wait"]["sum"] / 1e9 / observed
@@ -365,6 +391,7 @@ def main():
     t.add_argument("out")
     t.add_argument("--points", default=",".join(POINTS))
     t.add_argument("--rounds", type=int, default=3)
+    t.add_argument("--set", help="the file of points (default: the quick set)")
     r = sub.add_parser("report")
     r.add_argument("out")
     r.add_argument("--points", default=",".join(POINTS))

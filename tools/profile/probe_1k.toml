@@ -1,0 +1,81 @@
+# Probes of the one-way 1 KiB points, for what a profile can only argue: is the rate the closed loop's window over its round trip, or a
+# thread's work? Taken as a set of the quick runner, one build or two:
+#   ./run_benchmarks.sh quick BUILD --set tools/profile/probe_1k.toml --rounds 3 --out DIR
+#   ./run_benchmarks.sh quick BUILD --set tools/profile/probe_1k.toml --only consume-1024 --cpus 2,4,6,8,10,12,14 --out DIR   (more CPUs)
+# The format is that of ../bench/quick.toml. No thresholds: the numbers are read, nothing is judged by them.
+
+budget_s = 105.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "consume-256"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 256, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume with 256 open"
+
+[[point]]
+id = "consume-1024"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 1024, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume as the quick set takes it"
+
+[[point]]
+id = "consume-4096"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume with 4096 open"
+
+[[point]]
+id = "consume-16384"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 16384, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume with 16384 open"
+
+[[point]]
+id = "writing-1024"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 1024 }
+warmup = "1s"
+duration = "6s"
+what = "oneway-1k as the quick set takes it"
+
+[[point]]
+id = "writing-4096"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096 }
+warmup = "1s"
+duration = "6s"
+what = "oneway-1k with 4096 open"
+
+[[point]]
+id = "consume-1024-cpus7"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 1024, consume_only = "on", cores = 7 }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume with 1024 open on 7 CPUs (one hardware thread of seven performance cores) instead of 4"
+
+[[point]]
+id = "consume-4096-cpus7"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on", cores = 7 }
+warmup = "1s"
+duration = "5s"
+what = "oneway-1k-consume with 4096 open on 7 CPUs (one hardware thread of seven performance cores) instead of 4"
