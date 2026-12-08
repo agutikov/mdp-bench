@@ -1,0 +1,3 @@
+peer::run;peer::{anon}::runner::run;await_load_end 2
+peer::run;peer::{anon}::runner::run;await_load_end;void_std::this_thread::sleep_for<>;__nanosleep;clock_nanosleep 4
+peer::{anon}::runner::run;await_load_end;peer::{anon}::runner::tick;mdp::context::stats_snapshot;std::vector<>::push_back;mdp::peer_stats&_std::vector<>::emplace_back<>;void_std::vector<>::_M_realloc_append<>;std::_Vector_base<>::_M_allocate;std::allocator_traits<>::allocate;std::allocator<>::allocate;std::__new_allocator<>::allocate;operator_new;[libc.so.6] 2
