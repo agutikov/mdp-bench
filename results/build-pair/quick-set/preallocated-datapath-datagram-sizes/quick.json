@@ -1,0 +1,425 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "0ac2bcaf1bb398a088423db852418290a9c6e120",
+  "bench": "b015935d76257a8fdd7857b34a1c5189f1577cf2",
+  "dirty": false,
+  "address": "0ac2bcaf1bb398a088423db852418290a9c6e120/b015935d76257a8fdd7857b34a1c5189f1577cf2"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "0d739065e037eb67a8fa07efd5d8d9ee33a49e64",
+  "bench": "b015935d76257a8fdd7857b34a1c5189f1577cf2",
+  "dirty": false,
+  "address": "0d739065e037eb67a8fa07efd5d8d9ee33a49e64/b015935d76257a8fdd7857b34a1c5189f1577cf2"
+ },
+ "schema": 1,
+ "points": [
+  "oneway-1k",
+  "oneway-1k-consume",
+  "rr-1k",
+  "oneway-8k",
+  "oneway-8k-consume",
+  "rr-8k"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/rx-before/mdp-bench/build/bench-release",
+    "build/sides/rx-after/mdp-bench/build/bench-release",
+    "--no-build",
+    "--rounds",
+    "6",
+    "--set",
+    "tools/bench/quick_datagram_sizes.toml",
+    "--thresholds",
+    "tools/bench/quick_thresholds_datagram_sizes.toml",
+    "--out",
+    "runs/quick-rx-sizes"
+   ],
+   "tools": "b015935d76257a8fdd7857b34a1c5189f1577cf2",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     4.72,
+     6.08,
+     6.61
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     4.96,
+     5.31,
+     5.96
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 85.4
+    },
+    {
+     "round": 2,
+     "seconds": 85.4
+    },
+    {
+     "round": 3,
+     "seconds": 85.6
+    },
+    {
+     "round": 4,
+     "seconds": 85.7
+    },
+    {
+     "round": 5,
+     "seconds": 85.6
+    },
+    {
+     "round": 6,
+     "seconds": 85.7
+    }
+   ],
+   "pairs": [
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r1.f3a15a4585",
+     "b": "unoptimized.size=1024.r1.3c87457581"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r1.9ea4c6b838",
+     "b": "unoptimized.size=1024.r1.843f08cce6"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r1.0b74859a58",
+     "b": "unoptimized.outstanding=1024.r1.8201d79b76"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r1.446a1517c2",
+     "b": "unoptimized.size=8192.r1.fa5a2e5567"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r1.d213239d09",
+     "b": "unoptimized.size=8192.r1.5b762a510c"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.outstanding=512.r1.12ca4c9485",
+     "b": "unoptimized.outstanding=512.r1.0a353522b2"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r2.4cabc9668d",
+     "b": "unoptimized.size=1024.r2.8349871ea2"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r2.95217b22a7",
+     "b": "unoptimized.size=1024.r2.98d4501909"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r2.62268f4d0f",
+     "b": "unoptimized.outstanding=1024.r2.b1b81a4a85"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r2.002d3dc18d",
+     "b": "unoptimized.size=8192.r2.784fcfb233"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r2.c9420da0d7",
+     "b": "unoptimized.size=8192.r2.c3fea2ea2a"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.outstanding=512.r2.b49817ea92",
+     "b": "unoptimized.outstanding=512.r2.be7ee46bf4"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r3.c0fdb57ed2",
+     "b": "unoptimized.size=1024.r3.67194f5b92"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r3.3ffa3ec2ee",
+     "b": "unoptimized.size=1024.r3.aeac5556d3"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r3.c9f3e674d6",
+     "b": "unoptimized.outstanding=1024.r3.3293c1c305"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r3.6736b526fe",
+     "b": "unoptimized.size=8192.r3.3a241b7460"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r3.81e5c5a2e4",
+     "b": "unoptimized.size=8192.r3.8ea374c058"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.outstanding=512.r3.8b4ac429bd",
+     "b": "unoptimized.outstanding=512.r3.ad213f1fa1"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r4.dfe6d8309c",
+     "b": "unoptimized.size=1024.r4.ee8f3310e6"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r4.178004c1b3",
+     "b": "unoptimized.size=1024.r4.c2e46bf616"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r4.fbdb311c68",
+     "b": "unoptimized.outstanding=1024.r4.0eaf61efa7"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r4.3b4e2858d1",
+     "b": "unoptimized.size=8192.r4.fc80cb673b"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r4.6ec15bc920",
+     "b": "unoptimized.size=8192.r4.3bef0404d0"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.outstanding=512.r4.1244e6add6",
+     "b": "unoptimized.outstanding=512.r4.39b065d5c5"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r5.7c36c73982",
+     "b": "unoptimized.size=1024.r5.53dbe6e165"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r5.fa2e598ed7",
+     "b": "unoptimized.size=1024.r5.74877b0fa9"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r5.16b1410854",
+     "b": "unoptimized.outstanding=1024.r5.9bac316deb"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r5.024d3e62b4",
+     "b": "unoptimized.size=8192.r5.92e0d6c9f1"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r5.6a3f702e69",
+     "b": "unoptimized.size=8192.r5.777729840d"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.outstanding=512.r5.45f3aeb1dc",
+     "b": "unoptimized.outstanding=512.r5.111e9b1bae"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r6.a04bc6cf93",
+     "b": "unoptimized.size=1024.r6.addc6b8f6d"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r6.74c5619e93",
+     "b": "unoptimized.size=1024.r6.d8ed500553"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r6.10303949f0",
+     "b": "unoptimized.outstanding=1024.r6.b7b15b9396"
+    },
+    {
+     "point": "oneway-8k",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.size=8192.r6.ed092bd0cd",
+     "b": "unoptimized.size=8192.r6.ce893ab9d6"
+    },
+    {
+     "point": "oneway-8k-consume",
+     "sweep": "msgsize_iops",
+     "value": 8192,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.size=8192.r6.38754bd590",
+     "b": "unoptimized.size=8192.r6.b42af16f6f"
+    },
+    {
+     "point": "rr-8k",
+     "sweep": "reqresp_outstanding_mtu9000",
+     "value": 512,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.outstanding=512.r6.6ee19242aa",
+     "b": "unoptimized.outstanding=512.r6.bdd826304c"
+    }
+   ]
+  }
+ ]
+}
