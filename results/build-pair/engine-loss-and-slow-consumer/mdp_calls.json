@@ -1,0 +1,2933 @@
+{
+ "A": {
+  "bench": "5e581b6c354c",
+  "mdp": "d069d0143186"
+ },
+ "B": {
+  "bench": "ff3c1fde5e30",
+  "mdp": "96fa5f022583"
+ },
+ "cases": [
+  {
+   "args": "--drop 100",
+   "case": "loss100",
+   "runs": {
+    "A": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2179563,
+       "damaged": 0,
+       "delivered": 2179563,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2179563
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 436626
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.395287
+       },
+       "cpu_ns_per_message": {
+        "app": 439.486,
+        "mdp-recv": 704.851,
+        "mdp-send": 142.437
+       }
+      },
+      "repair": {
+       "injected": 22015,
+       "queue_full": 0,
+       "resent": 22015,
+       "resent_early": 21759
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00461894,
+        "send": 0.999944
+       },
+       "cpu_ns_per_message": {
+        "app": 215.958,
+        "mdp-recv": 150.585,
+        "mdp-send": 300.231
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2163995,
+       "damaged": 0,
+       "delivered": 2163995,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2163995
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 413508
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.399199
+       },
+       "cpu_ns_per_message": {
+        "app": 431.396,
+        "mdp-recv": 687.335,
+        "mdp-send": 138.737
+       }
+      },
+      "repair": {
+       "injected": 21858,
+       "queue_full": 0,
+       "resent": 21858,
+       "resent_early": 21571
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00481127,
+        "send": 1.00046
+       },
+       "cpu_ns_per_message": {
+        "app": 221.922,
+        "mdp-recv": 153.892,
+        "mdp-send": 301.428
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2218151,
+       "damaged": 0,
+       "delivered": 2218151,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2218151
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 432382
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.429227
+       },
+       "cpu_ns_per_message": {
+        "app": 447.323,
+        "mdp-recv": 705.194,
+        "mdp-send": 144.945
+       }
+      },
+      "repair": {
+       "injected": 22405,
+       "queue_full": 0,
+       "resent": 22405,
+       "resent_early": 22141
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00470129,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 217.794,
+        "mdp-recv": 154.777,
+        "mdp-send": 296.759
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2181785,
+       "damaged": 0,
+       "delivered": 2181785,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2181785
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 425889
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.391434
+       },
+       "cpu_ns_per_message": {
+        "app": 436.797,
+        "mdp-recv": 692.906,
+        "mdp-send": 141.238
+       }
+      },
+      "repair": {
+       "injected": 22038,
+       "queue_full": 0,
+       "resent": 22038,
+       "resent_early": 21767
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00476357,
+        "send": 0.998729
+       },
+       "cpu_ns_per_message": {
+        "app": 218.46,
+        "mdp-recv": 153.994,
+        "mdp-send": 302.175
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2244187,
+       "damaged": 0,
+       "delivered": 2244187,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2244187
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 459390
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.391453
+       },
+       "cpu_ns_per_message": {
+        "app": 431.25,
+        "mdp-recv": 703.445,
+        "mdp-send": 140.176
+       }
+      },
+      "repair": {
+       "injected": 22668,
+       "queue_full": 0,
+       "resent": 22668,
+       "resent_early": 22384
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0047378,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 221.768,
+        "mdp-recv": 155.05,
+        "mdp-send": 302.88
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2399111,
+       "damaged": 0,
+       "delivered": 2399111,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2399111
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 494945
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.41099
+       },
+       "cpu_ns_per_message": {
+        "app": 449.98,
+        "mdp-recv": 708.888,
+        "mdp-send": 140.832
+       }
+      },
+      "repair": {
+       "injected": 24233,
+       "queue_full": 0,
+       "resent": 24233,
+       "resent_early": 23911
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00518542,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 218.783,
+        "mdp-recv": 152.814,
+        "mdp-send": 300.034
+       }
+      }
+     }
+    ],
+    "B": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2575639,
+       "damaged": 0,
+       "delivered": 2575639,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2575639
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 517379
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.256562
+       },
+       "cpu_ns_per_message": {
+        "app": 294.545,
+        "mdp-engine": 461.559
+       }
+      },
+      "repair": {
+       "injected": 26016,
+       "queue_full": 0,
+       "resent": 26016,
+       "resent_early": 25726
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00520412,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 305.543,
+        "mdp-engine": 449.978
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2466912,
+       "damaged": 0,
+       "delivered": 2466912,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2466912
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 494644
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.360289
+       },
+       "cpu_ns_per_message": {
+        "app": 297.732,
+        "mdp-engine": 446.647
+       }
+      },
+      "repair": {
+       "injected": 24918,
+       "queue_full": 0,
+       "resent": 24918,
+       "resent_early": 24620
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00768987,
+        "send": 0.99947
+       },
+       "cpu_ns_per_message": {
+        "app": 316.579,
+        "mdp-engine": 447.374
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2719682,
+       "damaged": 0,
+       "delivered": 2719682,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2719682
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 498096
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.421875
+       },
+       "cpu_ns_per_message": {
+        "app": 317.792,
+        "mdp-engine": 452.546
+       }
+      },
+      "repair": {
+       "injected": 27471,
+       "queue_full": 0,
+       "resent": 27471,
+       "resent_early": 27166
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0044384,
+        "send": 0.999653
+       },
+       "cpu_ns_per_message": {
+        "app": 309.264,
+        "mdp-engine": 450.219
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2489392,
+       "damaged": 0,
+       "delivered": 2489392,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2489392
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 488442
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.379785
+       },
+       "cpu_ns_per_message": {
+        "app": 304.582,
+        "mdp-engine": 458.73
+       }
+      },
+      "repair": {
+       "injected": 25145,
+       "queue_full": 0,
+       "resent": 25145,
+       "resent_early": 24846
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00585638,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 302.528,
+        "mdp-engine": 447.797
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2014098,
+       "damaged": 0,
+       "delivered": 2014098,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2014098
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 398918
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.374175
+       },
+       "cpu_ns_per_message": {
+        "app": 307.902,
+        "mdp-engine": 471.737
+       }
+      },
+      "repair": {
+       "injected": 20344,
+       "queue_full": 0,
+       "resent": 20344,
+       "resent_early": 20094
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00646186,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 317.44,
+        "mdp-engine": 463.652
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 2210117,
+       "damaged": 0,
+       "delivered": 2210117,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 2210117
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 100,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 410196
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.204467
+       },
+       "cpu_ns_per_message": {
+        "app": 274.877,
+        "mdp-engine": 475.836
+       }
+      },
+      "repair": {
+       "injected": 22324,
+       "queue_full": 0,
+       "resent": 22324,
+       "resent_early": 22091
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.010197,
+        "send": 0.999536
+       },
+       "cpu_ns_per_message": {
+        "app": 317.579,
+        "mdp-engine": 464.358
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "args": "--drop 10000",
+   "case": "loss10000",
+   "runs": {
+    "A": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6488832,
+       "damaged": 0,
+       "delivered": 6488832,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6488832
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1290900.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.371551
+       },
+       "cpu_ns_per_message": {
+        "app": 421.131,
+        "mdp-recv": 662.542,
+        "mdp-send": 100.98
+       }
+      },
+      "repair": {
+       "injected": 648,
+       "queue_full": 0,
+       "resent": 648,
+       "resent_early": 648
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00430146,
+        "send": 1.00003
+       },
+       "cpu_ns_per_message": {
+        "app": 212.114,
+        "mdp-recv": 131.916,
+        "mdp-send": 276.654
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6152171,
+       "damaged": 0,
+       "delivered": 6152171,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6152171
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1229460.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.37735
+       },
+       "cpu_ns_per_message": {
+        "app": 443.704,
+        "mdp-recv": 684.63,
+        "mdp-send": 104.13
+       }
+      },
+      "repair": {
+       "injected": 615,
+       "queue_full": 0,
+       "resent": 615,
+       "resent_early": 615
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00469537,
+        "send": 0.999837
+       },
+       "cpu_ns_per_message": {
+        "app": 211.889,
+        "mdp-recv": 134.798,
+        "mdp-send": 276.673
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6339596,
+       "damaged": 0,
+       "delivered": 6339596,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6339596
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1262450.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.397213
+       },
+       "cpu_ns_per_message": {
+        "app": 436.534,
+        "mdp-recv": 672.176,
+        "mdp-send": 97.5759
+       }
+      },
+      "repair": {
+       "injected": 634,
+       "queue_full": 0,
+       "resent": 634,
+       "resent_early": 634
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00414234,
+        "send": 0.999981
+       },
+       "cpu_ns_per_message": {
+        "app": 209.511,
+        "mdp-recv": 131.184,
+        "mdp-send": 273.9
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6309986,
+       "damaged": 0,
+       "delivered": 6309986,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6309986
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1256970.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.387854
+       },
+       "cpu_ns_per_message": {
+        "app": 431.808,
+        "mdp-recv": 681.193,
+        "mdp-send": 102.963
+       }
+      },
+      "repair": {
+       "injected": 631,
+       "queue_full": 0,
+       "resent": 631,
+       "resent_early": 631
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00448123,
+        "send": 1.00018
+       },
+       "cpu_ns_per_message": {
+        "app": 210.485,
+        "mdp-recv": 133.611,
+        "mdp-send": 276.698
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6397312,
+       "damaged": 0,
+       "delivered": 6397312,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6397312
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1275530.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.411193
+       },
+       "cpu_ns_per_message": {
+        "app": 436.99,
+        "mdp-recv": 676.661,
+        "mdp-send": 102.106
+       }
+      },
+      "repair": {
+       "injected": 639,
+       "queue_full": 0,
+       "resent": 639,
+       "resent_early": 639
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0044354,
+        "send": 0.999806
+       },
+       "cpu_ns_per_message": {
+        "app": 210.284,
+        "mdp-recv": 132.974,
+        "mdp-send": 273.53
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 6341420,
+       "damaged": 0,
+       "delivered": 6341420,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 6341420
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1258690.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.395311
+       },
+       "cpu_ns_per_message": {
+        "app": 442.647,
+        "mdp-recv": 680.536,
+        "mdp-send": 103.668
+       }
+      },
+      "repair": {
+       "injected": 634,
+       "queue_full": 0,
+       "resent": 634,
+       "resent_early": 634
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00421887,
+        "send": 0.999846
+       },
+       "cpu_ns_per_message": {
+        "app": 210.866,
+        "mdp-recv": 132.782,
+        "mdp-send": 276.498
+       }
+      }
+     }
+    ],
+    "B": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 11094545,
+       "damaged": 0,
+       "delivered": 11094545,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 11094545
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 2227620.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.203919
+       },
+       "cpu_ns_per_message": {
+        "app": 245.703,
+        "mdp-engine": 408.863
+       }
+      },
+      "repair": {
+       "injected": 1109,
+       "queue_full": 0,
+       "resent": 1109,
+       "resent_early": 1109
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0105774,
+        "send": 0.999973
+       },
+       "cpu_ns_per_message": {
+        "app": 293.08,
+        "mdp-engine": 401.341
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 11079106,
+       "damaged": 0,
+       "delivered": 11079106,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 11079106
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 2220520.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.229774
+       },
+       "cpu_ns_per_message": {
+        "app": 250.936,
+        "mdp-engine": 410.676
+       }
+      },
+      "repair": {
+       "injected": 1108,
+       "queue_full": 0,
+       "resent": 1108,
+       "resent_early": 1108
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0111522,
+        "send": 0.999903
+       },
+       "cpu_ns_per_message": {
+        "app": 301.666,
+        "mdp-engine": 406.099
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 10024939,
+       "damaged": 0,
+       "delivered": 10024939,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 10024939
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 1994280.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.267242
+       },
+       "cpu_ns_per_message": {
+        "app": 276.804,
+        "mdp-engine": 441.381
+       }
+      },
+      "repair": {
+       "injected": 1002,
+       "queue_full": 0,
+       "resent": 1002,
+       "resent_early": 1002
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.01556,
+        "send": 0.999939
+       },
+       "cpu_ns_per_message": {
+        "app": 324.776,
+        "mdp-engine": 426.365
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 11073556,
+       "damaged": 0,
+       "delivered": 11073556,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 11073556
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 2205920.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.195689
+       },
+       "cpu_ns_per_message": {
+        "app": 245.58,
+        "mdp-engine": 408.143
+       }
+      },
+      "repair": {
+       "injected": 1107,
+       "queue_full": 0,
+       "resent": 1107,
+       "resent_early": 1107
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00881039,
+        "send": 0.999902
+       },
+       "cpu_ns_per_message": {
+        "app": 298.276,
+        "mdp-engine": 405.369
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 10468526,
+       "damaged": 0,
+       "delivered": 10468526,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 10468526
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 2085870.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.22843
+       },
+       "cpu_ns_per_message": {
+        "app": 268.227,
+        "mdp-engine": 426.17
+       }
+      },
+      "repair": {
+       "injected": 1046,
+       "queue_full": 0,
+       "resent": 1046,
+       "resent_early": 1046
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00833718,
+        "send": 1.00003
+       },
+       "cpu_ns_per_message": {
+        "app": 305.098,
+        "mdp-engine": 416.365
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 10474233,
+       "damaged": 0,
+       "delivered": 10474233,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 10474233
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 0,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 10000,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 4096
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 2096350.0
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.215896
+       },
+       "cpu_ns_per_message": {
+        "app": 261.406,
+        "mdp-engine": 422.271
+       }
+      },
+      "repair": {
+       "injected": 1047,
+       "queue_full": 0,
+       "resent": 1047,
+       "resent_early": 1047
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0110552,
+        "send": 0.999882
+       },
+       "cpu_ns_per_message": {
+        "app": 312.116,
+        "mdp-engine": 417.741
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "args": "--consume-ns 1000 --window 16384 --config max_rx_queue=8192",
+   "case": "slow",
+   "runs": {
+    "A": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4680156,
+       "damaged": 0,
+       "delivered": 4680156,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4680156
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 933056
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.07,
+        "mdp-recv": 336.611,
+        "mdp-send": 64.9479
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00165049,
+        "send": 1.00017
+       },
+       "cpu_ns_per_message": {
+        "app": 212.323,
+        "mdp-recv": 123.178,
+        "mdp-send": 321.077
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4667954,
+       "damaged": 0,
+       "delivered": 4667954,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4667954
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 930570
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390863
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.3,
+        "mdp-recv": 336.748,
+        "mdp-send": 64.7541
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00168687,
+        "send": 1.00012
+       },
+       "cpu_ns_per_message": {
+        "app": 212.958,
+        "mdp-recv": 123.365,
+        "mdp-send": 321.732
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4674815,
+       "damaged": 0,
+       "delivered": 4674815,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4674815
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 931456
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1055.61,
+        "mdp-recv": 334.847,
+        "mdp-send": 64.7692
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00164501,
+        "send": 0.999794
+       },
+       "cpu_ns_per_message": {
+        "app": 211.789,
+        "mdp-recv": 122.241,
+        "mdp-send": 318.661
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4669013,
+       "damaged": 0,
+       "delivered": 4669013,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4669013
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 930944
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.44,
+        "mdp-recv": 336.978,
+        "mdp-send": 64.4555
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00163812,
+        "send": 0.999671
+       },
+       "cpu_ns_per_message": {
+        "app": 213.491,
+        "mdp-recv": 121.958,
+        "mdp-send": 324.896
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4684845,
+       "damaged": 0,
+       "delivered": 4684845,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4684845
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 934144
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1055.51,
+        "mdp-recv": 334.654,
+        "mdp-send": 64.4246
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00163519,
+        "send": 0.999768
+       },
+       "cpu_ns_per_message": {
+        "app": 212.696,
+        "mdp-recv": 122.072,
+        "mdp-send": 319.091
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4671413,
+       "damaged": 0,
+       "delivered": 4671413,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4671413
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 930624
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1055.87,
+        "mdp-recv": 337.154,
+        "mdp-send": 65.9682
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00165077,
+        "send": 0.999895
+       },
+       "cpu_ns_per_message": {
+        "app": 213.063,
+        "mdp-recv": 122.459,
+        "mdp-send": 324.149
+       }
+      }
+     }
+    ],
+    "B": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4698880,
+       "damaged": 0,
+       "delivered": 4698880,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4698880
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 936576
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.86,
+        "mdp-engine": 462.621
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00234418,
+        "send": 0.999844
+       },
+       "cpu_ns_per_message": {
+        "app": 280.173,
+        "mdp-engine": 466.091
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4693504,
+       "damaged": 0,
+       "delivered": 4693504,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4693504
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 936256
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1058.14,
+        "mdp-engine": 478.158
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00305819,
+        "send": 0.999932
+       },
+       "cpu_ns_per_message": {
+        "app": 295.968,
+        "mdp-engine": 479.526
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4695584,
+       "damaged": 0,
+       "delivered": 4695584,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4695584
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 936576
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1057.16,
+        "mdp-engine": 455.643
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00204041,
+        "send": 1.00007
+       },
+       "cpu_ns_per_message": {
+        "app": 277.337,
+        "mdp-engine": 460.542
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4707808,
+       "damaged": 0,
+       "delivered": 4707808,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4707808
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 938048
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.25,
+        "mdp-engine": 450.467
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00255664,
+        "send": 0.99991
+       },
+       "cpu_ns_per_message": {
+        "app": 268.576,
+        "mdp-engine": 452.454
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4695808,
+       "damaged": 0,
+       "delivered": 4695808,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4695808
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 936000
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1056.65,
+        "mdp-engine": 468.424
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00268483,
+        "send": 1.00007
+       },
+       "cpu_ns_per_message": {
+        "app": 289.074,
+        "mdp-engine": 469.203
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4701344,
+       "damaged": 0,
+       "delivered": 4701344,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4701344
+      },
+      "config": {
+       "config": "max_rx_queue=8192",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 16384
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 937452
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.0039074
+       },
+       "cpu_ns_per_message": {
+        "app": 1057.19,
+        "mdp-engine": 477.862
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00312336,
+        "send": 0.999723
+       },
+       "cpu_ns_per_message": {
+        "app": 295.8,
+        "mdp-engine": 478.949
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "args": "--consume-ns 1000 --window 100000",
+   "case": "slow-def",
+   "runs": {
+    "A": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4715033,
+       "damaged": 0,
+       "delivered": 4715033,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4715033
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 913856
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1073.85,
+        "mdp-recv": 355.482,
+        "mdp-send": 71.7844
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00165425,
+        "send": 0.999743
+       },
+       "cpu_ns_per_message": {
+        "app": 226.79,
+        "mdp-recv": 148.841,
+        "mdp-send": 347.611
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4712380,
+       "damaged": 0,
+       "delivered": 4712380,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4712380
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 913408
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1074.07,
+        "mdp-recv": 357.126,
+        "mdp-send": 71.1216
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00165671,
+        "send": 0.999894
+       },
+       "cpu_ns_per_message": {
+        "app": 222.187,
+        "mdp-recv": 147.485,
+        "mdp-send": 346.156
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4720597,
+       "damaged": 0,
+       "delivered": 4720597,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4720597
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 915136
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1073.75,
+        "mdp-recv": 355.389,
+        "mdp-send": 72.5596
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00163364,
+        "send": 1.00031
+       },
+       "cpu_ns_per_message": {
+        "app": 222.828,
+        "mdp-recv": 147.023,
+        "mdp-send": 347.473
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4715091,
+       "damaged": 0,
+       "delivered": 4715091,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4715091
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 914432
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1074.21,
+        "mdp-recv": 355.287,
+        "mdp-send": 71.5522
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00163271,
+        "send": 0.999821
+       },
+       "cpu_ns_per_message": {
+        "app": 223.59,
+        "mdp-recv": 146.861,
+        "mdp-send": 345.931
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4711699,
+       "damaged": 0,
+       "delivered": 4711699,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4711699
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 913408
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1073.89,
+        "mdp-recv": 356.821,
+        "mdp-send": 72.9418
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00164302,
+        "send": 0.999984
+       },
+       "cpu_ns_per_message": {
+        "app": 224.058,
+        "mdp-recv": 146.645,
+        "mdp-send": 347.618
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4715549,
+       "damaged": 0,
+       "delivered": 4715549,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4715549
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 914624
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1075.12,
+        "mdp-recv": 356.914,
+        "mdp-send": 72.9731
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00164685,
+        "send": 0.999312
+       },
+       "cpu_ns_per_message": {
+        "app": 225.448,
+        "mdp-recv": 147.984,
+        "mdp-send": 346.69
+       }
+      }
+     }
+    ],
+    "B": [
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4762709,
+       "damaged": 0,
+       "delivered": 4762709,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4762709
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 926784
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1065.14,
+        "mdp-engine": 493.706
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00255372,
+        "send": 0.999655
+       },
+       "cpu_ns_per_message": {
+        "app": 287.611,
+        "mdp-engine": 495.88
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4769696,
+       "damaged": 0,
+       "delivered": 4769696,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4769696
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 927040
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1064.9,
+        "mdp-engine": 493.672
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00244137,
+        "send": 1.00019
+       },
+       "cpu_ns_per_message": {
+        "app": 290.014,
+        "mdp-engine": 500.977
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4750143,
+       "damaged": 0,
+       "delivered": 4750143,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4750143
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 925696
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1065.36,
+        "mdp-engine": 493.925
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00260237,
+        "send": 1.0003
+       },
+       "cpu_ns_per_message": {
+        "app": 289.165,
+        "mdp-engine": 499.513
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4774848,
+       "damaged": 0,
+       "delivered": 4774848,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4774848
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 927232
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1065.73,
+        "mdp-engine": 503.385
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.0029038,
+        "send": 1
+       },
+       "cpu_ns_per_message": {
+        "app": 295.707,
+        "mdp-engine": 506.485
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4769952,
+       "damaged": 0,
+       "delivered": 4769952,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4769952
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 928512
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1065.07,
+        "mdp-engine": 503.312
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00286318,
+        "send": 0.999931
+       },
+       "cpu_ns_per_message": {
+        "app": 298.704,
+        "mdp-engine": 505.328
+       }
+      }
+     },
+     {
+      "accounting": {
+       "all_once": true,
+       "completed": 4766400,
+       "damaged": 0,
+       "delivered": 4766400,
+       "ended_not_delivered": 0,
+       "foreign": 0,
+       "missing": 0,
+       "refused_by_send": 0,
+       "repeated": 0,
+       "sent": 4766400
+      },
+      "config": {
+       "config": "",
+       "consume_ns": 1000,
+       "count": 0,
+       "done": "events-wait",
+       "drop": 0,
+       "duration": "4s",
+       "filter": false,
+       "message_bytes": 1024,
+       "recv": "wait",
+       "send": "one",
+       "snapshot_ms": 0,
+       "warmup": "1s",
+       "window": 100000
+      },
+      "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+      "program": "mdp_calls",
+      "rates": {
+       "messages_per_s": 927744
+      },
+      "receiver": {
+       "calls_per_message": {
+        "receive": 0.00390625
+       },
+       "cpu_ns_per_message": {
+        "app": 1064.83,
+        "mdp-engine": 505.839
+       }
+      },
+      "repair": {
+       "injected": 0,
+       "queue_full": 0,
+       "resent": 0,
+       "resent_early": 0
+      },
+      "sender": {
+       "calls_per_message": {
+        "poll_events": 0.00360094,
+        "send": 1.00016
+       },
+       "cpu_ns_per_message": {
+        "app": 305.919,
+        "mdp-engine": 509.598
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "command": "taskset -c 2,4,6,8 mdp_calls ARGS --duration 4s --warmup 1s --json FILE; six rounds, A then B at each case"
+}
