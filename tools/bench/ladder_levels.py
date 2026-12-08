@@ -113,6 +113,9 @@ def raw_mdp_cases():
 SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8192;max_enqueued_messages=16384"]
 
 
+BATCH = ["--send", "claim", "--recv", "take"]
+
+
 def calls_cases():
     def c(key, label, args=(), build="main", group="api"):
         return Case("c-" + key, group, label, "calls", args=list(args), build=build)
@@ -137,13 +140,20 @@ def calls_cases():
         c("loss10000-timer", "the same, early_retransmission_distance=0", ["--drop", "10000", "--config", "early_retransmission_distance=0"], group="repair"),
         c("slow", "an application that takes 1 us a message, 16384 open, max_rx_queue=8192", SLOW, group="repair"),
         c("slow-drop", "the same, confirmation_hold_percent=0", SLOW[:-1] + [SLOW[-1] + ";confirmation_hold_percent=0"], group="repair"),
+        c("claim", "claim() and commit() of 62, outcomes by completed(), receive() as the first row", ["--send", "claim"]),
+        c("take", "send() as the first row, receiving by take() and release()", ["--recv", "take"]),
+        c("claim-take", "claim(), commit(), completed(); take(), release()", BATCH),
+        c("claim-take-checksum", "the same with checksum=crc32c", BATCH + ["--config", "checksum=crc32c"]),
+        c("claim-take-round248", "the batch calls with max_data_datagrams_per_peer=248 (the default is 62)", BATCH + ["--config", "max_data_datagrams_per_peer=248"]),
+        c("claim-take-loss100", "the batch calls, one data datagram in 100 dropped", BATCH + ["--drop", "100"], group="repair"),
+        c("claim-take-slow", "the batch calls, the slow application above", BATCH + SLOW, group="repair"),
     ]
 
 
 def peer_cases():
-    def c(key, group, label, consume=True, pattern="uni", window=WINDOW, config="", build="main", cpus=LIBRARY_CPUS, size=1024, env=None):
+    def c(key, group, label, consume=True, pattern="uni", window=WINDOW, config="", build="main", cpus=LIBRARY_CPUS, size=1024, env=None, api="calls"):
         return Case("p-" + key, group, label, "peer", consume=consume, pattern=pattern, window=window, config=config, build=build, cpus=cpus, size=size,
-                    env=env or {})
+                    env=env or {}, api=api)
 
     out = [
         c("consume", "library", "one way, the peers neither write nor read the payload"),
@@ -183,7 +193,13 @@ def peer_cases():
         c("repeat300ms", "keys", "confirmation_repeat_delay=300ms", config="confirmation_repeat_delay=300ms"),
         c("span262144", "keys", "max_enqueued_packets=262144", config="max_enqueued_packets=262144"),
         c("span524288", "keys", "max_enqueued_packets=524288", config="max_enqueued_packets=524288"),
-        c("round64", "keys", "max_data_datagrams_per_peer=64 (the default is 32)", config="max_data_datagrams_per_peer=64"),
+        c("round32", "keys", "max_data_datagrams_per_peer=32 (the default is 62)", config="max_data_datagrams_per_peer=32"),
+        c("round248", "keys", "max_data_datagrams_per_peer=248", config="max_data_datagrams_per_peer=248"),
+        c("batch-consume", "batch-api", "mdp_peer --api batch, consuming", api="batch"),
+        c("batch-writing", "batch-api", "writing and checking the payload", api="batch", consume=False),
+        c("batch-histograms", "batch-api", "consuming, both histograms on", api="batch", config=HISTOGRAMS),
+        c("batch-checksum", "batch-api", "consuming, checksum=crc32c", api="batch", config="checksum=crc32c"),
+        c("batch-round248", "batch-api", "consuming, max_data_datagrams_per_peer=248", api="batch", config="max_data_datagrams_per_peer=248"),
         c("checksum", "keys", "checksum=crc32c", config="checksum=crc32c"),
         c("flight0", "keys", "max_datagrams_in_flight=0 (no limit; the default is 2048)", config="max_datagrams_in_flight=0"),
         c("flight512", "keys", "max_datagrams_in_flight=512", config="max_datagrams_in_flight=512"),
@@ -336,6 +352,8 @@ class Runner:
             common += ["--config", how["config"]]
         if how["consume"]:
             common.append("--consume-only")
+        if how["api"] != "calls":
+            common += ["--api", how["api"]]
         rx_port, tx_port = udp_port(), udp_port()
         with tempfile.TemporaryDirectory(prefix="ladder_peer_") as d:
             rx_cmd = common + ["--listen", "%s:%d" % (LOCAL, rx_port), "--expect-sources", "1", "--json", os.path.join(d, "rx.json")]
