@@ -25,7 +25,8 @@ is the answer. No timing is judged.
   api    tests/invariance_driver of each build (two contexts through seeded filters, held to tests/oracle/oracle.h of its
          mdp; restarts of the receiver and stops under load included). Compared: its `same` lines; every condition holds.
 
-Counts that depend on timing (datagrams, retransmissions) are shown and not compared. Exit status: 0 every condition held
+Counts that depend on timing (datagrams, retransmissions) are shown and not compared, and a memory verdict that a run was
+too short to give is not told from a pass. Exit status: 0 every condition held
 on both builds and everything compared is equal; 1 a difference or a condition that did not hold; 2 it could not run.
 """
 import argparse
@@ -57,6 +58,10 @@ FIELDS = ("role", "tx_messages", "tx_payload_bytes", "tx_confirmed", "tx_timed_o
           "responses_received", "responses_sent", "requests_timed_out", "rx_verified", "rx_verified_bytes", "rx_mismatches",
           "rx_duplicates", "rx_missing", "rx_sources", "rx_sources_ended", "delivered_digest", "verification_clean",
           "primary_label", "drain_completed")
+# The memory verdict of a run with too few samples or too little progress for a growth fit: whether a run is long enough
+# for it depends on time, so it is not told apart from a pass.
+MEMORY = "verdicts.bounded_memory"
+TOO_SHORT = "unavailable: run too short"
 
 
 class CannotRun(Exception):
@@ -275,9 +280,23 @@ def observed(peers):
         o = {k: p.summary[k] for k in FIELDS}
         o["exit"] = p.rc
         o.update(("verdicts.%s" % n, v["status"]) for n, v in p.doc["verdicts"].items())
+        memory = p.doc["verdicts"].get("bounded_memory", {})
+        if memory.get("status") == "unavailable" and memory.get("detail", "").startswith("only "):
+            o[MEMORY] = TOO_SHORT
         o["eligible"] = p.doc["eligible"]
         o["sources"] = sorted((s["src"], s["stream"], s["received"], s["announced"], s["ended"], s["digest"]) for s in p.summary["sources"])
         out[p.name] = o
+    return out
+
+
+def peer_differences(base, got):
+    """[(peer name, key, value, value of the reference)] of what is compared of two runs and differs."""
+    out = []
+    for who in sorted(base):
+        for k in sorted(set(base[who]) | set(got.get(who, {}))):
+            a, b = got.get(who, {}).get(k), base[who].get(k)
+            if a != b and not (k == MEMORY and {a, b} == {TOO_SHORT, "pass"}):
+                out.append((who, k, a, b))
     return out
 
 
@@ -339,10 +358,7 @@ def peer(builds, envs, out, only, quick, cross):
             label = "%s>%s" % (senders, receivers)
             got, found = run_pairing(builds, envs, scenario, senders, receivers)
             problems += ["%s %s" % (label, p) for p in found]
-            for who in sorted(base):
-                for k in sorted(set(base[who]) | set(got.get(who, {}))):
-                    if base[who].get(k) != got.get(who, {}).get(k):
-                        problems.append("%s %s.%s: %r, reference %r" % (label, who, k, got.get(who, {}).get(k), base[who].get(k)))
+            problems += ["%s %s.%s: %r, reference %r" % ((label,) + d) for d in peer_differences(base, got)]
         if problems:
             out.differs("peer", name, problems)
         else:

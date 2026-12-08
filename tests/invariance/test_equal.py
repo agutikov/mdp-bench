@@ -62,6 +62,27 @@ def test_reading():
     check(equal.compare_api(got["three"], got["three"]) == ["reference: the scenario did not end", "test: the scenario did not end"], "a scenario that did not end")
 
 
+def memory_run(status, detail):
+    """What is compared of a made-up run of one peer with this memory verdict."""
+    class Run:
+        name, rc = "r", 0
+        summary = dict({k: 0 for k in equal.FIELDS}, sources=[])
+        doc = {"verdicts": {"bounded_memory": {"status": status, "detail": detail}}, "eligible": True}
+
+    return equal.observed([Run()])
+
+
+def test_memory_verdict():
+    passed = memory_run("pass", "unexplained memory grows 0.00 MiB over the last third")
+    short = memory_run("unavailable", "only 8 samples (9 needed): no growth is claimed")
+    unreadable = memory_run("unavailable", "the resident memory was not readable (/proc/self/statm)")
+    failed = memory_run("fail", "unexplained memory grows 20.00 MiB over the last third")
+    check(equal.peer_differences(passed, short) == [] and equal.peer_differences(short, passed) == [],
+          "a run too short for the memory verdict is not told from a pass: %s" % equal.peer_differences(passed, short))
+    for a, b, what in ((passed, unreadable, "a verdict unavailable for another reason"), (passed, failed, "a failed verdict"), (short, failed, "a failed verdict beside a short run")):
+        check([d[1] for d in equal.peer_differences(a, b)] == ["verdicts.bounded_memory"], "%s differs: %s" % (what, equal.peer_differences(a, b)))
+
+
 def parts(build):
     with open(os.path.join(build, "meson-info", "intro-buildoptions.json")) as f:
         sanitize = any(o["name"] == "b_sanitize" and o["value"] not in ("none", []) for o in json.load(f))
@@ -106,6 +127,7 @@ def main():
         test_mutations(build)
     else:
         test_reading()
+        test_memory_verdict()
         test_self(build)
     if failures:
         print("test_equal: %d FAILED" % len(failures))
