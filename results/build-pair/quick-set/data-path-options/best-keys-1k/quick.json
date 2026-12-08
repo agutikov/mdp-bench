@@ -1,0 +1,265 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828/9fe28770a939647dc41679225723d17df9670913"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828/9fe28770a939647dc41679225723d17df9670913+a0cba301",
+  "made_with": {
+   "config": "send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call"
+  }
+ },
+ "schema": 1,
+ "points": [
+  "oneway-1k",
+  "oneway-1k-consume",
+  "rr-1k"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/closing/mdp-bench/build/bench-release",
+    "build/sides/best-keys/bench-release",
+    "--rounds",
+    "6",
+    "--out",
+    "runs/options/best-keys-1k",
+    "--no-build",
+    "--set",
+    "tools/bench/quick_datagram_sizes.toml",
+    "--thresholds",
+    "tools/bench/quick_thresholds_datagram_sizes.toml",
+    "--only",
+    "oneway-1k,oneway-1k-consume,rr-1k"
+   ],
+   "tools": "9fe28770a939647dc41679225723d17df9670913+dirty-16528c38",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     3.7,
+     5.86,
+     5.92
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     2.82,
+     4.21,
+     5.22
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 43.0
+    },
+    {
+     "round": 2,
+     "seconds": 43.0
+    },
+    {
+     "round": 3,
+     "seconds": 43.0
+    },
+    {
+     "round": 4,
+     "seconds": 43.0
+    },
+    {
+     "round": 5,
+     "seconds": 43.0
+    },
+    {
+     "round": 6,
+     "seconds": 43.1
+    }
+   ],
+   "pairs": [
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r1.56e454f205",
+     "b": "unoptimized.size=1024.r1.56e454f205"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r1.9b26991b11",
+     "b": "unoptimized.size=1024.r1.9b26991b11"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r1.38b6b9a0ae",
+     "b": "unoptimized.outstanding=1024.r1.38b6b9a0ae"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r2.3dcb6a696a",
+     "b": "unoptimized.size=1024.r2.3dcb6a696a"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r2.800664ab17",
+     "b": "unoptimized.size=1024.r2.800664ab17"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r2.925b48c959",
+     "b": "unoptimized.outstanding=1024.r2.925b48c959"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r3.596be22614",
+     "b": "unoptimized.size=1024.r3.596be22614"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r3.7788be2323",
+     "b": "unoptimized.size=1024.r3.7788be2323"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r3.06dfe99978",
+     "b": "unoptimized.outstanding=1024.r3.06dfe99978"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r4.a8e904b2c2",
+     "b": "unoptimized.size=1024.r4.a8e904b2c2"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 4,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r4.d97ba4d00d",
+     "b": "unoptimized.size=1024.r4.d97ba4d00d"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r4.bdcc083c4f",
+     "b": "unoptimized.outstanding=1024.r4.bdcc083c4f"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r5.e827eb24c2",
+     "b": "unoptimized.size=1024.r5.e827eb24c2"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 5,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r5.0ca84a7a2e",
+     "b": "unoptimized.size=1024.r5.0ca84a7a2e"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r5.4d846ce3d5",
+     "b": "unoptimized.outstanding=1024.r5.4d846ce3d5"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r6.942ae7f856",
+     "b": "unoptimized.size=1024.r6.942ae7f856"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 6,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r6.8221db060b",
+     "b": "unoptimized.size=1024.r6.8221db060b"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r6.ce1c7dc9c8",
+     "b": "unoptimized.outstanding=1024.r6.ce1c7dc9c8"
+    }
+   ]
+  }
+ ]
+}

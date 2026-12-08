@@ -1,0 +1,153 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828/9fe28770a939647dc41679225723d17df9670913"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "ac86b82c7210a2c91aacb9b51d90bdaec9ba4828/9fe28770a939647dc41679225723d17df9670913+2a02b2b5",
+  "made_with": {
+   "mdp_options": [
+    "allocator=tcmalloc"
+   ]
+  }
+ },
+ "schema": 1,
+ "points": [
+  "peers-16"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/closing/mdp-bench/build/bench-release",
+    "build/sides/closing-tcmalloc/mdp-bench/build/bench-release",
+    "--rounds",
+    "6",
+    "--out",
+    "runs/options/peers-long-tcmalloc",
+    "--no-build",
+    "--set",
+    "tools/bench/quick_peers_long.toml"
+   ],
+   "tools": "9fe28770a939647dc41679225723d17df9670913+dirty-16528c38",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     7.21,
+     6.82,
+     5.27
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 8
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     4.85,
+     6.34,
+     5.77
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 97.9
+    },
+    {
+     "round": 2,
+     "seconds": 83.9
+    },
+    {
+     "round": 3,
+     "seconds": 92.3
+    },
+    {
+     "round": 4,
+     "seconds": 82.5
+    },
+    {
+     "round": 5,
+     "seconds": 84.4
+    },
+    {
+     "round": 6,
+     "seconds": 87.3
+    }
+   ],
+   "pairs": [
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r1.be5053ff28",
+     "b": "unoptimized.peers=16.r1.be5053ff28"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r2.42a5a6a814",
+     "b": "unoptimized.peers=16.r2.42a5a6a814"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r3.158aae713c",
+     "b": "unoptimized.peers=16.r3.158aae713c"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 4,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r4.21d6c64c41",
+     "b": "unoptimized.peers=16.r4.21d6c64c41"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 5,
+     "order": "ab",
+     "a": "unoptimized.peers=16.r5.b65fb0be9a",
+     "b": "unoptimized.peers=16.r5.b65fb0be9a"
+    },
+    {
+     "point": "peers-16",
+     "sweep": "peers_iops",
+     "value": 16,
+     "round": 6,
+     "order": "ba",
+     "a": "unoptimized.peers=16.r6.64f20374c7",
+     "b": "unoptimized.peers=16.r6.64f20374c7"
+    }
+   ]
+  }
+ ]
+}

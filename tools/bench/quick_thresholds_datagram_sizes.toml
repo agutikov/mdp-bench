@@ -1,54 +1,54 @@
 # The keep thresholds of the quick set: 2 times the largest spread of the pair ratios of a build against itself, per point and metric.
 # Taken by `run_benchmarks.sh quick --derive DIR...`; read with a floor (the class's noise bound, a histogram bucket for a round-trip percentile).
-# Host state of the takes: AC on, profile performance, governor performance x4, load 0.45/0.61/0.91
+# Host state of the takes: AC on, profile performance, governor performance x4, load 0.44/0.85/1.79; AC on, profile performance, governor performance x4, load 0.45/0.61/0.91; AC on, profile performance, governor performance x4, load 4.1/2.75/2.36
 
 [[threshold]]
 point = "oneway-1k"
 metric = "cpu_ns_per_unit"
-percent = 1.8
-spread = 0.9              # the largest spread seen, in 6 pairs of 1 take
+percent = 1.9
+spread = 1.0              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "oneway-1k"
 metric = "messages_per_s"
-percent = 3.0
-spread = 1.5              # the largest spread seen, in 6 pairs of 1 take
+percent = 4.6
+spread = 2.3              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "oneway-1k-consume"
 metric = "cpu_ns_per_unit"
 percent = 4.3
-spread = 2.1              # the largest spread seen, in 6 pairs of 1 take
+spread = 2.1              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "oneway-1k-consume"
 metric = "messages_per_s"
-percent = 4.1
-spread = 2.1              # the largest spread seen, in 6 pairs of 1 take
+percent = 11.2
+spread = 5.6              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "rr-1k"
 metric = "cpu_ns_per_unit"
-percent = 1.4
-spread = 0.7              # the largest spread seen, in 6 pairs of 1 take
+percent = 2.7
+spread = 1.4              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "rr-1k"
 metric = "messages_per_s"
 percent = 3.2
-spread = 1.6              # the largest spread seen, in 6 pairs of 1 take
+spread = 1.6              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "rr-1k"
 metric = "rtt_p999_us"
-percent = 42.2
-spread = 21.1              # the largest spread seen, in 6 pairs of 1 take
+percent = 50.0
+spread = 25.0              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "rr-1k"
 metric = "rtt_p99_us"
-percent = 25.8
-spread = 12.9              # the largest spread seen, in 6 pairs of 1 take
+percent = 38.2
+spread = 19.1              # the largest spread seen, in 18 pairs of 3 takes
 
 [[threshold]]
 point = "oneway-8k"

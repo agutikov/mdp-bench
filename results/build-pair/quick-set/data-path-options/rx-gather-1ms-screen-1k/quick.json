@@ -1,0 +1,172 @@
+{
+ "a": {
+  "name": "a",
+  "mdp": "611fb1cf15b67e4d5d3787209f1148e5d50cecf1",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "611fb1cf15b67e4d5d3787209f1148e5d50cecf1/9fe28770a939647dc41679225723d17df9670913"
+ },
+ "b": {
+  "name": "b",
+  "mdp": "611fb1cf15b67e4d5d3787209f1148e5d50cecf1",
+  "bench": "9fe28770a939647dc41679225723d17df9670913",
+  "dirty": false,
+  "address": "611fb1cf15b67e4d5d3787209f1148e5d50cecf1/9fe28770a939647dc41679225723d17df9670913+20765b0e",
+  "made_with": {
+   "config": "receive_gather_pause=1000us"
+  }
+ },
+ "schema": 1,
+ "points": [
+  "oneway-1k",
+  "oneway-1k-consume",
+  "rr-1k"
+ ],
+ "takes": [
+  {
+   "command": [
+    "run_benchmarks.sh",
+    "quick",
+    "build/sides/new/mdp-bench/build/bench-release",
+    "build/sides/rx-gather-1ms/bench-release",
+    "--rounds",
+    "3",
+    "--out",
+    "runs/options/rx-gather-1ms-screen-1k",
+    "--no-build",
+    "--set",
+    "tools/bench/quick_datagram_sizes.toml",
+    "--thresholds",
+    "tools/bench/quick_thresholds_datagram_sizes.toml",
+    "--only",
+    "oneway-1k,oneway-1k-consume,rr-1k"
+   ],
+   "tools": "9fe28770a939647dc41679225723d17df9670913+dirty-16528c38",
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     3.73,
+     3.64,
+     3.65
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 4
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     3.61,
+     3.6,
+     3.63
+    ]
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "seconds": 42.9
+    },
+    {
+     "round": 2,
+     "seconds": 42.9
+    },
+    {
+     "round": 3,
+     "seconds": 42.9
+    }
+   ],
+   "pairs": [
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r1.39ad7dc491",
+     "b": "unoptimized.size=1024.r1.39ad7dc491"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 1,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r1.a18f7166c5",
+     "b": "unoptimized.size=1024.r1.a18f7166c5"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 1,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r1.1639e3fc9d",
+     "b": "unoptimized.outstanding=1024.r1.1639e3fc9d"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r2.8eb103d0e4",
+     "b": "unoptimized.size=1024.r2.8eb103d0e4"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 2,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r2.2819c6a663",
+     "b": "unoptimized.size=1024.r2.2819c6a663"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 2,
+     "order": "ba",
+     "a": "unoptimized.outstanding=1024.r2.6122874e4a",
+     "b": "unoptimized.outstanding=1024.r2.6122874e4a"
+    },
+    {
+     "point": "oneway-1k",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.size=1024.r3.ae5aecc468",
+     "b": "unoptimized.size=1024.r3.ae5aecc468"
+    },
+    {
+     "point": "oneway-1k-consume",
+     "sweep": "msgsize_iops",
+     "value": 1024,
+     "round": 3,
+     "order": "ba",
+     "a": "unoptimized.size=1024.r3.e7f4e311cf",
+     "b": "unoptimized.size=1024.r3.e7f4e311cf"
+    },
+    {
+     "point": "rr-1k",
+     "sweep": "reqresp_outstanding_mtu1500",
+     "value": 1024,
+     "round": 3,
+     "order": "ab",
+     "a": "unoptimized.outstanding=1024.r3.86f71ac01e",
+     "b": "unoptimized.outstanding=1024.r3.86f71ac01e"
+    }
+   ]
+  }
+ ]
+}
