@@ -8,12 +8,12 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   3.18,
-   2.85,
-   3.49
+   3.34,
+   3.58,
+   3.66
   ],
   "perf_event_paranoid": 2,
-  "busy_share_of_the_cpus_before": 0.0
+  "busy_share_of_the_cpus_before": 0.005
  },
  "state_between": {
   "ac_online": true,
@@ -24,9 +24,9 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   3.36,
-   2.91,
-   3.5
+   3.52,
+   3.61,
+   3.66
   ],
   "perf_event_paranoid": 2
  },
@@ -39,9 +39,9 @@
   "label": "results, profile=performance, governor=performance",
   "set_aside": [],
   "load_average": [
-   3.36,
-   2.91,
-   3.5
+   3.72,
+   3.65,
+   3.68
   ],
   "perf_event_paranoid": 2
  }
