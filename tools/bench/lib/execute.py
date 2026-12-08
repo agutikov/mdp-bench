@@ -340,7 +340,7 @@ class Execution:
                 raise RunError("%s did not exit after its output was written" % name)
             self.exit_codes[name] = code
             if c.has_output:  # a build kept from before the layout of this tree writes the layout of its time
-                previous_layout.upgrade_files(*(c.argv[c.argv.index(f) + 1] for f in ("--json", "--csv", "--verdicts")))
+                previous_layout.upgrade_files(*(c.argv[c.argv.index(f) + 1] for f in ("--json", "--csv")))
         if self.window is not None:
             self.host = self.window.stop()
 

@@ -96,8 +96,8 @@ mdp::config make_config(const options& o, bool receiver)
 template<class Counters>
 uint64_t resent_early(const Counters& c)
 {
-    if constexpr (requires { c.retransmissions_early; }) {
-        return c.retransmissions_early;
+    if constexpr (requires { c.tx_decided_early_retransmission_packets; }) {
+        return c.tx_decided_early_retransmission_packets;
     } else {
         return 0;
     }

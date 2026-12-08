@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MDP run record (run.json)",
   "x-generated-by": "tools/gen_run_schema.py from the schemas of its parts and tools/collect/fields.py; do not edit",
-  "x-schema-version": 3,
+  "x-schema-version": 4,
   "x-parts": {
     "summary": 4,
-    "stats": 13,
+    "stats": 14,
     "verdicts": 2,
     "collectors": 1,
     "fingerprint": 1
@@ -77,6 +77,7 @@
     "tx_decided_bytes",
     "tx_decided_retransmission_packets",
     "tx_decided_retransmission_bytes",
+    "tx_decided_early_retransmission_packets",
     "confirmations_ignored",
     "window_anomalies",
     "retransmissions_confirmation",
@@ -503,6 +504,14 @@
         "metrics/07-protocol-overhead.md#protocol_overhead"
       ]
     },
+    "tx_decided_early_retransmission_packets": {
+      "unit": "datagrams",
+      "description": "Of tx_decided_retransmission_packets: sent again before their timer because later ones were confirmed (early_retransmission_distance)",
+      "definition": [
+        "metrics/06-recovery.md#retransmission_latency",
+        "metrics/06-recovery.md#recovery_time"
+      ]
+    },
     "confirmations_ignored": {
       "unit": "entries",
       "description": "Confirmation entries for messages that were not waiting for one",
@@ -737,7 +746,7 @@
   ],
   "properties": {
     "run_schema": {
-      "const": 3,
+      "const": 4,
       "description": "Version of this record layout"
     },
     "fingerprint": {
@@ -2950,7 +2959,7 @@
       }
     },
     "stats": {
-      "x-schema-version": 13,
+      "x-schema-version": 14,
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -2969,7 +2978,7 @@
       ],
       "properties": {
         "schema": {
-          "const": 13,
+          "const": 14,
           "description": "Schema version"
         },
         "peer_count": {
@@ -3076,6 +3085,7 @@
         "tx_decided_bytes",
         "tx_decided_retransmission_packets",
         "tx_decided_retransmission_bytes",
+        "tx_decided_early_retransmission_packets",
         "confirmations_ignored",
         "window_anomalies",
         "retransmissions_confirmation",
@@ -3382,6 +3392,11 @@
           "type": "integer",
           "minimum": 0,
           "description": "Bytes of those data datagrams, headers included"
+        },
+        "tx_decided_early_retransmission_packets": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Of tx_decided_retransmission_packets: sent again before their timer because later ones were confirmed (early_retransmission_distance)"
         },
         "confirmations_ignored": {
           "type": "integer",
@@ -3704,7 +3719,7 @@
       "properties": {
         "retransmission_latency": {
           "$ref": "#/$defs/stats_latency_summary",
-          "description": "Per retransmission of a data datagram: time since its previous transmission, nanoseconds (the retransmission timeout in force or more)"
+          "description": "Per retransmission of a data datagram: time since its previous transmission, nanoseconds (the retransmission timeout in force or more, an early one less)"
         },
         "recovery_time": {
           "$ref": "#/$defs/stats_latency_summary",

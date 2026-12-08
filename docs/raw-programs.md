@@ -209,7 +209,7 @@ mdp_calls --idle [--config KEYS] [--count N] [--json FILE]
 The document of a traffic run: `config`, `functions`, `rates`, `accounting` (`all_once`: every message sent arrived exactly once and every one ended as delivered) and for each
 process `cpu_ns_per_message` of every thread (`app`, `mdp-recv`, `mdp-send`; `/proc/self/task/*/schedstat`, inside the window) and `calls_per_message`. `--idle`: `calls`, each with
 `function`, `note`, `ns` and how often it was called. A traffic run also has `repair`, counted over the whole run: `injected` (datagrams the receiver's filter dropped), `resent`
-(data datagrams sent again), `resent_early` (of those, before their timer; 0 with a library that has no such counter) and `queue_full` (messages dropped at a full delivery
+(data datagrams sent again), `resent_early` (data datagrams decided to be sent again before their timer; 0 with a library that has no such counter) and `queue_full` (messages dropped at a full delivery
 queue). The threads are not pinned: pin the run with `taskset`.
 
 `tests/bench/test_mdp_calls.py` holds the accounting and that **every public member function of `mdp::context` is measured by this program**: a function the library gains fails the

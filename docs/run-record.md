@@ -5,13 +5,13 @@ Generated from the schemas of its parts and `tools/collect/fields.py` by `tools/
 A run is a folder with two files. `run.json` is one record of everything the run produced: what it ran on, for every
 peer the summary `mdp_peer` wrote, what the collectors read of its process and the host, its verdicts, and the verdicts
 of the run. `series.csv` is the statistics time series of every peer, one row per sample and scope. The machine-readable
-form of both is [run-schema.json](run-schema.json) (record layout version 3); `tools/validate_run.py DIR` checks a
+form of both is [run-schema.json](run-schema.json) (record layout version 4); `tools/validate_run.py DIR` checks a
 run against it: an unknown field, a missing field or a value of the wrong kind is an error.
 
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 4, statistics 13, verdicts 2, collectors 1, fingerprint 1.
+Versions of the parts: summary 4, statistics 14, verdicts 2, collectors 1, fingerprint 1.
 
 ## `run.json`
 
@@ -116,6 +116,7 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `tx_decided_bytes` | bytes | [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share) | Bytes of those datagrams, headers included |
 | `tx_decided_retransmission_packets` | datagrams | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted), [`retransmission_latency`](metrics/06-recovery.md#retransmission_latency), [`retry_count`](metrics/06-recovery.md#retry_count), [`recovery_time`](metrics/06-recovery.md#recovery_time), [`spurious_retransmissions`](metrics/06-recovery.md#spurious_retransmissions), [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share), [`protocol_overhead`](metrics/07-protocol-overhead.md#protocol_overhead) | Data datagrams among them that were sent again |
 | `tx_decided_retransmission_bytes` | bytes | [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share), [`protocol_overhead`](metrics/07-protocol-overhead.md#protocol_overhead) | Bytes of those data datagrams, headers included |
+| `tx_decided_early_retransmission_packets` | datagrams | [`retransmission_latency`](metrics/06-recovery.md#retransmission_latency), [`recovery_time`](metrics/06-recovery.md#recovery_time) | Of tx_decided_retransmission_packets: sent again before their timer because later ones were confirmed (early_retransmission_distance) |
 | `confirmations_ignored` | entries | [`messages_confirmed`](metrics/02-goodput.md#messages_confirmed) | Confirmation entries for messages that were not waiting for one |
 | `window_anomalies` | events | [`no_library_failure`](metrics/13-verdicts.md#no_library_failure) | Sender window misuse detected (non-monotone ids or watermark); nothing is claimed |
 | `retransmissions_confirmation` | entries | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted) | Confirmation entries sent again |

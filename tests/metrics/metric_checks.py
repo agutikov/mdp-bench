@@ -423,7 +423,7 @@ def wire_conservation(run):
 
 @check("retransmission_counters_ordered")
 def retransmission_counters_ordered(run):
-    """Retransmissions are part of the datagrams sent; blocks are part of the data datagrams."""
+    """Retransmissions are part of the datagrams sent; blocks are part of the data datagrams; early retransmissions are part of those decided."""
     bad = []
     for p in run["peers"]:
         for label, c in scopes(p):
@@ -433,6 +433,8 @@ def retransmission_counters_ordered(run):
             for (n1, v1), (n2, v2) in zip(chain, chain[1:]):
                 if v1 > v2:
                     bad.append("%s: %s %d > %s %d" % (w, n1, v1, n2, v2))
+            if c["tx_decided_early_retransmission_packets"] > c["tx_decided_retransmission_packets"]:
+                bad.append("%s: %d early retransmissions among %d decided" % (w, c["tx_decided_early_retransmission_packets"], c["tx_decided_retransmission_packets"]))
             if c["blocks_sent"] > c["tx_data_packets"] or c["blocks_retransmitted"] > c["blocks_sent"]:
                 bad.append("%s: blocks_sent %d / blocks_retransmitted %d outside tx_data_packets %d" %
                            (w, c["blocks_sent"], c["blocks_retransmitted"], c["tx_data_packets"]))
@@ -870,7 +872,7 @@ def ordered_summary(x, keys, w, bad, what):
 
 @check("retransmission_latency_bound")
 def retransmission_latency_bound(run):
-    """One latency sample per retransmission decided, none below the retransmission timeout (the sum and the percentiles say so), none above the run."""
+    """One latency sample per retransmission decided, none but an early one below the retransmission timeout (the sum and the median say so), none above the run."""
     bad = []
     seen = False
     for p in run["peers"]:
@@ -884,9 +886,13 @@ def retransmission_latency_bound(run):
         if x["count"] == 0:
             continue
         seen = True
-        if x["sum_ns"] < x["count"] * rto:
-            bad.append("%s: latencies add up to %d ns, below %d retransmissions of at least %d ns" % (w, x["sum_ns"], x["count"], rto))
-        if x["p50_ns"] < rto:
+        early = c["tx_decided_early_retransmission_packets"]
+        timed = x["count"] - early
+        if early > x["count"]:
+            bad.append("%s: %d early among %d retransmissions" % (w, early, x["count"]))
+        if x["sum_ns"] < timed * rto:
+            bad.append("%s: latencies add up to %d ns, below %d retransmissions by the timer of at least %d ns" % (w, x["sum_ns"], timed, rto))
+        if early * 2 < x["count"] and x["p50_ns"] < rto:
             bad.append("%s: median %d ns below the retransmission timeout %d ns" % (w, x["p50_ns"], rto))
         if x["max_ns"] > s["run_s"] * 1e9:
             bad.append("%s: largest latency %d ns above the run %.3f s" % (w, x["max_ns"], s["run_s"]))
@@ -925,7 +931,7 @@ def retry_count_conservation(run):
 
 @check("recovery_time_bounds")
 def recovery_time_bounds(run):
-    """No retransmission, no episode; otherwise at least one, each at least one retransmission timeout long and within the run, and no more than there are retransmissions."""
+    """No retransmission, no episode; otherwise at least one, within the run and no more than there are retransmissions; without an early retransmission each at least one retransmission timeout long."""
     bad = []
     seen = False
     for p in run["peers"]:
@@ -944,7 +950,7 @@ def recovery_time_bounds(run):
         if episodes < 1 or episodes > retx:
             bad.append("%s: %d episodes for %d retransmissions" % (w, episodes, retx))
         if x["count"]:
-            if x["sum_ns"] < x["count"] * rto or x["p50_ns"] < rto:
+            if not c["tx_decided_early_retransmission_packets"] and (x["sum_ns"] < x["count"] * rto or x["p50_ns"] < rto):
                 bad.append("%s: recovery times (sum %d ns, median %d ns) below %d episodes of one timeout %d ns" %
                            (w, x["sum_ns"], x["p50_ns"], x["count"], rto))
             if x["max_ns"] > s["run_s"] * 1e9:

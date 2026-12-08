@@ -1,5 +1,5 @@
 {
- "run_schema": 3,
+ "run_schema": 4,
  "fingerprint": {
   "fingerprint_version": 1,
   "kernel": {
@@ -236,7 +236,7 @@
      }
     ],
     "stats": {
-     "schema": 13,
+     "schema": 14,
      "counters": {
       "tx_packets": 8364,
       "tx_bytes": 8453272,
@@ -296,6 +296,7 @@
       "tx_decided_bytes": 8453272,
       "tx_decided_retransmission_packets": 0,
       "tx_decided_retransmission_bytes": 0,
+      "tx_decided_early_retransmission_packets": 0,
       "confirmations_ignored": 6999,
       "window_anomalies": 0,
       "retransmissions_confirmation": 6996,
@@ -488,6 +489,7 @@
         "tx_decided_bytes": 8453272,
         "tx_decided_retransmission_packets": 0,
         "tx_decided_retransmission_bytes": 0,
+        "tx_decided_early_retransmission_packets": 0,
         "confirmations_ignored": 6999,
         "window_anomalies": 0,
         "retransmissions_confirmation": 6996,
@@ -1240,7 +1242,7 @@
      }
     ],
     "stats": {
-     "schema": 13,
+     "schema": 14,
      "counters": {
       "tx_packets": 8396,
       "tx_bytes": 8454728,
@@ -1300,6 +1302,7 @@
       "tx_decided_bytes": 8454728,
       "tx_decided_retransmission_packets": 0,
       "tx_decided_retransmission_bytes": 0,
+      "tx_decided_early_retransmission_packets": 0,
       "confirmations_ignored": 6996,
       "window_anomalies": 0,
       "retransmissions_confirmation": 7015,
@@ -1492,6 +1495,7 @@
         "tx_decided_bytes": 8454728,
         "tx_decided_retransmission_packets": 0,
         "tx_decided_retransmission_bytes": 0,
+        "tx_decided_early_retransmission_packets": 0,
         "confirmations_ignored": 6996,
         "window_anomalies": 0,
         "retransmissions_confirmation": 7015,

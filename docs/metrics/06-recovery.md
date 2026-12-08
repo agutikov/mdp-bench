@@ -8,11 +8,11 @@ The expected values of each metric are computed from the retransmission timeout 
 
 ### `retransmission_latency`
 
-Time from the transmission of a datagram to the retransmission that replaces it: $t_{\text{retx}} - t_{\text{tx}}$, one sample for every data datagram sent again (the blocks of a larger message each). It is at least the retransmission timeout in force, $r \cdot 2^{\min(k-1,6)}$ for the $k$-th retransmission, and within the run. The instants are those of the sender's round that decides to send, before the packet filter.
+Time from the transmission of a datagram to the retransmission that replaces it: $t_{\text{retx}} - t_{\text{tx}}$, one sample for every data datagram sent again (the blocks of a larger message each). By the timer it is at least the retransmission timeout in force, $r \cdot 2^{\min(k-1,6)}$ for the $k$-th retransmission by the timer; an early retransmission (`tx_decided_early_retransmission_packets`, sent when later datagrams are confirmed) comes before it. All are within the run. The instants are those of the sender's round that decides to send, before the packet filter.
 
 - **Unit:** nanoseconds
 - **Measured:** library (the sender)
-- **Names:** `retransmission_latency`, `recovery_histograms`, `tx_decided_retransmission_packets`, `packet_retransmission_timeout`
+- **Names:** `retransmission_latency`, `recovery_histograms`, `tx_decided_retransmission_packets`, `tx_decided_early_retransmission_packets`, `packet_retransmission_timeout`
 - **Status:** available
 - **Cost:** one histogram insertion per retransmission, a few relaxed atomic additions; nothing with `recovery_histograms` off
 - **Check:** `retransmission_latency_bound`
@@ -30,11 +30,11 @@ How many times each message was retransmitted, as a distribution $\{k : n_k\}$ (
 
 ### `recovery_time`
 
-Time from the first lost datagram of a loss event (a burst, an outage) to the moment the last gap it opened is closed, measured at the sender from its events: $t_{\text{last gap closed}} - t_{\text{first loss}}$. An episode begins at the first transmission of the first datagram that has to be sent again and ends with the confirmation after which no message with a retransmission is pending; losses that overlap in time are one episode. It is at least one retransmission timeout and within the run; an outage of length $T$ ends no sooner than $T$ after it began, and for $r \cdot (2^{k-1} - 1) < T \le r \cdot (2^k - 1)$ every datagram is sent again $k$ times and the recovery time is at least $r \cdot (2^k - 1)$. An episode in which a message was given up or ended by a restart has no recovery time: it is counted in `episodes_unrecovered`. Without a retransmission there is no episode.
+Time from the first lost datagram of a loss event (a burst, an outage) to the moment the last gap it opened is closed, measured at the sender from its events: $t_{\text{last gap closed}} - t_{\text{first loss}}$. An episode begins at the first transmission of the first datagram that has to be sent again and ends with the confirmation after which no message with a retransmission is pending; losses that overlap in time are one episode. It is within the run and, when no datagram was sent again early, at least one retransmission timeout; an outage of length $T$ ends no sooner than $T$ after it began, and for $r \cdot (2^{k-1} - 1) < T \le r \cdot (2^k - 1)$ every datagram is sent again $k$ times and the recovery time is at least $r \cdot (2^k - 1)$. An episode in which a message was given up or ended by a restart has no recovery time: it is counted in `episodes_unrecovered`. Without a retransmission there is no episode.
 
 - **Unit:** nanoseconds
 - **Measured:** library (the sender)
-- **Names:** `recovery_time`, `episodes_unrecovered`, `tx_decided_retransmission_packets`, `packet_retransmission_timeout`
+- **Names:** `recovery_time`, `episodes_unrecovered`, `tx_decided_retransmission_packets`, `tx_decided_early_retransmission_packets`, `packet_retransmission_timeout`
 - **Status:** available
 - **Cost:** a count and an instant per message that has a retransmission pending, one histogram insertion per episode
 - **Check:** `recovery_time_bounds`
