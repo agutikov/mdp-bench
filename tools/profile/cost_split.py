@@ -31,7 +31,7 @@ import sys
 
 # (category, pattern over the folded stack); the first that matches takes the sample
 RULES = [
-    ("idle: looking for work", r"engine_idle|spin_pause|wait_for_work"),
+    ("idle: looking for work", r"engine_idle|spin_yield|sched_yield|wait_for_work"),
     ("clock reads", r"clock_gettime|steady_clock::now|system_clock::now"),
     ("allocation and free", r"operator_new|operator_delete|(^|;)(cfree|free|malloc|realloc|calloc)(;|$)|default_delete|__new_allocator<>::(de)?allocate|"
                             r"_M_allocate_node|_M_deallocate_node|tcmalloc|tc_new|tc_delete|_M_release;\[(libc|libtcmalloc)"),
