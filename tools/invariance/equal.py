@@ -58,8 +58,8 @@ FIELDS = ("role", "tx_messages", "tx_payload_bytes", "tx_confirmed", "tx_timed_o
           "responses_received", "responses_sent", "requests_timed_out", "rx_verified", "rx_verified_bytes", "rx_mismatches",
           "rx_duplicates", "rx_missing", "rx_sources", "rx_sources_ended", "delivered_digest", "verification_clean",
           "primary_label", "drain_completed")
-# The memory verdict of a run with too few samples or too little progress for a growth fit: whether a run is long enough
-# for it depends on time, so it is not told apart from a pass.
+# The memory verdict of a run too short for a growth fit (too few samples, too little progress, none in the last third):
+# whether a run is long enough for it depends on time, so it is not told apart from a pass.
 MEMORY = "verdicts.bounded_memory"
 TOO_SHORT = "unavailable: run too short"
 
@@ -281,7 +281,7 @@ def observed(peers):
         o["exit"] = p.rc
         o.update(("verdicts.%s" % n, v["status"]) for n, v in p.doc["verdicts"].items())
         memory = p.doc["verdicts"].get("bounded_memory", {})
-        if memory.get("status") == "unavailable" and memory.get("detail", "").startswith("only "):
+        if memory.get("status") == "unavailable" and memory.get("detail", "").endswith("no growth is claimed"):
             o[MEMORY] = TOO_SHORT
         o["eligible"] = p.doc["eligible"]
         o["sources"] = sorted((s["src"], s["stream"], s["received"], s["announced"], s["ended"], s["digest"]) for s in p.summary["sources"])

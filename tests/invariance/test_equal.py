@@ -75,6 +75,9 @@ def memory_run(status, detail):
 def test_memory_verdict():
     passed = memory_run("pass", "unexplained memory grows 0.00 MiB over the last third")
     short = memory_run("unavailable", "only 8 samples (9 needed): no growth is claimed")
+    tail = memory_run("unavailable", "no progress over the last third of the run: no growth is claimed")
+    check(equal.peer_differences(passed, tail) == [] and equal.peer_differences(short, tail) == [],
+          "no samples in the last third is a short run too: %s %s" % (equal.peer_differences(passed, tail), equal.peer_differences(short, tail)))
     unreadable = memory_run("unavailable", "the resident memory was not readable (/proc/self/statm)")
     failed = memory_run("fail", "unexplained memory grows 20.00 MiB over the last third")
     check(equal.peer_differences(passed, short) == [] and equal.peer_differences(short, passed) == [],
