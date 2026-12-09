@@ -61,6 +61,27 @@ def sanitized(value):
     return bool(value) and value != "none"
 
 
+_library_keys = {}
+
+
+def library_has_key(peer, key):
+    """Whether the mdp_peer at `peer` lists the library key (`mdp_peer --help`), read once. A build of an earlier revision does
+    not know a key added since: a comparison of two revisions passes it to the one that has it."""
+    if peer not in _library_keys:
+        out = subprocess.run([peer, "--help"], capture_output=True, text=True, check=False).stdout
+        _library_keys[peer] = out
+    return key in _library_keys[peer]
+
+
+def without_unknown_keys(argv):
+    """`argv` of an mdp_peer without the pairs `memory_limit=...` of `--config` that its build does not know."""
+    if "--config" not in argv or not os.path.basename(argv[0]).startswith("mdp_peer") or library_has_key(argv[0], "memory_limit"):
+        return argv
+    at = argv.index("--config") + 1
+    kept = [kv for kv in argv[at].split(";") if not kv.startswith("memory_limit=")]
+    return argv[:at] + [";".join(kept)] + argv[at + 1:]
+
+
 def sanitizer_build(peer):
     """True when the mdp_peer at `peer` was built with a sanitizer (read from its meson build directory)."""
     d = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(peer))))
@@ -195,7 +216,7 @@ class Execution:
 
     # -- starting
     def argv_of(self, pr):
-        argv = [fill(a, self.values) for a in pr["argv"]]
+        argv = without_unknown_keys([fill(a, self.values) for a in pr["argv"]])
         exe = os.path.basename(argv[0])
         if exe in NATIVE:
             argv.insert(1, "--hold")  # keeps the process alive at the end so that the collectors take the last sample of it

@@ -25,6 +25,8 @@ Orchestration, with a stand-in peer of known behaviour (tests/bench/fake_peer.py
     for a run the runner would refuse, and starts nothing
   * `--parallel N` (the suite's parallel quick pass): refused without `--quick` or `--smoke`; every run of a quick invocation carries the flag `parallel_override`, is never eligible, and an
     invocation started under `taskset -c LANE` chooses every CPU of its runs, and its own, inside the lane
+  * a library key that a build does not list (`memory_limit`, for a comparison with an earlier revision) is not passed to it
+    and is passed to a build that lists it;
   * the spread comparison of two invocations: the statistics on known numbers and the comparison of two folders.
 
 Structure only, with the real programs (when given): a tiny loopback run of mdp_peer, tcp_framed and udp_mmsg writes
@@ -613,6 +615,19 @@ def test_real(tmp, peer, tcp_framed, udp_mmsg):
         check({tuple(hostenv.parse_cpulist(v)) for v in b["placement"].values()} == {tuple(hostenv.parse_cpulist(b["cpus"]))}, "%s: placement read back" % d)
 
 
+def test_library_keys(tmp):
+    from lib import execute
+    old, new = os.path.join(tmp, "mdp_peer_old"), os.path.join(tmp, "mdp_peer_new")
+    for path, keys in ((old, "checksum"), (new, "checksum, memory_limit")):
+        with open(path, "w") as f:
+            f.write("#!/bin/sh\necho 'Keys: %s'\n" % keys)
+        os.chmod(path, 0o755)
+    argv = lambda exe: [exe, "--listen", "x", "--config", "checksum=off;memory_limit=2147483648;latency_histograms=true", "--quiet"]
+    check(execute.without_unknown_keys(argv(old)) == [old, "--listen", "x", "--config", "checksum=off;latency_histograms=true", "--quiet"],
+          "a build that does not list memory_limit is not given it")
+    check(execute.without_unknown_keys(argv(new)) == argv(new), "a build that lists it is")
+
+
 def test_broken(tmp, peer):
     """A peer that corrupts what it sends gives a run whose verdicts fail: flagged and ineligible, the record still written."""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -644,7 +659,7 @@ def main():
         print("SKIPPED: setpriv (util-linux) is not installed")
         return 0
     with tempfile.TemporaryDirectory(prefix="bench_runner_test_") as tmp:
-        for t in (test_order_layout_resume, test_refusals, test_smoke_readback, test_unrestricted, test_parallel_lane, test_parallel_overcommit, test_original_window, test_power, test_dirty, test_cleanup, test_spread):
+        for t in (test_order_layout_resume, test_refusals, test_smoke_readback, test_unrestricted, test_parallel_lane, test_parallel_overcommit, test_original_window, test_power, test_dirty, test_cleanup, test_spread, test_library_keys):
             t(tmp)
         if real:
             test_real(tmp, *real)

@@ -16,6 +16,7 @@ cores = 4
 mtu = 9000
 block_size = "8KiB"
 max_message_size = "max"
+memory_limit = "6GiB"
 checksum = "off"
 buildtype = "release"
 
