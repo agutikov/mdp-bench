@@ -135,11 +135,13 @@ using pool_ptr = std::unique_ptr<char, free_deleter>;
 pool_ptr make_pool(size_t bytes, bool pattern, bool huge)
 {
     constexpr size_t huge_page = 2u << 20;
-    pool_ptr p(static_cast<char*>(aligned_alloc(huge ? huge_page : 4096, huge ? (bytes + huge_page - 1) / huge_page * huge_page : bytes)));
+    pool_ptr p(static_cast<char*>(
+        aligned_alloc(huge ? huge_page : 4096, huge ? (bytes + huge_page - 1) / huge_page * huge_page : bytes)));
     if (!p) {
         throw std::runtime_error("cannot allocate the pool");
     }
-    if (huge) { // asks for transparent huge pages before the first touch: no privilege needed where the kernel's `defrag` setting honours madvise
+    if (huge) { // asks for transparent huge pages before the first touch: no privilege needed where the kernel's `defrag`
+                // setting honours madvise
         madvise(p.get(), (bytes + huge_page - 1) / huge_page * huge_page, MADV_HUGEPAGE);
     }
     if (pattern) {
@@ -328,7 +330,13 @@ int run(const flags& f)
     raw::json j;
     j.begin();
     j.kv("program", "raw_mem").kv("mode", f.mode).kv("size", f.size).kv("pool", f.pool).kv("threads", f.threads);
-    j.kv("access", f.access).kv("nt", f.nt).kv("huge", f.huge).kv("impl", f.impl).kv("ahead", f.ahead).kv("cpus", f.cpus).kv("count_per_thread", f.count);
+    j.kv("access", f.access)
+        .kv("nt", f.nt)
+        .kv("huge", f.huge)
+        .kv("impl", f.impl)
+        .kv("ahead", f.ahead)
+        .kv("cpus", f.cpus)
+        .kv("count_per_thread", f.count);
     j.kv("anon_huge_kb", huge_kb);
     j.kv("window_s", window_s).kv("blocks_in_window", in_window);
     j.begin_array("per_thread");
@@ -371,9 +379,14 @@ int main(int argc, char** argv)
     app.add_option("--cpus", f.cpus, "CPU list, thread i on the i-th (cyclic); empty: not pinned");
     app.add_option("--access", f.access, "Order of the blocks: seq or random")->capture_default_str();
     app.add_flag("--nt", f.nt, "Non-temporal stores (copy, write)");
-    app.add_flag("--huge", f.huge, "madvise(MADV_HUGEPAGE) on the pools, 2 MiB aligned, before they are touched (the document says how much became huge pages)");
-    app.add_option("--impl", f.impl, "How a copy is made: memcpy, movsb (rep movsb) or avx2 (a loop of 32-byte moves)")->capture_default_str();
-    app.add_option("--ahead", f.ahead, "Blocks ahead of the one in hand whose lines of both pools are prefetched (0: none)")->capture_default_str();
+    app.add_flag("--huge",
+                 f.huge,
+                 "madvise(MADV_HUGEPAGE) on the pools, 2 MiB aligned, before they are touched (the document says how much "
+                 "became huge pages)");
+    app.add_option("--impl", f.impl, "How a copy is made: memcpy, movsb (rep movsb) or avx2 (a loop of 32-byte moves)")
+        ->capture_default_str();
+    app.add_option("--ahead", f.ahead, "Blocks ahead of the one in hand whose lines of both pools are prefetched (0: none)")
+        ->capture_default_str();
     app.add_option("--count", f.count, "Blocks per thread, then stop (0: a window of --duration)");
     app.add_option("--duration", f.duration, "The window, when --count is 0")->capture_default_str();
     app.add_option("--warmup", f.warmup, "Before the window")->capture_default_str();
