@@ -31145,396 +31145,517 @@
    "calls": 100,
    "function": "context(cfg)",
    "note": "socket, buffers",
-   "ns": 117699000.0,
+   "ns": 90415400.0,
    "runs": [
-    117350000.0,
-    117699000.0,
-    117851000.0
+    90295400.0,
+    90415400.0,
+    90497800.0
    ]
   },
   {
    "calls": 100,
    "function": "start()",
    "note": "the engine thread",
-   "ns": 39615.6,
+   "ns": 40217.4,
    "runs": [
-    38970.4,
-    39615.6,
-    41064.3
+    36332.5,
+    40217.4,
+    40808.3
    ]
   },
   {
    "calls": 100,
    "function": "stop(drain_timeout)",
    "note": "timeout 0, no peer: join the thread",
-   "ns": 110661,
+   "ns": 97778.3,
    "runs": [
-    105603,
-    110661,
-    117908
+    94926.3,
+    97778.3,
+    110936
    ]
   },
   {
    "calls": 100,
    "function": "~context()",
    "note": "after stop()",
-   "ns": 25301400.0,
+   "ns": 13558900.0,
    "runs": [
-    25265400.0,
-    25301400.0,
-    25701200.0
+    13516100.0,
+    13558900.0,
+    13608800.0
    ]
   },
   {
    "calls": 1000000,
    "function": "local_endpoint()",
    "note": "",
-   "ns": 2.39628,
+   "ns": 2.24041,
    "runs": [
-    2.3853,
-    2.39628,
-    2.5063
+    2.11674,
+    2.24041,
+    2.34606
    ]
   },
   {
    "calls": 1000000,
    "function": "incarnation()",
    "note": "",
-   "ns": 1.79262,
+   "ns": 1.78012,
    "runs": [
-    1.76842,
-    1.79262,
-    1.84154
+    1.74099,
+    1.78012,
+    1.79316
    ]
   },
   {
    "calls": 1000000,
    "function": "failed()",
    "note": "",
-   "ns": 9.40938,
+   "ns": 9.29508,
    "runs": [
-    9.36063,
-    9.40938,
-    9.85201
+    9.18677,
+    9.29508,
+    9.34549
    ]
   },
   {
    "calls": 1000000,
    "function": "last_error()",
    "note": "no error",
-   "ns": 10.001,
+   "ns": 9.89943,
    "runs": [
-    9.94773,
-    10.001,
-    10.5438
+    9.79905,
+    9.89943,
+    10.0386
    ]
   },
   {
    "calls": 1000000,
    "function": "peer_count()",
    "note": "1 peer",
-   "ns": 9.3813,
+   "ns": 9.34748,
    "runs": [
-    9.3513,
-    9.3813,
-    9.4123
+    9.24439,
+    9.34748,
+    9.39637
    ]
   },
   {
    "calls": 1000000,
    "function": "peer(id)",
    "note": "",
-   "ns": 29.0992,
+   "ns": 29.8144,
    "runs": [
-    29.0492,
-    29.0992,
-    29.8464
+    28.8388,
+    29.8144,
+    30.0016
    ]
   },
   {
    "calls": 1000000,
    "function": "peers(which)",
    "note": "all, 1 peer",
-   "ns": 40.3245,
+   "ns": 41.1538,
    "runs": [
-    40.307,
-    40.3245,
-    41.1213
+    40.4143,
+    41.1538,
+    41.8074
    ]
   },
   {
    "calls": 10001,
    "function": "stats_snapshot()",
    "note": "1 peer",
-   "ns": 220.789,
+   "ns": 278.342,
    "runs": [
-    213.665,
-    220.789,
-    230.136
+    271.607,
+    278.342,
+    288.003
    ]
   },
   {
    "calls": 1000000,
    "function": "message_trace(out)",
    "note": "no trace kept",
-   "ns": 2.23274,
+   "ns": 2.19333,
    "runs": [
-    2.17212,
-    2.23274,
-    2.31641
+    2.1691,
+    2.19333,
+    2.25187
    ]
   },
   {
    "calls": 1000000,
    "function": "receive(out, max, timeout)",
    "note": "timeout 0, nothing there",
-   "ns": 12.7371,
+   "ns": 12.8129,
    "runs": [
-    12.4302,
-    12.7371,
-    12.9762
+    12.7192,
+    12.8129,
+    12.8314
    ]
   },
   {
    "calls": 1000000,
    "function": "poll_events(out, max, timeout)",
    "note": "timeout 0, nothing there",
-   "ns": 11.1634,
+   "ns": 11.0934,
    "runs": [
-    11.0165,
-    11.1634,
-    11.1841
+    11.0773,
+    11.0934,
+    11.969
    ]
   },
   {
    "calls": 1000000,
    "function": "message_state(peer, id)",
    "note": "a delivered id",
-   "ns": 19.9972,
+   "ns": 20.214,
    "runs": [
-    19.6523,
-    19.9972,
-    20.2346
+    20.1827,
+    20.214,
+    20.2776
    ]
   },
   {
    "calls": 100001,
    "function": "message_states(peer, ids)",
    "note": "62 delivered ids",
-   "ns": 356.764,
+   "ns": 355.551,
    "runs": [
-    355.808,
-    356.764,
-    358.713
+    349.052,
+    355.551,
+    356.889
    ]
   },
   {
    "calls": 101,
    "function": "message_states(peer)",
    "note": "4096 tracked messages",
-   "ns": 22957.3,
+   "ns": 22756.1,
    "runs": [
-    22944.3,
-    22957.3,
-    23095
+    22049.5,
+    22756.1,
+    23053.3
    ]
   },
   {
    "calls": 100001,
    "function": "connect(address)",
    "note": "already connected",
-   "ns": 1527.93,
+   "ns": 1621.78,
    "runs": [
-    1518.25,
-    1527.93,
-    1536.32
+    1611.07,
+    1621.78,
+    1648.54
    ]
   },
   {
    "calls": 100001,
    "function": "disconnect(peer)",
    "note": "with the connect(address) that takes it back",
-   "ns": 1545.88,
+   "ns": 1621.91,
    "runs": [
-    1522.55,
-    1545.88,
-    1559.25
+    1608.91,
+    1621.91,
+    1640.47
    ]
   },
   {
    "calls": 10001,
    "function": "blacklist(address, blocked)",
    "note": "a block and its removal, one call of each",
-   "ns": 29.1867,
+   "ns": 29.6746,
    "runs": [
-    29.1305,
-    29.1867,
-    30.0238
+    29.0301,
+    29.6746,
+    30.2256
    ]
   },
   {
    "calls": 1000,
    "function": "reset_peer(address)",
    "note": "a new run toward the peer",
-   "ns": 10369.9,
+   "ns": 10723.8,
    "runs": [
-    10318.5,
-    10369.9,
-    10370.3
+    10234.1,
+    10723.8,
+    15436.6
    ]
   },
   {
    "calls": 10001,
    "function": "open_sender(peer)",
    "note": "",
-   "ns": 64.8612,
+   "ns": 77.3891,
    "runs": [
-    64.1257,
-    64.8612,
-    67.4437
+    77.1178,
+    77.3891,
+    77.6551
    ]
   },
   {
    "calls": 10001,
    "function": "batch_sender::~batch_sender()",
    "note": "no slot held",
-   "ns": 38.4007,
+   "ns": 41.5023,
    "runs": [
-    37.7584,
-    38.4007,
-    39.1647
+    41.2013,
+    41.5023,
+    41.5194
    ]
   },
   {
    "calls": 10001,
    "function": "open_receiver()",
    "note": "",
-   "ns": 41.9258,
+   "ns": 12801.7,
    "runs": [
-    37.9306,
-    41.9258,
-    42.1415
+    12014.9,
+    12801.7,
+    12976.8
    ]
   },
   {
    "calls": 10001,
    "function": "batch_receiver::~batch_receiver()",
    "note": "no view held",
-   "ns": 45.9349,
+   "ns": 75.8965,
    "runs": [
-    44.9717,
-    45.9349,
-    45.9393
+    71.817,
+    75.8965,
+    76.315
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_sender::capacity()",
    "note": "",
-   "ns": 1.84114,
+   "ns": 1.86739,
    "runs": [
-    1.81997,
-    1.84114,
-    1.84291
+    1.81973,
+    1.86739,
+    1.87492
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_sender::peer()",
    "note": "",
-   "ns": 1.86051,
+   "ns": 2.01295,
    "runs": [
-    1.85234,
-    1.86051,
-    1.88179
+    1.97067,
+    2.01295,
+    2.03753
    ]
   },
   {
    "calls": 100001,
    "function": "batch_sender::claim(want)",
    "note": "62 slots held already",
-   "ns": 2.79457,
+   "ns": 2.79414,
    "runs": [
-    2.66626,
-    2.79457,
-    2.85494
+    2.61355,
+    2.79414,
+    2.81169
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_sender::commit(n)",
    "note": "0 slots",
-   "ns": 2.24904,
+   "ns": 2.38189,
    "runs": [
-    2.216,
-    2.24904,
-    2.26283
+    2.37174,
+    2.38189,
+    2.38648
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_sender::completed(out, timeout)",
    "note": "timeout 0, nothing awaited",
-   "ns": 2.49159,
+   "ns": 2.75488,
    "runs": [
-    2.47481,
-    2.49159,
-    2.58854
+    2.71643,
+    2.75488,
+    2.77375
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_receiver::take(max, timeout)",
    "note": "timeout 0, nothing there",
-   "ns": 11.6699,
+   "ns": 11.5661,
    "runs": [
-    11.4585,
-    11.6699,
-    13.4235
+    11.4551,
+    11.5661,
+    11.5954
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_receiver::release(n)",
    "note": "nothing held",
-   "ns": 11.5689,
+   "ns": 11.2012,
    "runs": [
-    11.4568,
-    11.5689,
-    11.6178
+    11.0316,
+    11.2012,
+    11.3982
    ]
   },
   {
    "calls": 1000000,
    "function": "batch_receiver::held()",
    "note": "",
-   "ns": 1.83995,
+   "ns": 1.86977,
    "runs": [
-    1.82748,
-    1.83995,
-    1.92854
+    1.81572,
+    1.86977,
+    1.92091
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "batch_sender::claim_message(bytes)",
+   "note": "8 blocks, claimed and given back",
+   "ns": 113.897,
+   "runs": [
+    113.086,
+    113.897,
+    116.36
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "message_claim::~message_claim()",
+   "note": "8 blocks, not committed",
+   "ns": 84.5759,
+   "runs": [
+    83.4625,
+    84.5759,
+    86.5666
+   ]
+  },
+  {
+   "calls": 10000,
+   "function": "batch_sender::commit_message(c, bytes)",
+   "note": "8 blocks, one message, its claim made before",
+   "ns": 1343.1,
+   "runs": [
+    1309.33,
+    1343.1,
+    1344.84
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "linearize(v, out)",
+   "note": "8 blocks, into the application's buffer",
+   "ns": 68.9897,
+   "runs": [
+    68.5495,
+    68.9897,
+    73.8518
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "batch_sender::claim_message(bytes)",
+   "note": "256 blocks, claimed and given back",
+   "ns": 378.996,
+   "runs": [
+    378.603,
+    378.996,
+    381.238
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "message_claim::~message_claim()",
+   "note": "256 blocks, not committed",
+   "ns": 105.954,
+   "runs": [
+    104.597,
+    105.954,
+    106.327
+   ]
+  },
+  {
+   "calls": 10000,
+   "function": "batch_sender::commit_message(c, bytes)",
+   "note": "256 blocks, one message, its claim made before",
+   "ns": 1325.7,
+   "runs": [
+    1312.72,
+    1325.7,
+    1396.65
+   ]
+  },
+  {
+   "calls": 10001,
+   "function": "linearize(v, out)",
+   "note": "256 blocks, into the application's buffer",
+   "ns": 4547.5,
+   "runs": [
+    4030.53,
+    4547.5,
+    4598.49
+   ]
+  },
+  {
+   "calls": 1000000,
+   "function": "message_claim::blocks()",
+   "note": "",
+   "ns": 0.892905,
+   "runs": [
+    0.892362,
+    0.892905,
+    0.899622
+   ]
+  },
+  {
+   "calls": 1000000,
+   "function": "message_claim::size()",
+   "note": "",
+   "ns": 0.879875,
+   "runs": [
+    0.871604,
+    0.879875,
+    0.915279
+   ]
+  },
+  {
+   "calls": 1000000,
+   "function": "message_claim::operator bool()",
+   "note": "",
+   "ns": 0.887671,
+   "runs": [
+    0.879791,
+    0.887671,
+    0.895621
    ]
   },
   {
    "calls": 20,
    "function": "stop(drain_timeout)",
    "note": "1 s, one peer, nothing pending: the closing sequence",
-   "ns": 52290.6,
+   "ns": 42228.6,
    "runs": [
-    44926.8,
-    52290.6,
-    60022.4
+    39837.8,
+    42228.6,
+    70360.9
    ]
   },
   {
    "calls": 20,
    "function": "stop(network_timeout, application_timeout)",
    "note": "1 s each, one peer, nothing pending",
-   "ns": 51549.8,
+   "ns": 45450.3,
    "runs": [
-    43386.1,
-    51549.8,
-    62343.1
+    33019.6,
+    45450.3,
+    50662.6
    ]
   }
  ],
@@ -31544,7 +31665,7 @@
   "probe": "b7a89e1fdbcd4ef8136be781f0a92d08e04b06ea"
  },
  "revisions": {
-  "bench": "65c0f18e9706ca87efcb3e3af669656aab1675af",
+  "bench": "354db32fa0e27a3774b0242a7fbe0c3dedee808e",
   "mdp": "b95dfe43a931f5cc62eb59d20cfa7aedd37ad3ff",
   "probe": "b7a89e1fdbcd4ef8136be781f0a92d08e04b06ea"
  },
