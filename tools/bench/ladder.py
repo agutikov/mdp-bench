@@ -575,6 +575,8 @@ def take_main(args):
             old["cases"] = [fresh.pop(c["key"], c) for c in old["cases"]] + list(fresh.values())
             if "idle" in doc:
                 old["idle"] = doc["idle"]
+            old["kept_from"] = old.get("kept_from") or old["revisions"]  # the revisions of the cases that this take did not redo
+            old["revisions"] = doc["revisions"]
             doc = old
         finish("levels", doc)
     if "e" in rungs:
