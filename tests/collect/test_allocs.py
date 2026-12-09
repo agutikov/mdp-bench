@@ -42,8 +42,14 @@ class Allocations(unittest.TestCase):
             print("%s: %.2f allocations and %.0f bytes per message (whole life %.2f, %.0f)" % (
                 name, m["allocations_per_message"], m["allocated_bytes_per_message"], b["allocations_per_message"],
                 b["allocated_bytes_per_message"]))
-            self.assertGreaterEqual(m["allocations_per_message"], 1.0)
-            self.assertGreaterEqual(m["allocated_bytes_per_message"], 4096.0)
+            if name == "sender":
+                # the library takes the memory of a message when the context is made: what a message adds is next to nothing
+                self.assertLess(m["allocations_per_message"], 0.5)
+                self.assertLess(m["allocated_bytes_per_message"], 1024.0)
+            else:
+                # receive() makes the buffer it returns, the copy of the message out of the library's memory
+                self.assertGreaterEqual(m["allocations_per_message"], 1.0)
+                self.assertGreaterEqual(m["allocated_bytes_per_message"], 4096.0)
 
     def test_missing_counts_file_is_unavailable(self):
         r = allocs.read_counts("/nonexistent/counts")
