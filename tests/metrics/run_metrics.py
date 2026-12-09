@@ -6,10 +6,11 @@ invariant check of metric_checks.py to each run. A check that applies to no scen
 never exercised does not hold anything.
 
   --capture DIR   also write each run as DIR/NAME.json (the fixtures of selftest.py)
-  --timing        also hold the share of the process's CPU that the window is (metric_checks.CPU_SHARE_MIN). It is a ratio of
-                  CPU times: a process's start and end take most of a short run's CPU under a sanitizer and on a busy host,
-                  so it is not a verdict of the gate; `metrics_selftest` holds the bound on recorded runs. Run it by name on
-                  a quiet host.
+  --timing        also hold the share of the process's CPU that the window is (metric_checks.CPU_SHARE_MIN and CPU_SHARE_MAX). It
+                  is a ratio of CPU times, and the time the context took to write its memory, which is subtracted from the
+                  process's CPU, is a wall-clock time: a process's start and end take most of a short run's CPU under a
+                  sanitizer, and on a busy host the wall time of the start is more than the CPU of the process. So it is not a
+                  verdict of the gate; `metrics_selftest` holds both bounds on recorded runs. Run it by name on a quiet host.
   --alloc-lib LIB libmdp_count_allocs.so of a -Dcount_allocs=true build: one more scenario runs with the allocation
                   counter preloaded. Without it the allocation check applies to no scenario and a loud notice says so.
 """
@@ -166,6 +167,7 @@ def main():
         argv.remove("--timing")
     else:
         mc.CPU_SHARE_MIN = 0.0
+        mc.CPU_SHARE_MAX = float("inf")
     alloc_lib = None
     if "--alloc-lib" in argv:
         i = argv.index("--alloc-lib")

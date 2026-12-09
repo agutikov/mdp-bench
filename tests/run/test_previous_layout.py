@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/previous_layout.py: the files of a build one layout back are upgraded to this tree's layout. The committed example of a
-run is written back to the old layout (the inverse of what the tool does, in this test), upgraded, and must come out as it
+run is written back to the old layout (the inverse of what the tool does, in this test; what the layout before did not have reads 0), upgraded, and must come out as it
 was; the upgraded files validate against the generated schemas; a file already of the current layout is left alone."""
 import copy
 import csv
@@ -19,17 +19,11 @@ import previous_layout as pl  # noqa: E402
 EXAMPLE = os.path.join(ROOT, "tools", "collect", "example")
 
 
-def counters_back(c):
-    return {k: v for k, v in c.items() if k not in pl.ADDED}
-
-
 def summary_back(s):
     s = copy.deepcopy(s)
     s["stats"]["schema"] = pl.STATS
-    s["stats"]["counters"] = counters_back(s["stats"]["counters"])
-    s["stats"].pop("memory")
-    for p in s["stats"]["peers"]:
-        p["counters"] = counters_back(p["counters"])
+    s["stats"]["memory"] = {name: s["stats"]["memory"].get(name, 0) for name in pl.OLD_MEMORY}
+    s["stats"].pop("copies")
     return s
 
 
@@ -49,15 +43,13 @@ class Upgrade(unittest.TestCase):
         with open(os.path.join(EXAMPLE, "series.csv"), newline="") as f:
             rows = [r for r in csv.reader(f) if r[0] in ("run_peer", p["name"])]
         header = rows[0][1:]
-        i = header.index(pl.ADDED[0])
-        n = len(pl.ADDED)
         back = []
         for r in rows[1:]:
             r = r[1:]
             r[header.index("schema")] = str(pl.STATS)
-            back.append(r[:i] + r[i + n:])
+            back.append(r)
         with open(series, "w", newline="") as f:
-            csv.writer(f, lineterminator="\n").writerows([header[:i] + header[i + n:]] + back)
+            csv.writer(f, lineterminator="\n").writerows([header] + back)
         return summary, series, header
 
     def test_upgrade_gives_the_current_layout(self):
@@ -65,12 +57,9 @@ class Upgrade(unittest.TestCase):
             summary, series, current = self.old_files(peer)
             self.assertTrue(pl.upgrade_files(summary, series))
             want = copy.deepcopy(self.record["peers"][peer]["summary"])
-            for name in pl.ADDED:
-                want["stats"]["counters"][name] = 0
-            for p in want["stats"]["peers"]:
-                for name in pl.ADDED:
-                    p["counters"][name] = 0
-            want["stats"]["memory"] = {name: 0 for name in want["stats"]["memory"]}
+            # what the layout before did not have reads 0; what it had keeps its value
+            want["stats"]["memory"] = {name: (v if name in pl.OLD_MEMORY else 0) for name, v in want["stats"]["memory"].items()}
+            want["stats"]["copies"] = {name: 0 for name in want["stats"]["copies"]}
             with open(summary) as f:
                 self.assertEqual(json.load(f), want)
             for path in (summary, series):
@@ -83,8 +72,8 @@ class Upgrade(unittest.TestCase):
         import mdp_tree
         with open(mdp_tree.require_source("docs", "stats-schema.json")) as f:
             schema = json.load(f)
-        self.assertEqual(list(pl.MEMORY), list(schema["$defs"]["memory"]["properties"]))
-        self.assertEqual([c for c in schema["x-csv-columns"] if c in pl.ADDED], list(pl.ADDED))
+        self.assertEqual(list(pl.NEW_MEMORY), list(schema["$defs"]["memory"]["properties"]))
+        self.assertEqual(list(pl.COPIES), list(schema["$defs"]["copies"]["properties"]))
 
     def test_current_files_are_left_alone(self):
         p = self.record["peers"][0]

@@ -1,0 +1,45 @@
+# Large messages through the calls: one-way 64 KiB and 1 MiB at 4 KiB blocks, writing and checking the payload, and 1 MiB with the peers
+# neither writing nor reading it, once through send() and receive() and once through the batch calls (`mdp_peer --api batch`: claim_message(),
+# commit_message(), take(), the payload written into and read from the blocks). The set is for one build: `./run_benchmarks.sh quick BUILD BUILD
+# --set tools/bench/quick_large.toml` reads every point from the same build, A and B being two takes of that build (a build before
+# the lists of blocks cannot take the batch points). The format is that of quick.toml.
+
+budget_s = 105.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "bulk-1m-calls"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "4KiB" }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 MiB, 64 open, the peers write and check the payload, send() and receive()"
+
+[[point]]
+id = "bulk-1m-batch"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "4KiB", api = "batch" }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 MiB, 64 open, the peers write and check the payload, claim_message() and take()"
+
+[[point]]
+id = "bulk-1m-consume-calls"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "4KiB", consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 MiB, 64 open, the peers neither write nor read the payload, send() and receive()"
+
+[[point]]
+id = "bulk-1m-consume-batch"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "4KiB", consume_only = "on", api = "batch" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 MiB, 64 open, the peers neither write nor read the payload, claim_message() and take()"

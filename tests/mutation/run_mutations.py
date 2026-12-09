@@ -14,6 +14,14 @@ mutation must pass every verdict (an unmutated run in the mutation build is a co
   leak_buffer         at the receiver  a buffer the size of the message is never freed            bounded_memory
   stall_drain         at the sender    the confirmation of every 100th message never reaches the  eventual_completion, loss_accounting
                                        application
+  swap_blocks         at the receiver  take() lists the first two blocks of a message of several      integrity (a gap follows: unique_delivery)
+                                       blocks in each other's place
+  early_give_back     at the receiver  take() gives the blocks of a message of several blocks back    integrity (a gap follows: unique_delivery;
+                                       to the pool as it hands the view out                       a stream that does not end: eventual_completion)
+
+(copy_on_commit, commit_message() copying the blocks once more, is caught by the copy test of the library: mdp/tests/mutation_copies.py.)
+
+swap_blocks and early_give_back run with both peers on the batch calls and messages of 8 and 16 blocks.
 
 skip_dedup and stall_drain also run with the traffic on the batch calls (--api batch at both ends), where the outcomes
 come from batch_sender::completed(); skip_dedup once more in consume-only, where the receiver reads the number of a
@@ -100,10 +108,16 @@ MUTATIONS = {
 }
 
 BATCH = ["--api", "batch"]
+BLOCKS = {
+    "swap_blocks": ("receiver", "receiver", ["--count", "1500", "--size", "8KiB", "--outstanding", "32"],
+                    {"integrity"}, {"integrity", "unique_delivery"}, None),
+    "early_give_back": ("receiver", "receiver", ["--count", "3000", "--size", "16KiB", "--outstanding", "64"],
+                        {"integrity"}, {"integrity", "unique_delivery", "eventual_completion"}, None),
+}
 UNREAD = BATCH + ["--consume-only"]
 SKIP_DEDUP, STALL_DRAIN = MUTATIONS["skip_dedup"], MUTATIONS["stall_drain"]
 # (the mutation, what the case is called, the arguments of both peers added to the receiver's and the sender's, the row)
-CASES = [(name, name, [], row) for name, row in MUTATIONS.items()] + [
+CASES = [(name, name, [], row) for name, row in MUTATIONS.items()] + [(name, name, BATCH, row) for name, row in BLOCKS.items()] + [
     ("skip_dedup", "skip_dedup_batch", BATCH, SKIP_DEDUP),
     ("skip_dedup", "skip_dedup_batch_unread", UNREAD, SKIP_DEDUP),
     ("stall_drain", "stall_drain_batch", BATCH, STALL_DRAIN),

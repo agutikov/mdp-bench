@@ -224,6 +224,8 @@ private:
     void generate_batch();
     size_t batch_wanted(int64_t n, int64_t intended, double interval_ns) const;
     size_t send_batch(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now);
+    size_t send_blocks(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now);
+    void fill_blocks(const mdp::message_claim& claim, size_t size, uint64_t seq, int64_t now);
     void fill_slot(mdp::send_slot& slot, size_t size, uint64_t seq, int64_t now) const;
     void count_sent(destination_state& d,
                     size_t to,
@@ -304,7 +306,9 @@ private:
     // what a consume-only receiver knows of the numbers and how many messages carried none
     std::vector<batch_destination> batch_dests_;
     std::optional<mdp::batch_receiver> batch_receiver_;
-    std::vector<uint32_t> batch_sizes_; // of the slots being committed
+    std::vector<uint32_t> batch_sizes_;                   // of the slots being committed
+    std::vector<std::span<std::byte>> written_pieces_;    // the blocks of the message being written (--api batch)
+    std::vector<std::span<const std::byte>> read_pieces_; // the blocks of the message being read (--api batch)
     std::atomic<uint64_t> batch_outstanding_{ 0 };
     number_check numbers_;
     uint64_t rx_unmarked_ = 0;
@@ -539,14 +543,8 @@ void runner::setup()
 
     derive_pace(bulk);
     configure_library(sender);
-    if (opt_.batch_calls) {
-        if (opt_.pat == pattern::reqresp) {
-            throw std::invalid_argument("--api batch: the patterns are uni and bi");
-        }
-        if (sender && sizes_.max() > cfg_.block_size) {
-            throw std::invalid_argument("--api batch: a message is one datagram, so --size is at most the block size, " +
-                                        std::to_string(cfg_.block_size));
-        }
+    if (opt_.batch_calls && opt_.pat == pattern::reqresp) {
+        throw std::invalid_argument("--api batch: the patterns are uni and bi");
     }
     derive_answer_sizes();
     install_faults();
@@ -968,6 +966,30 @@ void runner::open_batch_calls()
         batch_dests_.emplace_back(std::move(*sender), slots);
     }
     batch_sizes_.reserve(opt_.batch_size);
+    const size_t pieces = (sizes_.max() / cfg_.block_size) + 2; // a message of the largest size, and one more for its end
+    written_pieces_.reserve(pieces);
+    read_pieces_.reserve(std::max<size_t>(pieces, (cfg_.message_size_limit() / cfg_.block_size) + 2));
+}
+
+// The blocks of a claim written: the whole test payload, or in consume-only the mark and the number in block 0 and nothing
+// else.
+void runner::fill_blocks(const mdp::message_claim& claim, size_t size, uint64_t seq, int64_t now)
+{
+    if (consume_only_) {
+        payload::mark(std::span<std::byte>(claim.blocks()[0].data, claim.blocks()[0].size), seq);
+        return;
+    }
+    written_pieces_.clear();
+    std::ranges::transform(claim.blocks(), std::back_inserter(written_pieces_), [](const mdp::block_span& b) {
+        return std::span<std::byte>(b.data, b.size);
+    });
+    payload::header h;
+    h.k = payload::kind::data;
+    h.src = id_;
+    h.seq = seq;
+    h.send_ts = latency_sampled(seq) ? static_cast<uint64_t>(now) : 0;
+    static_cast<void>(size);
+    payload::build(written_pieces_, h, verify_);
 }
 
 // One slot written: the whole test payload, or in consume-only the mark and the number and nothing else.
@@ -1024,6 +1046,9 @@ void runner::count_sent(destination_state& d,
 // room, or the library refused, which fails the run).
 size_t runner::send_batch(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now)
 {
+    if (sizes_.max() > cfg_.block_size) {
+        return send_blocks(to, want, intended, interval_ns, rng, now);
+    }
     destination_state& d = dests_[to];
     const mdp::claim_result claim = batch_dests_[to].sender.claim(want);
     if (claim.slots.empty()) {
@@ -1044,6 +1069,40 @@ size_t runner::send_batch(size_t to, size_t want, int64_t intended, double inter
     }
     count_sent(d, to, done.first, done.count, now, intended, interval_ns);
     return done.count;
+}
+
+// Messages of several blocks: each is claimed as the blocks it needs, written in place and committed; the messages sent (0:
+// no room, or the library refused, which fails the run).
+size_t runner::send_blocks(size_t to, size_t want, int64_t intended, double interval_ns, std::mt19937_64& rng, int64_t now)
+{
+    destination_state& d = dests_[to];
+    batch_sizes_.clear();
+    mdp::msg_id first = 0;
+    for (size_t k = 0; k < want; k++) {
+        const auto size = static_cast<size_t>(sizes_.sample(rng));
+        mdp::claim_message_result c = batch_dests_[to].sender.claim_message(size);
+        if (c.status != mdp::send_status::ok) {
+            if (c.status != mdp::send_status::queue_full) {
+                fail(std::string("claim_message failed: ") + mdp::to_string(c.status));
+            }
+            break;
+        }
+        fill_blocks(c.claim, size, d.seq + 1 + k, now);
+        const mdp::commit_result done = batch_dests_[to].sender.commit_message(c.claim);
+        if (done.status != mdp::send_status::ok || done.count != 1) {
+            fail(std::string("commit_message failed: ") + mdp::to_string(done.status));
+            break;
+        }
+        if (k == 0) {
+            first = done.first;
+        }
+        batch_sizes_.push_back(static_cast<uint32_t>(size));
+    }
+    if (batch_sizes_.empty()) {
+        return 0;
+    }
+    count_sent(d, to, first, batch_sizes_.size(), now, intended, interval_ns);
+    return batch_sizes_.size();
 }
 
 void runner::take_outcomes(batch_destination& to, const mdp::completion& range, int64_t now)
@@ -1225,8 +1284,9 @@ void runner::generate_batch()
 // One view of a received message; true when it is a good load message that was not received before.
 bool runner::take_view(const mdp::received_view& v, int64_t now)
 {
-    const std::span<const std::byte> in = v.payload;
-    if (consume_only_ && in.size() != payload::header_size) {
+    const bool several = v.blocks.size() > 1;
+    const std::span<const std::byte> in = several ? std::span<const std::byte>(v.blocks[0].data, v.blocks[0].size) : v.payload;
+    if (consume_only_ && v.size != payload::header_size) {
         uint64_t number = 0;
         if (!payload::read_mark(in, number)) {
             rx_unmarked_++; // from a peer that does not number what it sends
@@ -1235,10 +1295,19 @@ bool runner::take_view(const mdp::received_view& v, int64_t now)
         return numbers_.take(v.peer, number);
     }
     payload::header h;
-    const verdict r = verifier_.check(v.peer, in, h);
+    verdict r{};
+    if (several) { // checked where the library placed it, block by block
+        read_pieces_.clear();
+        std::ranges::transform(v.blocks, std::back_inserter(read_pieces_), [](const mdp::block_view& b) {
+            return std::span<const std::byte>(b.data, b.size);
+        });
+        r = verifier_.check(v.peer, read_pieces_, h);
+    } else {
+        r = verifier_.check(v.peer, in, h);
+    }
     if (r == verdict::mismatch) {
         if (mismatch_logged_++ < mismatches_logged) {
-            log_->warn("verification failed: message {} from peer {} ({} bytes)", v.id, v.peer, in.size());
+            log_->warn("verification failed: message {} from peer {} ({} bytes)", v.id, v.peer, v.size);
         }
         return false;
     }
@@ -1262,10 +1331,10 @@ void runner::on_views(std::span<const mdp::received_view> views)
     uint64_t bytes = 0;
     size_t largest = 0;
     for (const auto& v : views) {
-        largest = std::max(largest, v.payload.size());
+        largest = std::max<size_t>(largest, v.size);
         if (take_view(v, now)) {
             good++;
-            bytes += v.payload.size();
+            bytes += v.size;
         }
     }
     rx_messages_ += views.size();

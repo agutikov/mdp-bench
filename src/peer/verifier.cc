@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <map>
 #include <mutex>
+#include <numeric>
 #include <span>
 
 namespace peer {
@@ -46,7 +47,18 @@ bool mark_seen(stream_state& s, uint64_t seq)
 
 verdict verifier::check(source_ref from, std::span<const std::byte> in, payload::header& h)
 {
-    const auto problem = payload::check(in, verify_, h);
+    return judge(from, payload::check(in, verify_, h), h, in.size());
+}
+
+verdict verifier::check(source_ref from, payload::pieces in, payload::header& h)
+{
+    const size_t size =
+        std::accumulate(in.begin(), in.end(), size_t{ 0 }, [](size_t sum, const auto& p) { return sum + p.size(); });
+    return judge(from, payload::check(in, verify_, h), h, size);
+}
+
+verdict verifier::judge(source_ref from, payload::problem problem, payload::header& h, size_t size)
+{
     std::scoped_lock lock(m_);
     t_.messages++;
     if (problem != payload::problem::none) {
@@ -66,7 +78,7 @@ verdict verifier::check(source_ref from, std::span<const std::byte> in, payload:
             return verdict::control;
         }
         t_.ok++;
-        t_.ok_bytes += in.size();
+        t_.ok_bytes += size;
         return verdict::ok;
     }
     // A peer is one source.
@@ -104,12 +116,12 @@ verdict verifier::check(source_ref from, std::span<const std::byte> in, payload:
     }
     s.max_seen = std::max(s.max_seen, h.seq);
     s.received++;
-    s.bytes += in.size();
+    s.bytes += size;
     const uint64_t d = hash(h.src, key.cls, h.seq, h.size);
     s.digest += d;
     t_.digest += d;
     t_.ok++;
-    t_.ok_bytes += in.size();
+    t_.ok_bytes += size;
     return verdict::ok;
 }
 

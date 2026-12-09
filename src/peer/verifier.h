@@ -74,6 +74,8 @@ public:
 
     // Checks one received message. `h` is valid for ok, control and duplicate.
     verdict check(source_ref from, std::span<const std::byte> in, payload::header& h);
+    // The same for a message in pieces (the blocks of one of several blocks).
+    verdict check(source_ref from, payload::pieces in, payload::header& h);
 
     // The peer started a new run: its next message may come from another source.
     void forget_peer(source_ref from);
@@ -87,6 +89,7 @@ public:
 
 private:
     static uint64_t hash(uint32_t src, int cls, uint64_t seq, uint32_t size);
+    verdict judge(source_ref from, payload::problem problem, payload::header& h, size_t size);
 
     bool verify_;
     mutable std::mutex m_;

@@ -6,12 +6,13 @@ writes (summary, verdicts, statistics, series) have the layout of its time. The 
 runner upgrades the files of such a run in place right after the processes end, keeping each original beside it with the
 suffix `.previous-layout`. Only the layout directly before the current one is known; an older one is refused by the schemas.
 
-What changed from that layout to this one (the memory budget):
+What changed from that layout to this one (messages of several blocks as lists of blocks):
 
-  statistics, version 14 -> 15   the counters `peers_refused_limit`, `messages_refused_memory` and `window_span_dropped` are new (in the
-                                 instance, in every peer, and as columns of the series): a build without a budget refused nothing and
-                                 dropped nothing beyond a span, so they are 0; the section `memory` is new: a build without a budget
-                                 has no figures of one, and every field of the section reads 0
+  statistics, version 15 -> 16   the section `memory` has the pools of blocks (`block_bytes`, `max_send_message_size`, `blocks_send*`,
+                                 `blocks_reassembly*`) and the records' heap as `records_*` where it had the heap of larger messages
+                                 (`large_*`): a figure that was in the section before keeps its value, one that is new reads 0 (a build
+                                 before had no pools of blocks to count); the section `copies` is new and every field of it reads 0:
+                                 a build before did not count the bytes it copied
   summary, verdicts              unchanged
 
   tools/previous_layout.py SUMMARY.json SERIES.csv    upgrade the files of one process (prints `upgraded` or `current`)
@@ -22,22 +23,19 @@ import os
 import sys
 
 SUFFIX = ".previous-layout"
-STATS = 14  # the statistics layout before the current one
-ADDED = ("peers_refused_limit", "messages_refused_memory", "window_span_dropped")
-AFTER = "datagrams_refused_mtu"  # the counter the new ones follow
-MEMORY = ("limit_bytes", "region_bytes", "start_ns", "used_bytes", "peers_max", "peers_in_use", "peers_high_water", "peer_unit_bytes",
-          "max_message_size", "span", "slots", "slots_in_use", "slots_high_water", "slots_refused", "large_bytes", "large_in_use",
-          "large_high_water", "large_refused", "nodes_bytes", "nodes_used", "delivery_entries", "delivery_blocks_refused")
-MEMORY_AFTER = "trace"  # the section the new one follows
-
-
-def _counters(counters):
-    out = {}
-    for key, value in counters.items():
-        out[key] = value
-        if key == AFTER:
-            out.update({name: 0 for name in ADDED})
-    return out
+STATS = 15  # the statistics layout before the current one
+# The fields of the section `memory` in that layout, and of the group `copies` in this one.
+OLD_MEMORY = ("limit_bytes", "region_bytes", "start_ns", "used_bytes", "peers_max", "peers_in_use", "peers_high_water", "peer_unit_bytes",
+              "max_message_size", "span", "slots", "slots_in_use", "slots_high_water", "slots_refused", "large_bytes", "large_in_use",
+              "large_high_water", "large_refused", "nodes_bytes", "nodes_used", "delivery_entries", "delivery_blocks_refused")
+COPIES = ("in_bytes", "placed_bytes", "out_bytes", "linearized_bytes")
+NEW_MEMORY = ("limit_bytes", "region_bytes", "start_ns", "used_bytes", "peers_max", "peers_in_use", "peers_high_water", "peer_unit_bytes",
+              "max_message_size", "max_send_message_size", "span", "slots", "slots_in_use", "slots_high_water", "slots_refused",
+              "block_bytes", "blocks_send", "blocks_send_in_use", "blocks_send_high_water", "blocks_send_refused", "blocks_reassembly",
+              "blocks_reassembly_in_use", "blocks_reassembly_high_water", "blocks_reassembly_refused", "records_bytes",
+              "records_in_use", "records_high_water", "records_refused", "nodes_bytes", "nodes_used", "delivery_entries",
+              "delivery_blocks_refused")
+AFTER = "memory"  # the section the new one follows
 
 
 def upgrade_stats(stats):
@@ -45,14 +43,12 @@ def upgrade_stats(stats):
     for key, value in stats.items():
         if key == "schema":
             out[key] = STATS + 1
-        elif key == "counters":
-            out[key] = _counters(value)
-        elif key == "peers":
-            out[key] = [dict(p, counters=_counters(p["counters"])) for p in value]
+        elif key == "memory":
+            out[key] = {name: value.get(name, 0) for name in NEW_MEMORY}
         else:
             out[key] = value
-        if key == MEMORY_AFTER:
-            out["memory"] = {name: 0 for name in MEMORY}
+        if key == AFTER:
+            out["copies"] = {name: 0 for name in COPIES}
     return out
 
 
@@ -63,16 +59,16 @@ def upgrade_summary(summary):
 
 
 def upgrade_series(rows):
-    """The rows of a series file (lists of text) of the previous layout, as of the current one."""
+    """The rows of a series file (lists of text) of the previous layout, as of the current one: the columns are the same, the
+    layout number is not."""
     header = rows[0]
-    at = header.index(AFTER) + 1
     schema = header.index("schema")
-    out = [header[:at] + list(ADDED) + header[at:]]
+    out = [header]
     for r in rows[1:]:
         r = list(r)
         if r[schema] == str(STATS):
             r[schema] = str(STATS + 1)
-        out.append(r[:at] + ["0"] * len(ADDED) + r[at:])
+        out.append(r)
     return out
 
 

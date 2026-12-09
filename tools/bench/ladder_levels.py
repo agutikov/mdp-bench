@@ -116,11 +116,28 @@ SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8
 BATCH = ["--send", "claim", "--recv", "take"]
 
 
+# Messages of 4 KiB and more through every call of the data path (S28): (size, block_size, messages open at a time), and the rows of
+# the page: (key, what the application calls, the arguments, from which size on: a message of one datagram or of several blocks).
+LARGE = ((4096, 4096, 1024), (8192, 8192, 512), (65536, 8192, 64), (65536, 4096, 64), (1048576, 4096, 8), (1048576, 8192, 8))
+LARGE_CALLS = (
+    ("a", "send(), poll_events(), receive()", [], "any", (1, 1, 1, 0)),
+    ("b", "send(), poll_events(), take(), release()", ["--recv", "take"], "any", (1, 1, 0, 0)),
+    ("c", "claim(), commit(), completed(), receive()", ["--send", "claim"], "one", (0, 1, 1, 0)),
+    ("d", "claim(), commit(), completed(), take(), release()", ["--send", "claim", "--recv", "take"], "one", (0, 1, 0, 0)),
+    ("e", "claim_message(), commit_message(), completed(), receive()", ["--send", "claim-message"], "many", (0, 1, 1, 0)),
+    ("f", "claim_message(), commit_message(), completed(), take(), release()", ["--send", "claim-message", "--recv", "take"], "many", (0, 1, 0, 0)),
+    ("g", "row f, then linearize() into the application's buffer", ["--send", "claim-message", "--recv", "take-linearize"], "many", (0, 1, 0, 1)),
+)
+
+
 def calls_cases():
     def c(key, label, args=(), build="main", group="api"):
         return Case("c-" + key, group, label, "calls", args=list(args), build=build)
 
-    return [
+    large = [Case("c-large-%d-%d-%s" % (size, block, key), "large", what, "calls", args=["--size", str(size), "--block", str(block), "--window", str(window)] + list(args),
+                  build="main", copies=copies)
+             for size, block, window in LARGE for key, what, args, where, copies in LARGE_CALLS if where in ("any", "one" if size <= block else "many")]
+    return large + [
         c("base", "send(), outcomes by poll_events() waiting, receive() of up to 256 waiting"),
         c("send-batch", "send_batch() of 62", ["--send", "batch"]),
         c("send-list", "send() to a list of one peer", ["--send", "list"]),
@@ -186,7 +203,6 @@ def peer_cases():
         c("pause50us", "keys", "send_wait_pause=50us", config="send_wait_pause=50us"),
         c("pause500us", "keys", "send_wait_pause=500us", config="send_wait_pause=500us"),
         c("pause2ms", "keys", "send_wait_pause=2ms", config="send_wait_pause=2ms"),
-        c("from-payload", "keys", "send_from_payload=true (blocks only: nothing to a message of one datagram)", config="send_from_payload=true"),
         c("rx-gather50us", "keys", "receive_gather_pause=50us", config="receive_gather_pause=50us"),
         c("rx-gather200us", "keys", "receive_gather_pause=200us", config="receive_gather_pause=200us"),
         c("rx-gather1ms", "keys", "receive_gather_pause=1000us", config="receive_gather_pause=1000us"),
@@ -334,10 +350,17 @@ class Runner:
     def run_calls(self, case):
         argv = ["taskset", "-c", LIBRARY_CPUS, self.program("mdp_calls", case.how["build"])] + case.how["args"] + self.window()
         doc, status = document(argv)
+        expected = case.how.get("copies")
+        if expected:  # a row whose copies are not the ones of its calls fails the take
+            got = doc["copies_bytes_per_message"]
+            size = doc["config"]["message_bytes"]
+            if any(abs(got[k] / size - e) > 0.01 for k, e in zip(("in", "placed", "out", "linearized"), expected)):
+                raise RuntimeError("%s: copies a message %s, expected %s times the size" % (case.key, got, expected))
         sides = {side: doc[side]["cpu_ns_per_message"] for side in ("sender", "receiver")}
         return {"rate": doc["rates"]["messages_per_s"], "send_ns": sum(sides["sender"].values()), "recv_ns": sum(sides["receiver"].values()),
                 "threads": {"%s/%s" % (side, n): v for side, t in sides.items() for n, v in t.items()},
                 "calls": {side: doc[side]["calls_per_message"] for side in sides}, "functions": doc["functions"],
+                "copies": doc["copies_bytes_per_message"], "size": doc["config"]["message_bytes"],
                 "repair": doc["repair"], "delivered": doc["accounting"]["delivered"],
                 "all_once": doc["accounting"]["all_once"], "exit": status, "command": ["mdp_calls"] + case.how["args"], "build": case.how["build"]}
 

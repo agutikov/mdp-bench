@@ -5,13 +5,13 @@ Generated from the schemas of its parts and `tools/collect/fields.py` by `tools/
 A run is a folder with two files. `run.json` is one record of everything the run produced: what it ran on, for every
 peer the summary `mdp_peer` wrote, what the collectors read of its process and the host, its verdicts, and the verdicts
 of the run. `series.csv` is the statistics time series of every peer, one row per sample and scope. The machine-readable
-form of both is [run-schema.json](run-schema.json) (record layout version 5); `tools/validate_run.py DIR` checks a
+form of both is [run-schema.json](run-schema.json) (record layout version 6); `tools/validate_run.py DIR` checks a
 run against it: an unknown field, a missing field or a value of the wrong kind is an error.
 
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 5, statistics 15, verdicts 3, collectors 1, fingerprint 1.
+Versions of the parts: summary 5, statistics 16, verdicts 3, collectors 1, fingerprint 1.
 
 ## `run.json`
 

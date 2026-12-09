@@ -55,6 +55,14 @@ uint32_t crc32(uint32_t crc, std::span<const std::byte> data);
 // (header.size is set to out.size()). out.size() must be at least header_size.
 void build(std::span<std::byte> out, header h, bool verify);
 
+// A message in several pieces, the blocks of a message of several blocks the library holds: every piece but the last is a
+// multiple of eight bytes (a block is), the first holds the header.
+using pieces = std::span<const std::span<const std::byte>>;
+using pieces_to_write = std::span<const std::span<std::byte>>;
+
+// The same message written into pieces: the header into the first, the fill and the checksum across them.
+void build(pieces_to_write out, header h, bool verify);
+
 enum class problem : uint8_t
 {
     none,
@@ -75,5 +83,8 @@ bool read_mark(std::span<const std::byte> in, uint64_t& seq);
 // Parses and, when `verify`, checks size, checksum and fill. `h` is filled when
 // the header could be read (problem other than too_short / bad_magic).
 problem check(std::span<const std::byte> in, bool verify, header& h);
+
+// The same for a message in pieces.
+problem check(pieces in, bool verify, header& h);
 
 } // namespace peer::payload

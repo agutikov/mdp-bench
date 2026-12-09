@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <numeric>
 #include <span>
 
 namespace peer::payload {
@@ -128,6 +129,73 @@ uint32_t payload_crc(std::span<const std::byte> in)
     return crc32(c, in.subspan(header_size));
 }
 
+// The fill over the pieces of a message: word i of the body is the same wherever the pieces cut it (a piece but the last is
+// whole words, and the body starts at a multiple of eight).
+template<class Piece, class Visit>
+bool walk_fill(std::span<const Piece> in, const header& h, const Visit& visit)
+{
+    uint64_t i = 0;
+    size_t skip = header_size;
+    for (size_t k = 0; k < in.size(); k++) {
+        const size_t size = in[k].size();
+        if (size < skip) {
+            return false;
+        }
+        if (!visit(in[k].data() + skip, size - skip, i, k + 1 == in.size(), h)) {
+            return false;
+        }
+        i += (size - skip) / word64_bytes;
+        skip = 0;
+    }
+    return true;
+}
+
+void write_fill_in(std::byte* at, size_t n, uint64_t first_word, bool last, const header& h)
+{
+    size_t off = 0;
+    uint64_t i = first_word;
+    for (; off + word64_bytes <= n; off += word64_bytes, i++) {
+        put64(at + off, fill_word(h, i));
+    }
+    if (off < n && last) {
+        std::array<std::byte, word64_bytes> tail{};
+        put64(tail.data(), fill_word(h, i));
+        std::memcpy(at + off, tail.data(), n - off);
+    }
+}
+
+bool fill_ok_in(const std::byte* at, size_t n, uint64_t first_word, bool last, const header& h)
+{
+    size_t off = 0;
+    uint64_t i = first_word;
+    for (; off + word64_bytes <= n; off += word64_bytes, i++) {
+        if (get64(at + off) != fill_word(h, i)) {
+            return false;
+        }
+    }
+    if (off < n) {
+        if (!last) {
+            return false;
+        }
+        std::array<std::byte, word64_bytes> tail{};
+        put64(tail.data(), fill_word(h, i));
+        return std::memcmp(at + off, tail.data(), n - off) == 0;
+    }
+    return true;
+}
+
+// The checksum of the whole payload in pieces, the crc field read as zero.
+template<class Piece>
+uint32_t payload_crc_in(std::span<const Piece> in)
+{
+    static constexpr std::array<std::byte, word32_bytes> zero{};
+    uint32_t c = crc32(0, std::span<const std::byte>(in[0]).first(offset_crc));
+    c = crc32(c, zero);
+    c = crc32(c, std::span<const std::byte>(in[0]).subspan(header_size));
+    return std::accumulate(
+        in.begin() + 1, in.end(), c, [](uint32_t sum, const Piece& p) { return crc32(sum, std::span<const std::byte>(p)); });
+}
+
 } // namespace
 
 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers): CRC-32, slicing by eight
@@ -179,6 +247,37 @@ void build(std::span<std::byte> out, header h, bool verify)
     }
 }
 
+void build(pieces_to_write out, header h, bool verify)
+{
+    const size_t total =
+        std::accumulate(out.begin(), out.end(), size_t{ 0 }, [](size_t sum, const auto& p) { return sum + p.size(); });
+    h.size = static_cast<uint32_t>(total);
+    h.crc = 0;
+    std::byte* p = out[0].data();
+    put64(p + offset_magic, h.magic);
+    put32(p + offset_kind, static_cast<uint32_t>(h.k));
+    put32(p + offset_src, h.src);
+    put64(p + offset_seq, h.seq);
+    put64(p + offset_send_ts, h.send_ts);
+    put64(p + offset_ref_seq, h.ref_seq);
+    put64(p + offset_ref_ts, h.ref_ts);
+    put32(p + offset_size, h.size);
+    put32(p + offset_crc, 0);
+    if (verify) {
+        walk_fill<std::span<std::byte>>(out, h, [](std::byte* at, size_t n, uint64_t i, bool last, const header& hh) {
+            write_fill_in(at, n, i, last, hh);
+            return true;
+        });
+        put32(p + offset_crc, payload_crc_in(out));
+#ifdef MDP_MUTATIONS
+        constexpr uint64_t corrupted_every = 7;
+        if (mutation::active("corrupt_after_crc") && h.k != kind::eos && h.seq % corrupted_every == 0 && total > header_size) {
+            out[0][header_size] ^= std::byte{ 1 }; // after the checksum was computed
+        }
+#endif
+    }
+}
+
 void mark(std::span<std::byte> out, uint64_t seq)
 {
     put64(out.data() + offset_magic, magic);
@@ -192,6 +291,45 @@ bool read_mark(std::span<const std::byte> in, uint64_t& seq)
     }
     seq = get64(in.data() + offset_seq);
     return true;
+}
+
+problem check(pieces in, bool verify, header& h)
+{
+    if (in.empty() || in[0].size() < header_size) {
+        return problem::too_short;
+    }
+    const size_t total =
+        std::accumulate(in.begin(), in.end(), size_t{ 0 }, [](size_t sum, const auto& p) { return sum + p.size(); });
+    const std::byte* p = in[0].data();
+    h.magic = get64(p + offset_magic);
+    if (h.magic != magic) {
+        return problem::bad_magic;
+    }
+    h.k = static_cast<kind>(get32(p + offset_kind));
+    h.src = get32(p + offset_src);
+    h.seq = get64(p + offset_seq);
+    h.send_ts = get64(p + offset_send_ts);
+    h.ref_seq = get64(p + offset_ref_seq);
+    h.ref_ts = get64(p + offset_ref_ts);
+    h.size = get32(p + offset_size);
+    h.crc = get32(p + offset_crc);
+    if (h.k != kind::data && h.k != kind::request && h.k != kind::response && h.k != kind::eos) {
+        return problem::bad_kind;
+    }
+    if (h.size != total) {
+        return problem::bad_size;
+    }
+    if (!verify) {
+        return problem::none;
+    }
+    if (payload_crc_in(in) != h.crc) {
+        return problem::bad_crc;
+    }
+    const bool ok = walk_fill<std::span<const std::byte>>(
+        in, h, [](const std::byte* at, size_t n, uint64_t i, bool last, const header& hh) {
+            return fill_ok_in(at, n, i, last, hh);
+        });
+    return ok ? problem::none : problem::bad_fill;
 }
 
 problem check(std::span<const std::byte> in, bool verify, header& h)

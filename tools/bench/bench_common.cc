@@ -576,7 +576,8 @@ std::string account::stats_json(const finish_info& f) const
     out += ",\"recovery_histograms\":false,\"recovery\":" + rec;
     out +=
         ",\"trace\":{\"capacity\":0,\"records\":0,\"overwritten\":0}"; // a baseline has no budget: its memory section is zeros
-    out += ",\"memory\":" + object(sf::memory, std::size(sf::memory)) + ",\"peers\":[]}";
+    out += ",\"memory\":" + object(sf::memory, std::size(sf::memory));
+    out += ",\"copies\":" + object(sf::copies, std::size(sf::copies)) + ",\"peers\":[]}"; // and it does not count its copies
     return out;
 }
 
