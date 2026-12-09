@@ -29,7 +29,7 @@ import series as collect_series  # noqa: E402
 LOCAL = "127.0.0.1"
 COMMON = ["--log-level", "warn", "--stats-interval", "50ms", "--linger", "200ms", "--drain-timeout", "30s"]
 FAST = ("packet_retransmission_timeout=20ms,peer_heartbeat_delay=10ms,retransmission_retry_limit=60,"
-        "latency_histograms=true,message_trace_capacity=32,recovery_histograms=true")
+        "latency_histograms=true,message_trace_capacity=32,recovery_histograms=true,memory_limit=96M,max_peers=4")
 BLOCK = 1024
 
 
