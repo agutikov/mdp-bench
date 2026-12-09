@@ -81,6 +81,14 @@ def test_datagram_sizes_set():
     check(bound <= doc["budget_s"], "datagram sizes: the bound of a pass, %.1f s, is inside the budget of %g s" % (bound, doc["budget_s"]))
     got = q.read_thresholds(os.path.join(ROOT, "tools", "bench", "quick_thresholds_datagram_sizes.toml"))
     check(got and {pid for pid, _ in got} == {p.id for p in points}, "every point of the set of datagram sizes has thresholds of its own")
+    doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_batch.toml"))
+    check([p.id for p in points] == ["oneway-1k-consume-calls", "oneway-1k-consume-batch"], "the batch set: the point through the single calls and through the batch calls")
+    for p in points:
+        run = next(r for r in __import__("plan").expand(p.sweep_of(run_tool.load_sweep)) if r["variant"] == q.VARIANT)
+        argv = [pr["argv"] for pr in run["processes"] if pr["argv"][0] == "{mdp_peer}"]
+        check(bool(argv) and all(("--consume-only" in a) and (("--api" in a) == p.id.endswith("-batch")) for a in argv),
+              "%s: consume-only, and --api batch on the peers of the batch point only: %s" % (p.id, argv))
+    check(q.planned_bound(doc, points, run_tool.load_sweep) <= doc["budget_s"], "the batch set: the bound of a pass is inside its budget")
     doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_peers_long.toml"))
     check([p.id for p in points] == ["peers-16"] and points[0].duration_s == 30 and q.planned_bound(doc, points, run_tool.load_sweep) <= doc["budget_s"],
           "the long window of peers-16: one point, 30 s, inside its budget")

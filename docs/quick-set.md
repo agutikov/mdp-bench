@@ -122,6 +122,12 @@ once may be wider the next time, and a delta near a threshold is retaken.
 A third set has one point, `peers-16` with a window of 30 s (`tools/bench/quick_peers_long.toml`): in the 7 s above the run ends while the sender's queue and the
 confirmation entries are still filling, `bounded_memory` then fails in some runs of an unchanged library, and the long window tells that from memory that keeps growing.
 
+A fourth set reads the batch calls (`tools/bench/quick_batch.toml`): the one-way 1 KiB point with the peers neither writing nor reading the payload, 4096
+messages open, once through `send()` and `receive()` and once through `claim()`, `commit()`, `take()` and `release()` (`mdp_peer --api batch`, the sweep parameter
+`api`). A build before the batch calls cannot take the second point, so the set is for one build, given twice; it has no thresholds of its own and judges nothing.
+
+    ./run_benchmarks.sh quick BUILD BUILD --rounds 6 --out DIR --set tools/bench/quick_batch.toml
+
 ## Measured cost
 
 Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in

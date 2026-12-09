@@ -495,7 +495,7 @@ Parameters (`sweep.py` `PARAMS`: unit, range and default of each): `pattern`, `s
 `outstanding`, `offered_load` (percent of the closed-loop maximum the runner calibrates for the same point, `max`, or
 `overload` = 150 % of it), `offload`, `tcp_buffer`, `transfer` (a large transfer to the same responder, one message at a
 time), `duplication`, `reorder`, `burst_loss` (`"PCT:LEN"`), `outage`, `burst_drop` (datagrams dropped once in a burst),
-`peer_restart` (seconds a killed responder stays down), `consume_only` (`on`: the MDP peers neither write nor read the payload, `mdp_peer --consume-only`; the quick set's consume-only points), `hold` (seconds one chosen request is held back: every transmission of it is dropped by `tools/udp_shim.py`, which is then on the path; `0s` holds nothing and is the reference), `heterogeneous` (named per-peer recipes).
+`peer_restart` (seconds a killed responder stays down), `consume_only` (`on`: the MDP peers neither write nor read the payload, `mdp_peer --consume-only`; the quick set's consume-only points), `api` (`batch`: the MDP peers use the batch calls, `mdp_peer --api batch`; `tools/bench/quick_batch.toml`), `hold` (seconds one chosen request is held back: every transmission of it is dropped by `tools/udp_shim.py`, which is then on the path; `0s` holds nothing and is the reference), `heterogeneous` (named per-peer recipes).
 
 ## Classes
 

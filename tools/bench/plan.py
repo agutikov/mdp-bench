@@ -194,6 +194,8 @@ def processes(sweep, p, variant_name, repeat):
                 a += ["--sockbuf", str(p["sockbuf"])]
             if p["consume_only"] == "on":
                 a += ["--consume-only"]
+            if p["api"] == "batch":
+                a += ["--api", "batch"]
         else:
             a += ["--quiet", "--profile", "bulk" if sweep.klass == "bulk" else "iops"]
             if variant_name == "tcp_framed" and p["tcp_buffer"] != "default":

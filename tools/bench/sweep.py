@@ -253,6 +253,7 @@ PARAMS = {
     "hold": (parse_hold, None, "seconds one chosen request is held back (every transmission of it dropped, tools/udp_shim.py), or none; 0 puts the shim on the path and holds nothing"),
     "heterogeneous": (_enum(*HETEROGENEOUS), "none", "per-peer conditions"),
     "consume_only": (_enum("off", "on"), "off", "the peers neither write nor read the payload (mdp_peer --consume-only, MDP only): counted only, nothing verified"),
+    "api": (_enum("calls", "batch"), "calls", "the library's calls the peers' traffic goes through (mdp_peer --api, MDP only): send() and receive(), or claim()/commit() and take()/release()"),
 }
 # Parameters that describe how the variants are built, not what they do: every variant takes them.
 BUILD_PARAMS = ("block_size", "max_message_size", "checksum", "buildtype")
@@ -288,7 +289,7 @@ class Variant:
 
 COMMON_SUPPORT = {"pattern", "size", "cores", "outstanding", "peers", "topology", "offered_load"}
 NETWORK = {"mtu", "loss", "rtt", "offload", "duplication", "reorder", "burst_loss", "outage", "heterogeneous"}
-MDP_ONLY = {"answer_size", "transfer", "burst_drop", "peer_restart", "hold", "block_size", "max_message_size", "checksum", "consume_only"}
+MDP_ONLY = {"answer_size", "transfer", "burst_drop", "peer_restart", "hold", "block_size", "max_message_size", "checksum", "consume_only", "api"}
 
 
 def _need(*paths):

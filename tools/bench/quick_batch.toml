@@ -1,0 +1,27 @@
+# The line, through the batch calls: the one-way 1 KiB point of the quick set's sizes with the peers neither writing nor reading the
+# payload, once through send() and receive() and once through claim() / commit() and take() / release() (`mdp_peer --api batch`), at 4096
+# messages open. The set is for one build: `./run_benchmarks.sh quick BUILD BUILD --set tools/bench/quick_batch.toml` reads both points of
+# it from the same build, A and B being two takes of that build (a build before the batch calls cannot take the second point). The format is
+# that of quick.toml.
+
+budget_s = 105.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "oneway-1k-consume-calls"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 KiB, the peers neither write nor read the payload, send() and receive()"
+
+[[point]]
+id = "oneway-1k-consume-batch"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on", api = "batch" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 KiB, the peers neither write nor read the payload, the batch calls"
