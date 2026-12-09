@@ -189,6 +189,8 @@ def processes(sweep, p, variant_name, repeat):
             cfg = ["checksum=%s" % p["checksum"], "latency_histograms=true", "recovery_histograms=true"]
             if p["max_message_size"] != sw.max_message_size_for(p["block_size"]):
                 cfg.append("max_message_size=%d" % p["max_message_size"])
+            if p["memory_limit"] != "default":
+                cfg.append("memory_limit=%d" % p["memory_limit"])
             a += ["--config", ";".join(cfg)]
             if p["sockbuf"] != "default":
                 a += ["--sockbuf", str(p["sockbuf"])]

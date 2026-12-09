@@ -1,5 +1,5 @@
 {
- "run_schema": 4,
+ "run_schema": 5,
  "fingerprint": {
   "fingerprint_version": 1,
   "kernel": {
@@ -84,6 +84,7 @@
      "-std=c++23",
      "-O3",
      "-DMDP_SENDER_WINDOW_RING",
+     "-fno-semantic-interposition",
      "-fPIC",
      "-DSPDLOG_SHARED_LIB",
      "-DSPDLOG_COMPILED_LIB",
@@ -96,8 +97,8 @@
   },
   "git": {
    "available": true,
-   "commit": "d069d014318657704d03f8243e7ee1b487cbbdc9",
-   "dirty": true
+   "commit": "28b5e03a9aab999306b274228a693da76fd232c4",
+   "dirty": false
   },
   "python": "3.14.10",
   "label": "measurement host: AC power, profile=performance, governor=performance"
@@ -111,9 +112,9 @@
     "profile": "iops",
     "pattern": "reqresp",
     "role": "both",
-    "source_id": 60802,
-    "listen": "127.0.0.1:60802",
-    "destinations": "127.0.0.1:34627@1",
+    "source_id": 37075,
+    "listen": "127.0.0.1:37075",
+    "destinations": "127.0.0.1:54906@1",
     "size_spec": "4KiB",
     "rate_spec": "max",
     "mode": "closed_loop",
@@ -121,14 +122,14 @@
     "verify": true,
     "seed": 1,
     "checksum": "off",
-    "library_config": "listen=127.0.0.1:0;log_level=warning;peer_start_heartbeat_timeout=30s;peer_heartbeat_delay=10ms;peer_heartbeat_timeout=10s;confirmation_repeat_delay=0s;max_confirmation_delay=10ms;packet_retransmission_timeout=20ms;retransmission_retry_limit=60;checksum=off;block_size=1024;max_message_size=0;max_enqueued_messages=100000;max_enqueued_packets=131072;max_pending_confirmations=1000000;max_rx_queue=100000;max_incomplete_messages=1024;max_reassembly_bytes=0;reassembly_timeout=30s;max_tracked_messages=100000;max_pending_events=100000;socket_receive_buffer=16777216;socket_send_buffer=16777216;engine_cpu=any;engine_idle=spin_then_sleep;engine_spin=50us;latency_histograms=false;message_trace_capacity=0;recovery_histograms=false;receive_slots=1024;send_slots=1024;max_data_datagrams_per_peer=32;block_share_percent=50;receive_clock=datagram;peer_traffic_counters=true;send_wait=gather_by_rate;send_wait_pause=200us;send_wait_interval=10us;send_wait_min_datagrams=2;send_from_payload=false;send_segmentation=true;send_segmentation_max_message=4194304;receive_gather_pause=0s;receive_coalescing=true;max_confirmation_datagrams_per_peer=32;max_closing_datagrams_per_peer=4;max_rx_held_datagrams=100000;max_backoff_doublings=6;max_datagrams_in_flight=2048;watermark_announce_ids=1024;early_retransmission_distance=64;confirmation_hold_percent=50;blocks_per_progress_report=256",
+    "library_config": "listen=127.0.0.1:0;log_level=warning;peer_start_heartbeat_timeout=30s;peer_heartbeat_delay=10ms;peer_heartbeat_timeout=10s;confirmation_repeat_delay=0s;max_confirmation_delay=10ms;packet_retransmission_timeout=20ms;retransmission_retry_limit=60;checksum=off;block_size=1024;max_message_size=0;max_enqueued_messages=8192;max_enqueued_packets=131072;max_pending_confirmations=1000000;max_rx_queue=16384;max_incomplete_messages=1024;max_reassembly_bytes=0;reassembly_timeout=30s;max_tracked_messages=100000;max_pending_events=100000;memory_limit=1073741824;max_peers=64;socket_receive_buffer=16777216;socket_send_buffer=16777216;engine_cpu=any;engine_idle=spin_then_sleep;engine_spin=50us;latency_histograms=false;message_trace_capacity=0;recovery_histograms=false;receive_slots=1024;send_slots=2048;max_data_datagrams_per_peer=62;block_share_percent=50;receive_clock=call;peer_traffic_counters=true;send_wait=gather_by_rate;send_wait_pause=200us;send_wait_interval=10us;send_wait_min_datagrams=2;send_from_payload=false;send_segmentation=true;send_segmentation_max_message=4194304;receive_gather_pause=0s;receive_coalescing=true;max_confirmation_datagrams_per_peer=32;max_closing_datagrams_per_peer=4;max_rx_held_datagrams=100000;max_backoff_doublings=6;max_datagrams_in_flight=2048;watermark_announce_ids=1024;early_retransmission_distance=64;confirmation_hold_percent=50;blocks_per_progress_report=256",
     "requested_duration_s": 0,
     "requested_count": 2000,
-    "warmup_s": 7.247e-06,
-    "generation_s": 0.064344784,
-    "drain_s": 0.204154771,
-    "run_s": 0.268754998,
-    "window_s": 0.064838598,
+    "warmup_s": 8.356e-06,
+    "generation_s": 0.06237217,
+    "drain_s": 0.205761548,
+    "run_s": 0.268384774,
+    "window_s": 0.062862621,
     "window_basis": "count",
     "tx_messages": 2000,
     "tx_payload_bytes": 8192000,
@@ -155,33 +156,33 @@
     "rx_missing": 0,
     "rx_sources": 1,
     "rx_sources_ended": 0,
-    "delivered_digest": "69ec1bd4c575e8a4",
+    "delivered_digest": "1d275a53a218a01c",
     "verification_clean": true,
-    "msgs_per_s": 30845.82427275803,
-    "payload_gbytes_per_s": 0.12634449622121688,
-    "payload_gbit_per_s": 1.010755969769735,
-    "tx_packets_per_s": 128010.17073194581,
-    "rx_packets_per_s": 128164.3998533096,
+    "msgs_per_s": 31815.40903297685,
+    "payload_gbytes_per_s": 0.1303159153990732,
+    "payload_gbit_per_s": 1.0425273231925856,
+    "tx_packets_per_s": 133179.3022120411,
+    "rx_packets_per_s": 132145.30141846935,
     "rate_source": "rx_verified",
     "primary_metric": "messages_per_s",
-    "primary_value": 30845.82427275803,
+    "primary_value": 31815.40903297685,
     "primary_unit": "msg/s",
     "primary_label": "goodput",
-    "cpu_user_s": 0.060268,
-    "cpu_system_s": 0.017675,
-    "cpu_ns_per_msg": 18741.25,
-    "cpu_ns_per_byte": 4.57550048828125,
+    "cpu_user_s": 0.039397,
+    "cpu_system_s": 0.103806,
+    "cpu_ns_per_msg": 19890.25,
+    "cpu_ns_per_byte": 4.85601806640625,
     "cpu_threads_known": true,
     "cpu_engine_thread_s": 0.02,
-    "cpu_app_threads_s": 0.02,
+    "cpu_app_threads_s": 0.06,
     "confirm_count": 2000,
-    "confirm_us_mean": 230.9011385,
+    "confirm_us_mean": 216.5936385,
     "confirm_us_p50": 245.759,
     "confirm_us_p90": 294.911,
     "confirm_us_p95": 327.679,
     "confirm_us_p99": 425.983,
-    "confirm_us_p999": 587.91,
-    "confirm_us_max": 587.91,
+    "confirm_us_p999": 559.264,
+    "confirm_us_max": 559.264,
     "confirm_intended_count": 0,
     "confirm_intended_us_mean": 0,
     "confirm_intended_us_p50": 0,
@@ -199,13 +200,13 @@
     "oneway_us_p999": 0,
     "oneway_us_max": 0,
     "rtt_count": 2000,
-    "rtt_us_mean": 498.1940235,
+    "rtt_us_mean": 481.146946,
     "rtt_us_p50": 524.287,
     "rtt_us_p90": 589.823,
     "rtt_us_p95": 589.823,
-    "rtt_us_p99": 720.895,
-    "rtt_us_p999": 720.895,
-    "rtt_us_max": 729.877,
+    "rtt_us_p99": 851.967,
+    "rtt_us_p999": 983.039,
+    "rtt_us_max": 988.773,
     "rtt_intended_count": 0,
     "rtt_intended_us_mean": 0,
     "rtt_intended_us_p50": 0,
@@ -223,7 +224,7 @@
     "failure": "",
     "sources": [
      {
-      "src": 34627,
+      "src": 54906,
       "stream": "response",
       "received": 2000,
       "bytes": 8192000,
@@ -231,28 +232,28 @@
       "missing": 0,
       "announced": 0,
       "ended": false,
-      "digest": "69ec1bd4c575e8a4"
+      "digest": "1d275a53a218a01c"
      }
     ],
     "stats": {
-     "schema": 14,
+     "schema": 15,
      "counters": {
-      "tx_packets": 8302,
-      "tx_bytes": 8378912,
+      "tx_packets": 8373,
+      "tx_bytes": 8381468,
       "tx_data_packets": 8001,
       "tx_data_bytes": 8352076,
-      "tx_confirmation_packets": 280,
-      "tx_confirmation_bytes": 26080,
+      "tx_confirmation_packets": 351,
+      "tx_confirmation_bytes": 28636,
       "tx_heartbeat_packets": 21,
       "tx_heartbeat_bytes": 756,
       "tx_closing_packets": 0,
       "tx_closing_bytes": 0,
-      "rx_packets": 8311,
-      "rx_bytes": 8379204,
+      "rx_packets": 8307,
+      "rx_bytes": 8379060,
       "rx_data_packets": 8000,
       "rx_data_bytes": 8352000,
-      "rx_confirmation_packets": 291,
-      "rx_confirmation_bytes": 26484,
+      "rx_confirmation_packets": 287,
+      "rx_confirmation_bytes": 26340,
       "rx_heartbeat_packets": 20,
       "rx_heartbeat_bytes": 720,
       "rx_closing_packets": 0,
@@ -289,10 +290,13 @@
       "messages_dropped_at_stop": 0,
       "messages_datagram_exceeds_mtu": 0,
       "datagrams_refused_mtu": 0,
+      "peers_refused_limit": 0,
+      "messages_refused_memory": 0,
+      "window_span_dropped": 0,
       "peers_refused_mtu": 0,
       "retransmissions_data": 0,
-      "tx_decided_packets": 8302,
-      "tx_decided_bytes": 8378912,
+      "tx_decided_packets": 8373,
+      "tx_decided_bytes": 8381468,
       "tx_decided_retransmission_packets": 0,
       "tx_decided_retransmission_bytes": 0,
       "tx_decided_early_retransmission_packets": 0,
@@ -313,10 +317,10 @@
       "reordered_seen": 0
      },
      "io": {
-      "recvmmsg_calls": 590,
-      "recvmmsg_datagrams": 8311,
-      "sendmmsg_calls": 475,
-      "sendmmsg_datagrams": 8302
+      "recvmmsg_calls": 654,
+      "recvmmsg_datagrams": 8307,
+      "sendmmsg_calls": 667,
+      "sendmmsg_datagrams": 8373
      },
      "socket": {
       "socket_receive_buffer": 4194304,
@@ -424,28 +428,52 @@
       "records": 0,
       "overwritten": 0
      },
+     "memory": {
+      "limit_bytes": 1073741824,
+      "region_bytes": 1052770304,
+      "start_ns": 59668574,
+      "used_bytes": 27697792,
+      "peers_max": 64,
+      "peers_in_use": 1,
+      "peers_high_water": 1,
+      "peer_unit_bytes": 6062400,
+      "max_message_size": 8192000,
+      "span": 8192,
+      "slots": 483861,
+      "slots_in_use": 64,
+      "slots_high_water": 64,
+      "slots_refused": 0,
+      "large_bytes": 112361472,
+      "large_in_use": 0,
+      "large_high_water": 72464,
+      "large_refused": 0,
+      "nodes_bytes": 344064,
+      "nodes_used": 4416,
+      "delivery_entries": 16384,
+      "delivery_blocks_refused": 0
+     },
      "peer_count": 1,
      "peers": [
       {
        "id": 0,
-       "address": "127.0.0.1:34627",
+       "address": "127.0.0.1:54906",
        "counters": {
-        "tx_packets": 8302,
-        "tx_bytes": 8378912,
+        "tx_packets": 8373,
+        "tx_bytes": 8381468,
         "tx_data_packets": 8001,
         "tx_data_bytes": 8352076,
-        "tx_confirmation_packets": 280,
-        "tx_confirmation_bytes": 26080,
+        "tx_confirmation_packets": 351,
+        "tx_confirmation_bytes": 28636,
         "tx_heartbeat_packets": 21,
         "tx_heartbeat_bytes": 756,
         "tx_closing_packets": 0,
         "tx_closing_bytes": 0,
-        "rx_packets": 8311,
-        "rx_bytes": 8379204,
+        "rx_packets": 8307,
+        "rx_bytes": 8379060,
         "rx_data_packets": 8000,
         "rx_data_bytes": 8352000,
-        "rx_confirmation_packets": 291,
-        "rx_confirmation_bytes": 26484,
+        "rx_confirmation_packets": 287,
+        "rx_confirmation_bytes": 26340,
         "rx_heartbeat_packets": 20,
         "rx_heartbeat_bytes": 720,
         "rx_closing_packets": 0,
@@ -482,10 +510,13 @@
         "messages_dropped_at_stop": 0,
         "messages_datagram_exceeds_mtu": 0,
         "datagrams_refused_mtu": 0,
+        "peers_refused_limit": 0,
+        "messages_refused_memory": 0,
+        "window_span_dropped": 0,
         "peers_refused_mtu": 0,
         "retransmissions_data": 0,
-        "tx_decided_packets": 8302,
-        "tx_decided_bytes": 8378912,
+        "tx_decided_packets": 8373,
+        "tx_decided_bytes": 8381468,
         "tx_decided_retransmission_packets": 0,
         "tx_decided_retransmission_bytes": 0,
         "tx_decided_early_retransmission_packets": 0,
@@ -610,160 +641,179 @@
     "collectors_version": 1,
     "process": {
      "available": true,
-     "pid": 858653,
+     "pid": 4179030,
      "interval_s": 0.05,
-     "samples": 5,
-     "observed_s": 0.2117,
-     "cpu_user_s": 0.05,
-     "cpu_system_s": 0.01,
-     "cpu_s": 0.060000000000000005,
+     "samples": 7,
+     "observed_s": 0.3173,
+     "cpu_user_s": 0.03,
+     "cpu_system_s": 0.1,
+     "cpu_s": 0.13,
      "threads": [
       {
-       "tid": 858653,
+       "tid": 4179030,
        "name": "mdp_peer",
-       "cpu_s": 0.0,
+       "cpu_s": 0.06,
        "user_s": 0.0,
-       "system_s": 0.0,
-       "voluntary_ctxt_switches": 61,
-       "involuntary_ctxt_switches": 1,
-       "minor_faults": 288,
+       "system_s": 0.06,
+       "voluntary_ctxt_switches": 70,
+       "involuntary_ctxt_switches": 4,
+       "minor_faults": 854,
        "major_faults": 0,
-       "first_seen_s": 0.0001,
-       "last_seen_s": 0.2117,
-       "cpu_share": 0.0
+       "first_seen_s": 0.0002,
+       "last_seen_s": 0.3173,
+       "cpu_share": 0.18909549322407815
       },
       {
-       "tid": 858657,
+       "tid": 4179034,
        "name": "mdp-engine",
        "cpu_s": 0.02,
        "user_s": 0.01,
        "system_s": 0.01,
-       "voluntary_ctxt_switches": 487,
-       "involuntary_ctxt_switches": 4,
-       "minor_faults": 44,
+       "voluntary_ctxt_switches": 473,
+       "involuntary_ctxt_switches": 0,
+       "minor_faults": 5,
        "major_faults": 0,
-       "first_seen_s": 0.0583,
-       "last_seen_s": 0.2117,
-       "cpu_share": 0.0944733112895607
+       "first_seen_s": 0.1085,
+       "last_seen_s": 0.3173,
+       "cpu_share": 0.06303183107469272
       },
       {
-       "tid": 858658,
+       "tid": 4179035,
        "name": "peer-evt",
-       "cpu_s": 0.01,
-       "user_s": 0.01,
+       "cpu_s": 0.0,
+       "user_s": 0.0,
        "system_s": 0.0,
-       "voluntary_ctxt_switches": 244,
-       "involuntary_ctxt_switches": 3,
+       "voluntary_ctxt_switches": 230,
+       "involuntary_ctxt_switches": 0,
        "minor_faults": 3,
        "major_faults": 0,
-       "first_seen_s": 0.0583,
-       "last_seen_s": 0.2117,
-       "cpu_share": 0.04723665564478035
+       "first_seen_s": 0.1085,
+       "last_seen_s": 0.3173,
+       "cpu_share": 0.0
       },
       {
-       "tid": 858659,
+       "tid": 4179036,
        "name": "peer-rx",
-       "cpu_s": 0.01,
-       "user_s": 0.01,
+       "cpu_s": 0.0,
+       "user_s": 0.0,
        "system_s": 0.0,
-       "voluntary_ctxt_switches": 251,
-       "involuntary_ctxt_switches": 2,
-       "minor_faults": 9,
+       "voluntary_ctxt_switches": 238,
+       "involuntary_ctxt_switches": 1,
+       "minor_faults": 21,
        "major_faults": 0,
-       "first_seen_s": 0.0583,
-       "last_seen_s": 0.2117,
-       "cpu_share": 0.04723665564478035
+       "first_seen_s": 0.1085,
+       "last_seen_s": 0.3173,
+       "cpu_share": 0.0
       },
       {
-       "tid": 858660,
+       "tid": 4179037,
        "name": "peer-gen",
        "cpu_s": 0.0,
        "user_s": 0.0,
        "system_s": 0.0,
-       "voluntary_ctxt_switches": 224,
+       "voluntary_ctxt_switches": 177,
        "involuntary_ctxt_switches": 0,
-       "minor_faults": 26,
+       "minor_faults": 9,
        "major_faults": 0,
-       "first_seen_s": 0.0583,
-       "last_seen_s": 0.0583,
+       "first_seen_s": 0.1085,
+       "last_seen_s": 0.1085,
        "cpu_share": 0.0
       }
      ],
      "cpu_by_thread_name_s": {
-      "mdp_peer": 0.0,
+      "mdp_peer": 0.06,
       "mdp-engine": 0.02,
-      "peer-evt": 0.01,
-      "peer-rx": 0.01,
+      "peer-evt": 0.0,
+      "peer-rx": 0.0,
       "peer-gen": 0.0
      },
-     "voluntary_ctxt_switches": 1267,
-     "involuntary_ctxt_switches": 10,
-     "minor_faults": 372,
+     "voluntary_ctxt_switches": 1188,
+     "involuntary_ctxt_switches": 5,
+     "minor_faults": 893,
      "major_faults": 0,
      "series": [
       {
-       "t_s": 0.0001,
+       "t_s": 0.0002,
        "cpu_s": 0.0,
-       "rss_bytes": 1576960,
+       "rss_bytes": 1974272,
        "threads": {
-        "858653": 0.0
+        "4179030": 0.0
        }
       },
       {
-       "t_s": 0.0583,
+       "t_s": 0.0582,
        "cpu_s": 0.05,
-       "rss_bytes": 10256384,
+       "rss_bytes": 1005182976,
        "threads": {
-        "858653": 0.0,
-        "858657": 0.01,
-        "858658": 0.01,
-        "858659": 0.01,
-        "858660": 0.0
+        "4179030": 0.05
        }
       },
       {
-       "t_s": 0.1091,
-       "cpu_s": 0.060000000000000005,
-       "rss_bytes": 10326016,
+       "t_s": 0.1085,
+       "cpu_s": 0.1,
+       "rss_bytes": 1067511808,
        "threads": {
-        "858653": 0.0,
-        "858657": 0.02,
-        "858658": 0.01,
-        "858659": 0.01
+        "4179030": 0.06,
+        "4179034": 0.02,
+        "4179035": 0.0,
+        "4179036": 0.0,
+        "4179037": 0.0
        }
       },
       {
-       "t_s": 0.1606,
-       "cpu_s": 0.060000000000000005,
-       "rss_bytes": 10326016,
+       "t_s": 0.159,
+       "cpu_s": 0.12,
+       "rss_bytes": 1067585536,
        "threads": {
-        "858653": 0.0,
-        "858657": 0.02,
-        "858658": 0.01,
-        "858659": 0.01
+        "4179030": 0.06,
+        "4179034": 0.02,
+        "4179035": 0.0,
+        "4179036": 0.0
        }
       },
       {
-       "t_s": 0.2117,
-       "cpu_s": 0.060000000000000005,
-       "rss_bytes": 10326016,
+       "t_s": 0.2096,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067585536,
        "threads": {
-        "858653": 0.0,
-        "858657": 0.02,
-        "858658": 0.01,
-        "858659": 0.01
+        "4179030": 0.06,
+        "4179034": 0.02,
+        "4179035": 0.0,
+        "4179036": 0.0
+       }
+      },
+      {
+       "t_s": 0.2666,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067589632,
+       "threads": {
+        "4179030": 0.06,
+        "4179034": 0.02,
+        "4179035": 0.0,
+        "4179036": 0.0
+       }
+      },
+      {
+       "t_s": 0.3173,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067589632,
+       "threads": {
+        "4179030": 0.06,
+        "4179034": 0.02,
+        "4179035": 0.0,
+        "4179036": 0.0
        }
       }
      ],
-     "cpu_share": 0.28341993386868214,
-     "rss_bytes": 10326016,
-     "rss_peak_bytes": 10326016
+     "cpu_share": 0.40970690198550264,
+     "rss_bytes": 1067589632,
+     "rss_peak_bytes": 1067589632
     },
     "sockets": {
      "available": true,
      "sockets": [
       {
-       "local_port": 60802,
+       "local_port": 37075,
        "rx_queue_peak": 0,
        "tx_queue_peak": 0,
        "drops": 0
@@ -780,10 +830,10 @@
     "kernel": {
      "udp": {
       "available": true,
-      "in_datagrams": 1193,
+      "in_datagrams": 1376,
       "no_ports": 0,
       "in_errors": 0,
-      "out_datagrams": 1194,
+      "out_datagrams": 1376,
       "rcvbuf_errors": 0,
       "sndbuf_errors": 0,
       "in_csum_errors": 0,
@@ -801,10 +851,10 @@
      },
      "softirq": {
       "available": true,
-      "net_rx": 1229,
+      "net_rx": 1440,
       "net_tx": 0,
-      "total": 2974,
-      "net_rx_share": 0.4132481506388702,
+      "total": 2876,
+      "net_rx_share": 0.5006954102920723,
       "net_tx_share": 0.0
      }
     },
@@ -816,18 +866,18 @@
      "owner_command": "sudo sysctl -w kernel.perf_event_paranoid=1   # adds kernel-space counters (cycles in system calls)  (not run by the collectors)",
      "cycles": {
       "available": true,
-      "value": 328458236,
-      "running_percent": 33.0
+      "value": 253322159,
+      "running_percent": 44.0
      },
      "instructions": {
       "available": true,
-      "value": 375471037,
-      "running_percent": 33.0
+      "value": 429510131,
+      "running_percent": 44.0
      },
      "cache_misses": {
       "available": true,
-      "value": 26499,
-      "running_percent": 33.0
+      "value": 300674,
+      "running_percent": 44.0
      }
     },
     "allocations": {
@@ -837,9 +887,9 @@
     "stability": {
      "available": true,
      "intervals": 7,
-     "tx_packets_cv": 1.9008805530327906,
-     "rx_packets_cv": 1.895120663950977,
-     "messages_delivered_cv": 1.899062638170732,
+     "tx_packets_cv": 1.9723293975148954,
+     "rx_packets_cv": 1.9785513953945766,
+     "messages_delivered_cv": 1.9824405903547175,
      "stall_intervals": 0,
      "longest_stall_ms": 0.0
     },
@@ -847,15 +897,15 @@
      "available": true,
      "messages": 4000,
      "payload_bytes": 16384000,
-     "messages_per_cpu_s": 53358.23384245981,
+     "messages_per_cpu_s": 50275.88894056133,
      "cpu_window_basis": "count",
-     "sendmmsg_datagrams_per_call": 17.477894736842106,
-     "recvmmsg_datagrams_per_call": 14.086440677966102,
+     "sendmmsg_datagrams_per_call": 12.553223388305847,
+     "recvmmsg_datagrams_per_call": 12.70183486238532,
      "counter_scope": "user",
-     "cycles_per_message": 82114.559,
-     "cycles_per_payload_byte": 20.047499755859373,
-     "instructions_per_message": 93867.75925,
-     "instructions_per_cycle": 1.1431317465883242
+     "cycles_per_message": 63330.53975,
+     "cycles_per_payload_byte": 15.461557556152345,
+     "instructions_per_message": 107377.53275,
+     "instructions_per_cycle": 1.695509515217735
     }
    },
    "verdicts": {
@@ -878,7 +928,7 @@
      },
      "bounded_memory": {
       "status": "pass",
-      "detail": "unexplained memory grows 0.07 MiB over the last third (6 samples, 928 messages), limit 16.02 MiB; peak 9.86 MiB"
+      "detail": "unexplained memory grows 0.07 MiB over the last third (6 samples, 928 messages), limit 16.02 MiB; peak 1018.14 MiB"
      },
      "eventual_completion": {
       "status": "pass",
@@ -929,10 +979,10 @@
      "drain_delivery_queue_length": 0,
      "library_failed": false,
      "library_errors": "",
-     "limit_rx_queue": 100000,
+     "limit_rx_queue": 16384,
      "limit_reassembly_bytes": 32768000,
      "limit_incomplete_messages": 1024,
-     "limit_enqueued_messages": 100000,
+     "limit_enqueued_messages": 8192,
      "rss_slack_bytes": 16793600,
      "rss_limit_bytes": 0,
      "message_bytes_mean": 4096,
@@ -941,10 +991,10 @@
      "rss_available": true,
      "series": [
       {
-       "mono_ns": 633179835860969,
-       "real_ns": 1796742264358966793,
+       "mono_ns": 696927567974898,
+       "real_ns": 1796806012091080728,
        "progress": 0,
-       "rss_bytes": 9388032,
+       "rss_bytes": 1066893312,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -953,10 +1003,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633179851996749,
-       "real_ns": 1796742264375102577,
+       "mono_ns": 696927584316404,
+       "real_ns": 1796806012107422232,
        "progress": 1024,
-       "rss_bytes": 10248192,
+       "rss_bytes": 1067511808,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -965,22 +1015,34 @@
        "peers": 1
       },
       {
-       "mono_ns": 633179868849959,
-       "real_ns": 1796742264391955788,
+       "mono_ns": 696927601351003,
+       "real_ns": 1796806012124456831,
        "progress": 2048,
-       "rss_bytes": 10256384,
+       "rss_bytes": 1067511808,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
        "reassembly_bytes": 0,
-       "pending_confirmations": 0,
+       "pending_confirmations": 8,
        "peers": 1
       },
       {
-       "mono_ns": 633179885732026,
-       "real_ns": 1796742264408837854,
+       "mono_ns": 696927616715956,
+       "real_ns": 1796806012139821785,
        "progress": 3072,
-       "rss_bytes": 10256384,
+       "rss_bytes": 1067515904,
+       "pending_transmissions": 0,
+       "delivery_queue_length": 0,
+       "incomplete_messages": 0,
+       "reassembly_bytes": 0,
+       "pending_confirmations": 6,
+       "peers": 1
+      },
+      {
+       "mono_ns": 696927668114801,
+       "real_ns": 1796806012191220630,
+       "progress": 4000,
+       "rss_bytes": 1067585536,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -989,10 +1051,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633179939162515,
-       "real_ns": 1796742264462268344,
+       "mono_ns": 696927719547795,
+       "real_ns": 1796806012242653624,
        "progress": 4000,
-       "rss_bytes": 10326016,
+       "rss_bytes": 1067589632,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1001,10 +1063,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633179990460899,
-       "real_ns": 1796742264513566731,
+       "mono_ns": 696927770275340,
+       "real_ns": 1796806012293381166,
        "progress": 4000,
-       "rss_bytes": 10326016,
+       "rss_bytes": 1067589632,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1013,10 +1075,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633180041657523,
-       "real_ns": 1796742264564763352,
+       "mono_ns": 696927820910683,
+       "real_ns": 1796806012344016511,
        "progress": 4000,
-       "rss_bytes": 10326016,
+       "rss_bytes": 1067589632,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1025,22 +1087,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633180094116426,
-       "real_ns": 1796742264617222206,
+       "mono_ns": 696927836312718,
+       "real_ns": 1796806012359418547,
        "progress": 4000,
-       "rss_bytes": 10326016,
-       "pending_transmissions": 0,
-       "delivery_queue_length": 0,
-       "incomplete_messages": 0,
-       "reassembly_bytes": 0,
-       "pending_confirmations": 0,
-       "peers": 1
-      },
-      {
-       "mono_ns": 633180104613420,
-       "real_ns": 1796742264627719237,
-       "progress": 4000,
-       "rss_bytes": 10334208,
+       "rss_bytes": 1067597824,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1060,8 +1110,8 @@
     "profile": "iops",
     "pattern": "uni",
     "role": "receiver",
-    "source_id": 34627,
-    "listen": "127.0.0.1:34627",
+    "source_id": 54906,
+    "listen": "127.0.0.1:54906",
     "destinations": "",
     "size_spec": "64",
     "rate_spec": "max",
@@ -1070,14 +1120,14 @@
     "verify": true,
     "seed": 1,
     "checksum": "off",
-    "library_config": "listen=127.0.0.1:0;log_level=warning;peer_start_heartbeat_timeout=30s;peer_heartbeat_delay=10ms;peer_heartbeat_timeout=10s;confirmation_repeat_delay=0s;max_confirmation_delay=10ms;packet_retransmission_timeout=20ms;retransmission_retry_limit=60;checksum=off;block_size=1024;max_message_size=0;max_enqueued_messages=100000;max_enqueued_packets=131072;max_pending_confirmations=1000000;max_rx_queue=100000;max_incomplete_messages=1024;max_reassembly_bytes=0;reassembly_timeout=30s;max_tracked_messages=100000;max_pending_events=100000;socket_receive_buffer=16777216;socket_send_buffer=16777216;engine_cpu=any;engine_idle=spin_then_sleep;engine_spin=50us;latency_histograms=false;message_trace_capacity=0;recovery_histograms=false;receive_slots=1024;send_slots=1024;max_data_datagrams_per_peer=32;block_share_percent=50;receive_clock=datagram;peer_traffic_counters=true;send_wait=gather_by_rate;send_wait_pause=200us;send_wait_interval=10us;send_wait_min_datagrams=2;send_from_payload=false;send_segmentation=true;send_segmentation_max_message=4194304;receive_gather_pause=0s;receive_coalescing=true;max_confirmation_datagrams_per_peer=32;max_closing_datagrams_per_peer=4;max_rx_held_datagrams=100000;max_backoff_doublings=6;max_datagrams_in_flight=2048;watermark_announce_ids=1024;early_retransmission_distance=64;confirmation_hold_percent=50;blocks_per_progress_report=256",
+    "library_config": "listen=127.0.0.1:0;log_level=warning;peer_start_heartbeat_timeout=30s;peer_heartbeat_delay=10ms;peer_heartbeat_timeout=10s;confirmation_repeat_delay=0s;max_confirmation_delay=10ms;packet_retransmission_timeout=20ms;retransmission_retry_limit=60;checksum=off;block_size=1024;max_message_size=0;max_enqueued_messages=8192;max_enqueued_packets=131072;max_pending_confirmations=1000000;max_rx_queue=16384;max_incomplete_messages=1024;max_reassembly_bytes=0;reassembly_timeout=30s;max_tracked_messages=100000;max_pending_events=100000;memory_limit=1073741824;max_peers=64;socket_receive_buffer=16777216;socket_send_buffer=16777216;engine_cpu=any;engine_idle=spin_then_sleep;engine_spin=50us;latency_histograms=false;message_trace_capacity=0;recovery_histograms=false;receive_slots=1024;send_slots=2048;max_data_datagrams_per_peer=62;block_share_percent=50;receive_clock=call;peer_traffic_counters=true;send_wait=gather_by_rate;send_wait_pause=200us;send_wait_interval=10us;send_wait_min_datagrams=2;send_from_payload=false;send_segmentation=true;send_segmentation_max_message=4194304;receive_gather_pause=0s;receive_coalescing=true;max_confirmation_datagrams_per_peer=32;max_closing_datagrams_per_peer=4;max_rx_held_datagrams=100000;max_backoff_doublings=6;max_datagrams_in_flight=2048;watermark_announce_ids=1024;early_retransmission_distance=64;confirmation_hold_percent=50;blocks_per_progress_report=256",
     "requested_duration_s": 0,
     "requested_count": 0,
-    "warmup_s": 633179.836406691,
-    "generation_s": 633179.901840621,
-    "drain_s": 0.204171923,
-    "run_s": 0.272620918,
-    "window_s": 0.064205904,
+    "warmup_s": 696927.568806239,
+    "generation_s": 696927.632232814,
+    "drain_s": 0.202920808,
+    "run_s": 0.330438821,
+    "window_s": 0.06192203,
     "window_basis": "receive",
     "tx_messages": 0,
     "tx_payload_bytes": 0,
@@ -1104,25 +1154,25 @@
     "rx_missing": 0,
     "rx_sources": 1,
     "rx_sources_ended": 1,
-    "delivered_digest": "e099f38eeb4de2d9",
+    "delivered_digest": "db02248d5b7379bd",
     "verification_clean": true,
-    "msgs_per_s": 31149.783359486693,
-    "payload_gbytes_per_s": 0.1275895126404575,
-    "payload_gbit_per_s": 1.02071610112366,
-    "tx_packets_per_s": 129411.77496698748,
-    "rx_packets_per_s": 128274.8078743662,
+    "msgs_per_s": 32298.682714374834,
+    "payload_gbytes_per_s": 0.13229540439807932,
+    "payload_gbit_per_s": 1.0583632351846346,
+    "tx_packets_per_s": 134120.2799714415,
+    "rx_packets_per_s": 134152.57865415586,
     "rate_source": "rx_verified",
     "primary_metric": "messages_per_s",
-    "primary_value": 31149.783359486693,
+    "primary_value": 32298.682714374834,
     "primary_unit": "msg/s",
     "primary_label": "goodput",
-    "cpu_user_s": 0.057147,
-    "cpu_system_s": 0.023139,
-    "cpu_ns_per_msg": 19084,
-    "cpu_ns_per_byte": 4.6591796875,
+    "cpu_user_s": 0.03429,
+    "cpu_system_s": 0.107608,
+    "cpu_ns_per_msg": 18370.25,
+    "cpu_ns_per_byte": 4.48492431640625,
     "cpu_threads_known": true,
     "cpu_engine_thread_s": 0.03,
-    "cpu_app_threads_s": 0.03,
+    "cpu_app_threads_s": 0.06999999999999999,
     "confirm_count": 0,
     "confirm_us_mean": 0,
     "confirm_us_p50": 0,
@@ -1140,13 +1190,13 @@
     "confirm_intended_us_p999": 0,
     "confirm_intended_us_max": 0,
     "oneway_count": 2000,
-    "oneway_us_mean": 241.919521,
+    "oneway_us_mean": 242.387361,
     "oneway_us_p50": 262.143,
-    "oneway_us_p90": 294.911,
+    "oneway_us_p90": 327.679,
     "oneway_us_p95": 360.447,
-    "oneway_us_p99": 425.983,
-    "oneway_us_p999": 524.287,
-    "oneway_us_max": 525.191,
+    "oneway_us_p99": 491.519,
+    "oneway_us_p999": 659.398,
+    "oneway_us_max": 659.398,
     "rtt_count": 0,
     "rtt_us_mean": 0,
     "rtt_us_p50": 0,
@@ -1172,7 +1222,7 @@
     "failure": "",
     "sources": [
      {
-      "src": 60802,
+      "src": 37075,
       "stream": "data",
       "received": 2000,
       "bytes": 8192000,
@@ -1180,28 +1230,28 @@
       "missing": 0,
       "announced": 2000,
       "ended": true,
-      "digest": "e099f38eeb4de2d9"
+      "digest": "db02248d5b7379bd"
      }
     ],
     "stats": {
-     "schema": 14,
+     "schema": 15,
      "counters": {
-      "tx_packets": 8311,
-      "tx_bytes": 8379204,
+      "tx_packets": 8307,
+      "tx_bytes": 8379060,
       "tx_data_packets": 8000,
       "tx_data_bytes": 8352000,
-      "tx_confirmation_packets": 291,
-      "tx_confirmation_bytes": 26484,
+      "tx_confirmation_packets": 287,
+      "tx_confirmation_bytes": 26340,
       "tx_heartbeat_packets": 20,
       "tx_heartbeat_bytes": 720,
       "tx_closing_packets": 0,
       "tx_closing_bytes": 0,
-      "rx_packets": 8302,
-      "rx_bytes": 8378912,
+      "rx_packets": 8373,
+      "rx_bytes": 8381468,
       "rx_data_packets": 8001,
       "rx_data_bytes": 8352076,
-      "rx_confirmation_packets": 280,
-      "rx_confirmation_bytes": 26080,
+      "rx_confirmation_packets": 351,
+      "rx_confirmation_bytes": 28636,
       "rx_heartbeat_packets": 21,
       "rx_heartbeat_bytes": 756,
       "rx_closing_packets": 0,
@@ -1238,10 +1288,13 @@
       "messages_dropped_at_stop": 0,
       "messages_datagram_exceeds_mtu": 0,
       "datagrams_refused_mtu": 0,
+      "peers_refused_limit": 0,
+      "messages_refused_memory": 0,
+      "window_span_dropped": 0,
       "peers_refused_mtu": 0,
       "retransmissions_data": 0,
-      "tx_decided_packets": 8311,
-      "tx_decided_bytes": 8379204,
+      "tx_decided_packets": 8307,
+      "tx_decided_bytes": 8379060,
       "tx_decided_retransmission_packets": 0,
       "tx_decided_retransmission_bytes": 0,
       "tx_decided_early_retransmission_packets": 0,
@@ -1259,13 +1312,13 @@
       "peers_evicted": 0,
       "peers_restarted": 0,
       "stale_incarnation": 0,
-      "reordered_seen": 2
+      "reordered_seen": 7
      },
      "io": {
-      "recvmmsg_calls": 589,
-      "recvmmsg_datagrams": 8302,
-      "sendmmsg_calls": 517,
-      "sendmmsg_datagrams": 8311
+      "recvmmsg_calls": 653,
+      "recvmmsg_datagrams": 8373,
+      "sendmmsg_calls": 521,
+      "sendmmsg_datagrams": 8307
      },
      "socket": {
       "socket_receive_buffer": 4194304,
@@ -1373,28 +1426,52 @@
       "records": 0,
       "overwritten": 0
      },
+     "memory": {
+      "limit_bytes": 1073741824,
+      "region_bytes": 1052770304,
+      "start_ns": 62609326,
+      "used_bytes": 27628160,
+      "peers_max": 64,
+      "peers_in_use": 1,
+      "peers_high_water": 1,
+      "peer_unit_bytes": 6062400,
+      "max_message_size": 8192000,
+      "span": 8192,
+      "slots": 483861,
+      "slots_in_use": 0,
+      "slots_high_water": 0,
+      "slots_refused": 0,
+      "large_bytes": 112361472,
+      "large_in_use": 0,
+      "large_high_water": 72496,
+      "large_refused": 0,
+      "nodes_bytes": 344064,
+      "nodes_used": 4416,
+      "delivery_entries": 16384,
+      "delivery_blocks_refused": 0
+     },
      "peer_count": 1,
      "peers": [
       {
        "id": 0,
-       "address": "127.0.0.1:60802",
+       "address": "127.0.0.1:37075",
        "counters": {
-        "tx_packets": 8311,
-        "tx_bytes": 8379204,
+        "tx_packets": 8307,
+        "tx_bytes": 8379060,
         "tx_data_packets": 8000,
         "tx_data_bytes": 8352000,
-        "tx_confirmation_packets": 291,
-        "tx_confirmation_bytes": 26484,
+        "tx_confirmation_packets": 287,
+        "tx_confirmation_bytes": 26340,
         "tx_heartbeat_packets": 20,
         "tx_heartbeat_bytes": 720,
         "tx_closing_packets": 0,
         "tx_closing_bytes": 0,
-        "rx_packets": 8302,
-        "rx_bytes": 8378912,
+        "rx_packets": 8373,
+        "rx_bytes": 8381468,
         "rx_data_packets": 8001,
         "rx_data_bytes": 8352076,
-        "rx_confirmation_packets": 280,
-        "rx_confirmation_bytes": 26080,
+        "rx_confirmation_packets": 351,
+        "rx_confirmation_bytes": 28636,
         "rx_heartbeat_packets": 21,
         "rx_heartbeat_bytes": 756,
         "rx_closing_packets": 0,
@@ -1431,10 +1508,13 @@
         "messages_dropped_at_stop": 0,
         "messages_datagram_exceeds_mtu": 0,
         "datagrams_refused_mtu": 0,
+        "peers_refused_limit": 0,
+        "messages_refused_memory": 0,
+        "window_span_dropped": 0,
         "peers_refused_mtu": 0,
         "retransmissions_data": 0,
-        "tx_decided_packets": 8311,
-        "tx_decided_bytes": 8379204,
+        "tx_decided_packets": 8307,
+        "tx_decided_bytes": 8379060,
         "tx_decided_retransmission_packets": 0,
         "tx_decided_retransmission_bytes": 0,
         "tx_decided_early_retransmission_packets": 0,
@@ -1452,7 +1532,7 @@
         "peers_evicted": 0,
         "peers_restarted": 0,
         "stale_incarnation": 0,
-        "reordered_seen": 2
+        "reordered_seen": 7
        },
        "gauges": {
         "pending_transmissions": 0,
@@ -1559,153 +1639,175 @@
     "collectors_version": 1,
     "process": {
      "available": true,
-     "pid": 858646,
+     "pid": 4179021,
      "interval_s": 0.05,
-     "samples": 6,
-     "observed_s": 0.2756,
-     "cpu_user_s": 0.05,
-     "cpu_system_s": 0.02,
-     "cpu_s": 0.07,
+     "samples": 8,
+     "observed_s": 0.3681,
+     "cpu_user_s": 0.03,
+     "cpu_system_s": 0.1,
+     "cpu_s": 0.13,
      "threads": [
       {
-       "tid": 858646,
+       "tid": 4179021,
        "name": "mdp_peer",
-       "cpu_s": 0.0,
+       "cpu_s": 0.06,
        "user_s": 0.0,
-       "system_s": 0.0,
-       "voluntary_ctxt_switches": 76,
-       "involuntary_ctxt_switches": 0,
-       "minor_faults": 293,
+       "system_s": 0.06,
+       "voluntary_ctxt_switches": 96,
+       "involuntary_ctxt_switches": 1,
+       "minor_faults": 845,
        "major_faults": 0,
        "first_seen_s": 0.0003,
-       "last_seen_s": 0.2756,
-       "cpu_share": 0.0
+       "last_seen_s": 0.3681,
+       "cpu_share": 0.16299918500407498
       },
       {
-       "tid": 858650,
+       "tid": 4179027,
        "name": "mdp-engine",
        "cpu_s": 0.03,
        "user_s": 0.01,
        "system_s": 0.02,
-       "voluntary_ctxt_switches": 467,
-       "involuntary_ctxt_switches": 2,
-       "minor_faults": 48,
+       "voluntary_ctxt_switches": 565,
+       "involuntary_ctxt_switches": 1,
+       "minor_faults": 7,
        "major_faults": 0,
-       "first_seen_s": 0.0619,
-       "last_seen_s": 0.2143,
-       "cpu_share": 0.10885341074020319
+       "first_seen_s": 0.1097,
+       "last_seen_s": 0.3681,
+       "cpu_share": 0.08149959250203749
       },
       {
-       "tid": 858651,
+       "tid": 4179028,
        "name": "peer-evt",
+       "cpu_s": 0.0,
+       "user_s": 0.0,
+       "system_s": 0.0,
+       "voluntary_ctxt_switches": 233,
+       "involuntary_ctxt_switches": 0,
+       "minor_faults": 3,
+       "major_faults": 0,
+       "first_seen_s": 0.1097,
+       "last_seen_s": 0.3681,
+       "cpu_share": 0.0
+      },
+      {
+       "tid": 4179029,
+       "name": "peer-rx",
        "cpu_s": 0.01,
        "user_s": 0.01,
        "system_s": 0.0,
-       "voluntary_ctxt_switches": 243,
+       "voluntary_ctxt_switches": 229,
        "involuntary_ctxt_switches": 1,
-       "minor_faults": 3,
+       "minor_faults": 24,
        "major_faults": 0,
-       "first_seen_s": 0.0619,
-       "last_seen_s": 0.2143,
-       "cpu_share": 0.036284470246734396
-      },
-      {
-       "tid": 858652,
-       "name": "peer-rx",
-       "cpu_s": 0.02,
-       "user_s": 0.02,
-       "system_s": 0.0,
-       "voluntary_ctxt_switches": 242,
-       "involuntary_ctxt_switches": 1,
-       "minor_faults": 26,
-       "major_faults": 0,
-       "first_seen_s": 0.0619,
-       "last_seen_s": 0.2143,
-       "cpu_share": 0.07256894049346879
+       "first_seen_s": 0.1097,
+       "last_seen_s": 0.3681,
+       "cpu_share": 0.0271665308340125
       }
      ],
      "cpu_by_thread_name_s": {
-      "mdp_peer": 0.0,
+      "mdp_peer": 0.06,
       "mdp-engine": 0.03,
-      "peer-evt": 0.01,
-      "peer-rx": 0.02
+      "peer-evt": 0.0,
+      "peer-rx": 0.01
      },
-     "voluntary_ctxt_switches": 1028,
-     "involuntary_ctxt_switches": 4,
-     "minor_faults": 365,
+     "voluntary_ctxt_switches": 1123,
+     "involuntary_ctxt_switches": 3,
+     "minor_faults": 879,
      "major_faults": 0,
      "series": [
       {
        "t_s": 0.0003,
        "cpu_s": 0.0,
-       "rss_bytes": 2535424,
+       "rss_bytes": 2666496,
        "threads": {
-        "858646": 0.0
+        "4179021": 0.0
        }
       },
       {
-       "t_s": 0.0619,
+       "t_s": 0.059,
        "cpu_s": 0.05,
-       "rss_bytes": 9998336,
+       "rss_bytes": 975802368,
        "threads": {
-        "858646": 0.0,
-        "858650": 0.01,
-        "858651": 0.01,
-        "858652": 0.02
+        "4179021": 0.05
        }
       },
       {
-       "t_s": 0.1123,
-       "cpu_s": 0.07,
-       "rss_bytes": 9998336,
+       "t_s": 0.1097,
+       "cpu_s": 0.06,
+       "rss_bytes": 1067003904,
        "threads": {
-        "858646": 0.0,
-        "858650": 0.03,
-        "858651": 0.01,
-        "858652": 0.02
+        "4179021": 0.06,
+        "4179027": 0.0,
+        "4179028": 0.0,
+        "4179029": 0.0
        }
       },
       {
-       "t_s": 0.163,
-       "cpu_s": 0.07,
-       "rss_bytes": 9998336,
+       "t_s": 0.1601,
+       "cpu_s": 0.09,
+       "rss_bytes": 1067294720,
        "threads": {
-        "858646": 0.0,
-        "858650": 0.03,
-        "858651": 0.01,
-        "858652": 0.02
+        "4179021": 0.06,
+        "4179027": 0.01,
+        "4179028": 0.0,
+        "4179029": 0.0
        }
       },
       {
-       "t_s": 0.2143,
-       "cpu_s": 0.07,
-       "rss_bytes": 9998336,
+       "t_s": 0.2106,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067298816,
        "threads": {
-        "858646": 0.0,
-        "858650": 0.03,
-        "858651": 0.01,
-        "858652": 0.02
+        "4179021": 0.06,
+        "4179027": 0.03,
+        "4179028": 0.0,
+        "4179029": 0.01
        }
       },
       {
-       "t_s": 0.2756,
-       "cpu_s": 0.07,
-       "rss_bytes": 10264576,
+       "t_s": 0.267,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067298816,
        "threads": {
-        "858646": 0.0
+        "4179021": 0.06,
+        "4179027": 0.03,
+        "4179028": 0.0,
+        "4179029": 0.01
+       }
+      },
+      {
+       "t_s": 0.3175,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067298816,
+       "threads": {
+        "4179021": 0.06,
+        "4179027": 0.03,
+        "4179028": 0.0,
+        "4179029": 0.01
+       }
+      },
+      {
+       "t_s": 0.3681,
+       "cpu_s": 0.13,
+       "rss_bytes": 1067298816,
+       "threads": {
+        "4179021": 0.06,
+        "4179027": 0.03,
+        "4179028": 0.0,
+        "4179029": 0.01
        }
       }
      ],
-     "cpu_share": 0.2539912917271408,
-     "rss_bytes": 10264576,
-     "rss_peak_bytes": 10264576
+     "cpu_share": 0.3531649008421625,
+     "rss_bytes": 1067298816,
+     "rss_peak_bytes": 1067298816
     },
     "sockets": {
      "available": true,
      "sockets": [
       {
-       "local_port": 34627,
-       "rx_queue_peak": 960,
+       "local_port": 54906,
+       "rx_queue_peak": 0,
        "tx_queue_peak": 0,
        "drops": 0
       }
@@ -1721,10 +1823,10 @@
     "kernel": {
      "udp": {
       "available": true,
-      "in_datagrams": 1193,
+      "in_datagrams": 1376,
       "no_ports": 0,
       "in_errors": 0,
-      "out_datagrams": 1194,
+      "out_datagrams": 1376,
       "rcvbuf_errors": 0,
       "sndbuf_errors": 0,
       "in_csum_errors": 0,
@@ -1742,10 +1844,10 @@
      },
      "softirq": {
       "available": true,
-      "net_rx": 1229,
+      "net_rx": 1440,
       "net_tx": 0,
-      "total": 2974,
-      "net_rx_share": 0.4132481506388702,
+      "total": 2876,
+      "net_rx_share": 0.5006954102920723,
       "net_tx_share": 0.0
      }
     },
@@ -1757,18 +1859,18 @@
      "owner_command": "sudo sysctl -w kernel.perf_event_paranoid=1   # adds kernel-space counters (cycles in system calls)  (not run by the collectors)",
      "cycles": {
       "available": true,
-      "value": 280054753,
-      "running_percent": 3.0
+      "value": 214415917,
+      "running_percent": 51.0
      },
      "instructions": {
       "available": true,
-      "value": 309601792,
-      "running_percent": 3.0
+      "value": 388538926,
+      "running_percent": 51.0
      },
      "cache_misses": {
       "available": true,
-      "value": 53581,
-      "running_percent": 3.0
+      "value": 353887,
+      "running_percent": 51.0
      }
     },
     "allocations": {
@@ -1777,10 +1879,10 @@
     },
     "stability": {
      "available": true,
-     "intervals": 7,
-     "tx_packets_cv": 1.8566854976052711,
-     "rx_packets_cv": 1.8622590253078628,
-     "messages_delivered_cv": 1.8675020937389621,
+     "intervals": 8,
+     "tx_packets_cv": 1.7560304669784612,
+     "rx_packets_cv": 1.7537281749206668,
+     "messages_delivered_cv": 1.7630450076029807,
      "stall_intervals": 0,
      "longest_stall_ms": 0.0
     },
@@ -1788,15 +1890,15 @@
      "available": true,
      "messages": 2000,
      "payload_bytes": 8192000,
-     "messages_per_cpu_s": 52399.91616013414,
+     "messages_per_cpu_s": 54435.840557423006,
      "cpu_window_basis": "receive",
-     "sendmmsg_datagrams_per_call": 16.075435203094777,
-     "recvmmsg_datagrams_per_call": 14.095076400679117,
+     "sendmmsg_datagrams_per_call": 15.944337811900192,
+     "recvmmsg_datagrams_per_call": 12.822358346094946,
      "counter_scope": "user",
-     "cycles_per_message": 140027.3765,
-     "cycles_per_payload_byte": 34.186371215820316,
-     "instructions_per_message": 154800.896,
-     "instructions_per_cycle": 1.1055045082559267
+     "cycles_per_message": 107207.9585,
+     "cycles_per_payload_byte": 26.17381799316406,
+     "instructions_per_message": 194269.463,
+     "instructions_per_cycle": 1.8120806115340775
     }
    },
    "verdicts": {
@@ -1821,7 +1923,7 @@
      },
      "bounded_memory": {
       "status": "unavailable",
-      "detail": "only 7 samples (9 needed): no growth is claimed"
+      "detail": "only 8 samples (9 needed): no growth is claimed"
      },
      "eventual_completion": {
       "status": "pass",
@@ -1833,7 +1935,7 @@
      },
      "clock_sane": {
       "status": "pass",
-      "detail": "no step or backward movement in 7 samples"
+      "detail": "no step or backward movement in 8 samples"
      }
     },
     "evidence": {
@@ -1872,10 +1974,10 @@
      "drain_delivery_queue_length": 0,
      "library_failed": false,
      "library_errors": "",
-     "limit_rx_queue": 100000,
+     "limit_rx_queue": 16384,
      "limit_reassembly_bytes": 32768000,
      "limit_incomplete_messages": 1024,
-     "limit_enqueued_messages": 100000,
+     "limit_enqueued_messages": 8192,
      "rss_slack_bytes": 16793600,
      "rss_limit_bytes": 0,
      "message_bytes_mean": 4096,
@@ -1884,10 +1986,10 @@
      "rss_available": true,
      "series": [
       {
-       "mono_ns": 633179833404229,
-       "real_ns": 1796742264356510057,
+       "mono_ns": 696927504728789,
+       "real_ns": 1796806012027834618,
        "progress": 0,
-       "rss_bytes": 9220096,
+       "rss_bytes": 1066770432,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1896,22 +1998,22 @@
        "peers": 0
       },
       {
-       "mono_ns": 633179868848606,
-       "real_ns": 1796742264391954435,
+       "mono_ns": 696927555281939,
+       "real_ns": 1796806012078387767,
+       "progress": 0,
+       "rss_bytes": 1067003904,
+       "pending_transmissions": 0,
+       "delivery_queue_length": 0,
+       "incomplete_messages": 0,
+       "reassembly_bytes": 0,
+       "pending_confirmations": 0,
+       "peers": 0
+      },
+      {
+       "mono_ns": 696927601339022,
+       "real_ns": 1796806012124444850,
        "progress": 1024,
-       "rss_bytes": 9998336,
-       "pending_transmissions": 0,
-       "delivery_queue_length": 0,
-       "incomplete_messages": 0,
-       "reassembly_bytes": 0,
-       "pending_confirmations": 8,
-       "peers": 1
-      },
-      {
-       "mono_ns": 633179922741391,
-       "real_ns": 1796742264445847220,
-       "progress": 2000,
-       "rss_bytes": 9998336,
+       "rss_bytes": 1067294720,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1920,10 +2022,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633179974852651,
-       "real_ns": 1796742264497958470,
+       "mono_ns": 696927652470580,
+       "real_ns": 1796806012175576410,
        "progress": 2000,
-       "rss_bytes": 9998336,
+       "rss_bytes": 1067298816,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1932,10 +2034,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633180027565423,
-       "real_ns": 1796742264550671240,
+       "mono_ns": 696927704064603,
+       "real_ns": 1796806012227170429,
        "progress": 2000,
-       "rss_bytes": 9998336,
+       "rss_bytes": 1067298816,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1944,10 +2046,10 @@
        "peers": 1
       },
       {
-       "mono_ns": 633180079894652,
-       "real_ns": 1796742264603000483,
+       "mono_ns": 696927756456176,
+       "real_ns": 1796806012279562004,
        "progress": 2000,
-       "rss_bytes": 9998336,
+       "rss_bytes": 1067298816,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1956,10 +2058,22 @@
        "peers": 1
       },
       {
-       "mono_ns": 633180106082639,
-       "real_ns": 1796742264629188468,
+       "mono_ns": 696927808997464,
+       "real_ns": 1796806012332103292,
        "progress": 2000,
-       "rss_bytes": 10006528,
+       "rss_bytes": 1067298816,
+       "pending_transmissions": 0,
+       "delivery_queue_length": 0,
+       "incomplete_messages": 0,
+       "reassembly_bytes": 0,
+       "pending_confirmations": 0,
+       "peers": 1
+      },
+      {
+       "mono_ns": 696927835244935,
+       "real_ns": 1796806012358350763,
+       "progress": 2000,
+       "rss_bytes": 1067315200,
        "pending_transmissions": 0,
        "delivery_queue_length": 0,
        "incomplete_messages": 0,
@@ -1990,6 +2104,6 @@
  },
  "series": {
   "file": "series.csv",
-  "rows": 31
+  "rows": 32
  }
 }

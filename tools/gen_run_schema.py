@@ -34,7 +34,7 @@ OUT_JSON = os.path.join(ROOT, "docs", "run-schema.json")
 OUT_MD = os.path.join(ROOT, "docs", "run-record.md")
 
 # Changes with any field of the record added, removed or renamed, and whenever the schema of a part changes.
-RUN_SCHEMA_VERSION = 4
+RUN_SCHEMA_VERSION = 5
 RUN_FILE = "run.json"
 SERIES_FILE = "series.csv"
 PEER_COLUMN = "run_peer"
@@ -61,7 +61,7 @@ STATS_UNITS = {
     "socket_receive_buffer": "bytes", "socket_send_buffer": "bytes", "max_datagram_on_wire": "bytes", "interface_mtu": "bytes",
     "path_mtu": "bytes", "mtu_refused": "flag", "ccmid": "message id", "pccmid": "message id",
     "pending_transmissions": "messages", "pending_confirmations": "entries", "incomplete_messages": "messages",
-    "delivery_queue_length": "messages", "datagrams_refused_mtu": "datagrams",
+    "delivery_queue_length": "messages", "datagrams_refused_mtu": "datagrams", "window_span_dropped": "datagrams",
 }
 STATS_RULES = (("_bytes", "bytes"), ("_packets", "datagrams"), ("malformed_", "datagrams"), ("blocks_", "datagrams"),
                ("filter_", "datagrams"), ("messages_", "messages"), ("peers_", "events"))

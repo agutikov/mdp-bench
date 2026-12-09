@@ -84,7 +84,7 @@ public:
             const mdp::msg_id id = k.second;
             rec& r = confirmed_[id];
             by_due_.erase(k);
-            out.push_back({ .word = mdp::wire::make_entry(mdp::wire::entry_received, id), .repeat = r.sends > 0 });
+            out.push_back({ .word = mdp::wire::make_entry(mdp::wire::entry_received, id), .repeat = r.sends > 0, .bits = {} });
             r.sends++;
             r.due = now + mdp::backoff(params_.repeat_delay, r.sends, params_.max_backoff_doublings);
             by_due_.insert({ r.due, id });

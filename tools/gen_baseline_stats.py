@@ -39,6 +39,7 @@ def render():
            array("io", d["io"]["properties"]),
            array("socket", d["socket"]["properties"]),
            array("latency", d["latency"]["properties"]),
+           array("memory", d["memory"]["properties"]),
            array("recovery_latency", latency_kinds),
            array("recovery_count", count_kinds),
            array("recovery_scalar", scalars),

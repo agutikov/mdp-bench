@@ -5,13 +5,13 @@ Generated from the schemas of its parts and `tools/collect/fields.py` by `tools/
 A run is a folder with two files. `run.json` is one record of everything the run produced: what it ran on, for every
 peer the summary `mdp_peer` wrote, what the collectors read of its process and the host, its verdicts, and the verdicts
 of the run. `series.csv` is the statistics time series of every peer, one row per sample and scope. The machine-readable
-form of both is [run-schema.json](run-schema.json) (record layout version 4); `tools/validate_run.py DIR` checks a
+form of both is [run-schema.json](run-schema.json) (record layout version 5); `tools/validate_run.py DIR` checks a
 run against it: an unknown field, a missing field or a value of the wrong kind is an error.
 
 A figure of the collectors or of the fingerprint is a number, or `{"available": false, "reason": "..."}` when it could
 not be collected: a missing source is never written as zero. A peer run without collectors has `collectors` unavailable.
 
-Versions of the parts: summary 5, statistics 14, verdicts 3, collectors 1, fingerprint 1.
+Versions of the parts: summary 5, statistics 15, verdicts 3, collectors 1, fingerprint 1.
 
 ## `run.json`
 
@@ -110,6 +110,9 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `messages_dropped_at_stop` | messages |  | Confirmed messages still in the delivery queue when stop() ran out of time for the application: dropped, never returned by receive() or take() |
 | `messages_datagram_exceeds_mtu` | messages | [`retry_count`](metrics/06-recovery.md#retry_count) | Messages ended because a datagram to the peer was larger than the path MTU (outcome unknown) |
 | `datagrams_refused_mtu` | datagrams |  | Datagrams the kernel refused as larger than the path MTU (EMSGSIZE): not sent, never fragmented |
+| `peers_refused_limit` | events |  | Datagrams from an address with no peer record dropped, and connect() calls refused, because max_peers peers exist or the memory of one more is not free (instance only) |
+| `messages_refused_memory` | messages |  | Messages send() or claim() refused with queue_full because the memory of the instance had no message slot, or no room for a larger message, for the peer |
+| `window_span_dropped` | datagrams |  | Data datagrams dropped unconfirmed because their id is more above the peer's watermark than the window's span (memory.span) holds: the sender repeats them |
 | `peers_refused_mtu` | events |  | Times a peer was refused for data because the largest datagram does not fit the path to it (connect(), first contact, or a datagram refused by the kernel) |
 | `retransmissions_data` | datagrams | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted), [`retry_count`](metrics/06-recovery.md#retry_count) | Data message retransmissions |
 | `tx_decided_packets` | datagrams | [`retransmitted_share`](metrics/07-protocol-overhead.md#retransmitted_share) | Datagrams the sender decided to send, counted before the packet filter (a dropped one is in it, a duplicate is not) |

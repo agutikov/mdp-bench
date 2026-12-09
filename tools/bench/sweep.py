@@ -253,10 +253,13 @@ PARAMS = {
     "hold": (parse_hold, None, "seconds one chosen request is held back (every transmission of it dropped, tools/udp_shim.py), or none; 0 puts the shim on the path and holds nothing"),
     "heterogeneous": (_enum(*HETEROGENEOUS), "none", "per-peer conditions"),
     "consume_only": (_enum("off", "on"), "off", "the peers neither write nor read the payload (mdp_peer --consume-only, MDP only): counted only, nothing verified"),
+    "memory_limit": (_or("default", _bytes_between(1 << 26, 1 << 40)), "default", "memory_limit of the MDP peers' library (MDP only): every context takes and writes all of it at its start, so a run of many processes sets it"),
     "api": (_enum("calls", "batch"), "calls", "the library's calls the peers' traffic goes through (mdp_peer --api, MDP only): send() and receive(), or claim()/commit() and take()/release()"),
 }
 # Parameters that describe how the variants are built, not what they do: every variant takes them.
 BUILD_PARAMS = ("block_size", "max_message_size", "checksum", "buildtype")
+# Parameters of the library alone: a variant without it has nothing to apply them to and is run as it is (the baselines hold what they use).
+LIBRARY_ONLY_PARAMS = ("memory_limit",)
 
 
 def default_of(name):
@@ -289,7 +292,7 @@ class Variant:
 
 COMMON_SUPPORT = {"pattern", "size", "cores", "outstanding", "peers", "topology", "offered_load"}
 NETWORK = {"mtu", "loss", "rtt", "offload", "duplication", "reorder", "burst_loss", "outage", "heterogeneous"}
-MDP_ONLY = {"answer_size", "transfer", "burst_drop", "peer_restart", "hold", "block_size", "max_message_size", "checksum", "consume_only", "api"}
+MDP_ONLY = {"answer_size", "transfer", "burst_drop", "peer_restart", "hold", "block_size", "max_message_size", "checksum", "consume_only", "api", "memory_limit"}
 
 
 def _need(*paths):
@@ -368,6 +371,7 @@ VARIANTS = {v.name: v for v in (
             patterns=("uni",), max_size=IPERF_UDP_MAX, build=None, build_check=_need("tools/bench/iperf.py")),
 )}
 MDP_VARIANTS = tuple(v.name for v in VARIANTS.values() if v.kind == "mdp")
+MOST_PEERS_AT_DEFAULT_MEMORY = 8  # more processes than this, each writing the library's default 1 GiB, are more than the host holds
 DELTA_VARIANT = re.compile(r"^opt-[a-z]+-[1-9][0-9]*$")
 
 
@@ -738,6 +742,10 @@ def _cross(s, variants, errors, where):
             err("topology: the number of peers is varied, so the topology must have an N (N:1, 1:N or N:N), not 1:1")
         if pat == "bi" and p["topology"] != "1:1":
             err("topology: the pattern bi is for the pair 1:1, got %s" % p["topology"])
+        if p["peers"] > MOST_PEERS_AT_DEFAULT_MEMORY and p["memory_limit"] == "default" and any(
+                v in MDP_VARIANTS for v in s.variants):
+            err("memory_limit: %d peers are as many processes, each of which takes and writes all of the library's default "
+                "memory_limit (1 GiB) at its start: pin a smaller one (at %s)" % (p["peers"], tag))
         if p["heterogeneous"] != "none" and p["peers"] < 2:
             err("heterogeneous: per-peer conditions need peers of at least 2 (at %s)" % tag)
         if p["heterogeneous"] != "none" and kind == "loopback":
@@ -797,7 +805,7 @@ def _cross(s, variants, errors, where):
                 if name in v.fixed:
                     if value != v.fixed[name]:
                         err("variants: %s has only %s = %s, the sweep has %s at %s" % (v.name, name, v.fixed[name], value, tag))
-                elif name in PARAMS and has_default(name) and name not in v.supports and name not in BUILD_PARAMS:
+                elif name in PARAMS and has_default(name) and name not in v.supports and name not in BUILD_PARAMS and name not in LIBRARY_ONLY_PARAMS:
                     if value != default_of(name):
                         err("variants: %s does not honour %s (%s at %s)" % (v.name, name, value, tag))
             if v.max_size and size > v.max_size:

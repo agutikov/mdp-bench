@@ -687,12 +687,15 @@ def cpu_per_message_handled(run):
 
     A message is one send() or one receive(). The window is a part of the life of the process, so the product cannot
     exceed the process CPU; a peer that leaves its responses out of the count reads twice the value and fails that bound.
+    The process CPU is taken less the time the context took to write its memory at the start (statistics `memory.start_ns`,
+    which the thread that made the context spends in the kernel): a run of a few hundred messages is shorter than that.
     """
     bad = []
     seen = False
     for p in run["peers"]:
         s = S(p)
         total_ns = (s["cpu_user_s"] + s["cpu_system_s"]) * 1e9
+        total_ns -= s["stats"].get("memory", {}).get("start_ns", 0)
         if s["cpu_ns_per_msg"] <= 0 or total_ns <= 0:
             continue
         seen = True

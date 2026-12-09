@@ -129,7 +129,7 @@
    }
   }
  ],
- "run_schema": 4,
+ "run_schema": 5,
  "series": "series.csv",
  "verdicts": {
   "eligible": true,

@@ -108,7 +108,7 @@ def run_record(sweep, klass, variant, param, value, repeat, rate, size, rtt, cpu
     verdict_names = ["integrity", "unique_delivery", "loss_accounting", "bounded_memory", "eventual_completion", "no_library_failure", "clock_sane"]
     verdicts = {"eligible": not failed, "failed": list(failed), "unavailable": [],
                 "verdicts": {n: ("fail" if n in failed else "pass") for n in verdict_names}}
-    record = {"run_schema": 4, "fingerprint": fingerprint(performance, dirty, commit), "peers": peers, "verdicts": verdicts,
+    record = {"run_schema": 5, "fingerprint": fingerprint(performance, dirty, commit), "peers": peers, "verdicts": verdicts,
               "series": "series.csv", "bench": bench}
     return rid, bench, record
 

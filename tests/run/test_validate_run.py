@@ -164,7 +164,7 @@ class Damage(unittest.TestCase):
         self.fails(lambda r: r["peers"][0]["summary"].__setitem__("msgs_per_s", None), "msgs_per_s")
         self.fails(lambda r: r["peers"][0]["summary"]["stats"]["counters"].__setitem__("tx_packets", 1.5), "tx_packets")
         self.fails(lambda r: r["peers"][0]["verdicts"]["verdicts"]["integrity"].__setitem__("status", "maybe"), "maybe")
-        self.fails(lambda r: r.__setitem__("run_schema", 5), "run_schema")
+        self.fails(lambda r: r.__setitem__("run_schema", 6), "run_schema")
         self.fails(lambda r: r["peers"][0]["summary"].__setitem__("schema", 99), "schema")
         self.fails(lambda r: r["peers"].clear(), "fewer than 1")
         self.fails(lambda r: r["series"].__setitem__("file", "other.csv"), "file")
@@ -267,10 +267,16 @@ class Consistency(unittest.TestCase):
         import unittest.mock
         self.assertEqual(verify_run.counting_error(32), 32 * 64 * 4096)
         self.assertEqual(verify_run.counting_error(4), 4 * 32 * 4096)
-        seen = max(x["rss_bytes"] for x in RECORD["peers"][0]["verdicts"]["evidence"]["series"])
+        seen = 24 << 20  # the figures are of a process of 24 MiB: the comparison's slack is a part of the size (the budget makes the example's own size 1 GiB)
 
         def peak_at(delta):
-            return lambda r: r["peers"][0]["collectors"]["process"].__setitem__("rss_peak_bytes", seen - delta)
+            def change(r):
+                series = r["peers"][0]["verdicts"]["evidence"]["series"]
+                top = max(x["rss_bytes"] for x in series)
+                for x in series:
+                    x["rss_bytes"] = x["rss_bytes"] * seen // top
+                r["peers"][0]["collectors"]["process"]["rss_peak_bytes"] = seen - delta
+            return change
         counting_error = verify_run.counting_error
 
         def on_host_of(cpus):

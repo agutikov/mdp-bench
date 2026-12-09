@@ -765,6 +765,7 @@ struct rx_side
                 rwin.rearm(p.h.id, now);
                 bump(rs.rx_dups, 1);
                 return;
+            case receiver_window::verdict::beyond: // not for this window: it is not eager
             case receiver_window::verdict::fresh:
                 break;
         }

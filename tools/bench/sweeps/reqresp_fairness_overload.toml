@@ -17,6 +17,7 @@ size = "4KiB"
 outstanding = 16
 cores = 8
 topology = "N:1"
+memory_limit = "128MiB"
 offered_load = "overload"
 mtu = 9000
 block_size = "4KiB"
