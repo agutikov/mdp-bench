@@ -52,6 +52,9 @@ def fmt_num(x):
     return "%g" % x
 
 
+SPARE_PEERS = 2  # peers beyond the run's own that a context has room for
+
+
 def topology_counts(p):
     n = p["peers"] if p["topology"] != "1:1" else 1
     return {"1:1": (1, 1), "N:1": (n, 1), "1:N": (1, n), "N:N": (n, n)}[p["topology"]]
@@ -191,6 +194,9 @@ def processes(sweep, p, variant_name, repeat):
                 cfg.append("max_message_size=%d" % p["max_message_size"])
             if p["memory_limit"] != "default":
                 cfg.append("memory_limit=%d" % p["memory_limit"])
+            # The window of a peer's ids is what the limit allows each of max_peers: the few peers the run has (and two spare)
+            # get a window as large as the keys allow, as an application with that many peers would configure.
+            cfg.append("max_peers=%d" % (max(topology_counts(p)) + SPARE_PEERS))
             a += ["--config", ";".join(cfg)]
             if p["sockbuf"] != "default":
                 a += ["--sockbuf", str(p["sockbuf"])]

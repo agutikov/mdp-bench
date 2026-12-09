@@ -73,12 +73,18 @@ def library_has_key(peer, key):
     return key in _library_keys[peer]
 
 
+MEMORY_KEYS = ("memory_limit", "max_peers")  # the library's keys of its memory budget
+
+
 def without_unknown_keys(argv):
-    """`argv` of an mdp_peer without the pairs `memory_limit=...` of `--config` that its build does not know."""
-    if "--config" not in argv or not os.path.basename(argv[0]).startswith("mdp_peer") or library_has_key(argv[0], "memory_limit"):
+    """`argv` of an mdp_peer without the pairs of `--config` for the keys of the memory budget that its build does not know."""
+    if "--config" not in argv or not os.path.basename(argv[0]).startswith("mdp_peer"):
+        return argv
+    unknown = tuple(k + "=" for k in MEMORY_KEYS if not library_has_key(argv[0], k))
+    if not unknown:
         return argv
     at = argv.index("--config") + 1
-    kept = [kv for kv in argv[at].split(";") if not kv.startswith("memory_limit=")]
+    kept = [kv for kv in argv[at].split(";") if not kv.startswith(unknown)]
     return argv[:at] + [";".join(kept)] + argv[at + 1:]
 
 

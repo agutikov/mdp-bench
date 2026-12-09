@@ -618,13 +618,13 @@ def test_real(tmp, peer, tcp_framed, udp_mmsg):
 def test_library_keys(tmp):
     from lib import execute
     old, new = os.path.join(tmp, "mdp_peer_old"), os.path.join(tmp, "mdp_peer_new")
-    for path, keys in ((old, "checksum"), (new, "checksum, memory_limit")):
+    for path, keys in ((old, "checksum"), (new, "checksum, memory_limit, max_peers")):
         with open(path, "w") as f:
             f.write("#!/bin/sh\necho 'Keys: %s'\n" % keys)
         os.chmod(path, 0o755)
-    argv = lambda exe: [exe, "--listen", "x", "--config", "checksum=off;memory_limit=2147483648;latency_histograms=true", "--quiet"]
+    argv = lambda exe: [exe, "--listen", "x", "--config", "checksum=off;memory_limit=2147483648;max_peers=4;latency_histograms=true", "--quiet"]
     check(execute.without_unknown_keys(argv(old)) == [old, "--listen", "x", "--config", "checksum=off;latency_histograms=true", "--quiet"],
-          "a build that does not list memory_limit is not given it")
+          "a build that does not list the keys of the memory budget is not given them")
     check(execute.without_unknown_keys(argv(new)) == argv(new), "a build that lists it is")
 
 
