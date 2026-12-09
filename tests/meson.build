@@ -101,6 +101,9 @@ test('mdp_calls', find_program('python3'), timeout : 600,
 # goes offline, the table's rows. No measurement.
 test('ladder', find_program('python3'), timeout : 120, args : [files('bench/test_ladder.py')])
 
+# The examples' part of the ladder (tools/bench/ladder_examples.py): the report of the blockfile client, the CPU window, the file kept in memory. No measurement.
+test('ladder_examples', find_program('python3'), timeout : 60, args : [files('bench/test_ladder_examples.py')])
+
 # The benchmark runner (tools/bench/run.py): orchestration with a stand-in peer of known behaviour (order, pinning, refusals, power
 # state, dirty flag, cleanup, resume) and a tiny loopback run of each program whose record is validated. Structure only.
 test('bench_runner', find_program('python3'), timeout : 600,

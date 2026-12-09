@@ -14,6 +14,7 @@
           2   udp_mmsg and tcp_framed as they are, and udp_mmsg --batch 1
           k   the levels at 1 KiB, three rounds, one set of conditions: raw UDP and the others, raw_mdp, mdp_calls, mdp_peer,
               and mdp_peer at 4 KiB (the list and the conditions: ladder_levels.py)
+          e   the examples of the library (echo, stream, blockfile) as they are at a revision: ladder_examples.py; examples.json, by side
           p   the totals of many one-way pairs and of many senders into one receiver (tools/profile/probe_pairs.py)
           f   where the library's time goes at one way 1 KiB, consuming: a profile (tools/profile/profile.py) and the waits for
               mutexes and kernel calls (tools/profile/send_side.py)
@@ -48,6 +49,7 @@ sys.path.insert(0, HERE)
 from lib import hostenv  # noqa: E402
 import iperf  # noqa: E402
 import ladder_levels  # noqa: E402
+import ladder_examples  # noqa: E402
 
 SIZES = (64, 1024, 4096)
 SEND_CPUS = [2, 6, 8, 10]          # performance cores, no two siblings, not CPU 0 (interrupts); one sender and one receiver
@@ -493,8 +495,36 @@ def take_profile(folders):
           stdout=subprocess.DEVNULL)
 
 
+def take_examples(args, revs):
+    """Rung e: the examples of the library at revisions (sides, NAME=REVISION), interleaved, `rounds` times each, merged into
+    examples.json by side and case."""
+    only = set(args.only.split(",")) if args.only else None
+    builds, commits = [], {}
+    for given in args.examples_side:
+        side, _, rev = given.partition("=")
+        if args.examples_build:
+            folder, commit = os.path.abspath(args.examples_build), git(mdp_source(), "rev-parse", "HEAD") + "+changed"
+        else:
+            folder, commit = ladder_examples.build(side, rev or "HEAD", sys.modules[__name__])
+        builds.append((side, folder))
+        commits[side] = {"mdp": commit}
+    path = os.path.join(args.out, "examples.json")
+    doc = json.load(open(path)) if os.path.exists(path) else {"schema": 1, "cases": [], "sides": {}}
+    rows = ladder_examples.take(builds, args.rounds, sys.modules[__name__], only=only)
+    for (key, side), counted in ladder_examples.take_allocations(builds, sys.modules[__name__], only=only).items():
+        next(c for c in rows if c["key"] == key and c["side"] == side)["allocations"] = counted
+    doc.update({"fingerprint": fingerprint(), "rounds": args.rounds, "bench": revs["bench"], "rest_s": ladder_examples.REST})
+    doc["sides"].update(commits)
+    fresh = {(c["key"], c["side"]): c for c in rows}
+    doc["cases"] = [fresh.pop((c["key"], c["side"]), c) for c in doc["cases"]] + list(fresh.values())
+    write(path, doc)
+    print(path)
+
+
 def take_main(args):
     rungs = args.rungs.split(",")
+    if not args.examples_side:
+        args.examples_side = ["after=HEAD"]
     os.makedirs(args.out, exist_ok=True)
     revs = revisions(args.allow_dirty)
     folders = prepare(args, rungs, revs)
@@ -537,6 +567,8 @@ def take_main(args):
                 old["idle"] = doc["idle"]
             doc = old
         finish("levels", doc)
+    if "e" in rungs:
+        take_examples(args, revs)
     if "p" in rungs:
         shell([sys.executable, os.path.join(ROOT, "tools", "profile", "probe_pairs.py"), progs.path("mdp_peer"), "--rounds", "3",
                "--config", "checksum=off", "--json", os.path.join(args.out, "pairs.json")], stdout=subprocess.DEVNULL)
@@ -757,11 +789,13 @@ def main(argv=None):
     t = sub.add_parser("take")
     t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
-    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,k,p,f")
+    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,k,p,f,e")
     t.add_argument("--seconds", type=float, default=2.0)
     t.add_argument("--merge", action="store_true", help="keep the rungs and cases of the files that this take does not redo")
     t.add_argument("--rounds", type=int, default=ladder_levels.ROUNDS, help="rounds of the levels")
     t.add_argument("--only", help="cases or groups of the levels, by name (ladder_levels.py)")
+    t.add_argument("--examples-side", action="append", default=[], metavar="NAME=REV", help="rung e: a side of the take and the revision of the library whose examples it runs (default HEAD); repeat for more sides")
+    t.add_argument("--examples-build", help="rung e: a build folder of the examples to use as it is (for trying the tool)")
     t.add_argument("--allow-dirty", action="store_true", help="for trying the tool: take from trees with changed files")
     a = sub.add_parser("ab")
     a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "raw_sctp", "udp_mmsg", "tcp_framed"])
