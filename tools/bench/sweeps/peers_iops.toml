@@ -18,7 +18,7 @@ max_message_size = "max"
 checksum = "off"
 buildtype = "release"
 topology = "N:1"
-memory_limit = "128MiB"
+memory_limit = "auto"
 
 [run]
 repeats = 5

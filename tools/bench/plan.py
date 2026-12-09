@@ -53,6 +53,19 @@ def fmt_num(x):
 
 
 SPARE_PEERS = 2  # peers beyond the run's own that a context has room for
+CONTEXT_FIXED_BYTES = 24 << 20  # a context's own parts that do not depend on the block: events, nodes, the engine's buffers
+CONTEXT_BLOCKS = 21000  # blocks' worth of its delivery queue and engine buffers (bytes per byte of the block)
+PEER_WINDOW_BYTES = 3 << 20  # a peer's windows at the smallest span the library makes
+PEER_SLOTS = 256  # message slots every peer is sure to have
+SLOT_HEAD_BYTES = 192  # a slot's bytes beyond its block
+MEMORY_MARGIN_PERCENT = 125  # of the sum, for what the library keeps beside
+MEMORY_STEP = 16 << 20  # the limit is a multiple of it
+
+
+def context_memory(peers, block_size):
+    """`memory_limit` of a process with `peers` peers (and the spare ones): what they need and a margin, written once at its start."""
+    need = CONTEXT_FIXED_BYTES + CONTEXT_BLOCKS * block_size + (peers + SPARE_PEERS) * (PEER_WINDOW_BYTES + PEER_SLOTS * (block_size + SLOT_HEAD_BYTES))
+    return -(-need * MEMORY_MARGIN_PERCENT // 100 // MEMORY_STEP) * MEMORY_STEP
 
 
 def topology_counts(p):
@@ -185,6 +198,12 @@ def processes(sweep, p, variant_name, repeat):
 
     seed = ["--seed", str(repeat)] if v.kind == "mdp" else []  # the baselines' sizes and destinations are fixed
 
+    def peers_in(role):
+        """The peers the context of a process of that role has."""
+        if role == "responder":
+            return senders + (1 if p["transfer"] else 0)
+        return receivers if role in ("requester", "sender") else 1
+
     def common(role, name):
         a = [exe, "--listen", "{listen:%s}" % name] + _outputs(name)
         if v.kind == "mdp":
@@ -192,11 +211,14 @@ def processes(sweep, p, variant_name, repeat):
             cfg = ["checksum=%s" % p["checksum"], "latency_histograms=true", "recovery_histograms=true"]
             if p["max_message_size"] != sw.max_message_size_for(p["block_size"]):
                 cfg.append("max_message_size=%d" % p["max_message_size"])
-            if p["memory_limit"] != "default":
+            here = peers_in(role)
+            if p["memory_limit"] == "auto":
+                cfg.append("memory_limit=%d" % context_memory(here, p["block_size"]))
+            elif p["memory_limit"] != "default":
                 cfg.append("memory_limit=%d" % p["memory_limit"])
-            # The window of a peer's ids is what the limit allows each of max_peers: the few peers the run has (and two spare)
-            # get a window as large as the keys allow, as an application with that many peers would configure.
-            cfg.append("max_peers=%d" % (max(topology_counts(p)) + SPARE_PEERS))
+            # The window of a peer's ids is what the limit allows each of max_peers: the few peers a process has (and two
+            # spare) get a window as large as the keys allow, as an application with that many peers would configure.
+            cfg.append("max_peers=%d" % (here + SPARE_PEERS))
             a += ["--config", ";".join(cfg)]
             if p["sockbuf"] != "default":
                 a += ["--sockbuf", str(p["sockbuf"])]

@@ -253,7 +253,7 @@ PARAMS = {
     "hold": (parse_hold, None, "seconds one chosen request is held back (every transmission of it dropped, tools/udp_shim.py), or none; 0 puts the shim on the path and holds nothing"),
     "heterogeneous": (_enum(*HETEROGENEOUS), "none", "per-peer conditions"),
     "consume_only": (_enum("off", "on"), "off", "the peers neither write nor read the payload (mdp_peer --consume-only, MDP only): counted only, nothing verified"),
-    "memory_limit": (_or("default", _bytes_between(1 << 26, 1 << 40)), "default", "memory_limit of the MDP peers' library (MDP only): every context takes and writes all of it at its start, so a run of many processes sets it"),
+    "memory_limit": (_or("default", _or("auto", _bytes_between(1 << 26, 1 << 40))), "default", "memory_limit of the MDP peers' library (MDP only): every context takes and writes all of it at its start, so a run of many processes sets it; `auto` gives each process what its own peers need (plan.py)"),
     "api": (_enum("calls", "batch"), "calls", "the library's calls the peers' traffic goes through (mdp_peer --api, MDP only): send() and receive(), or claim()/commit() and take()/release()"),
 }
 # Parameters that describe how the variants are built, not what they do: every variant takes them.
@@ -745,7 +745,7 @@ def _cross(s, variants, errors, where):
         if p["peers"] > MOST_PEERS_AT_DEFAULT_MEMORY and p["memory_limit"] == "default" and any(
                 v in MDP_VARIANTS for v in s.variants):
             err("memory_limit: %d peers are as many processes, each of which takes and writes all of the library's default "
-                "memory_limit (1 GiB) at its start: pin a smaller one (at %s)" % (p["peers"], tag))
+                "memory_limit (1 GiB) at its start: pin a smaller one or `auto` (at %s)" % (p["peers"], tag))
         if p["heterogeneous"] != "none" and p["peers"] < 2:
             err("heterogeneous: per-peer conditions need peers of at least 2 (at %s)" % tag)
         if p["heterogeneous"] != "none" and kind == "loopback":
