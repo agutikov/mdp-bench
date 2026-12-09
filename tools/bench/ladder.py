@@ -462,7 +462,10 @@ def prepare(args, rungs, revs):
     sides = {"jemalloc": {"bench_options": ["allocator=jemalloc"]}, "tcmalloc": {"bench_options": ["allocator=tcmalloc"]},
              "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]},
              "probe": {"mdp_rev": "experiment/profile-probes"}}
+    wanted = set(args.only.split(",")) if args.only else None
     for name, how in sides.items() if "k" in rungs else ():
+        if name == "probe" and wanted is not None and "probe" not in wanted:
+            continue  # a library of an older shape: built only for the probe cases, which the bench peer is not always written for
         print("ladder: build %s" % name, file=sys.stderr, flush=True)
         out[name] = side.make("%s-%s" % (tag, name), how.get("mdp_rev", mdp_rev), bench_rev, mdp_options=how.get("mdp_options", ()),
                               bench_options=how.get("bench_options", ()))
