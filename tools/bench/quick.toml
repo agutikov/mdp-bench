@@ -67,7 +67,7 @@ what = "one-way 4 KiB, one sender"
 id = "peers-16"
 sweep = "peers_iops"
 value = 16
-pinned = { size = "4KiB", block_size = "4KiB", memory_limit = "default" }
+pinned = { size = "4KiB", block_size = "4KiB" }
 warmup = "1s"
 duration = "7s"
 what = "one-way 4 KiB, 16 senders to one receiver"
