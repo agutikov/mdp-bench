@@ -400,9 +400,12 @@ def retransmitted_share_with_filter():
 def responder_cpu_per_message():
     """cpu_ns_per_msg divides the CPU of the window by the messages sent, the responses sent and the messages received, at the
     responder as at the requester (the run that once left the responder's responses out and read twice the value).
-    The window is a part of the life of the process, so the figure times the messages handled cannot exceed the process CPU."""
-    r = receiver("cp_r", 1, ["--pattern", "reqresp"])
-    s = run_peer("cp_s", ["--pattern", "reqresp", "--dest", r.dest(), "--count", "2000", "--size", "4KiB", "--outstanding", "16"])
+    The window is a part of the life of the process, so the figure times the messages handled cannot exceed the process CPU.
+    A context writes its whole memory limit when it is made, which is the process's CPU outside the window: a small limit
+    keeps this run's window the most of its life."""
+    small = ["--config", "memory_limit=128M,max_peers=4"]
+    r = receiver("cp_r", 1, ["--pattern", "reqresp"] + small)
+    s = run_peer("cp_s", ["--pattern", "reqresp", "--dest", r.dest(), "--count", "2000", "--size", "4KiB", "--outstanding", "16"] + small)
     r.wait()
     clean(s, "cpu requester")
     clean(r, "cpu responder")
