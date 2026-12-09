@@ -37,6 +37,13 @@ BLOCKFILE_SECONDS = 6
 REST = 15                       # seconds of rest before a run
 
 
+def placement():
+    """What the cells share, for the record of a take."""
+    return {"receiving_side_cpus": SERVER_CPUS, "sending_side_cpus": CLIENT_CPUS, "blockfile_client_cpus": BLOCKFILE_CLIENT_CPUS, "trim_s": TRIM,
+            "sample_s": SAMPLE, "rest_s": REST, "file_size": BLOCKFILE_SIZE, "blockfile_seconds": BLOCKFILE_SECONDS, "echo_messages": ECHO_COUNT,
+            "stream_messages": STREAM_COUNT, "allocation_runs": ALLOC_COUNTS}
+
+
 class Case:
     def __init__(self, key, label, kind, **how):
         self.key, self.label, self.kind, self.how = key, label, kind, how
@@ -49,6 +56,8 @@ def cases():
     return [Case("echo", "echo: one message at a time, waiting for each echo", "echo", count=ECHO_COUNT),
             Case("stream", "stream: 1 KiB messages through the batch calls, 62 to a call", "stream", count=STREAM_COUNT),
             Case("blockfile", "blockfile: 4 connections, 128 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 128)),
+            Case("blockfile-two", "blockfile: two servers with a client each at the same time (4 x 128 on each)", "blockfile_two", args=load(4, 128),
+                 server_cpus_2="14,16", cpus_2="18,19,20,21,22,23"),
             Case("blockfile-32", "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 32))]
 
 
@@ -233,12 +242,28 @@ class Runner:
 
     # -------------------------------------------------------------------------------------------------------------- blockfile
 
+    def run_blockfile_two(self, case):
+        """Two servers with a client each at the same time, each pair on CPUs of its own and a file of its own: what a second server context
+        would add if the programs were one server over several contexts (they are not: the file is the one of a server)."""
+        second = Case(case.key, case.label, "blockfile", args=case.how["args"], server_cpus=case.how["server_cpus_2"], cpus=case.how["cpus_2"])
+        answer = {}
+        thread = threading.Thread(target=lambda: answer.update(run=self.run_blockfile(second)))
+        thread.start()
+        try:
+            first = self.run_blockfile(case)
+        finally:
+            thread.join()
+        if "run" not in answer:
+            raise RuntimeError("the second pair failed")
+        other = answer["run"]
+        return dict(first, rate=first["rate"] + other["rate"], pairs=[first["rate"], other["rate"]], second=other, unit="operations/s, two pairs")
+
     def run_blockfile(self, case):
         args = case.how["args"]
         with tempfile.TemporaryDirectory(prefix="mdp_ex_", dir="/tmp") as d:
             tmpfs(d)
             data, out = os.path.join(d, "blocks"), os.path.join(d, "server.out")
-            server_cmd = ["taskset", "-c", SERVER_CPUS, self.program("blockfile", "blockfile_server"), LOCAL, "0", data, "--size", BLOCKFILE_SIZE]
+            server_cmd = ["taskset", "-c", case.how.get("server_cpus", SERVER_CPUS), self.program("blockfile", "blockfile_server"), LOCAL, "0", data, "--size", BLOCKFILE_SIZE]
             server = subprocess.Popen(server_cmd, stdout=open(out, "w"), stderr=subprocess.DEVNULL)
             try:
                 port = wait_for_line(out, r"^blockfile server on .*:(\d+): \d+ blocks$").group(1)
@@ -381,7 +406,7 @@ def take_allocations(builds, ladder, only=None, log=sys.stderr):
     out = {}
     seen = set()
     for case in cases():
-        if (only is not None and case.key not in only) or case.kind in seen:
+        if (only is not None and case.key not in only) or case.kind in seen or case.kind not in ALLOC_COUNTS:
             continue
         seen.add(case.kind)  # one case of each example: the load does not change what an operation allocates
         for side, root in builds:

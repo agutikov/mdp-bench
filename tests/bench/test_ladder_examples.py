@@ -64,7 +64,7 @@ def test_memory_only():
 def test_cases():
     keys = [c.key for c in ex.cases()]
     check(len(keys) == len(set(keys)) and {"echo", "stream", "blockfile"} <= set(keys), "the cases are the three examples, each key once: %s" % keys)
-    check(set(ex.ALLOC_COUNTS) == {c.kind for c in ex.cases()}, "every example has the two lengths of its allocation runs")
+    check(set(ex.ALLOC_COUNTS) == {"echo", "stream", "blockfile"}, "every example has the two lengths of its allocation runs")
     check(all("--check" in c.how["args"] for c in ex.cases() if c.kind == "blockfile"), "every blockfile load is checked")
 
 

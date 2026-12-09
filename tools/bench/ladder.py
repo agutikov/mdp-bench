@@ -513,7 +513,7 @@ def take_examples(args, revs):
     rows = ladder_examples.take(builds, args.rounds, sys.modules[__name__], only=only)
     for (key, side), counted in ladder_examples.take_allocations(builds, sys.modules[__name__], only=only).items():
         next(c for c in rows if c["key"] == key and c["side"] == side)["allocations"] = counted
-    doc.update({"fingerprint": fingerprint(), "rounds": args.rounds, "bench": revs["bench"], "rest_s": ladder_examples.REST})
+    doc.update({"fingerprint": fingerprint(), "rounds": args.rounds, "bench": revs["bench"], "placement": ladder_examples.placement()})
     doc["sides"].update(commits)
     fresh = {(c["key"], c["side"]): c for c in rows}
     doc["cases"] = [fresh.pop((c["key"], c["side"]), c) for c in doc["cases"]] + list(fresh.values())
