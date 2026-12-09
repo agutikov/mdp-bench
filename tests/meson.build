@@ -101,6 +101,9 @@ test('mdp_calls', find_program('python3'), timeout : 600,
 # goes offline, the table's rows. No measurement.
 test('ladder', find_program('python3'), timeout : 120, args : [files('bench/test_ladder.py')])
 
+# The memory rung of the ladder (tools/bench/ladder_memory.py): its list of cells and their placement, that raw_mem accepts every command, the take over a stand-in program. No measurement.
+test('ladder_memory', find_program('python3'), timeout : 120, args : [files('bench/test_ladder_memory.py'), raw_mem_exe], depends : [raw_mem_exe])
+
 # The examples' part of the ladder (tools/bench/ladder_examples.py): the report of the blockfile client, the CPU window, the file kept in memory. No measurement.
 test('ladder_examples', find_program('python3'), timeout : 60, args : [files('bench/test_ladder_examples.py')])
 

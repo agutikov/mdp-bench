@@ -1,13 +1,17 @@
 // raw_mem: the bandwidth of the host's memory, with nothing between the loop and the bus. Rung 0 of the ladder of raw limits
 // (docs/raw-programs.md). A thread owns a source pool and a destination pool of --pool bytes each, much larger than the last
 // level cache; a *block* of --size bytes is copied (copy), summed (read) or filled (write); the block index walks the pool in
-// order (seq) or in a fixed pseudo-random order (random). It counts blocks and bytes and prints one JSON document.
+// order (seq) or in a fixed pseudo-random order (random). It counts blocks and bytes and prints one JSON document. A copy is by
+// memcpy, by `rep movsb`, or by a loop of 32-byte vector moves (--impl); --nt stores around the cache; --ahead fetches the next
+// blocks of both pools before the block in hand is done.
 
 #include "raw_common.h"
 
 #include <CLI/CLI.hpp>
 
 #include <emmintrin.h>
+#include <immintrin.h>
+#include <sys/mman.h>
 
 #include <algorithm>
 #include <cstring>
@@ -30,6 +34,9 @@ struct flags
     std::string cpus;
     std::string access = "seq";
     bool nt = false;
+    bool huge = false;
+    std::string impl = "memcpy";
+    uint64_t ahead = 0;
     uint64_t count = 0;
     std::string duration = "3s", warmup = "500ms";
     bool verify = false;
@@ -61,6 +68,46 @@ void copy_nt(char* d, const char* s, size_t n)
     }
 }
 
+void copy_movsb(char* d, const char* s, size_t n)
+{
+    asm volatile("rep movsb" : "+D"(d), "+S"(s), "+c"(n) : : "memory");
+}
+
+__attribute__((target("avx2"))) void copy_avx2(char* d, const char* s, size_t n)
+{
+    size_t i = 0;
+    for (; i + 32 <= n; i += 32) {
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(d + i), _mm256_loadu_si256(reinterpret_cast<const __m256i*>(s + i)));
+    }
+    if (i < n) {
+        memcpy(d + i, s + i, n - i);
+    }
+}
+
+void prefetch_block(const char* p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 64) {
+        __builtin_prefetch(p + i, 1, 3);
+    }
+}
+
+// The pages of this process that sit in transparent huge pages, in kB, as the kernel counts them (0 where it does not say).
+uint64_t huge_page_kb()
+{
+    FILE* f = fopen("/proc/self/smaps_rollup", "r");
+    uint64_t kb = 0;
+    char line[256];
+    while (f && fgets(line, sizeof line, f)) {
+        if (sscanf(line, "AnonHugePages: %lu kB", &kb) == 1) {
+            break;
+        }
+    }
+    if (f) {
+        fclose(f);
+    }
+    return kb;
+}
+
 void fill_nt(char* d, size_t n)
 {
     const __m128i v = _mm_set1_epi8(static_cast<char>(fill_byte));
@@ -85,11 +132,15 @@ struct free_deleter
 };
 using pool_ptr = std::unique_ptr<char, free_deleter>;
 
-pool_ptr make_pool(size_t bytes, bool pattern)
+pool_ptr make_pool(size_t bytes, bool pattern, bool huge)
 {
-    pool_ptr p(static_cast<char*>(aligned_alloc(4096, bytes)));
+    constexpr size_t huge_page = 2u << 20;
+    pool_ptr p(static_cast<char*>(aligned_alloc(huge ? huge_page : 4096, huge ? (bytes + huge_page - 1) / huge_page * huge_page : bytes)));
     if (!p) {
         throw std::runtime_error("cannot allocate the pool");
+    }
+    if (huge) { // asks for transparent huge pages before the first touch: no privilege needed where the kernel's `defrag` setting honours madvise
+        madvise(p.get(), (bytes + huge_page - 1) / huge_page * huge_page, MADV_HUGEPAGE);
     }
     if (pattern) {
         for (size_t i = 0; i < bytes; i++) { // every byte distinct enough to see a block copied to the wrong place
@@ -111,8 +162,8 @@ void run_worker(const flags& f, const std::vector<int>& cpus, int index, shared&
         const size_t size = static_cast<size_t>(f.size);
         const size_t nblocks = static_cast<size_t>(f.pool) / size;
         const size_t bytes = nblocks * size;
-        pool_ptr src = make_pool(bytes, true);
-        pool_ptr dst = make_pool(bytes, false);
+        pool_ptr src = make_pool(bytes, true, f.huge);
+        pool_ptr dst = make_pool(bytes, false, f.huge);
         std::vector<uint32_t> order;
         if (f.access == "random") {
             order.resize(nblocks);
@@ -126,6 +177,8 @@ void run_worker(const flags& f, const std::vector<int>& cpus, int index, shared&
         }
         const char mode = f.mode[0];
         const bool nt = f.nt;
+        const bool movsb = f.impl == "movsb", avx2 = f.impl == "avx2";
+        const size_t ahead = static_cast<size_t>(f.ahead);
         uint64_t done = 0, acc = 0;
         size_t idx = 0;
         const bool random = !order.empty();
@@ -134,9 +187,19 @@ void run_worker(const flags& f, const std::vector<int>& cpus, int index, shared&
             const uint64_t n = f.count == 0 ? chunk : std::min<uint64_t>(chunk, f.count - done);
             for (uint64_t k = 0; k < n; k++) {
                 const size_t off = (random ? order[idx] : idx) * size;
+                if (ahead != 0) {
+                    const size_t next = idx + ahead >= nblocks ? idx + ahead - nblocks : idx + ahead;
+                    const size_t noff = (random ? order[next] : next) * size;
+                    prefetch_block(src.get() + noff, size);
+                    prefetch_block(dst.get() + noff, size);
+                }
                 if (mode == 'c') {
                     if (nt) {
                         copy_nt(dst.get() + off, src.get() + off, size);
+                    } else if (movsb) {
+                        copy_movsb(dst.get() + off, src.get() + off, size);
+                    } else if (avx2) {
+                        copy_avx2(dst.get() + off, src.get() + off, size);
                     } else {
                         memcpy(dst.get() + off, src.get() + off, size);
                     }
@@ -196,6 +259,18 @@ int run(const flags& f)
     if (f.size < 8 || f.size % 8 != 0 || f.size > f.pool || f.threads < 1) {
         throw std::invalid_argument("--size a multiple of 8, at most --pool; --threads from 1");
     }
+    if (f.impl != "memcpy" && f.impl != "movsb" && f.impl != "avx2") {
+        throw std::invalid_argument("--impl is memcpy, movsb or avx2");
+    }
+    if (f.impl != "memcpy" && (f.mode != "copy" || f.nt)) {
+        throw std::invalid_argument("--impl other than memcpy is for a copy without --nt");
+    }
+    if (f.impl == "avx2" && !__builtin_cpu_supports("avx2")) {
+        throw std::invalid_argument("this CPU has no AVX2");
+    }
+    if (f.ahead >= f.pool / f.size) {
+        throw std::invalid_argument("--ahead is fewer blocks than the pool has");
+    }
     if (f.nt && f.size % 16 != 0) {
         throw std::invalid_argument("--nt needs a --size that is a multiple of 16");
     }
@@ -212,6 +287,7 @@ int run(const flags& f)
     while (sh.ready.load() < f.threads) {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
+    const uint64_t huge_kb = huge_page_kb(); // the pools are all there, and not yet freed
     sh.start_ns = raw::now_ns();
     sh.go.store(true, std::memory_order_release);
     int64_t t0 = sh.start_ns, t1 = 0;
@@ -252,7 +328,8 @@ int run(const flags& f)
     raw::json j;
     j.begin();
     j.kv("program", "raw_mem").kv("mode", f.mode).kv("size", f.size).kv("pool", f.pool).kv("threads", f.threads);
-    j.kv("access", f.access).kv("nt", f.nt).kv("cpus", f.cpus).kv("count_per_thread", f.count);
+    j.kv("access", f.access).kv("nt", f.nt).kv("huge", f.huge).kv("impl", f.impl).kv("ahead", f.ahead).kv("cpus", f.cpus).kv("count_per_thread", f.count);
+    j.kv("anon_huge_kb", huge_kb);
     j.kv("window_s", window_s).kv("blocks_in_window", in_window);
     j.begin_array("per_thread");
     uint64_t total = 0;
@@ -294,6 +371,9 @@ int main(int argc, char** argv)
     app.add_option("--cpus", f.cpus, "CPU list, thread i on the i-th (cyclic); empty: not pinned");
     app.add_option("--access", f.access, "Order of the blocks: seq or random")->capture_default_str();
     app.add_flag("--nt", f.nt, "Non-temporal stores (copy, write)");
+    app.add_flag("--huge", f.huge, "madvise(MADV_HUGEPAGE) on the pools, 2 MiB aligned, before they are touched (the document says how much became huge pages)");
+    app.add_option("--impl", f.impl, "How a copy is made: memcpy, movsb (rep movsb) or avx2 (a loop of 32-byte moves)")->capture_default_str();
+    app.add_option("--ahead", f.ahead, "Blocks ahead of the one in hand whose lines of both pools are prefetched (0: none)")->capture_default_str();
     app.add_option("--count", f.count, "Blocks per thread, then stop (0: a window of --duration)");
     app.add_option("--duration", f.duration, "The window, when --count is 0")->capture_default_str();
     app.add_option("--warmup", f.warmup, "Before the window")->capture_default_str();

@@ -4,7 +4,7 @@
 Self-tests of the raw programs of tools/bench (docs/raw-programs.md). Counters only: no verdict reads a rate or a time.
 
   * raw_mem: the blocks and bytes of a counted run (per thread and in total), the copy and the fill in place (--verify) in each
-    order and with non-temporal stores, the sum of the read mode against the sum computed here from the pool's known pattern, the
+    order, with non-temporal stores, by `rep movsb` and by vector moves, with blocks fetched ahead and with huge pages, the sum of the read mode against the sum computed here from the pool's known pattern, the
     refusal of bad options;
   * raw_mmsg: the worked examples of the page (calls = ceil(count / batch), datagrams = count, bytes = datagrams x payload, the
     receiver's count plus the loss equals what was sent), one to three iovecs, threads and sockets (one port each, one shared
@@ -81,6 +81,20 @@ def mem_tests():
                 check(d["verified"] == "yes", label + ": the destination holds the copy / the fill")
                 check(d["bus_traffic_per_byte"] == (2 if mode == "copy" else 1) if nt else d["bus_traffic_per_byte"] == (3 if mode == "copy" else 1),
                       label + ": bus traffic per byte")
+    # the ways of copying, the blocks fetched ahead and the huge pages change speed, never the memory: each copy is checked in place
+    for access in ("seq", "random"):
+        for extra in (["--impl", "movsb"], ["--impl", "avx2"], ["--ahead", 3], ["--ahead", 5, "--impl", "avx2"], ["--huge"]):
+            d = run(MEM, "copy", "--size", 1024, "--pool", "1MiB", "--threads", 2, "--count", 3000, "--access", access, "--verify", *extra)
+            if d is not None:
+                label = "raw_mem copy %s %s" % (access, " ".join(map(str, extra)))
+                check(d["blocks"] == 6000 and d["verified"] == "yes", label + ": 2 x 3000 blocks, the destination holds the copy")
+                check(d["impl"] == (extra[extra.index("--impl") + 1] if "--impl" in extra else "memcpy") and d["huge"] == (extra == ["--huge"]), label + ": the document says what was used")
+    d = run(MEM, "write", "--size", 1024, "--pool", "1MiB", "--count", 3000, "--ahead", 2, "--verify")
+    if d is not None:
+        check(d["verified"] == "yes" and d["ahead"] == 2, "raw_mem write with blocks fetched ahead: the fill is in place")
+    d = run(MEM, "copy", "--size", 1024, "--pool", "8MiB", "--count", 10, "--huge")
+    if d is not None:
+        check(isinstance(d["anon_huge_kb"], int) and d["anon_huge_kb"] >= 0, "raw_mem: the pages that are huge pages are counted")
     # the read mode: the sum of what it read, against the sum of the pool computed here (one pass of 8 blocks of 512 B = 4 KiB, then two)
     for blocks in (8, 20):
         d = run(MEM, "read", "--size", 512, "--pool", 4096, "--count", blocks)
@@ -93,6 +107,10 @@ def mem_tests():
     refused(MEM, "copy", "--size", 12)
     refused(MEM, "copy", "--size", 8, "--nt")
     refused(MEM, "copy", "--access", "diagonal")
+    refused(MEM, "copy", "--impl", "mmx")
+    refused(MEM, "read", "--impl", "movsb")
+    refused(MEM, "copy", "--impl", "avx2", "--nt")
+    refused(MEM, "copy", "--size", 1024, "--pool", 4096, "--ahead", 4)
     refused(MEM, "copy", "--duration", 0)
 
 

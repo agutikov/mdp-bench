@@ -386,7 +386,7 @@ What MDP is measured against, on the same payloads and with the same outputs as 
 | `udp_mmsg` | raw UDP, `sendmmsg`/`recvmmsg`, a message cut into datagrams of `--chunk`, `--batch` 1 (unbatched) to many; no reliability | meson target `tools/bench/udp_mmsg` | `meson test -C build bench` |
 | `tcp_framed` | 4-byte length-prefixed messages over TCP, one connection per sender/receiver pair, `--batch` frames per `writev`, `--cork`, `--nodelay`, `--bufsize` 64 B to 128 KiB per `read` | `tools/bench/tcp_framed` | same |
 | `iperf.py` | iperf2 (`iperf` in PATH, version 2.x) on loopback, TCP or UDP; its numbers are parsed into a run record | none | same; skipped with a message when iperf2 is absent |
-| `raw_mem`, `raw_mmsg`, `raw_tcp` | the raw limits: memory bandwidth, UDP with `sendmmsg`/`recvmmsg`, TCP with `writev`; a busy loop over a pool, counters only, no payload of the peer, no verdict ([docs/raw-programs.md](../../docs/raw-programs.md)) | `tools/bench/raw_*` | `meson test -C build raw_programs ladder` |
+| `raw_mem`, `raw_mmsg`, `raw_tcp` | the raw limits: memory bandwidth, UDP with `sendmmsg`/`recvmmsg`, TCP with `writev`; a busy loop over a pool, counters only, no payload of the peer, no verdict ([docs/raw-programs.md](../../docs/raw-programs.md)) | `tools/bench/raw_*` | `meson test -C build raw_programs ladder ladder_memory` |
 
 Run one pair as a run record (`run.json` and `series.csv`, checked by `tools/validate_run.py`), with the collectors of
 `tools/collect` attached to both processes:

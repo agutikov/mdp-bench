@@ -26,6 +26,7 @@ Every number is **orientation only** until the host is confirmed ([the state of 
 
 ```
 raw_mem MODE [--size B] [--pool BYTES] [--threads N] [--cpus LIST] [--access seq|random] [--nt]
+             [--impl memcpy|movsb|avx2] [--ahead BLOCKS] [--huge]
              [--count BLOCKS | --duration T] [--warmup T] [--verify] [--json FILE]
 ```
 
@@ -33,7 +34,9 @@ raw_mem MODE [--size B] [--pool BYTES] [--threads N] [--cpus LIST] [--access seq
 cache"), touched once at the start. A **block** is `--size` bytes: copy `memcpy`s it, read sums its 64-bit words (the sum is kept in `read_sink`), write fills it.
 `--access` walks the blocks in order or in a fixed pseudo-random order; `--nt` uses non-temporal stores (the write does not read its line first). `--count` is blocks per thread
 and ends the run exactly; without it the run is a window of `--duration` after `--warmup`. `--cpus` pins thread `i` to the `i`-th CPU of the list (cyclic).
-`--verify` compares the memory afterwards (outside the timed loop). `--json FILE` writes the document there, otherwise it goes to the standard output.
+`--impl` is how a copy is made: `memcpy`, `rep movsb`, or a loop of 32-byte vector moves; `--ahead N` prefetches the lines of both pools for the block `N` ahead of the one in
+hand; `--huge` asks for transparent huge pages (`madvise`, no privilege) before the pools are touched, and the document's `anon_huge_kb` says how much of the process was in huge pages
+once the pools were there. None of the three changes what is copied. `--verify` compares the memory afterwards (outside the timed loop). `--json FILE` writes the document there, otherwise it goes to the standard output.
 
 The document: `blocks`, `bytes` (per thread and in total), `window_s`, `blocks_per_s`, `payload_gbytes_per_s`, and the memory traffic the bus carries for it:
 `bus_traffic_per_byte` (copy 2, or 3 when the store reads its line first; read 1; write 1 or 2) and `bus_gbytes_per_s`; `bus_gbytes_per_s_write_allocate` is the pessimistic count.
@@ -232,6 +235,10 @@ each allocator, with `sender_window=map`, with the probes of two costs, and with
 
 * the rungs at 64 B, 1 KiB and 4 KiB (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp` with their grids of threads, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed`):
   `results/ladder/ladder.json`;
+* the **memory** at 1 KiB and above (`tools/bench/ladder_memory.py`, `ladder.py take --rungs m`): `raw_mem` copying blocks of 64 B to 1 MiB through pools far beyond the caches by 1 to 32
+  threads (one per core, the performance cores first, then the efficiency cores, then the second hardware thread of each performance core), in cache, a pass that only reads and one that only
+  writes, and what limits one thread at 1 KiB (order of the blocks, blocks fetched ahead, `rep movsb`, vector moves, stores around the cache, huge pages, a pool in the L3); three rounds,
+  the cells in the reverse order in the second: `results/ladder/memory.json`;
 * the **levels** at 1 KiB, and the library at 4 KiB: the raw path with segmentation and coalescing, `raw_mdp` with its switches, `mdp_calls`, `mdp_peer` over its settings, every case under the
   same conditions, three rounds one after the other (the list and the conditions: `tools/bench/ladder_levels.py`): `results/ladder/levels.json`;
 * the totals of many pairs and of many senders into one receiver (`tools/profile/probe_pairs.py`): `results/ladder/pairs.json`;

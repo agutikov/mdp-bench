@@ -4,9 +4,11 @@
   ladder.py take [--out DIR] [--build DIR] [--rungs LIST] [--seconds S]
         One take of everything the ladder is made of, each cell with the host state before and after it (a take on which mains
         power went offline is thrown away and taken again). Builds what it needs from the committed trees first, so that nothing is
-        built while it measures. Writes DIR/ladder.json, DIR/levels.json and DIR/pairs.json (default results/ladder) and the
+        built while it measures. Writes DIR/ladder.json, DIR/levels.json, DIR/memory.json and DIR/pairs.json (default results/ladder) and the
         profile under results/profiles. The rungs:
           0   raw_mem: copy, read and write of blocks of 64 B, 1 KiB and 4 KiB, in memory and in cache, one thread and the best of 1..7
+          m   the memory at 1 KiB and above: copy by 1 to 32 threads at 64 B to 1 MiB, in cache, a pass that reads and one that writes, and what
+              limits one thread (raw_mem; the list and the placement: ladder_memory.py). Writes DIR/memory.json
           1a  raw_mmsg: UDP over the loopback, sendmmsg/recvmmsg, one sender and one receiver thread, and 1..4 senders x 1..3 receivers
           1b  raw_tcp: the same on a stream
           1s  raw_sctp: the same on an SCTP association (message boundaries kept)
@@ -49,6 +51,7 @@ sys.path.insert(0, HERE)
 from lib import hostenv  # noqa: E402
 import iperf  # noqa: E402
 import ladder_levels  # noqa: E402
+import ladder_memory  # noqa: E402
 import ladder_examples  # noqa: E402
 
 SIZES = (64, 1024, 4096)
@@ -551,6 +554,10 @@ def take_main(args):
             old.update(doc)
             doc = old
         finish("ladder", doc)
+    if "m" in rungs:
+        doc = ladder_memory.take(progs, sys.modules[__name__], rounds=args.rounds, checkpoint=checkpoint("memory"))
+        doc["revisions"] = revs
+        finish("memory", doc)
     if "k" in rungs:
         only = set(args.only.split(",")) if args.only else None
         print_of = fingerprint()
@@ -789,7 +796,7 @@ def main(argv=None):
     t = sub.add_parser("take")
     t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
-    t.add_argument("--rungs", default="0,1a,1b,1s,1i,2,k,p,f,e")
+    t.add_argument("--rungs", default="0,m,1a,1b,1s,1i,2,k,p,f,e")
     t.add_argument("--seconds", type=float, default=2.0)
     t.add_argument("--merge", action="store_true", help="keep the rungs and cases of the files that this take does not redo")
     t.add_argument("--rounds", type=int, default=ladder_levels.ROUNDS, help="rounds of the levels")
