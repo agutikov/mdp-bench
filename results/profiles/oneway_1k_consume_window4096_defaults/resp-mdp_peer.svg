@@ -1,46 +1,43 @@
-<!-- mdp-flamegraph source=resp-mdp_peer.folded sha256=3f6ad9905963b6cb00945d57aae0ac6d3e71568ffc5270b6cd47f1ffcc2e8ff3 tool=flamegraph.py 1 -->
+<!-- mdp-flamegraph source=resp-mdp_peer.folded sha256=5500561a890afe92859adc71ea641dd79b406d58cc494f039cab3e971b68c594 tool=flamegraph.py 1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="192" font-family="monospace" font-size="11">
-<text id="title" x="4" y="12">oneway_1k_consume_window4096_defaults resp mdp_peer (results, profile=performance, governor=performance) (5 samples)</text>
-<g><title>all (5 samples, 100.00%)</title><rect x="0.0" y="176" width="1400.0" height="15" fill="hsl(47,76%,60%)" stroke="white" stroke-width="0.3"/>
+<text id="title" x="4" y="12">oneway_1k_consume_window4096_defaults resp mdp_peer (results, profile=performance, governor=performance) (6 samples)</text>
+<g><title>all (6 samples, 100.00%)</title><rect x="0.0" y="176" width="1400.0" height="15" fill="hsl(47,76%,60%)" stroke="white" stroke-width="0.3"/>
 <text x="2.0" y="188">all</text>
 </g>
-<g><title>peer::run (5 samples, 100.00%)</title><rect x="0.0" y="160" width="1400.0" height="15" fill="hsl(30,77%,55%)" stroke="white" stroke-width="0.3"/>
+<g><title>peer::run (6 samples, 100.00%)</title><rect x="0.0" y="160" width="1400.0" height="15" fill="hsl(30,77%,55%)" stroke="white" stroke-width="0.3"/>
 <text x="2.0" y="172">peer::run</text>
 </g>
-<g><title>peer::{anon}::runner::run (5 samples, 100.00%)</title><rect x="0.0" y="144" width="1400.0" height="15" fill="hsl(31,91%,53%)" stroke="white" stroke-width="0.3"/>
+<g><title>peer::{anon}::runner::run (6 samples, 100.00%)</title><rect x="0.0" y="144" width="1400.0" height="15" fill="hsl(31,91%,53%)" stroke="white" stroke-width="0.3"/>
 <text x="2.0" y="156">peer::{anon}::runner::run</text>
 </g>
-<g><title>await_load_end (5 samples, 100.00%)</title><rect x="0.0" y="128" width="1400.0" height="15" fill="hsl(24,83%,52%)" stroke="white" stroke-width="0.3"/>
+<g><title>await_load_end (6 samples, 100.00%)</title><rect x="0.0" y="128" width="1400.0" height="15" fill="hsl(24,83%,52%)" stroke="white" stroke-width="0.3"/>
 <text x="2.0" y="140">await_load_end</text>
 </g>
-<g><title>now_ns (2 samples, 40.00%)</title><rect x="0.0" y="112" width="560.0" height="15" fill="hsl(12,94%,58%)" stroke="white" stroke-width="0.3"/>
-<text x="2.0" y="124">now_ns</text>
+<g><title>peer::{anon}::runner::tick (3 samples, 50.00%)</title><rect x="0.0" y="112" width="700.0" height="15" fill="hsl(31,91%,58%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="124">peer::{anon}::runner::tick</text>
 </g>
-<g><title>std::chrono::_V2::steady_clock::now (2 samples, 40.00%)</title><rect x="0.0" y="96" width="560.0" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
-<text x="2.0" y="108">std::chrono::_V2::steady_clock::now</text>
+<g><title>mdp::stats_csv_writer::write (3 samples, 50.00%)</title><rect x="0.0" y="96" width="700.0" height="15" fill="hsl(46,76%,65%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="108">mdp::stats_csv_writer::write</text>
 </g>
-<g><title>clock_gettime (2 samples, 40.00%)</title><rect x="0.0" y="80" width="560.0" height="15" fill="hsl(35,76%,61%)" stroke="white" stroke-width="0.3"/>
-<text x="2.0" y="92">clock_gettime</text>
+<g><title>mdp::{anon}::csv_counters (3 samples, 50.00%)</title><rect x="0.0" y="80" width="700.0" height="15" fill="hsl(49,77%,53%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="92">mdp::{anon}::csv_counters</text>
 </g>
-<g><title>__vdso_clock_gettime (2 samples, 40.00%)</title><rect x="0.0" y="64" width="560.0" height="15" fill="hsl(20,75%,58%)" stroke="white" stroke-width="0.3"/>
-<text x="2.0" y="76">__vdso_clock_gettime</text>
+<g><title>std::__cxx11::basic_string&lt;&gt;::operator+= (3 samples, 50.00%)</title><rect x="0.0" y="64" width="700.0" height="15" fill="hsl(40,91%,52%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="76">std::__cxx11::basic_string&lt;&gt;::operator+=</text>
 </g>
-<g><title>peer::{anon}::runner::tick (3 samples, 60.00%)</title><rect x="560.0" y="112" width="840.0" height="15" fill="hsl(31,91%,58%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="124">peer::{anon}::runner::tick</text>
+<g><title>std::__cxx11::basic_string&lt;&gt;::append (3 samples, 50.00%)</title><rect x="0.0" y="48" width="700.0" height="15" fill="hsl(17,94%,64%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="60">std::__cxx11::basic_string&lt;&gt;::append</text>
 </g>
-<g><title>mdp::stats_csv_writer::write (3 samples, 60.00%)</title><rect x="560.0" y="96" width="840.0" height="15" fill="hsl(46,76%,65%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="108">mdp::stats_csv_writer::write</text>
+<g><title>std::__cxx11::basic_string&lt;&gt;::append (3 samples, 50.00%)</title><rect x="0.0" y="32" width="700.0" height="15" fill="hsl(17,94%,64%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="44">std::__cxx11::basic_string&lt;&gt;::append</text>
 </g>
-<g><title>mdp::{anon}::csv_counters (3 samples, 60.00%)</title><rect x="560.0" y="80" width="840.0" height="15" fill="hsl(49,77%,53%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="92">mdp::{anon}::csv_counters</text>
+<g><title>void_std::this_thread::sleep_for&lt;&gt; (3 samples, 50.00%)</title><rect x="700.0" y="112" width="700.0" height="15" fill="hsl(30,72%,53%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="124">void_std::this_thread::sleep_for&lt;&gt;</text>
 </g>
-<g><title>std::__cxx11::basic_string&lt;&gt;_std::operator+&lt;&gt; (3 samples, 60.00%)</title><rect x="560.0" y="64" width="840.0" height="15" fill="hsl(14,84%,65%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="76">std::__cxx11::basic_string&lt;&gt;_std::operator+&lt;&gt;</text>
+<g><title>__nanosleep (3 samples, 50.00%)</title><rect x="700.0" y="96" width="700.0" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="108">__nanosleep</text>
 </g>
-<g><title>std::__cxx11::basic_string&lt;&gt;::basic_string (3 samples, 60.00%)</title><rect x="560.0" y="48" width="840.0" height="15" fill="hsl(28,75%,58%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="60">std::__cxx11::basic_string&lt;&gt;::basic_string</text>
-</g>
-<g><title>std::char_traits&lt;&gt;::copy (3 samples, 60.00%)</title><rect x="560.0" y="32" width="840.0" height="15" fill="hsl(35,94%,63%)" stroke="white" stroke-width="0.3"/>
-<text x="562.0" y="44">std::char_traits&lt;&gt;::copy</text>
+<g><title>clock_nanosleep (3 samples, 50.00%)</title><rect x="700.0" y="80" width="700.0" height="15" fill="hsl(24,81%,61%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="92">clock_nanosleep</text>
 </g>
 </svg>

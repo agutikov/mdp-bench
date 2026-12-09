@@ -1,0 +1,50 @@
+Build A of these takes is the build before (mdp f28d358, mdp-bench f77f6b9) with one change to its peer, so that the
+run records of this tool can be built from its runs: the verdict document of layout 3 (the evidence field
+sequence_checked, set from verify). Nothing else differs. The change:
+
+diff --git a/src/peer/runner.cc b/src/peer/runner.cc
+index ee4d198..00ba32b 100644
+--- a/src/peer/runner.cc
++++ b/src/peer/runner.cc
+@@ -1314,6 +1314,7 @@ run_evidence runner::gather_evidence(const summary& s,
+     run_evidence ev;
+     ev.role = s.role;
+     ev.verify = verify_;
++    ev.sequence_checked = verify_;
+     ev.receives_load = s.role != "sender";
+     ev.completion_defined = !dests_.empty() || opt_.expect_sources > 0;
+     ev.expect_sources = static_cast<uint64_t>(std::max(0, opt_.expect_sources));
+diff --git a/src/peer/verdicts.cc b/src/peer/verdicts.cc
+index 6424264..802cf15 100644
+--- a/src/peer/verdicts.cc
++++ b/src/peer/verdicts.cc
+@@ -76,7 +76,7 @@ verdict_result unique_delivery(const run_evidence& e)
+     if (!e.receives_load) {
+         return make(not_applicable, "this peer receives no load messages");
+     }
+-    if (!e.verify) {
++    if (!e.sequence_checked) {
+         return make(unavailable, "payload verification is off: the sequences are not tracked");
+     }
+     std::vector<std::string> why;
+diff --git a/src/peer/verdicts.h b/src/peer/verdicts.h
+index d419287..0c0a0b4 100644
+--- a/src/peer/verdicts.h
++++ b/src/peer/verdicts.h
+@@ -28,7 +28,7 @@
+ // definition that the code and the generator of the schema read
+ 
+ // Changes with any field added, removed or renamed.
+-#define MDP_VERDICT_SCHEMA_VERSION 2
++#define MDP_VERDICT_SCHEMA_VERSION 3
+ 
+ // clang-format off
+ 
+@@ -47,6 +47,7 @@
+ #define MDP_EVIDENCE_FIELDS(X) \
+     X(role, s, "sender, receiver or both, as in the summary") \
+     X(verify, b, "Payload verification was on") \
++    X(sequence_checked, b, "The sequence number of every load message received was checked") \
+     X(receives_load, b, "The peer receives load messages (role receiver or both): integrity and unique_delivery apply") \
+     X(completion_defined, b, "The run has an end to reach: the peer sends, or waits for expected sources") \
+     X(expect_sources, u, "Sources expected to announce their end (--expect-sources, 0: none)") \
