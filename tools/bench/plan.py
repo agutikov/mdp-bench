@@ -211,13 +211,15 @@ def processes(sweep, p, variant_name, repeat):
             cfg = ["checksum=%s" % p["checksum"], "latency_histograms=true", "recovery_histograms=true"]
             if p["max_message_size"] != sw.max_message_size_for(p["block_size"]):
                 cfg.append("max_message_size=%d" % p["max_message_size"])
-            here = peers_in(role)
+            # Every process of a run has the same budget, so that a sender's window of ids is the receiver's: the processes with
+            # one peer have the memory of the one with the most.
+            here = max(peers_in(r) for r in ("responder", "requester"))
             if p["memory_limit"] == "auto":
                 cfg.append("memory_limit=%d" % context_memory(here, p["block_size"]))
             elif p["memory_limit"] != "default":
                 cfg.append("memory_limit=%d" % p["memory_limit"])
-            # The window of a peer's ids is what the limit allows each of max_peers: the few peers a process has (and two
-            # spare) get a window as large as the keys allow, as an application with that many peers would configure.
+            # The window of a peer's ids is what the limit allows each of max_peers: the few peers a run has (and two spare)
+            # get a window as large as the keys allow, as an application with that many peers would configure.
             cfg.append("max_peers=%d" % (here + SPARE_PEERS))
             a += ["--config", ";".join(cfg)]
             if p["sockbuf"] != "default":
