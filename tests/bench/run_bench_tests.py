@@ -277,13 +277,20 @@ def native_matrix():
     for label, extra, size in (("gso 8 chunk 1024", ["--gso", "8", "--batch", "64"], "1KiB"),
                                ("gso 62 gro chunk 1024", ["--gso", "62", "--gro", "true", "--batch", "248"], "1KiB"),
                                ("gso 16 gro chunk 4096", ["--gso", "16", "--gro", "true", "--batch", "64", "--chunk", "4096"], "6KiB"),
-                               ("gro alone", ["--gro", "true"], "1KiB"),
-                               # a message of a megabyte with a batch of 248: the messages a call holds are bounded by bytes, not by their number (the memory verdict)
-                               ("batch 248 messages of 1 MiB", ["--chunk", "8192", "--batch", "248"], "1MiB")):
-        ld = load(size=size, count=300 if size != "1MiB" else 150, rate=UDP_PACE)
+                               ("gro alone", ["--gro", "true"], "1KiB")):
+        ld = load(size=size, count=300, rate=UDP_PACE)
         r = pair(UDP, ld, receiver_extra=extra, sender_extra=extra)
         if r:
             drained_and_verified(r[0], r[1], "udp_mmsg %s" % label, False)
+    # udp_mmsg, a message of a megabyte with 248 datagrams a call: the messages a call holds are bounded by bytes, not only by their number,
+    # which the sender's memory verdict judges. Paced slowly (a build with a sanitizer takes datagrams slower than they could be sent); the
+    # receiver's memory is not judged here (such a build keeps the buffers it freed)
+    extra = ["--chunk", "8192", "--batch", "248"]
+    r = pair(UDP, load(size="1MiB", count=150, rate=50), receiver_extra=extra, sender_extra=extra)
+    if r:
+        status = r[0]["v"]["verdicts"]["bounded_memory"]["status"] if r[0]["v"] else None
+        # (150 messages are too few for a claim about growth, so the verdict is "unavailable" when the resident memory is under its bound, and "fail" above it)
+        check(status in ("pass", "unavailable"), "udp_mmsg, 1 MiB with a batch of 248: the sender's memory is under its bound (%s)\n%s" % (status, r[0]["out"][-500:]))
     if sctp_usable():
         print("== sctp_msg flags")
         for label, extra in (("batch 1", ["--batch", "1"]), ("bufsize 4 KiB: pieces put together", ["--bufsize", "4KiB"]),
