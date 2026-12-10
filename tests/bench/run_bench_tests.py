@@ -283,13 +283,13 @@ def native_matrix():
         if r:
             drained_and_verified(r[0], r[1], "udp_mmsg %s" % label, False)
     # udp_mmsg, a message of a megabyte with 248 datagrams a call: the messages a call holds are bounded by bytes, not only by their number,
-    # which the sender's memory verdict judges. Paced slowly (a build with a sanitizer takes datagrams slower than they could be sent); the
-    # receiver's memory is not judged here (such a build keeps the buffers it freed)
+    # which the sender's memory verdict judges. A build with a sanitizer takes datagrams far slower than they could be sent, and a lost one
+    # leaves the receiver waiting: the sender is paced slowly and the receiver does not check the payload. Only the sender is judged
     extra = ["--chunk", "8192", "--batch", "248"]
-    r = pair(UDP, load(size="1MiB", count=150, rate=50), receiver_extra=extra, sender_extra=extra)
+    r = pair(UDP, load(size="1MiB", count=120, rate=20), receiver_extra=extra + ["--no-verify"], sender_extra=extra)
     if r:
         status = r[0]["v"]["verdicts"]["bounded_memory"]["status"] if r[0]["v"] else None
-        # (150 messages are too few for a claim about growth, so the verdict is "unavailable" when the resident memory is under its bound, and "fail" above it)
+        # (120 messages are too few for a claim about growth, so the verdict is "unavailable" when the resident memory is under its bound, and "fail" above it)
         check(status in ("pass", "unavailable"), "udp_mmsg, 1 MiB with a batch of 248: the sender's memory is under its bound (%s)\n%s" % (status, r[0]["out"][-500:]))
     if sctp_usable():
         print("== sctp_msg flags")
