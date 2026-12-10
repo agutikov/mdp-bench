@@ -217,7 +217,7 @@ def main():
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
     t.add_argument("--only", help="keys or groups (mdp, tcp, udp, sctp, raw), comma separated")
     t.add_argument("--before", default="mdp-ladder-raw", help="the revision of this repository the competitors 'as they were' are built from")
-    t.add_argument("--before-mdp", default="mdp-opt-largemsg-1", help="the revision of the library that build is configured with (the baselines link none of it)")
+    t.add_argument("--before-mdp", default="mdp-opt-window-1", help="the revision of the library that build is configured with (the baselines link none of it; the tag of the bench revision still builds against it)")
     t.add_argument("--allow-dirty", action="store_true")
     args = p.parse_args()
     return {"take": take}[args.cmd](args)
