@@ -63,8 +63,14 @@ def test_memory_only():
 
 def test_cases():
     keys = [c.key for c in ex.cases()]
-    check(len(keys) == len(set(keys)) and {"echo", "stream", "blockfile"} <= set(keys), "the cases are the three examples, each key once: %s" % keys)
-    check(set(ex.ALLOC_COUNTS) == {"echo", "stream", "blockfile"}, "every example has the two lengths of its allocation runs")
+    check(len(keys) == len(set(keys)) and {"echo", "stream", "blockfile", "blockfile-simple", "filecopy"} <= set(keys), "the cases are the examples that have a load, each key once: %s" % keys)
+    check(set(ex.ALLOC_COUNTS) == {"echo", "stream", "blockfile", "filecopy"}, "every example has the two lengths of its allocation runs")
+    source = ex.subprocess.run([os.path.join(ROOT, "tools", "mdp_tree.py"), "source"], capture_output=True, text=True, check=True).stdout.strip()
+    for case in ex.cases():
+        for need in case.needs:
+            folder, program = need.split("/")
+            meson = os.path.join(source, "examples", folder, "meson.build")
+            check(os.path.exists(meson) and ("'%s'" % program) in open(meson).read(), "the program %s the case %s needs is built by the example" % (need, case.key))
     check(all("--check" in c.how["args"] for c in ex.cases() if c.kind == "blockfile"), "every blockfile load is checked")
 
 

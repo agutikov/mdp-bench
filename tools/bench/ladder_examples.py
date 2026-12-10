@@ -32,6 +32,8 @@ TRIM = 1.0                      # seconds cut from both ends of a run for the CP
 SAMPLE = 0.1                    # seconds between two readings of the threads' CPU time
 ECHO_COUNT = 50000
 STREAM_COUNT = 20000000
+FILECOPY_MESSAGES = 4096        # messages of 1 MiB: a file of 4 GiB on a tmpfs, written by the sink to /dev/null
+FILECOPY_TRIM = 0.3             # the run is short (2 s): less is cut from its ends for the CPU window
 BLOCKFILE_SIZE = "64M"
 BLOCKFILE_SECONDS = 6
 REST = 15                       # seconds of rest before a run
@@ -41,12 +43,12 @@ def placement():
     """What the cells share, for the record of a take."""
     return {"receiving_side_cpus": SERVER_CPUS, "sending_side_cpus": CLIENT_CPUS, "blockfile_client_cpus": BLOCKFILE_CLIENT_CPUS, "trim_s": TRIM,
             "sample_s": SAMPLE, "rest_s": REST, "file_size": BLOCKFILE_SIZE, "blockfile_seconds": BLOCKFILE_SECONDS, "echo_messages": ECHO_COUNT,
-            "stream_messages": STREAM_COUNT, "allocation_runs": ALLOC_COUNTS}
+            "stream_messages": STREAM_COUNT, "filecopy_messages": FILECOPY_MESSAGES, "filecopy_trim_s": FILECOPY_TRIM, "allocation_runs": ALLOC_COUNTS}
 
 
 class Case:
-    def __init__(self, key, label, kind, **how):
-        self.key, self.label, self.kind, self.how = key, label, kind, how
+    def __init__(self, key, label, kind, needs=(), **how):
+        self.key, self.label, self.kind, self.how, self.needs = key, label, kind, how, needs  # needs: programs, "EXAMPLE/NAME", a build may lack
 
 
 def cases():
@@ -58,7 +60,10 @@ def cases():
             Case("blockfile", "blockfile: 4 connections, 128 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 128)),
             Case("blockfile-two", "blockfile: two servers with a client each at the same time (4 x 128 on each)", "blockfile_two", args=load(4, 128),
                  server_cpus_2="14,16", cpus_2="18,19,20,21,22,23"),
-            Case("blockfile-32", "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 32))]
+            Case("blockfile-32", "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 32)),
+            Case("blockfile-simple", "blockfile: the server on receive() and send(), 4 connections, 128 outstanding each, 70 % reads, checked", "blockfile",
+                 args=load(4, 128), server="blockfile_server_simple", needs=("blockfile/blockfile_server_simple",)),
+            Case("filecopy", "filecopy: a file of 4 GiB from a tmpfs, messages of 1 MiB, the sink writes to /dev/null", "filecopy", messages=FILECOPY_MESSAGES, needs=("filecopy/file_sink",))]
 
 
 # ------------------------------------------------------------------------------------------------------------------ processes
@@ -168,11 +173,15 @@ class Runner:
             raise RuntimeError("%s is not built" % path)
         return path
 
+    def has(self, case):
+        """Whether this build has the programs the case needs (a revision before an example was written has not)."""
+        return all(os.access(os.path.join(self.root, "examples", *n.split("/")), os.X_OK) for n in case.needs)
+
     def run(self, case):
         return getattr(self, "run_" + case.kind)(case)
 
-    def finish(self, series, started, ended, operations, extra):
-        start, end = started + TRIM, ended - TRIM
+    def finish(self, series, started, ended, operations, extra, trim=TRIM):
+        start, end = started + trim, ended - trim
         if end - start < 2 * SAMPLE:
             raise RuntimeError("the run was too short for a CPU window: %.1f s" % (ended - started))
         # the share of the run that the window holds, for the operations in it
@@ -242,6 +251,40 @@ class Runner:
 
     # -------------------------------------------------------------------------------------------------------------- blockfile
 
+    # -------------------------------------------------------------------------------------------------------------- filecopy
+
+    def run_filecopy(self, case):
+        messages = case.how["messages"]
+        with tempfile.TemporaryDirectory(prefix="mdp_ex_", dir="/tmp") as d:
+            tmpfs(d)
+            data, out = os.path.join(d, "in"), os.path.join(d, "sink.out")
+            make_file(data, messages)
+            sink_cmd = ["taskset", "-c", SERVER_CPUS, self.program("filecopy", "file_sink"), LOCAL, "0", "/dev/null", str(messages << 20)]
+            sink = subprocess.Popen(sink_cmd, stdout=open(out, "w"), stderr=subprocess.DEVNULL)
+            try:
+                port = wait_for_line(out, r"^file sink on .*:(\d+)$").group(1)
+                source_cmd = ["taskset", "-c", CLIENT_CPUS, self.program("filecopy", "file_source"), LOCAL, port, data]
+                source = subprocess.Popen(source_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                sampler = Sampler({"sink": sink.pid, "source": source.pid})
+                started = time.monotonic()
+                sampler.start()
+                said, err = source.communicate(timeout=600)
+                ended = time.monotonic()
+                sampler.stop()
+                sink.wait(timeout=30)
+                with open(out) as f:
+                    sink_said = f.read()
+            finally:
+                stop(sink)
+        if source.returncode != 0 or sink.returncode != 0 or ("delivered %d of %d messages" % (messages, messages)) not in said \
+                or ("received %d of %d messages, 0 wrong" % (messages, messages)) not in sink_said:
+            raise RuntimeError("filecopy exited %d and %d: %s %s" % (source.returncode, sink.returncode, said.strip(), err.strip()[-300:]))
+        elapsed = ended - started
+        return self.finish(sampler.series, started, ended, messages,
+                           {"rate": messages / elapsed, "unit": "messages of 1 MiB/s", "operations": messages, "elapsed_s": elapsed, "exit": source.returncode,
+                            "says": said.strip() + "; " + sink_said.strip().splitlines()[-1], "command": ["file_sink", LOCAL, "0", "/dev/null", str(messages << 20)],
+                            "client_command": ["file_source", LOCAL, "PORT", "FILE"]}, trim=FILECOPY_TRIM)
+
     def run_blockfile_two(self, case):
         """Two servers with a client each at the same time, each pair on CPUs of its own and a file of its own: what a second server context
         would add if the programs were one server over several contexts (they are not: the file is the one of a server)."""
@@ -263,7 +306,7 @@ class Runner:
         with tempfile.TemporaryDirectory(prefix="mdp_ex_", dir="/tmp") as d:
             tmpfs(d)
             data, out = os.path.join(d, "blocks"), os.path.join(d, "server.out")
-            server_cmd = ["taskset", "-c", case.how.get("server_cpus", SERVER_CPUS), self.program("blockfile", "blockfile_server"), LOCAL, "0", data, "--size", BLOCKFILE_SIZE]
+            server_cmd = ["taskset", "-c", case.how.get("server_cpus", SERVER_CPUS), self.program("blockfile", case.how.get("server", "blockfile_server")), LOCAL, "0", data, "--size", BLOCKFILE_SIZE]
             server = subprocess.Popen(server_cmd, stdout=open(out, "w"), stderr=subprocess.DEVNULL)
             try:
                 port = wait_for_line(out, r"^blockfile server on .*:(\d+): \d+ blocks$").group(1)
@@ -290,9 +333,17 @@ class Runner:
         operations = parsed["ops_per_s"] * window
         run = self.finish(sampler.series, started, started + window, operations,
                           {"rate": parsed["ops_per_s"], "unit": "operations/s", "operations": operations, "elapsed_s": window, "exit": client.returncode,
-                           "says": parsed["says"], "client": parsed, "command": ["blockfile_server", LOCAL, "0", "FILE", "--size", BLOCKFILE_SIZE],
+                           "says": parsed["says"], "client": parsed, "command": [case.how.get("server", "blockfile_server"), LOCAL, "0", "FILE", "--size", BLOCKFILE_SIZE],
                            "client_command": ["blockfile_client", LOCAL, "PORT"] + args})
         return run
+
+
+def make_file(path, messages):
+    """A file of `messages` MiB of one random MiB repeated (a tmpfs: the data is only ever in memory)."""
+    block = os.urandom(1 << 20)
+    with open(path, "wb") as f:
+        for _ in range(messages):
+            f.write(block)
 
 
 def parse_blockfile(text):
@@ -321,7 +372,7 @@ def parse_blockfile(text):
 # ------------------------------------------------------------------------------------------------------------------ allocations
 
 ALLOC_LIB = "libmdp_count_allocs.so"
-ALLOC_COUNTS = {"echo": (20000, 100000), "stream": (4000000, 20000000), "blockfile": (50000, 200000)}  # operations of the two runs
+ALLOC_COUNTS = {"echo": (20000, 100000), "stream": (4000000, 20000000), "blockfile": (50000, 200000), "filecopy": (256, 1024)}  # operations of the two runs
 
 
 def find_alloc_lib():
@@ -340,11 +391,16 @@ def counted_run(runner, case, operations, lib):
         def env(name):
             return dict(os.environ, LD_PRELOAD=lib, MDP_COUNT_ALLOCS_FILE=os.path.join(d, name + ".count"))
         example = {"echo": ("echo_server", "echo_client", "echo server"), "stream": ("stream_sink", "stream_source", "stream sink"),
-                   "blockfile": ("blockfile_server", "blockfile_client", "blockfile server")}[case.kind]
+                   "blockfile": (case.how.get("server", "blockfile_server"), "blockfile_client", "blockfile server"),
+                   "filecopy": ("file_sink", "file_source", "file sink")}[case.kind]
         out = os.path.join(d, "server.out")
         if case.kind == "blockfile":
             server_args = [LOCAL, "0", os.path.join(d, "blocks"), "--size", BLOCKFILE_SIZE]
             tmpfs(d)
+        elif case.kind == "filecopy":
+            tmpfs(d)
+            make_file(os.path.join(d, "in"), operations)
+            server_args = [LOCAL, "0", "/dev/null", str(operations << 20)]
         else:
             server_args = [LOCAL, "0", str(operations)]
         server = subprocess.Popen(["taskset", "-c", SERVER_CPUS, runner.program(case.kind, example[0])] + server_args, stdout=open(out, "w"),
@@ -354,13 +410,15 @@ def counted_run(runner, case, operations, lib):
             if case.kind == "blockfile":
                 client_args = [LOCAL, port, "--connections", "4", "--depth", "128", "--read-percent", "70", "--ops", str(operations), "--check"]
                 total = 4 * operations
+            elif case.kind == "filecopy":
+                client_args, total = [LOCAL, port, os.path.join(d, "in")], operations
             else:
                 client_args, total = [LOCAL, port, str(operations)], operations
             client = subprocess.run(["taskset", "-c", CLIENT_CPUS if case.kind != "blockfile" else BLOCKFILE_CLIENT_CPUS, runner.program(case.kind, example[1])] + client_args,
                                     capture_output=True, text=True, env=env("client"), timeout=600)
             if client.returncode != 0:
                 raise RuntimeError("%s exited %d: %s" % (example[1], client.returncode, client.stdout[-300:]))
-            server.wait(timeout=30) if case.kind != "blockfile" else None
+            server.wait(timeout=30) if case.kind not in ("blockfile",) else None
         finally:
             stop(server)
         counts = {}
@@ -406,10 +464,13 @@ def take_allocations(builds, ladder, only=None, log=sys.stderr):
     out = {}
     seen = set()
     for case in cases():
-        if (only is not None and case.key not in only) or case.kind in seen or case.kind not in ALLOC_COUNTS:
+        program = (case.kind, case.how.get("server"))
+        if (only is not None and case.key not in only) or program in seen or case.kind not in ALLOC_COUNTS:
             continue
-        seen.add(case.kind)  # one case of each example: the load does not change what an operation allocates
+        seen.add(program)  # one case of each program: the load does not change what an operation allocates
         for side, root in builds:
+            if not Runner(root).has(case):
+                continue
             out[(case.key, side)] = allocations(Runner(root), case, lib)
             print("ladder: %s %s allocations a operation: %s" % (side, case.key, out[(case.key, side)]["per_operation"]), file=log)
     return out
@@ -425,6 +486,8 @@ def take(builds, rounds, ladder, only=None, checkpoint=None, log=sys.stderr):
     for n in range(1, rounds + 1):
         for case in chosen:
             for side, _ in builds:
+                if not runners[side].has(case):
+                    continue
                 row = rows[(case.key, side)]
                 time.sleep(REST)
                 quiet = ladder.wait_for_quiet()
@@ -440,4 +503,4 @@ def take(builds, rounds, ladder, only=None, checkpoint=None, log=sys.stderr):
                 log.flush()
         if checkpoint:
             checkpoint(list(rows.values()))
-    return list(rows.values())
+    return [r for r in rows.values() if r["runs"] or r["failed"]]
