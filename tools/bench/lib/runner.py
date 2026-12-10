@@ -139,6 +139,8 @@ class Runner:
         self.no_record = args.no_record
         self.no_build = args.no_build or bool(args.peer)
         self.harness = None  # the checkout of the peer, when the programs are a side of their own (lib/sides.py)
+        self.record_builder = None  # in place of run_record.build for a side of an older tree, and the schema of its records (lib/older.py)
+        self.record_schema = validate_run.SCHEMA
         side = getattr(args, "side", None)
         if side is not None:
             self.repo, self.harness = side.mdp_source, side.bench_source
@@ -402,7 +404,7 @@ class Runner:
             with open(path, "w") as f:
                 json.dump(record, f, indent=1)
                 f.write("\n")
-            errors = validate_run.validate(path)
+            errors = validate_run.validate(path, schema_path=self.record_schema)
             if errors:
                 raise RunError("the run record does not validate: " + "; ".join(errors[:3]))
         return bench
@@ -467,7 +469,7 @@ class Runner:
         if self.harness:
             fp["harness"] = fingerprint.git_section(self.harness)
         try:
-            record, series = run_record.build(peers, fp, ex.values["bin"]["mdp_peer"])
+            record, series = (self.record_builder or run_record.build)(peers, fp, ex.values["bin"]["mdp_peer"])
         except run_record.RunRecordError as e:
             raise RunError("the run record cannot be built: %s" % e)
         run_record.write(rdir, record, series)

@@ -107,6 +107,9 @@ test('ladder_memory', find_program('python3'), timeout : 120, args : [files('ben
 # The examples' part of the ladder (tools/bench/ladder_examples.py): the report of the blockfile client, the CPU window, the file kept in memory. No measurement.
 test('ladder_examples', find_program('python3'), timeout : 60, args : [files('bench/test_ladder_examples.py')])
 
+# The interleaved take of several builds (tools/bench/chain.py): its order, its points, its summary, the tools a build of an older tree is judged by. No measurement.
+test('chain', find_program('python3'), timeout : 60, args : [files('bench/test_chain.py')])
+
 # The benchmark runner (tools/bench/run.py): orchestration with a stand-in peer of known behaviour (order, pinning, refusals, power
 # state, dirty flag, cleanup, resume) and a tiny loopback run of each program whose record is validated. Structure only.
 test('bench_runner', find_program('python3'), timeout : 600,

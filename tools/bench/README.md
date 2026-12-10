@@ -700,6 +700,22 @@ example are in [../../docs/quick-set.md](../../docs/quick-set.md); the set is `t
 `tools/bench/quick_thresholds.toml`, the code `tools/bench/lib/quickset.py`. Orientation only, never results; it is a second reading of
 the same runner, not a second way to run the suite.
 
+## Several builds in one take
+
+`chain.py` takes points of the quick sets on any number of build folders, one after another inside every point, the order turned at
+each point and reversed in every second round: what `quick` does for two. It is for reading a line of builds (one revision after
+another) or one build at several settings, where two at a time would put hours between the first and the last.
+
+```
+tools/bench/chain.py take --out runs/chain --rounds 3 --set tools/bench/quick.toml:rr-64,loss-1 old=BUILD new=BUILD
+tools/bench/chain.py summary runs/chain --out chain.json
+```
+
+A build of an older tree writes documents this tree's tools do not read: its run records are built and validated by the `run_record`
+and the schema of the source tree its folder was built from (`lib/older.py`); the processes, the window, the collectors and the bench
+section are this tree's for every build. The summary has one entry a run (rate, CPU a unit, round-trip percentiles, the peak resident
+memory of all processes), and a run that does not count stays in it with its reason.
+
 ## Microbenchmarks
 
 One executable per area of the library's internals in `<build>/tools/microbench/`, every candidate shape of an area
