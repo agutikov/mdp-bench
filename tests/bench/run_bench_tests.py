@@ -277,8 +277,10 @@ def native_matrix():
     for label, extra, size in (("gso 8 chunk 1024", ["--gso", "8", "--batch", "64"], "1KiB"),
                                ("gso 62 gro chunk 1024", ["--gso", "62", "--gro", "true", "--batch", "248"], "1KiB"),
                                ("gso 16 gro chunk 4096", ["--gso", "16", "--gro", "true", "--batch", "64", "--chunk", "4096"], "6KiB"),
-                               ("gro alone", ["--gro", "true"], "1KiB")):
-        ld = load(size=size, count=300, rate=UDP_PACE)
+                               ("gro alone", ["--gro", "true"], "1KiB"),
+                               # a message of a megabyte with a batch of 248: the messages a call holds are bounded by bytes, not by their number (the memory verdict)
+                               ("batch 248 messages of 1 MiB", ["--chunk", "8192", "--batch", "248"], "1MiB")):
+        ld = load(size=size, count=300 if size != "1MiB" else 150, rate=UDP_PACE)
         r = pair(UDP, ld, receiver_extra=extra, sender_extra=extra)
         if r:
             drained_and_verified(r[0], r[1], "udp_mmsg %s" % label, False)

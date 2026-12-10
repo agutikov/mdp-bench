@@ -230,10 +230,13 @@ private:
 
     std::span<std::byte> next_slot(size_t size)
     {
-        if (slot_pos_ == slot_count_) {
+        // The slots are the messages a call holds: at most --batch of them and, as a message may be a megabyte, at most slot_budget bytes
+        if (slot_pos_ == slot_count_ || (slot_pos_ > 0 && slot_bytes_ + size > slot_budget)) {
             flush();
             slot_pos_ = 0;
+            slot_bytes_ = 0;
         }
+        slot_bytes_ += size;
         slot& s = slots_[slot_pos_++];
         if (s.cap < size) {
             s.mem.reset(new std::byte[size]);
@@ -610,7 +613,8 @@ private:
     std::string errors_;
 
     std::vector<slot> slots_;
-    size_t slot_count_ = 0, slot_pos_ = 0;
+    size_t slot_count_ = 0, slot_pos_ = 0, slot_bytes_ = 0;
+    static constexpr size_t slot_budget = 16 << 20;
     std::vector<pend> pending_;
     std::vector<mmsghdr> mm_;
     std::vector<iovec> iov_;
