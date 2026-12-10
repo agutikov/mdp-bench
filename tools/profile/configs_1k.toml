@@ -51,3 +51,12 @@ what = "one-way 1 KiB, consumed, 4096 open, the library at its defaults (both hi
 issues = []
 point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"' }
 config = "latency_histograms=false;recovery_histograms=false"
+
+[oneway_1k_batch_consume_window4096]
+sweep = "msgsize_iops"
+variant = "unoptimized"
+value = "1KiB"
+what = "oneway_1k_consume_window4096_defaults through the batch calls (--api batch): the point oneway-1k-batch-consume, thread by thread"
+issues = []
+point_pins = { block_size = '"1KiB"', outstanding = '4096', consume_only = '"on"', api = '"batch"' }
+config = "latency_histograms=false;recovery_histograms=false"
