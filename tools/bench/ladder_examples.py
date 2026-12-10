@@ -14,6 +14,7 @@ The cases are the same for every side (the library as it was, as it is), so that
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -30,7 +31,7 @@ CLIENT_CPUS = "6,8"
 BLOCKFILE_CLIENT_CPUS = "6,8,10,12,14"
 TRIM = 1.0                      # seconds cut from both ends of a run for the CPU window
 SAMPLE = 0.1                    # seconds between two readings of the threads' CPU time
-ECHO_COUNT = 50000
+ECHO_COUNT = 150000
 STREAM_COUNT = 20000000
 FILECOPY_MESSAGES = 4096        # messages of 1 MiB: a file of 4 GiB on a tmpfs, written by the sink to /dev/null
 FILECOPY_TRIM = 0.3             # the run is short (2 s): less is cut from its ends for the CPU window
@@ -440,18 +441,36 @@ def allocations(runner, case, lib):
 # ------------------------------------------------------------------------------------------------------------------ the take
 
 def build(side, rev, ladder):
-    """The build folder of the examples of the library at `rev` (a clone of its own, release); None-free: stops when it cannot."""
+    """The build folder of the examples of the library at `rev` (a clone of its own, release); None-free: stops when it cannot.
+
+    `rev` may be `LIBRARY+examples@REVISION`: the library at LIBRARY with the examples folder of REVISION in place of its own, to read
+    what a change of the examples did on one library (the examples that need a call the library has not, `filecopy`, are left out)."""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import builds
     top = os.path.join(builds.DEFAULT_ROOT, "examples-" + side)
     repo = ladder.mdp_source()
+    rev, _, other = rev.partition("+examples@")
     commit = builds.git(repo, "rev-parse", "--verify", rev + "^{commit}")
     source = os.path.join(top, "mdp")
     builds.clone(repo, commit, source)
+    if other:
+        newer = builds.git(repo, "rev-parse", "--verify", other + "^{commit}")
+        shutil.rmtree(os.path.join(source, "examples"))
+        os.makedirs(os.path.join(source, "examples"))
+        archive = subprocess.run(["git", "-C", repo, "archive", newer, "examples"], capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", source], input=archive, check=True)
+        if "claim_message" not in open(os.path.join(source, "include", "mdp", "batch.h")).read():
+            path = os.path.join(source, "examples", "meson.build")
+            with open(path) as f:
+                text = f.read()
+            with open(path, "w") as f:
+                f.write(text.replace("    subdir('filecopy')\n", ""))
+        commit += "+examples@" + newer
     folder = os.path.join(top, "build")
     builds.configure(folder, source, "-Dtests=false", "-Dexamples=true")
     builds.run(["ninja", "-C", folder])
-    builds.unchanged(source)
+    if not other:
+        builds.unchanged(source)
     return folder, commit
 
 
