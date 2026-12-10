@@ -452,6 +452,8 @@ def build(side, rev, ladder):
     rev, _, other = rev.partition("+examples@")
     commit = builds.git(repo, "rev-parse", "--verify", rev + "^{commit}")
     source = os.path.join(top, "mdp")
+    if other and os.path.isdir(os.path.join(source, ".git")):  # the folder of an earlier take holds the examples of another revision: back to the library's
+        builds.git(source, "checkout", "-q", "--", ".")
     builds.clone(repo, commit, source)
     if other:
         newer = builds.git(repo, "rev-parse", "--verify", other + "^{commit}")
