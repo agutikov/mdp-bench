@@ -379,12 +379,14 @@ Commit `results/suite/$N`. `compare DATA2 results/suite/$N` reads it later as a 
 
 # Baselines
 
-What MDP is measured against, on the same payloads and with the same outputs as `mdp_peer`.
+What MDP is measured against, on the same payloads and with the same outputs as `mdp_peer`. What each of the three transports' programs gives and does not give, its flags and
+its tuned set: [docs/baselines.md](../../docs/baselines.md).
 
 | Baseline | What it is | Build | Self-test |
 | --- | --- | --- | --- |
 | `udp_mmsg` | raw UDP, `sendmmsg`/`recvmmsg`, a message cut into datagrams of `--chunk`, `--batch` 1 (unbatched) to many; no reliability | meson target `tools/bench/udp_mmsg` | `meson test -C build bench` |
-| `tcp_framed` | 4-byte length-prefixed messages over TCP, one connection per sender/receiver pair, `--batch` frames per `writev`, `--cork`, `--nodelay`, `--bufsize` 64 B to 128 KiB per `read` | `tools/bench/tcp_framed` | same |
+| `tcp_framed` | 4-byte length-prefixed messages over TCP, one connection per sender/receiver pair, `--batch` frames per `writev`, `--cork`, `--nodelay`, `--bufsize` 64 B to 16 MiB per `read` | `tools/bench/tcp_framed` | same |
+| `sctp_msg` | a message an SCTP `sendmsg` on a one-to-one socket, `sendmmsg`/`recvmmsg`; the transport keeps the boundaries | `tools/bench/sctp_msg` | same; skipped where the kernel has no SCTP |
 | `iperf.py` | iperf2 (`iperf` in PATH, version 2.x) on loopback, TCP or UDP; its numbers are parsed into a run record | none | same; skipped with a message when iperf2 is absent |
 | `raw_mem`, `raw_mmsg`, `raw_tcp` | the raw limits: memory bandwidth, UDP with `sendmmsg`/`recvmmsg`, TCP with `writev`; a busy loop over a pool, counters only, no payload of the peer, no verdict ([docs/raw-programs.md](../../docs/raw-programs.md)) | `tools/bench/raw_*` | `meson test -C build raw_programs ladder ladder_memory` |
 
@@ -394,6 +396,7 @@ Run one pair as a run record (`run.json` and `series.csv`, checked by `tools/val
 ```
 python3 tools/bench/baseline.py tcp_framed --out /tmp/r --pattern reqresp --size 4KiB --outstanding 64 --count 20000
 python3 tools/bench/baseline.py udp_mmsg   --out /tmp/r --profile bulk --count 50 --rate 100
+python3 tools/bench/baseline.py sctp_msg   --out /tmp/r --size 4KiB --count 20000
 python3 tools/bench/iperf.py tcp --out /tmp/r --size 1024 --count 100000     # or: iperf.py udp --rate-bps 1e9 --duration 5s
 python3 tools/bench/iperf.py --version                                       # "unavailable (reason)" and status 3 when there is none
 ```
@@ -419,7 +422,7 @@ the rules are written. Exit status: 0 written and no verdict failed, 1 a verdict
 
 ## What differs, and the labels
 
-* Neither transport confirms a message. At the end of a run the receiver sends the sender a report (the number of good
+* No transport of these confirms a message. At the end of a run the receiver sends the sender a report (the number of good
   messages of its stream); the sender counts those messages as confirmed and the rest as timed out. Over loopback TCP
   nothing is lost; raw UDP loses what the socket buffers drop, and that fails `loss_accounting` honestly.
 * `udp_mmsg` has no delivery guarantee: its rates are labelled `wire rate`. `tcp_framed`'s sender is `wire rate` (bytes
