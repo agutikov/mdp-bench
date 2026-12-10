@@ -1,0 +1,213 @@
+{
+ "a": "--duration 1.5s --warmup 0.3s --iov 64 --send-cpus 2 --recv-cpus 10 --batch 1",
+ "b": "--duration 1.5s --warmup 0.3s --iov 64 --send-cpus 2 --recv-cpus 10 --batch 1",
+ "build_a": "build/bench-release",
+ "build_b": "/tmp/claude-1000/s/848874280420/scratchpad/s12/single-message/build",
+ "fingerprint": {
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "iperf": "iperf version 2.2.1 (4 Nov 2024) pthreads",
+  "iperf3": "iperf 3.22 (cJSON 1.7.15)",
+  "kernel": "Linux 7.3.4-3-MANJARO x86_64",
+  "recv_cpus": [
+   4,
+   12,
+   14
+  ],
+  "rmem_max": "4194304",
+  "sctp": "4 759816\t1013089\t1519632",
+  "send_cpus": [
+   2,
+   6,
+   8,
+   10
+  ],
+  "state": {
+   "ac_online": true,
+   "governor": {
+    "performance": 7
+   },
+   "load": [
+    2.56,
+    2.2,
+    2.19
+   ],
+   "orientation_only": false,
+   "platform_profile": "performance",
+   "reasons": [],
+   "time": "2026-12-11T02:45:57"
+  },
+  "wmem_max": "4194304"
+ },
+ "loss_percent_median": {
+  "a": 0.0,
+  "b": 0.0
+ },
+ "metrics": [
+  "rates.recv_messages_per_s",
+  "cpu_busy.send.busy_cores"
+ ],
+ "program": "raw_sctp",
+ "rounds": [
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999868,
+    "rates.recv_messages_per_s": 1542280.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999815,
+    "rates.recv_messages_per_s": 1601910.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993107,
+    "rates.recv_messages_per_s": 1522790.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999777,
+    "rates.recv_messages_per_s": 1603880.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.9998,
+    "rates.recv_messages_per_s": 1585380.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 1.00651,
+    "rates.recv_messages_per_s": 1586610.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993122,
+    "rates.recv_messages_per_s": 1541560.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999809,
+    "rates.recv_messages_per_s": 1605350.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.999835,
+    "rates.recv_messages_per_s": 1549220.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999825,
+    "rates.recv_messages_per_s": 1604860.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "cpu_busy.send.busy_cores": 0.993235,
+    "rates.recv_messages_per_s": 1591540.0
+   },
+   "b": {
+    "cpu_busy.send.busy_cores": 0.999777,
+    "rates.recv_messages_per_s": 1548560.0
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 2.0,
+ "self": true,
+ "summary": {
+  "cpu_busy.send.busy_cores": {
+   "a_median": 0.9965175,
+   "a_spread_percent": 0.6784627465147394,
+   "b_median": 0.9998119999999999,
+   "delta_percent": 0.33060131909374846,
+   "pair_spread_percent": 0.678631871491997,
+   "ratio_largest": 1.0067333117179964,
+   "ratio_least": 0.9999469930030764,
+   "rounds": 6
+  },
+  "rates.recv_messages_per_s": {
+   "a_median": 1545750.0,
+   "a_spread_percent": 4.447679120168203,
+   "b_median": 1602895.0,
+   "delta_percent": 3.6969108846838017,
+   "pair_spread_percent": 8.025623118089499,
+   "ratio_largest": 1.053250940707517,
+   "ratio_least": 0.972994709526622,
+   "rounds": 6
+  }
+ },
+ "threshold_percent": {
+  "cpu_busy.send.busy_cores": 1.357263742983994,
+  "rates.recv_messages_per_s": 16.051246236178997
+ }
+}
