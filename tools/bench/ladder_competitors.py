@@ -58,6 +58,7 @@ def rows():
                 Row("mdp-peer-writing-%d" % size, size, "mdp", "MDP, mdp_peer writing and checking the payload", "peer", consume=False, window=window, block=block)]
         chunk = min(size, 8192)
         tuned_udp = ["--batch", "248", "--gso", "62", "--gro", "true"]  # the kept techniques (ladder_audit_competitors.toml), flags and not defaults: the earlier takes keep their meaning
+        # a datagram of 64 000 B: the receive buffer (4 MiB) holds 65 of them, so a call of more loses datagrams and no segmentation applies
         tuned_tcp = ["--batch", "512", "--batch-bytes", "1MiB", "--one-iov", "true"]
         for form, flags in (("consume", ["--no-verify"]), ("verified", [])):
             for build, tag in (("before", "as it was"), ("main", "tuned")):
@@ -66,7 +67,7 @@ def rows():
                 out.append(Row("udp-%s-%s-%d" % (build, form, size), size, "udp", "udp_mmsg %s, %s, datagrams of %s" % (tag, form, "%d B" % chunk), "bench", program="udp_mmsg", build=build, args=flags + udp_flags))
             if size > 8192:
                 out.append(Row("udp-main-max-%s-%d" % (form, size), size, "udp", "udp_mmsg tuned, %s, datagrams of 64000 B" % form, "bench", program="udp_mmsg", build="main",
-                               args=flags + ["--chunk", "64000"] + tuned_udp))
+                               args=flags + ["--chunk", "64000", "--batch", "16"]))
             out.append(Row("sctp-%s-%d" % (form, size), size, "sctp", "sctp_msg, %s" % form, "bench", program="sctp_msg", build="main", args=flags))
         out.append(Row("raw-tcp-%d" % size, size, "raw", "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)", "raw", program="raw_tcp", args=["--iov", str(size)]))
         if size <= 4096:

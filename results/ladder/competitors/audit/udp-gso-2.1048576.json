@@ -3,8 +3,8 @@
  "b": "--size 1048576 --no-verify --chunk 8192 --batch 248 --gso 16 --gro true",
  "base": "self-udp2",
  "loss_percent_median": {
-  "a": 37.01897623720039,
-  "b": 36.65282587874944
+  "a": 36.52130288609938,
+  "b": 36.371839960758194
  },
  "metrics": [
   "rate_received",
@@ -15,21 +15,21 @@
  "rounds": [
   {
    "a": {
-    "rate_received": 11543.187498857735,
-    "send_busy_cores": 0.9888848546275135
+    "rate_received": 11674.228615740738,
+    "send_busy_cores": 1.0111010935092244
    },
    "b": {
-    "rate_received": 11550.15554268152,
-    "send_busy_cores": 1.0000033378712487
+    "rate_received": 11656.10021012318,
+    "send_busy_cores": 0.9999998940361983
    },
    "discarded": [],
    "loss_percent": {
-    "a": 36.82519572393659,
-    "b": 36.8797209809336
+    "a": 36.50172675610053,
+    "b": 36.350156146476536
    },
    "lost": {
-    "a": 16167,
-    "b": 16266
+    "a": 16856,
+    "b": 16714
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -37,21 +37,21 @@
   },
   {
    "a": {
-    "rate_received": 11499.309718712771,
-    "send_busy_cores": 0.9999879732518764
+    "rate_received": 11631.387436878573,
+    "send_busy_cores": 1.0000086361253362
    },
    "b": {
-    "rate_received": 11671.904924498967,
-    "send_busy_cores": 1.0111139503605826
+    "rate_received": 11652.43428238931,
+    "send_busy_cores": 0.9999008277072129
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.212756750464195,
-    "b": 36.19027760756934
+    "a": 36.88562567268764,
+    "b": 36.39352377503985
    },
    "lost": {
-    "a": 16536,
-    "b": 15227
+    "a": 16947,
+    "b": 16589
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -59,21 +59,21 @@
   },
   {
    "a": {
-    "rate_received": 11468.826039630603,
-    "send_busy_cores": 0.9888893080348155
+    "rate_received": 11628.61277094956,
+    "send_busy_cores": 0.9998965900133077
    },
    "b": {
-    "rate_received": 11461.100474088098,
-    "send_busy_cores": 1.0110231558470248
+    "rate_received": 11587.719933847924,
+    "send_busy_cores": 0.9999911520999061
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.222843711179486,
-    "b": 36.97973753717559
+    "a": 36.76320220525726,
+    "b": 36.56240102007267
    },
    "lost": {
-    "a": 16572,
-    "b": 16352
+    "a": 16771,
+    "b": 16583
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -81,21 +81,21 @@
   },
   {
    "a": {
-    "rate_received": 11307.899681872543,
-    "send_busy_cores": 0.9999477095927467
+    "rate_received": 11686.243968443634,
+    "send_busy_cores": 1.0110686849806836
    },
    "b": {
-    "rate_received": 11511.489943010618,
-    "send_busy_cores": 0.9999959204098452
+    "rate_received": 11661.981383081662,
+    "send_busy_cores": 0.9888052239978194
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.29669103842458,
-    "b": 37.21791976206682
+    "a": 36.19915895339581,
+    "b": 36.45553411879241
    },
    "lost": {
-    "a": 16314,
-    "b": 16515
+    "a": 16201,
+    "b": 16587
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -103,21 +103,21 @@
   },
   {
    "a": {
-    "rate_received": 11658.88703684143,
-    "send_busy_cores": 0.9889000487703953
+    "rate_received": 11518.020904507248,
+    "send_busy_cores": 1.0000001589457448
    },
    "b": {
-    "rate_received": 11619.420850453742,
-    "send_busy_cores": 0.9889189111145904
+    "rate_received": 11595.81790918956,
+    "send_busy_cores": 0.9999040060012142
    },
    "discarded": [],
    "loss_percent": {
-    "a": 35.88592428517547,
-    "b": 36.425930776565274
+    "a": 36.32316476995047,
+    "b": 35.965977134532174
    },
    "lost": {
-    "a": 14811,
-    "b": 15652
+    "a": 16530,
+    "b": 15978
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -125,21 +125,21 @@
   },
   {
    "a": {
-    "rate_received": 11598.021772703516,
-    "send_busy_cores": 1.01110296844635
+    "rate_received": 11606.182882238178,
+    "send_busy_cores": 0.988878043611578
    },
    "b": {
-    "rate_received": 11588.442940095225,
-    "send_busy_cores": 1.000106398987726
+    "rate_received": 11690.202274385209,
+    "send_busy_cores": 0.9888840687362711
    },
    "discarded": [],
    "loss_percent": {
-    "a": 36.22181677904193,
-    "b": 36.35295535814671
+    "a": 36.54087901609823,
+    "b": 36.27243191349834
    },
    "lost": {
-    "a": 15439,
-    "b": 15707
+    "a": 16594,
+    "b": 16510
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -152,30 +152,30 @@
  "size": 1048576,
  "summary": {
   "rate_received": {
-   "a_median": 11521.248608785252,
-   "a_spread_percent": 3.046435042650241,
-   "b_median": 11569.299241388373,
-   "delta_percent": 0.4170609821446014,
-   "pair_spread_percent": 2.138932396212312,
-   "ratio_largest": 1.0180042507331797,
-   "ratio_least": 0.9966149267710566,
+   "a_median": 11630.000103914066,
+   "a_spread_percent": 1.4464579744910817,
+   "b_median": 11654.267246256244,
+   "delta_percent": 0.20865986350258048,
+   "pair_spread_percent": 1.075576304711101,
+   "ratio_largest": 1.0072391925062298,
+   "ratio_least": 0.9964834294591188,
    "rounds": 6
   },
   "send_busy_cores": {
-   "a_median": 0.9944238791815709,
-   "a_spread_percent": 2.234269941015731,
-   "b_median": 1.0000548684294874,
-   "delta_percent": 0.5662564391103464,
-   "pair_spread_percent": 3.3258348865445653,
-   "ratio_largest": 1.0223825332444894,
-   "ratio_least": 0.9891241843790437,
+   "a_median": 1.0000043975355406,
+   "a_spread_percent": 2.222295217142435,
+   "b_median": 0.9999024168542135,
+   "delta_percent": -0.010198023286533964,
+   "pair_spread_percent": 2.2114303377679057,
+   "ratio_largest": 1.000094571866274,
+   "ratio_least": 0.9779802684885949,
    "rounds": 6
   }
  },
  "technique": "up to 16 datagrams a message of the kernel in place of 62",
  "threshold_percent": {
-  "rate_received": 4.277864792424624,
-  "send_busy_cores": 6.6516697730891305
+  "rate_received": 2.151152609422202,
+  "send_busy_cores": 4.422860675535811
  },
  "why": "a smaller message of the kernel, a shorter hold"
 }

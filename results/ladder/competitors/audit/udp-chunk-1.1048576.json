@@ -3,8 +3,8 @@
  "b": "--size 1048576 --no-verify --chunk 64000 --batch 248 --gso 62 --gro true",
  "base": "self-udp2",
  "loss_percent_median": {
-  "a": 37.037639270111534,
-  "b": 49.20060834423194
+  "a": 36.133833319670124,
+  "b": 49.12224501770605
  },
  "metrics": [
   "rate_received",
@@ -15,21 +15,21 @@
  "rounds": [
   {
    "a": {
-    "rate_received": 11833.011981143702,
-    "send_busy_cores": 1.0000852021643893
+    "rate_received": 11728.377271003932,
+    "send_busy_cores": 1.0111241289331294
    },
    "b": {
-    "rate_received": 11495.047116337173,
-    "send_busy_cores": 1.0000004238554314
+    "rate_received": 11623.464676471509,
+    "send_busy_cores": 0.9888895700012
    },
    "discarded": [],
    "loss_percent": {
-    "a": 35.19170591052509,
-    "b": 49.188589710255954
+    "a": 36.2224917035007,
+    "b": 49.17829591031391
    },
    "lost": {
-    "a": 14324,
-    "b": 27242
+    "a": 16612,
+    "b": 27827
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -37,21 +37,21 @@
   },
   {
    "a": {
-    "rate_received": 11370.826534093163,
-    "send_busy_cores": 0.9999153950539748
+    "rate_received": 11631.981887956643,
+    "send_busy_cores": 1.0111404686491658
    },
    "b": {
-    "rate_received": 11487.025116065344,
-    "send_busy_cores": 1.0001233570933508
+    "rate_received": 11641.508301342872,
+    "send_busy_cores": 1.0001021595511763
    },
    "discarded": [],
    "loss_percent": {
-    "a": 38.06496778754139,
-    "b": 49.13281206568763
+    "a": 36.04517493583955,
+    "b": 48.84717960648407
    },
    "lost": {
-    "a": 17076,
-    "b": 27143
+    "a": 16373,
+    "b": 27682
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -59,21 +59,21 @@
   },
   {
    "a": {
-    "rate_received": 11455.35523689175,
-    "send_busy_cores": 1.011098682885995
+    "rate_received": 11481.286996024151,
+    "send_busy_cores": 0.9889081699692699
    },
    "b": {
-    "rate_received": 11496.797246686672,
-    "send_busy_cores": 1.0000118151047372
+    "rate_received": 11660.623418528448,
+    "send_busy_cores": 0.9888741142219856
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.27649586155291,
-    "b": 49.319775153064334
+    "a": 36.5146833063715,
+    "b": 48.110261102856036
    },
    "lost": {
-    "a": 16492,
-    "b": 27208
+    "a": 16528,
+    "b": 27174
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -81,21 +81,21 @@
   },
   {
    "a": {
-    "rate_received": 12032.475370530057,
-    "send_busy_cores": 0.9888720185603048
+    "rate_received": 11778.085676584178,
+    "send_busy_cores": 1.000105339125219
    },
    "b": {
-    "rate_received": 11373.387533042072,
-    "send_busy_cores": 0.9888824969575337
+    "rate_received": 11587.273787581515,
+    "send_busy_cores": 0.9887918661681205
    },
    "discarded": [],
    "loss_percent": {
-    "a": 34.1544410179901,
-    "b": 48.409491207192
+    "a": 35.93350009248082,
+    "b": 49.35209616275841
    },
    "lost": {
-    "a": 12794,
-    "b": 26081
+    "a": 16180,
+    "b": 28009
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -103,21 +103,21 @@
   },
   {
    "a": {
-    "rate_received": 11483.777556472625,
-    "send_busy_cores": 1.0000004238554314
+    "rate_received": 11708.6506614107,
+    "send_busy_cores": 1.0112393217985929
    },
    "b": {
-    "rate_received": 11503.660336424995,
-    "send_busy_cores": 1.0000033378712487
+    "rate_received": 11652.272391948856,
+    "send_busy_cores": 1.0000708948165715
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.06733357010543,
-    "b": 49.21262697820793
+    "a": 36.02414924169126,
+    "b": 49.06619412509819
    },
    "lost": {
-    "a": 16397,
-    "b": 27244
+    "a": 16601,
+    "b": 28153
    },
    "order": "ab",
    "orientation_reasons": [],
@@ -125,21 +125,21 @@
   },
   {
    "a": {
-    "rate_received": 11487.788433283034,
-    "send_busy_cores": 0.9776823631438727
+    "rate_received": 11650.465133807003,
+    "send_busy_cores": 0.9888437279969569
    },
    "b": {
-    "rate_received": 11400.464756412779,
-    "send_busy_cores": 0.9999654569902443
+    "rate_received": 11621.196213208688,
+    "send_busy_cores": 0.9999204275087719
    },
    "discarded": [],
    "loss_percent": {
-    "a": 37.007944970117634,
-    "b": 49.258121033394424
+    "a": 36.5940075776146,
+    "b": 49.332714671741854
    },
    "lost": {
-    "a": 16073,
-    "b": 27124
+    "a": 16746,
+    "b": 28116
    },
    "order": "ba",
    "orientation_reasons": [],
@@ -152,30 +152,30 @@
  "size": 1048576,
  "summary": {
   "rate_received": {
-   "a_median": 11485.78299487783,
-   "a_spread_percent": 5.760589737173002,
-   "b_median": 11491.03611620126,
-   "delta_percent": 0.04573585732703389,
-   "pair_spread_percent": 6.499475718695158,
-   "ratio_largest": 1.0102190092887076,
-   "ratio_least": 0.945224252101756,
+   "a_median": 11679.55789760885,
+   "a_spread_percent": 2.54118078065943,
+   "b_median": 11632.48648890719,
+   "delta_percent": -0.4030238910952,
+   "pair_spread_percent": 3.182047440391156,
+   "ratio_largest": 1.0156198884817007,
+   "ratio_least": 0.9837994140777891,
    "rounds": 6
   },
   "send_busy_cores": {
-   "a_median": 0.9999579094547031,
-   "a_spread_percent": 3.34177263124453,
-   "b_median": 1.0000018808633402,
-   "delta_percent": 0.004397325949567765,
-   "pair_spread_percent": 3.375692073773695,
-   "ratio_largest": 1.0227917518883303,
-   "ratio_least": 0.9890348311505933,
+   "a_median": 1.0056147340291743,
+   "a_spread_percent": 2.227055058342681,
+   "b_median": 0.9944049987549859,
+   "delta_percent": -1.114714700855135,
+   "pair_spread_percent": 3.3191608375142345,
+   "ratio_largest": 1.0112016683710503,
+   "ratio_least": 0.978010059995908,
    "rounds": 6
   }
  },
  "technique": "the datagram as large as the loopback takes (64 000 B of payload) in place of 8 KiB",
  "threshold_percent": {
-  "rate_received": 12.998951437390316,
-  "send_busy_cores": 6.75138414754739
+  "rate_received": 6.364094880782312,
+  "send_busy_cores": 6.638321675028469
  },
  "why": "fewer datagrams for a large message"
 }

@@ -230,6 +230,15 @@ sizes = [65536, 1048576]
 b = "--no-verify --chunk {chunk_max} --batch 248 --gso 62 --gro true"
 
 [[delta]]
+name = "udp-chunk-2"
+technique = "the same datagram with 16 datagrams a call: the receive buffer of 4 MiB holds 65 of them"
+program = "udp_mmsg"
+base = "self-udp2"
+why = "a call of 248 datagrams of 64 000 B overruns the receiver's buffer; 16 does not"
+sizes = [65536, 1048576]
+b = "--no-verify --chunk {chunk_max} --batch 16 --gso 62 --gro true"
+
+[[delta]]
 name = "udp-batch-3"
 technique = "datagrams per call, 1000 in place of 248"
 program = "udp_mmsg"

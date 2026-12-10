@@ -1,0 +1,181 @@
+{
+ "a": "--size 1048576 --no-verify --chunk 8192 --batch 248 --gso 62 --gro true",
+ "b": "--size 1048576 --no-verify --chunk 64000 --batch 16 --gso 62 --gro true",
+ "base": "self-udp2",
+ "loss_percent_median": {
+  "a": 36.30919026747104,
+  "b": 0.13556403491670008
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "name": "udp-chunk-2",
+ "program": "udp_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 11632.910558699523,
+    "send_busy_cores": 0.9999961853172863
+   },
+   "b": {
+    "rate_received": 17401.53433124504,
+    "send_busy_cores": 0.9889026684973936
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.4525256229136,
+    "b": 0.03195722117959945
+   },
+   "lost": {
+    "a": 16673,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 11702.145252864748,
+    "send_busy_cores": 1.0000118151047372
+   },
+   "b": {
+    "rate_received": 17718.028482534584,
+    "send_busy_cores": 1.0111166289124371
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.067031758158166,
+    "b": 0.089168966950238
+   },
+   "lost": {
+    "a": 16323,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 11661.502526485088,
+    "send_busy_cores": 1.000006516816964
+   },
+   "b": {
+    "rate_received": 17813.669898859305,
+    "send_busy_cores": 1.0110183353552906
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.217225638206585,
+    "b": 0.21276745034844483
+   },
+   "lost": {
+    "a": 16541,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 11607.823467641234,
+    "send_busy_cores": 1.011208511833324
+   },
+   "b": {
+    "rate_received": 17696.2958465371,
+    "send_busy_cores": 1.0000269155329118
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.010189850914415,
+    "b": 0.018149868752661485
+   },
+   "lost": {
+    "a": 16366,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 11635.417988244153,
+    "send_busy_cores": 0.9999858540310846
+   },
+   "b": {
+    "rate_received": 17778.182004909046,
+    "send_busy_cores": 1.0222269882612742
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.42218560050451,
+    "b": 0.2911291088483394
+   },
+   "lost": {
+    "a": 16535,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 11478.912954201838,
+    "send_busy_cores": 0.9999890328656407
+   },
+   "b": {
+    "rate_received": 17536.063060752058,
+    "send_busy_cores": 1.0000126098527455
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 36.4011548967355,
+    "b": 0.18195910288316217
+   },
+   "lost": {
+    "a": 16474,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1048576,
+ "summary": {
+  "rate_received": {
+   "a_median": 11634.164273471837,
+   "a_spread_percent": 1.9187652281300756,
+   "b_median": 17707.162164535843,
+   "delta_percent": 52.19969177254635,
+   "pair_spread_percent": 3.2048426590505885,
+   "ratio_largest": 1.527936686320271,
+   "ratio_least": 1.4958882597297651,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 1.0000013510671253,
+   "a_spread_percent": 1.1222642639695881,
+   "b_median": 1.0055226254441012,
+   "delta_percent": 0.5521266917373646,
+   "pair_spread_percent": 3.333500799533473,
+   "ratio_largest": 1.0222414488570337,
+   "ratio_least": 0.988906440861699,
+   "rounds": 6
+  }
+ },
+ "technique": "the same datagram with 16 datagrams a call: the receive buffer of 4 MiB holds 65 of them",
+ "threshold_percent": {
+  "rate_received": 6.409685318101177,
+  "send_busy_cores": 6.667001599066946
+ },
+ "why": "a call of 248 datagrams of 64 000 B overruns the receiver's buffer; 16 does not"
+}
