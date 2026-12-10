@@ -92,6 +92,11 @@ def test_datagram_sizes_set():
     doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_peers_long.toml"))
     check([p.id for p in points] == ["peers-16"] and points[0].duration_s == 30 and q.planned_bound(doc, points, run_tool.load_sweep) <= doc["budget_s"],
           "the long window of peers-16: one point, 30 s, inside its budget")
+    doc, points = q.load_set(os.path.join(ROOT, "tools", "bench", "quick_1k.toml"))
+    expanded = [next(r for r in __import__("plan").expand(p.sweep_of(run_tool.load_sweep)) if r["variant"] == q.VARIANT) for p in points]
+    argv = [pr["argv"] for run in expanded for pr in run["processes"] if pr["argv"][0] == "{mdp_peer}"]
+    check(bool(argv) and all(a[a.index("--block-size") + 1] == "1KiB" for a in argv) and q.planned_bound(doc, points, run_tool.load_sweep) <= doc["budget_s"],
+          "the 1 KiB set: 1 KiB blocks at every point, inside its budget")
 
 
 # ------------------------------------------------------------------------------------------------------------------ report

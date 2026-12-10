@@ -1,0 +1,90 @@
+# The points of the quick set at 1 KiB with 1 KiB blocks, the library's default block: the datagrams `receive_gather_pause`
+# gathers (quick.toml has 4 KiB blocks, which it does not). Two builds interleaved:
+# `./run_benchmarks.sh quick BUILD_A BUILD_B --set tools/bench/quick_1k.toml --rounds 4`. The format is that of quick.toml.
+
+budget_s = 105.0
+run_overhead_s = 2.3
+process_overhead_s = 0.2
+
+[[point]]
+id = "rr-1-1k"
+latency = true
+sweep = "reqresp_outstanding_mtu9000"
+value = 1
+pinned = { size = "1KiB", block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 1 KiB, 1 request open"
+
+[[point]]
+id = "rr-64-1k"
+latency = true
+sweep = "reqresp_outstanding_mtu9000"
+value = 64
+pinned = { size = "1KiB", block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 1 KiB, 64 open"
+
+[[point]]
+id = "rr-1024-1k"
+sweep = "reqresp_outstanding_mtu9000"
+value = 1024
+pinned = { size = "1KiB", block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 1 KiB, 1024 open"
+
+[[point]]
+id = "loss-1-1k"
+sweep = "reqresp_loss"
+value = 1
+pinned = { size = "1KiB", block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "request/response, 1 KiB, 64 open, 1 % loss"
+
+[[point]]
+id = "oneway-1k"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096 }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 KiB, one sender"
+
+[[point]]
+id = "oneway-1k-consume"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on" }
+warmup = "1s"
+duration = "5s"
+what = "one-way 1 KiB, one sender, the peers neither write nor read the payload"
+
+[[point]]
+id = "oneway-1k-batch-consume"
+sweep = "msgsize_iops"
+value = "1KiB"
+pinned = { block_size = "1KiB", outstanding = 4096, consume_only = "on", api = "batch" }
+warmup = "1s"
+duration = "5s"
+what = "the same through the batch calls"
+
+[[point]]
+id = "peers-16-1k"
+sweep = "peers_iops"
+value = 16
+pinned = { size = "1KiB", block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 KiB, 16 senders to one receiver"
+
+[[point]]
+id = "bulk-1m-1k"
+sweep = "msgsize_bulk"
+value = "1MiB"
+pinned = { outstanding = 64, block_size = "1KiB" }
+warmup = "1s"
+duration = "6s"
+what = "one-way 1 MiB at 1 KiB blocks, 64 open"

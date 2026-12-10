@@ -128,6 +128,13 @@ messages open, once through `send()` and `receive()` and once through `claim()`,
 
     ./run_benchmarks.sh quick BUILD BUILD --rounds 6 --out DIR --set tools/bench/quick_batch.toml
 
+A fifth set is the points at 1 KiB messages with 1 KiB blocks, the library's default block (`tools/bench/quick_1k.toml`): request/response with 1, 64 and 1024
+open and under loss, one-way from one sender and from 16, and 1 MiB. A change of how the receiving engine takes small datagrams is read there; it has no
+thresholds of its own, so the page judges by the floors, and the 1 MiB point is bimodal (its rate follows whether the socket buffer overflowed): it needs
+many rounds.
+
+    ./run_benchmarks.sh quick BUILD_A BUILD_B --rounds 4 --out DIR --set tools/bench/quick_1k.toml
+
 ## Measured cost
 
 Re-taken by `./run_benchmarks.sh quick BUILD --out DIR` (the seconds of every round are in the take's table of `quick.md` and in
