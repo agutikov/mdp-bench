@@ -1,0 +1,181 @@
+{
+ "a": "--size 1024 --no-verify --batch 128 --batch-bytes 1MiB",
+ "b": "--size 1024 --no-verify --batch 128 --batch-bytes 1MiB --nodelay false",
+ "base": "self-tcp1",
+ "loss_percent_median": {
+  "a": 0.8379924745538212,
+  "b": 0.5790083223533851
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "name": "tcp-nodelay-1",
+ "program": "tcp_framed",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 8223859.593192925,
+    "send_busy_cores": 1.011064935367675
+   },
+   "b": {
+    "rate_received": 7867250.400375319,
+    "send_busy_cores": 0.9999990993084014
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.8606235732820973,
+    "b": 0.23114642106981337
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 8234317.390602499,
+    "send_busy_cores": 0.999990357386004
+   },
+   "b": {
+    "rate_received": 8219768.907369065,
+    "send_busy_cores": 0.9888924516405907
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.815361375825545,
+    "b": 0.3783919259438974
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 8252505.823698039,
+    "send_busy_cores": 0.9888604925798322
+   },
+   "b": {
+    "rate_received": 8202930.2532531675,
+    "send_busy_cores": 1.0000976551892236
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 1.008402356174131,
+    "b": 0.9291319920759039
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 8267440.59072417,
+    "send_busy_cores": 1.0112275334162242
+   },
+   "b": {
+    "rate_received": 8205197.602528772,
+    "send_busy_cores": 0.9999813507167259
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.4513349566074636,
+    "b": 0.7796247187628728
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 8235697.163390602,
+    "send_busy_cores": 1.0000094308682916
+   },
+   "b": {
+    "rate_received": 8310131.497639279,
+    "send_busy_cores": 1.011199403159693
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.7112567843805296,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 8214858.746932128,
+    "send_busy_cores": 1.0000038676941312
+   },
+   "b": {
+    "rate_received": 8240023.239963819,
+    "send_busy_cores": 0.9999667814481541
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.9761819717119576,
+    "b": 0.8429295883121091
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1024,
+ "summary": {
+  "rate_received": {
+   "a_median": 8235007.276996551,
+   "a_spread_percent": 0.6385160574043751,
+   "b_median": 8212483.254948919,
+   "delta_percent": -0.2735155087300378,
+   "pair_spread_percent": 5.24007656107206,
+   "ratio_largest": 1.009038012541252,
+   "ratio_least": 0.9566372469305313,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 1.0000066492812114,
+   "a_spread_percent": 2.236689211263648,
+   "b_median": 0.9999902250125636,
+   "delta_percent": -0.0016424159438921393,
+   "pair_spread_percent": 2.2485066910695406,
+   "ratio_largest": 1.011363749177677,
+   "ratio_least": 0.9888786822669816,
+   "rounds": 6
+  }
+ },
+ "technique": "TCP_NODELAY off",
+ "threshold_percent": {
+  "rate_received": 10.48015312214412,
+  "send_busy_cores": 4.497013382139081
+ },
+ "why": "the stack joins small writes"
+}

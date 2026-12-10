@@ -16,3 +16,4 @@ configuration keys, statistics) are in [mdp](https://github.com/agutikov/mdp/blo
 | 8 | [../tools/bench/README.md](../tools/bench/README.md) | whoever measures | from nothing to a sweep's table; the benchmark suite |
 | 9 | [quick-set.md](quick-set.md) | whoever measures | the quick set: eleven points of existing sweeps with short windows, one pass of one build or two builds interleaved, one command (`./run_benchmarks.sh quick`) |
 | 10 | [raw-programs.md](raw-programs.md) | whoever measures | the raw programs of the ladder of raw limits (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`), `raw_mdp` (the protocol alone) and `mdp_calls` (the library's calls): options, counters, worked examples, how to measure with them |
+| 11 | [baselines.md](baselines.md) | whoever measures | the baselines `tcp_framed`, `udp_mmsg`, `sctp_msg`: what each gives and does not give, the flags, the techniques the defaults were judged on |

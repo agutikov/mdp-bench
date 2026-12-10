@@ -137,7 +137,7 @@ technique = "a batch of at most 256 KiB in place of 1 MiB"
 program = "tcp_framed"
 base = "self-tcp1"
 why = "less memory held by a batch, a wake-up earlier"
-b = "--no-verify --batch 128 --batch-bytes 1MiB --batch-bytes 256KiB"
+b = "--no-verify --batch 128 --batch-bytes 256KiB"
 
 [[delta]]
 name = "tcp-batch-3"
@@ -145,7 +145,7 @@ technique = "a batch of at most 64 KiB"
 program = "tcp_framed"
 base = "self-tcp1"
 why = "the smallest batch that is a full read"
-b = "--no-verify --batch 128 --batch-bytes 1MiB --batch-bytes 64KiB"
+b = "--no-verify --batch 128 --batch-bytes 64KiB"
 
 [[delta]]
 name = "tcp-batch-4"
@@ -153,7 +153,7 @@ technique = "512 frames of at most 1 MiB, in place of 128"
 program = "tcp_framed"
 base = "self-tcp1"
 why = "the largest batch the program takes"
-b = "--no-verify --batch 128 --batch-bytes 1MiB --batch 512"
+b = "--no-verify --batch 512 --batch-bytes 1MiB"
 
 [[self]]
 name = "self-tcp0v"
@@ -302,3 +302,29 @@ program = "sctp_msg"
 base = "self-sctp0"
 why = "the smaller window of the audit of raw_sctp"
 b = "--no-verify --sndbuf 1MiB --rcvbuf 1MiB"
+
+# ------------------------------------------------------------------------------------------------ the kept techniques together, against the programs as they were
+
+[[delta]]
+name = "tcp-total"
+technique = "every kept technique of tcp_framed together (512 frames of at most 1 MiB a writev, one iovec a frame), against the program as it was"
+program = "tcp_framed"
+base = "self-tcp0"
+why = "the sum of the kept steps against the first form, the consume form"
+b = "--no-verify --batch 512 --batch-bytes 1MiB --one-iov true"
+
+[[delta]]
+name = "tcp-total-v"
+technique = "the same, with the payload written and checked"
+program = "tcp_framed"
+base = "self-tcp0v"
+why = "the sum of the kept steps against the first form, the verified form"
+b = "--batch 512 --batch-bytes 1MiB --one-iov true"
+
+[[delta]]
+name = "udp-total"
+technique = "every kept technique of udp_mmsg together (248 datagrams a call, UDP_SEGMENT up to 62, UDP_GRO), against the program as it was"
+program = "udp_mmsg"
+base = "self-udp0"
+why = "the sum of the kept steps against the first form, the consume form"
+b = "--no-verify --chunk {chunk} --batch 248 --gso 62 --gro true"

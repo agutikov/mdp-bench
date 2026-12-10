@@ -1,0 +1,181 @@
+{
+ "a": "--size 1048576 --no-verify --chunk 8192",
+ "b": "--size 1048576 --no-verify --chunk 8192 --gro true",
+ "base": "self-udp0",
+ "loss_percent_median": {
+  "a": 0.404589094116321,
+  "b": 0.41061306116244967
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "name": "udp-gro-0",
+ "program": "udp_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 5787.07825643374,
+    "send_busy_cores": 0.9999853242272901
+   },
+   "b": {
+    "rate_received": 5801.997125031803,
+    "send_busy_cores": 0.9890111373786664
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.36004257597569767,
+    "b": 0.502666795977556
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 5655.466274462148,
+    "send_busy_cores": 1.0000576476372947
+   },
+   "b": {
+    "rate_received": 5793.045254070343,
+    "send_busy_cores": 1.011167524094204
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.4491356122569443,
+    "b": 0.31855932634734324
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 5671.718155324914,
+    "send_busy_cores": 1.011103771992961
+   },
+   "b": {
+    "rate_received": 5756.706206612784,
+    "send_busy_cores": 0.9998841419951893
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.19749483831968073,
+    "b": 0.8453168293203338
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 5591.2167093738235,
+    "send_busy_cores": 0.9999911520999061
+   },
+   "b": {
+    "rate_received": 5766.576832008207,
+    "send_busy_cores": 1.0000020133164993
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.12600034333385482,
+    "b": 0.19990883281560712
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 5632.232881776464,
+    "send_busy_cores": 1.0110475268144434
+   },
+   "b": {
+    "rate_received": 5785.092262026244,
+    "send_busy_cores": 0.9889278185828106
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.5813356935884857,
+    "b": 0.3171073945770789
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 5635.97116287911,
+    "send_busy_cores": 1.0000131396854528
+   },
+   "b": {
+    "rate_received": 5753.637178808626,
+    "send_busy_cores": 0.9999492988862444
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.6121625992202758,
+    "b": 0.5163840448734902
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 1048576,
+ "summary": {
+  "rate_received": {
+   "a_median": 5645.718718670629,
+   "a_spread_percent": 3.4692048403366917,
+   "b_median": 5775.834547017225,
+   "delta_percent": 2.304681384786278,
+   "pair_spread_percent": 2.8785537397943983,
+   "ratio_largest": 1.0313634995296082,
+   "ratio_least": 1.0025779621316642,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 1.0000353936613737,
+   "a_spread_percent": 1.1118054257023329,
+   "b_median": 0.9999167204407169,
+   "delta_percent": -0.011866902052570794,
+   "pair_spread_percent": 3.2987246361610323,
+   "ratio_largest": 1.0111092360356997,
+   "ratio_least": 0.9781219896740894,
+   "rounds": 6
+  }
+ },
+ "technique": "UDP_GRO alone",
+ "threshold_percent": {
+  "rate_received": 5.757107479588797,
+  "send_busy_cores": 6.597449272322065
+ },
+ "why": "the receiver may be handed joined datagrams; nothing joins what was sent one by one"
+}

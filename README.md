@@ -4,7 +4,7 @@ Benchmarks of MDP, the message delivery protocol over UDP
 ([mdp](https://github.com/agutikov/mdp)), and of what it is compared with:
 
 - `mdp_peer` (`src/peer/`): the load generator, receiver and verifier built on the library's public API;
-- the baselines (`tools/bench/udp_mmsg.cc`, `tcp_framed.cc`, iperf2 through `tools/bench/iperf.py`);
+- the baselines (`tools/bench/udp_mmsg.cc`, `tcp_framed.cc`, `sctp_msg.cc`, iperf2 through `tools/bench/iperf.py`; [docs/baselines.md](docs/baselines.md));
 - the harness: sweeps, runner, collectors, controlled network and CPU conditions, validation of the harness itself;
 - the analysis: reports, plots, noise bound, scaling and recovery readings, profiles with flame graphs;
 - the benchmark suite (`./run_benchmarks.sh`) and the committed results (`results/`);

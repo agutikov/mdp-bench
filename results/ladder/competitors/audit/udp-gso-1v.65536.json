@@ -1,0 +1,181 @@
+{
+ "a": "--size 65536 --chunk 8192",
+ "b": "--size 65536 --chunk 8192 --batch 248 --gso 62 --gro true",
+ "base": "self-udp0v",
+ "loss_percent_median": {
+  "a": 0.025974869810181107,
+  "b": 0.10221748405870429
+ },
+ "metrics": [
+  "rate_received",
+  "send_busy_cores"
+ ],
+ "name": "udp-gso-1v",
+ "program": "udp_mmsg",
+ "rounds": [
+  {
+   "a": {
+    "rate_received": 23879.229543666544,
+    "send_busy_cores": 1.000049434562389
+   },
+   "b": {
+    "rate_received": 27576.54232193873,
+    "send_busy_cores": 1.0000568528176983
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.18524351439076994,
+    "b": 0.07825107713828364
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 1
+  },
+  {
+   "a": {
+    "rate_received": 23882.360999093595,
+    "send_busy_cores": 1.011107254043034
+   },
+   "b": {
+    "rate_received": 27678.033035366447,
+    "send_busy_cores": 0.9777266493795745
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.007413554107338349,
+    "b": 0.09804374750744928
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 2
+  },
+  {
+   "a": {
+    "rate_received": 23944.582579340673,
+    "send_busy_cores": 1.0111013613569595
+   },
+   "b": {
+    "rate_received": 27607.969268754507,
+    "send_busy_cores": 0.999951947719967
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.044536185513023865,
+    "b": 0.0
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 3
+  },
+  {
+   "a": {
+    "rate_received": 23896.59432224201,
+    "send_busy_cores": 1.000007046643215
+   },
+   "b": {
+    "rate_received": 27559.82402818963,
+    "send_busy_cores": 1.011167791977136
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.10644242551988402,
+    "b": 0.18754764867230064
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 4
+  },
+  {
+   "a": {
+    "rate_received": 23919.85728856907,
+    "send_busy_cores": 1.0000017484059704
+   },
+   "b": {
+    "rate_received": 27576.14515176401,
+    "send_busy_cores": 0.999984529522651
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.15036423618363337
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ab",
+   "orientation_reasons": [],
+   "round": 5
+  },
+  {
+   "a": {
+    "rate_received": 23920.287103012895,
+    "send_busy_cores": 0.9999879732518764
+   },
+   "b": {
+    "rate_received": 27553.577164563085,
+    "send_busy_cores": 0.9999776421353562
+   },
+   "discarded": [],
+   "loss_percent": {
+    "a": 0.0,
+    "b": 0.10639122060995931
+   },
+   "lost": {
+    "a": 0,
+    "b": 0
+   },
+   "order": "ba",
+   "orientation_reasons": [],
+   "round": 6
+  }
+ ],
+ "schema": 1,
+ "seconds": 1.5,
+ "self": false,
+ "size": 65536,
+ "summary": {
+  "rate_received": {
+   "a_median": 23908.225805405542,
+   "a_spread_percent": 0.27334958355359207,
+   "b_median": 27576.34373685137,
+   "delta_percent": 15.34249325441992,
+   "pair_spread_percent": 0.7040452589829771,
+   "ratio_largest": 1.1589320267128074,
+   "ratio_least": 1.1518915741229776,
+   "rounds": 6
+  },
+  "send_busy_cores": {
+   "a_median": 1.000028240602802,
+   "a_spread_percent": 1.1118966784832998,
+   "b_median": 0.9999810858290037,
+   "delta_percent": -0.004715344215666661,
+   "pair_spread_percent": 4.417457745827247,
+   "ratio_largest": 1.011160666688685,
+   "ratio_least": 0.9669860892304125,
+   "rounds": 6
+  }
+ },
+ "technique": "UDP_SEGMENT and UDP_GRO with the payload written and checked",
+ "threshold_percent": {
+  "rate_received": 1.4080905179659542,
+  "send_busy_cores": 8.834915491654494
+ },
+ "why": "the payload's work stays, the stack is walked less"
+}

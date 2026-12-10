@@ -21,7 +21,7 @@
           f   where the library's time goes at one way 1 KiB, consuming: a profile (tools/profile/profile.py) and the waits for
               mutexes and kernel calls (tools/profile/send_side.py)
   ladder.py ab PROGRAM --a "ARGS" --b "ARGS" [--rounds N] [--metric PATH ...] [--build-b DIR] [--out FILE]
-        Rounds of two settings of raw_mmsg, raw_tcp, raw_sctp or udp_mmsg (ARGS is the command line after the program), one after the other, the
+        Rounds of two settings of raw_mmsg, raw_tcp, raw_sctp, udp_mmsg, tcp_framed or sctp_msg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
         sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
   ladder.py audit [--only NAMES] [--sizes LIST]    the rows of ladder_audit.toml, each against its base at every size, into results/ladder/audit
@@ -597,7 +597,8 @@ def path_get(d, path):
 
 DEFAULT_METRICS = {"raw_mmsg": ["rates.recv_datagrams_per_s", "cpu_busy.send.busy_cores"], "raw_tcp": ["rates.recv_messages_per_s", "cpu_busy.send.busy_cores"],
                    "raw_sctp": ["rates.recv_messages_per_s", "cpu_busy.send.busy_cores"],
-                   "udp_mmsg": ["rate_received", "send_busy_cores"], "tcp_framed": ["rate_received", "send_busy_cores"]}
+                   "udp_mmsg": ["rate_received", "send_busy_cores"], "tcp_framed": ["rate_received", "send_busy_cores"],
+                   "sctp_msg": ["rate_received", "send_busy_cores"]}
 
 
 def run_variant(progs, program, args, seconds):
@@ -695,6 +696,7 @@ def audit_main(args):
     def fill(text, size):
         return text.format(size=size, rest=size - 20, size8=size * 8, seconds="%gs" % st["seconds"], chunk=min(size, 8192), chunk_max=min(size, 64000))
     entries = [dict(d, kind="self") for d in table.get("self", [])] + [dict(d, kind="delta") for d in table.get("delta", [])]
+    selfs = {d["name"]: d.get("a", "") for d in table.get("self", [])}
     for e in entries:
         if only and e["name"] not in only:
             continue
@@ -705,7 +707,8 @@ def audit_main(args):
             if os.path.exists(path) and not args.force:
                 continue
             base = fill(table["base"][e["program"]], size)
-            a = base + " " + fill(e.get("a", ""), size)
+            own = e.get("a", selfs.get(e.get("base"), ""))  # a delta without an `a` of its own is taken against the `a` of its base
+            a = base + " " + fill(own, size)
             b = a if e["kind"] == "self" else base + " " + fill(e["b"], size)
             print("audit: %s %d" % (e["name"], size), file=sys.stderr)
             doc = ab_run(progs, e["program"], a, b, st["rounds"], st["seconds"])
@@ -812,7 +815,7 @@ def main(argv=None):
     t.add_argument("--examples-build", help="rung e: a build folder of the examples to use as it is (for trying the tool)")
     t.add_argument("--allow-dirty", action="store_true", help="for trying the tool: take from trees with changed files")
     a = sub.add_parser("ab")
-    a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "raw_sctp", "udp_mmsg", "tcp_framed"])
+    a.add_argument("program", choices=["raw_mmsg", "raw_tcp", "raw_sctp", "udp_mmsg", "tcp_framed", "sctp_msg"])
     a.add_argument("--a", required=True)
     a.add_argument("--b", required=True)
     a.add_argument("--rounds", type=int, default=6)

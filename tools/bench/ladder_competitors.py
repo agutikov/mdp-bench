@@ -57,10 +57,11 @@ def rows():
                 Row("mdp-peer-consume-%d" % size, size, "mdp", "MDP, mdp_peer consuming (neither side writes or reads the payload)", "peer", consume=True, window=window, block=block),
                 Row("mdp-peer-writing-%d" % size, size, "mdp", "MDP, mdp_peer writing and checking the payload", "peer", consume=False, window=window, block=block)]
         chunk = min(size, 8192)
-        tuned_udp = ["--batch", "248", "--gso", "62", "--gro", "true"]
+        tuned_udp = ["--batch", "248", "--gso", "62", "--gro", "true"]  # the kept techniques (ladder_audit_competitors.toml), flags and not defaults: the earlier takes keep their meaning
+        tuned_tcp = ["--batch", "512", "--batch-bytes", "1MiB", "--one-iov", "true"]
         for form, flags in (("consume", ["--no-verify"]), ("verified", [])):
             for build, tag in (("before", "as it was"), ("main", "tuned")):
-                out.append(Row("tcp-%s-%s-%d" % (build, form, size), size, "tcp", "tcp_framed %s, %s" % (tag, form), "bench", program="tcp_framed", build=build, args=flags))
+                out.append(Row("tcp-%s-%s-%d" % (build, form, size), size, "tcp", "tcp_framed %s, %s" % (tag, form), "bench", program="tcp_framed", build=build, args=flags + (tuned_tcp if build == "main" else [])))
                 udp_flags = ["--chunk", str(chunk)] + (tuned_udp if build == "main" else [])
                 out.append(Row("udp-%s-%s-%d" % (build, form, size), size, "udp", "udp_mmsg %s, %s, datagrams of %s" % (tag, form, "%d B" % chunk), "bench", program="udp_mmsg", build=build, args=flags + udp_flags))
             if size > 8192:
