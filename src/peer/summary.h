@@ -35,7 +35,7 @@
 
 #define MDP_PEER_SUMMARY_FIELDS(X) \
     X(schema, u, "version", "", "Summary schema version") \
-    X(tool, s, "text", "", "The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, iperf2)") \
+    X(tool, s, "text", "", "The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, sctp_msg, iperf2)") \
     X(profile, s, "text", "", "Run profile: iops or bulk") \
     X(pattern, s, "text", "", "Traffic pattern: uni, bi or reqresp") \
     X(role, s, "text", "", "sender (destinations, pattern uni), receiver (no destinations) or both (destinations with pattern bi or reqresp)") \

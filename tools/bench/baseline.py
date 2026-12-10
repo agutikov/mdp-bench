@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """baseline.py KIND --out DIR [flags]: one run of a baseline pair on loopback, written as a run record.
 
-  KIND  udp_mmsg | tcp_framed | iperf_tcp | iperf_udp
+  KIND  udp_mmsg | tcp_framed | sctp_msg | iperf_tcp | iperf_udp
 
 Starts the receiver (server) and the sender (client) of the baseline, attaches the collectors of tools/collect to both,
 and writes DIR/run.json and DIR/series.csv: the same record `tools/collect/run_collected.py` writes for mdp_peer, checked
@@ -9,7 +9,7 @@ by tools/validate_run.py, so that the verdicts of the run and everything that re
 The verdicts are judged by `mdp_peer --evaluate` (the one place the rules are written): give it with --peer or MDP_PEER.
 
   --count N  --size S  --duration T  --pattern uni|reqresp  --outstanding N  --profile iops|bulk  --rate R   the load
-  --sender-args "..."  --receiver-args "..."                  flags added to one side of udp_mmsg / tcp_framed
+  --sender-args "..."  --receiver-args "..."                  flags added to one side of udp_mmsg / tcp_framed / sctp_msg
   --bench-dir DIR                                             where udp_mmsg and tcp_framed are (a meson build directory's tools/bench)
   --build-dir DIR                                             the build the fingerprint describes
 
@@ -39,7 +39,7 @@ import run_record  # noqa: E402
 import validate_run  # noqa: E402
 
 LOCAL = "127.0.0.1"
-NATIVE = ("udp_mmsg", "tcp_framed")
+NATIVE = ("udp_mmsg", "tcp_framed", "sctp_msg")
 
 
 class Proc:

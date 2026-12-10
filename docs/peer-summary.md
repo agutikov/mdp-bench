@@ -14,7 +14,7 @@ the clocks of two processes: it means something only when both ran on one host.
 | Field | Type | Unit | Definition | Meaning |
 | --- | --- | --- | --- | --- |
 | `schema` | integer | version |  | Summary schema version |
-| `tool` | string | text |  | The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, iperf2) |
+| `tool` | string | text |  | The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, sctp_msg, iperf2) |
 | `profile` | string | text |  | Run profile: iops or bulk |
 | `pattern` | string | text |  | Traffic pattern: uni, bi or reqresp |
 | `role` | string | text |  | sender (destinations, pattern uni), receiver (no destinations) or both (destinations with pattern bi or reqresp) |

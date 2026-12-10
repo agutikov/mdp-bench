@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""run_bench_tests.py UDP_MMSG TCP_FRAMED MDP_PEER
+"""run_bench_tests.py UDP_MMSG TCP_FRAMED MDP_PEER [SCTP_MSG]
 
 Self-tests of the baselines of tools/bench on loopback. Nothing here reads the speed of the machine: counts, sets and verdicts
 only.
 
-  * each baseline, both profiles, one-way and request/response, every flag variant (batch, cork, read size, chunk size): the
+  * each baseline, both profiles, one-way and request/response, every flag variant (batch, cork, read size, chunk size, the
+    techniques of the audit: one iovec a frame, a read before the wait, a direct read, a receive low-water mark, epoll, UDP
+    segmentation and receive coalescing, SCTP buffers): the
     sender and the receiver drain, every payload is verified, the bytes the sender handed over are those the receiver
     verified (exactly for TCP; for UDP the difference is the loss the receiver accounts for), and the summary, the statistics
     and the CSV series validate against the schemas of mdp_peer;
@@ -44,12 +46,28 @@ import metric_checks  # noqa: E402
 import validate_run  # noqa: E402
 
 UDP, TCP, PEER = sys.argv[1:4]
+SCTP = sys.argv[4] if len(sys.argv) > 4 else None
 WORK = tempfile.mkdtemp(prefix="bench_test_")
 PEER_SCHEMA = json.load(open(os.path.join(ROOT, "docs", "peer-summary-schema.json")))
 STATS_SCHEMA = json.load(open(mdp_tree.require_source("docs", "stats-schema.json")))
 LOCAL = "127.0.0.1"
 failures = []
 runs = [0]
+
+
+def sctp_usable():
+    """SCTP sockets can be made here (the module loads on demand; a host without it skips the SCTP checks, and says so)."""
+    if SCTP is None:
+        return False
+    import socket
+    try:
+        socket.socket(socket.AF_INET, socket.SOCK_STREAM, 132).close()
+        return True
+    except OSError as e:
+        print("  SKIPPED: no SCTP here (%s): sctp_msg was not tested" % e)
+        return False
+
+
 # a sanitizer build is slow and holds memory back: the memory verdict gets room, and the load is paced
 SANITIZED = any(("/%s/" % d) in os.path.abspath(UDP) for d in ("asan", "tsan"))
 
@@ -175,7 +193,8 @@ def cpu_figures():
     """The CPU of a process over the messages it handled (sent, responses sent, received) against the CPU it used: the check
     that holds the responder's figure, on runs long enough for the window to be most of the life of the process. A run of a few
     hundred messages is mostly start-up and is not judged."""
-    for name, exe, extra in (("udp_mmsg", UDP, []), ("tcp_framed", TCP, [])):
+    for name, exe, lossless in baselines():
+        extra = []
         print("== %s cpu per message" % name)
         r = pair(exe, load(pattern="reqresp", size="256", count=30000, outstanding=16), receiver_extra=extra, sender_extra=extra)
         if not r:
@@ -199,8 +218,16 @@ def cpu_figures():
 UDP_PACE = 2000 if SANITIZED else 5000
 
 
+def baselines():
+    """(name, program, lossless): the baselines that can run here."""
+    out = [("udp_mmsg", UDP, False), ("tcp_framed", TCP, True)]
+    if sctp_usable():
+        out.append(("sctp_msg", SCTP, True))
+    return out
+
+
 def native_matrix():
-    for name, exe, lossless in (("udp_mmsg", UDP, False), ("tcp_framed", TCP, True)):
+    for name, exe, lossless in baselines():
         rate = 0 if lossless else UDP_PACE
         print("== %s" % name)
         # iops: one-way and request/response; bulk: one-way and request/response
@@ -220,7 +247,17 @@ def native_matrix():
     for label, extra in (("bufsize 64 B", ["--bufsize", "64"]), ("bufsize 128 KiB", ["--bufsize", "128KiB"]),
                          ("bufsize 4 KiB, batch 32", ["--bufsize", "4KiB", "--batch", "32"]),
                          ("batch 8 cork", ["--batch", "8", "--cork"]), ("nodelay off", ["--nodelay", "false"]),
-                         ("sndbuf 128 KiB", ["--sndbuf", "128KiB", "--rcvbuf", "128KiB"])):
+                         ("sndbuf 128 KiB", ["--sndbuf", "128KiB", "--rcvbuf", "128KiB"]),
+                         # the techniques of the audit, each alone and then together on a bigger batch
+                         ("batch 128 by 64 KiB", ["--batch", "128", "--batch-bytes", "64KiB"]),
+                         ("one iovec a frame", ["--batch", "32", "--one-iov", "true"]),
+                         ("read before the wait", ["--batch", "32", "--recv-first", "true"]),
+                         ("direct read, 4 KiB reads", ["--batch", "32", "--direct-read", "true", "--bufsize", "4KiB"]),
+                         ("low-water mark 16 KiB", ["--batch", "32", "--lowat", "16KiB"]),
+                         ("quickack", ["--batch", "32", "--quickack", "true"]),
+                         ("epoll", ["--batch", "32", "--epoll", "true"]),
+                         ("all of them", ["--batch", "128", "--batch-bytes", "256KiB", "--one-iov", "true", "--recv-first", "true",
+                                          "--direct-read", "true", "--bufsize", "256KiB", "--epoll", "true"])):
         for pat in ("uni", "reqresp"):
             ld = load(pattern=pat, size="4KiB" if pat == "reqresp" else "1KiB", count=300, outstanding=8 if pat == "reqresp" else 0)
             r = pair(TCP, ld, receiver_extra=extra, sender_extra=extra)
@@ -234,12 +271,32 @@ def native_matrix():
         r = pair(UDP, ld, receiver_extra=extra, sender_extra=extra)
         if r:
             drained_and_verified(r[0], r[1], "udp_mmsg %s" % label, False)
+    # udp_mmsg: UDP_SEGMENT and UDP_GRO give the same datagrams and the same accounting (a message of 6 KiB is two datagrams of
+    # 4096 and 2048 B: the shorter ends a message of the kernel), also with a message of several datagrams and a batch of
+    # messages of one size
+    for label, extra, size in (("gso 8 chunk 1024", ["--gso", "8", "--batch", "64"], "1KiB"),
+                               ("gso 62 gro chunk 1024", ["--gso", "62", "--gro", "true", "--batch", "248"], "1KiB"),
+                               ("gso 16 gro chunk 4096", ["--gso", "16", "--gro", "true", "--batch", "64", "--chunk", "4096"], "6KiB"),
+                               ("gro alone", ["--gro", "true"], "1KiB")):
+        ld = load(size=size, count=300, rate=UDP_PACE)
+        r = pair(UDP, ld, receiver_extra=extra, sender_extra=extra)
+        if r:
+            drained_and_verified(r[0], r[1], "udp_mmsg %s" % label, False)
+    if sctp_usable():
+        print("== sctp_msg flags")
+        for label, extra in (("batch 1", ["--batch", "1"]), ("bufsize 4 KiB: pieces put together", ["--bufsize", "4KiB"]),
+                             ("nodelay", ["--nodelay", "true"]), ("sndbuf 1 MiB", ["--sndbuf", "1MiB", "--rcvbuf", "1MiB"])):
+            for pat in ("uni", "reqresp"):
+                ld = load(pattern=pat, size="6KiB", count=300, outstanding=8 if pat == "reqresp" else 0)
+                r = pair(SCTP, ld, receiver_extra=extra, sender_extra=extra)
+                if r:
+                    drained_and_verified(r[0], r[1], "sctp_msg %s %s" % (label, pat), True)
 
 
 def corruption():
     """The mutation-style negative test: a bit flipped after the checksum is caught by the integrity verdict, the run ends
     with exit status 1 and is not eligible; the same run without the flip passes."""
-    for name, exe, rate in (("udp_mmsg", UDP, UDP_PACE), ("tcp_framed", TCP, 0)):
+    for name, exe, rate in [(n, e, UDP_PACE if n == "udp_mmsg" else 0) for n, e, _ in baselines()]:
         print("== %s corruption" % name)
         ld = load(count=300, rate=rate)
         clean = pair(exe, ld)
@@ -272,7 +329,7 @@ def known_cost():
     What is asserted is a count and a lower bound that holds by construction (the loop ends when the thread's CPU clock has
     advanced by the work), never a speed: the number of requests worked, the work the process says it spent (at least the
     configured work for every request), and the CPU the process used (at least what it says it spent)."""
-    for name, exe, rate in (("udp_mmsg", UDP, UDP_PACE), ("tcp_framed", TCP, 0)):
+    for name, exe, rate in [(n, e, UDP_PACE if n == "udp_mmsg" else 0) for n, e, _ in baselines()]:
         print("== %s known cost" % name)
         n, w = 300, 20000
         run = pair(exe, load(pattern="reqresp", size="256", count=n, rate=rate, outstanding=8), receiver_extra=["--work-ns", str(w)])
@@ -386,7 +443,7 @@ def iperf_checks():
 def two_requesters():
     """A responder with two requesters numbers the responses of each in its own stream: every verdict of all three processes holds
     (one counter for the process made each requester see the numbers of the other's responses as gaps)."""
-    for name, exe, lossless in (("udp_mmsg", UDP, False), ("tcp_framed", TCP, True)):
+    for name, exe, lossless in baselines():
         print("== %s with two requesters" % name)
         ld = load(pattern="reqresp", size="4KiB", count=300, outstanding=8)
         runs[0] += 1

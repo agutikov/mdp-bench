@@ -252,7 +252,7 @@
     },
     "tool": {
       "type": "string",
-      "description": "The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, iperf2)",
+      "description": "The program that wrote the summary: mdp_peer, or a baseline (udp_mmsg, tcp_framed, sctp_msg, iperf2)",
       "x-unit": "text"
     },
     "profile": {

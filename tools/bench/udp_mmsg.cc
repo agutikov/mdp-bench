@@ -6,7 +6,10 @@
 // A message is cut into datagrams of at most --chunk payload bytes, each behind a 24-byte header (nominal chunk size, index,
 // count, message id), and put together again at the receiver (at most --reassembly-limit bytes of incomplete messages
 // are kept; the oldest is dropped first). --batch is the number of datagrams of one sendmmsg()/recvmmsg() call; 1 is the
-// unbatched variant. At the end the receiver tells the sender how many messages it got (a report datagram, repeated with
+// unbatched variant. --gso N lets the kernel cut one message of a call into up to N datagrams (UDP_SEGMENT: the datagrams of
+// a connected sender that follow each other with the same size, the stack walked once for all), and --gro lets the receiving
+// kernel hand datagrams over joined (UDP_GRO), which the receiver splits again: the same datagrams on the wire, the same
+// accounting. At the end the receiver tells the sender how many messages it got (a report datagram, repeated with
 // the sender's end marker until it arrives): that is the only confirmation there is, and what turns "sent" into
 // "received or lost" in the verdicts of the sender.
 
@@ -18,6 +21,7 @@
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <netinet/udp.h>
 #include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -79,7 +83,18 @@ struct udp_flags
     uint32_t chunk = 1024;
     uint64_t rcvbuf = 4 * 1024 * 1024, sndbuf = 4 * 1024 * 1024;
     uint64_t reassembly_limit = 64 * 1024 * 1024;
+    int gso = 1;       // datagrams of a message of the kernel at most (1: UDP_SEGMENT is not used)
+    bool gro = false;  // UDP_GRO on the sockets
 };
+
+// What the kernel takes in one datagram: no more than this payload with GSO (a 16-bit length less the headers).
+constexpr size_t max_gso_bytes = 65507;
+#ifndef UDP_SEGMENT
+#define UDP_SEGMENT 103
+#endif
+#ifndef UDP_GRO
+#define UDP_GRO 104
+#endif
 
 uint64_t address_ref(const sockaddr_in& a)
 {
@@ -112,6 +127,9 @@ public:
         if (f_.batch < 1 || f_.chunk < 1 || f_.chunk > 65000 - header_size) {
             throw std::invalid_argument("--batch from 1, --chunk from 1 to 64975");
         }
+        if (f_.gso < 1 || f_.gso > 64) {
+            throw std::invalid_argument("--gso from 1 to 64");
+        }
         std::string host, port;
         bench::split_endpoint(o_.listen, host, port);
         fd_ = socket(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK, 0);
@@ -127,6 +145,12 @@ public:
         if (f_.sndbuf) {
             int v = static_cast<int>(f_.sndbuf);
             setsockopt(fd_, SOL_SOCKET, SO_SNDBUF, &v, sizeof(v));
+        }
+        if (f_.gro) {
+            int on = 1;
+            if (setsockopt(fd_, IPPROTO_UDP, UDP_GRO, &on, sizeof(on)) != 0) {
+                throw std::runtime_error(std::string("UDP_GRO: ") + strerror(errno));
+            }
         }
         sockaddr_in local = resolve(host, port);
         if (bind(fd_, reinterpret_cast<sockaddr*>(&local), sizeof(local)) != 0) {
@@ -158,7 +182,11 @@ public:
         pending_.reserve(static_cast<size_t>(f_.batch) + 1);
         mm_.resize(static_cast<size_t>(f_.batch));
         iov_.resize(static_cast<size_t>(f_.batch) * 2);
-        rx_stride_ = header_size + f_.chunk + 1;
+        tx_ctl_.resize(static_cast<size_t>(f_.batch));
+        in_msg_.resize(static_cast<size_t>(f_.batch));
+        rx_ctl_.resize(static_cast<size_t>(f_.batch));
+        // a datagram that arrives joined with others (UDP_GRO) is up to a datagram's length
+        rx_stride_ = f_.gro ? max_gso_bytes + 1 : header_size + f_.chunk + 1;
         rx_buf_.reset(new std::byte[rx_stride_ * static_cast<size_t>(f_.batch)]);
         rx_from_.resize(static_cast<size_t>(f_.batch));
         rx_mm_.resize(static_cast<size_t>(f_.batch));
@@ -250,20 +278,64 @@ private:
     {
         size_t off = 0;
         while (off < pending_.size() && !stop_) {
-            const size_t n = std::min<size_t>(pending_.size() - off, static_cast<size_t>(f_.batch));
-            for (size_t i = 0; i < n; i++) {
-                pend& p = pending_[off + i];
-                iov_[2 * i] = { p.hdr.data(), header_size };
-                iov_[2 * i + 1] = { const_cast<std::byte*>(p.data), p.len };
-                mm_[i] = {};
-                if (!connected_) {
-                    mm_[i].msg_hdr.msg_name = &p.to;
-                    mm_[i].msg_hdr.msg_namelen = sizeof(p.to);
+            // A call: up to --batch messages of the kernel, each one datagram or, with --gso, a run of datagrams of one size (the
+            // last may be shorter) to one destination, cut by the kernel
+            size_t msgs = 0, dgrams = 0, iovs = 0;
+            while (off + dgrams < pending_.size() && msgs < static_cast<size_t>(f_.batch)) {
+                const size_t first = off + dgrams;
+                size_t k = 1;
+                if (f_.gso > 1 && connected_) {
+                    const size_t seg = header_size + pending_[first].len;
+                    size_t bytes = seg;
+                    while (k < static_cast<size_t>(f_.gso) && first + k < pending_.size()) {
+                        const size_t sz = header_size + pending_[first + k].len;
+                        if (sz > seg || bytes + sz > max_gso_bytes) {
+                            break;
+                        }
+                        bytes += sz;
+                        k++;
+                        if (sz < seg) {
+                            break; // a shorter datagram ends the message of the kernel
+                        }
+                    }
                 }
-                mm_[i].msg_hdr.msg_iov = &iov_[2 * i];
-                mm_[i].msg_hdr.msg_iovlen = 2;
+                if (iov_.size() < iovs + 2 * k) {
+                    iov_.resize(std::max(iov_.size() * 2, iovs + 2 * k));
+                }
+                mm_[msgs] = {};
+                for (size_t i = 0; i < k; i++) {
+                    pend& p = pending_[first + i];
+                    iov_[iovs + 2 * i] = { p.hdr.data(), header_size };
+                    iov_[iovs + 2 * i + 1] = { const_cast<std::byte*>(p.data), p.len };
+                }
+                if (!connected_) {
+                    mm_[msgs].msg_hdr.msg_name = &pending_[first].to;
+                    mm_[msgs].msg_hdr.msg_namelen = sizeof(sockaddr_in);
+                }
+                mm_[msgs].msg_hdr.msg_iovlen = 2 * k;
+                if (k > 1) {
+                    auto& ctl = tx_ctl_[msgs];
+                    mm_[msgs].msg_hdr.msg_control = ctl.data();
+                    mm_[msgs].msg_hdr.msg_controllen = ctl.size();
+                    cmsghdr* c = CMSG_FIRSTHDR(&mm_[msgs].msg_hdr);
+                    c->cmsg_level = SOL_UDP;
+                    c->cmsg_type = UDP_SEGMENT;
+                    c->cmsg_len = CMSG_LEN(sizeof(uint16_t));
+                    const uint16_t seg = static_cast<uint16_t>(header_size + pending_[first].len);
+                    std::memcpy(CMSG_DATA(c), &seg, sizeof(seg));
+                }
+                in_msg_[msgs] = k;
+                iovs += 2 * k;
+                dgrams += k;
+                msgs++;
             }
-            int r = sendmmsg(fd_, mm_.data(), static_cast<unsigned>(n), MSG_DONTWAIT);
+            // the iovec arrays can have moved while they grew: the messages point into the final one
+            size_t at = 0;
+            for (size_t m = 0; m < msgs; m++) {
+                mm_[m].msg_hdr.msg_iov = &iov_[at];
+                at += 2 * in_msg_[m];
+            }
+            int r = sendmmsg(fd_, mm_.data(), static_cast<unsigned>(msgs), MSG_DONTWAIT);
             if (r < 0) {
                 if (errno == ECONNREFUSED) {
                     continue; // an ICMP error of an earlier datagram, told once by a connected socket: the receiver was not
@@ -277,11 +349,15 @@ private:
                 fail(std::string("sendmmsg: ") + strerror(errno));
                 break;
             }
-            acc_.io_send(1, static_cast<uint64_t>(r));
-            for (int i = 0; i < r; i++) {
-                acc_.wire_tx_data(header_size + pending_[off + static_cast<size_t>(i)].len);
+            size_t sent = 0;
+            for (int m = 0; m < r; m++) {
+                sent += in_msg_[static_cast<size_t>(m)];
             }
-            off += static_cast<size_t>(r);
+            acc_.io_send(1, sent);
+            for (size_t i = 0; i < sent; i++) {
+                acc_.wire_tx_data(header_size + pending_[off + i].len);
+            }
+            off += sent;
         }
         pending_.clear();
     }
@@ -314,6 +390,10 @@ private:
                 rx_mm_[i].msg_hdr.msg_namelen = sizeof(sockaddr_in);
                 rx_mm_[i].msg_hdr.msg_iov = &rx_iov_[i];
                 rx_mm_[i].msg_hdr.msg_iovlen = 1;
+                if (f_.gro) {
+                    rx_mm_[i].msg_hdr.msg_control = rx_ctl_[i].data();
+                    rx_mm_[i].msg_hdr.msg_controllen = rx_ctl_[i].size();
+                }
             }
             int n = recvmmsg(fd_, rx_mm_.data(), static_cast<unsigned>(rx_mm_.size()), MSG_DONTWAIT, nullptr);
             if (n <= 0) {
@@ -330,12 +410,28 @@ private:
                 }
                 break;
             }
-            acc_.io_recv(1, static_cast<uint64_t>(n));
+            uint64_t datagrams = 0;
             for (int i = 0; i < n; i++) {
-                on_datagram(rx_buf_.get() + static_cast<size_t>(i) * rx_stride_,
-                            rx_mm_[static_cast<size_t>(i)].msg_len,
-                            rx_from_[static_cast<size_t>(i)]);
+                const size_t k = static_cast<size_t>(i);
+                const std::byte* d = rx_buf_.get() + k * rx_stride_;
+                size_t seg = rx_mm_[k].msg_len; // a datagram, unless the kernel joined several (UDP_GRO) and said how long each is
+                if (f_.gro) {
+                    for (cmsghdr* c = CMSG_FIRSTHDR(&rx_mm_[k].msg_hdr); c != nullptr; c = CMSG_NXTHDR(&rx_mm_[k].msg_hdr, c)) {
+                        int size = 0;
+                        if (c->cmsg_level == SOL_UDP && c->cmsg_type == UDP_GRO && c->cmsg_len >= CMSG_LEN(sizeof(int))) {
+                            std::memcpy(&size, CMSG_DATA(c), sizeof(size));
+                            if (size > 0) {
+                                seg = static_cast<size_t>(size);
+                            }
+                        }
+                    }
+                }
+                for (size_t at = 0; at < rx_mm_[k].msg_len; at += seg) {
+                    on_datagram(d + at, std::min<size_t>(seg, rx_mm_[k].msg_len - at), rx_from_[k]);
+                    datagrams++;
+                }
             }
+            acc_.io_recv(1, datagrams);
             if (static_cast<size_t>(n) < rx_mm_.size()) {
                 break;
             }
@@ -518,6 +614,9 @@ private:
     std::vector<pend> pending_;
     std::vector<mmsghdr> mm_;
     std::vector<iovec> iov_;
+    std::vector<size_t> in_msg_;                                   // datagrams in each message of the call being built
+    std::vector<std::array<char, CMSG_SPACE(sizeof(uint16_t))>> tx_ctl_;
+    std::vector<std::array<char, CMSG_SPACE(sizeof(int))>> rx_ctl_;
     size_t rx_stride_ = 0;
     std::unique_ptr<std::byte[]> rx_buf_;
     std::vector<sockaddr_in> rx_from_;
@@ -553,9 +652,11 @@ int udp_baseline::end(bool drained)
     char settings[200];
     snprintf(settings,
              sizeof(settings),
-             "transport=udp;batch=%d;chunk=%u;rcvbuf=%llu;sndbuf=%llu;reassembly_limit=%llu",
+             "transport=udp;batch=%d;chunk=%u;gso=%d;gro=%d;rcvbuf=%llu;sndbuf=%llu;reassembly_limit=%llu",
              f_.batch,
              f_.chunk,
+             f_.gso,
+             f_.gro,
              static_cast<unsigned long long>(f_.rcvbuf),
              static_cast<unsigned long long>(f_.sndbuf),
              static_cast<unsigned long long>(f_.reassembly_limit));
@@ -703,6 +804,8 @@ int main(int argc, char** argv)
     app.add_option("--batch", f.batch, "Datagrams per sendmmsg()/recvmmsg() call (1: unbatched)")->capture_default_str();
     app.add_option("--chunk", f.chunk, "Payload bytes per datagram; a larger message is cut into several")
         ->capture_default_str();
+    app.add_option("--gso", f.gso, "Datagrams of one message of the kernel at most, UDP_SEGMENT (1: not used)")->capture_default_str();
+    app.add_option("--gro", f.gro, "UDP_GRO: the kernel may hand received datagrams over joined, split here")->capture_default_str();
     app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested")->transform(CLI::AsSizeValue(false))->capture_default_str();
     app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested")->transform(CLI::AsSizeValue(false))->capture_default_str();
     app.add_option("--reassembly-limit", f.reassembly_limit, "Bytes of incomplete messages kept")

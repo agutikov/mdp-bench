@@ -73,11 +73,11 @@ test('peer', find_program('python3'), timeout : 900,
             files('../docs/peer-summary-schema.json'), stats_schema],
     depends : [mdp_peer_exe])
 
-# The baselines of tools/bench (udp_mmsg, tcp_framed, iperf2): both profiles, one-way and request/response, every flag, a
-# corrupted byte caught, the run record of each, the iperf2 parser and its absence. Counts and verdicts only, no timing.
+# The baselines of tools/bench (udp_mmsg, tcp_framed, sctp_msg, iperf2): both profiles, one-way and request/response, every
+# flag, a corrupted byte caught, the run record of each, the iperf2 parser and its absence. Counts and verdicts only, no timing.
 test('bench', find_program('python3'), timeout : 600,
-    args : [files('bench/run_bench_tests.py'), udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe],
-    depends : [udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe])
+    args : [files('bench/run_bench_tests.py'), udp_mmsg_exe, tcp_framed_exe, mdp_peer_exe, sctp_msg_exe],
+    depends : [udp_mmsg_exe, tcp_framed_exe, sctp_msg_exe, mdp_peer_exe])
 
 # The raw programs of tools/bench (raw_mem, raw_mmsg, raw_tcp, raw_sctp): their counters on counted runs, the worked examples of docs/raw-programs.md, the
 # roles, sockets and probes, the refusals. Counts only, no timing.
