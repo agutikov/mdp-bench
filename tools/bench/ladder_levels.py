@@ -168,9 +168,9 @@ def calls_cases():
 
 
 def peer_cases():
-    def c(key, group, label, consume=True, pattern="uni", window=WINDOW, config="", build="main", cpus=LIBRARY_CPUS, size=1024, env=None, api="calls"):
+    def c(key, group, label, consume=True, pattern="uni", window=WINDOW, config="", build="main", cpus=LIBRARY_CPUS, size=1024, env=None, api="calls", block=None):
         return Case("p-" + key, group, label, "peer", consume=consume, pattern=pattern, window=window, config=config, build=build, cpus=cpus, size=size,
-                    env=env or {}, api=api)
+                    env=env or {}, api=api, block=block)
 
     out = [
         c("consume", "library", "one way, the peers neither write nor read the payload"),
@@ -369,7 +369,7 @@ class Runner:
         exe = self.program("mdp_peer", how["build"])
         env = {k: v for k, v in os.environ.items() if k != "MDP_PROBE"}
         env.update(how["env"])
-        block = "1KiB" if how["size"] == 1024 else "4KiB"
+        block = how.get("block") or ("1KiB" if how["size"] == 1024 else "4KiB")
         common = ["taskset", "-c", how["cpus"], exe, "--log-level", "error", "--quiet", "--block-size", block, "--pattern", how["pattern"]]
         if how["config"]:
             common += ["--config", how["config"]]

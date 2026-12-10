@@ -693,12 +693,14 @@ def audit_main(args):
     sizes = [int(x) for x in args.sizes.split(",")] if args.sizes else st["sizes"]
 
     def fill(text, size):
-        return text.format(size=size, rest=size - 20, size8=size * 8, seconds="%gs" % st["seconds"])
+        return text.format(size=size, rest=size - 20, size8=size * 8, seconds="%gs" % st["seconds"], chunk=min(size, 8192), chunk_max=min(size, 64000))
     entries = [dict(d, kind="self") for d in table.get("self", [])] + [dict(d, kind="delta") for d in table.get("delta", [])]
     for e in entries:
         if only and e["name"] not in only:
             continue
         for size in sizes:
+            if e.get("sizes") and size not in e["sizes"]:
+                continue  # a row taken at some sizes only (the datagram as large as the loopback takes: only where a message has more than one)
             path = os.path.join(out, "%s.%d.json" % (e["name"], size))
             if os.path.exists(path) and not args.force:
                 continue
@@ -741,7 +743,7 @@ def audit_compact(out, table_path):
         for z in sizes:
             d = docs.get((e["name"], z))
             if d is None:
-                cells.append("not taken")
+                cells.append("not taken" if not e.get("sizes") or z in e["sizes"] else "-")
                 continue
             rate = d["metrics"][0]
             sm = d["summary"][rate]

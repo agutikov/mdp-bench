@@ -1,0 +1,304 @@
+# The audit of the baselines (tcp_framed, udp_mmsg, sctp_msg): one row per technique, each a setting B against the setting A of its base, taken by
+#   tools/bench/ladder.py audit --table tools/bench/ladder_audit_competitors.toml --out results/ladder/competitors/audit
+#   tools/bench/ladder.py audit-report --compact --table ... --out ...        (the table: delta of the received rate, the threshold of the base, the verdict)
+# The same method as ladder_audit.toml: a "self" row is the base against itself, its rounds give the threshold of every delta that names it (twice the
+# largest spread of the pair ratios); a delta is judged on the medians of six interleaved rounds, the order flipping every round. A line holds the flags
+# of both processes. {size} is the payload, {chunk} the datagram of udp_mmsg (8 KiB at most: the block of the library's large rows), {chunk_max} its largest
+# (64 000 B). --no-verify is the consume form (neither side writes or reads the payload, which is what the library's consume-only rows do); a row whose name
+# ends in v has the peer's payload written and checked. A row with sizes is taken at those sizes only.
+
+[settings]
+rounds = 6
+seconds = 1.5
+sizes = [1024, 4096, 65536, 1048576]
+
+[base]
+tcp_framed = "--size {size}"
+udp_mmsg = "--size {size}"
+sctp_msg = "--size {size}"
+
+[[self]]
+name = "self-tcp0"
+program = "tcp_framed"
+a = "--no-verify"
+
+[[delta]]
+name = "tcp-batch-1"
+technique = "frames per writev, 1 to 128, a batch of at most 1 MiB"
+program = "tcp_framed"
+base = "self-tcp0"
+why = "one write a frame costs a wake-up of the reader and a system call each; a batch pays them once"
+b = "--no-verify --batch 128 --batch-bytes 1MiB"
+
+[[self]]
+name = "self-tcp1"
+program = "tcp_framed"
+a = "--no-verify --batch 128 --batch-bytes 1MiB"
+
+[[delta]]
+name = "tcp-iov-1"
+technique = "the header and the message in one buffer, one iovec a frame"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the kernel walks one iovec a frame, not two"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --one-iov true"
+
+[[delta]]
+name = "tcp-recv-1"
+technique = "read before the wait, wait only when nothing is there"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "a poll() before every read is a system call that finds the data already there"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --recv-first true"
+
+[[delta]]
+name = "tcp-direct-1"
+technique = "the body of a message of at least a read read into the message's own buffer"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "a message of many reads is copied once more out of the read buffer into the buffer it is put together in"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --direct-read true"
+
+[[delta]]
+name = "tcp-read-1"
+technique = "read size 256 KiB in place of 64 KiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "fewer reads for the same bytes"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --bufsize 256KiB"
+
+[[delta]]
+name = "tcp-read-2"
+technique = "read size 1 MiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "a message of 1 MiB in one read"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --bufsize 1MiB"
+
+[[delta]]
+name = "tcp-direct-2"
+technique = "direct read with the read size 256 KiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the two together: reads of a message's body go where it is put together, whole"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --direct-read true --bufsize 256KiB"
+
+[[delta]]
+name = "tcp-lowat-1"
+technique = "SO_RCVLOWAT 64 KiB until the stream goes idle"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the reader sleeps until a block is queued: the sender pays no wake-up a message"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --lowat 64KiB"
+
+[[delta]]
+name = "tcp-ack-1"
+technique = "TCP_QUICKACK after every read"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "acknowledge at once instead of delayed"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --quickack true"
+
+[[delta]]
+name = "tcp-poll-1"
+technique = "epoll_wait in place of poll"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the wait of a process with one connection"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --epoll true"
+
+[[delta]]
+name = "tcp-buf-1"
+technique = "socket buffers 4 MiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "a window that does not close while the reader is behind"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --sndbuf 4MiB --rcvbuf 4MiB"
+
+[[delta]]
+name = "tcp-cork-1"
+technique = "TCP_CORK around every batch"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "a batch leaves as full segments"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --cork"
+
+[[delta]]
+name = "tcp-nodelay-1"
+technique = "TCP_NODELAY off"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the stack joins small writes"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --nodelay false"
+
+[[delta]]
+name = "tcp-batch-2"
+technique = "a batch of at most 256 KiB in place of 1 MiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "less memory held by a batch, a wake-up earlier"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --batch-bytes 256KiB"
+
+[[delta]]
+name = "tcp-batch-3"
+technique = "a batch of at most 64 KiB"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the smallest batch that is a full read"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --batch-bytes 64KiB"
+
+[[delta]]
+name = "tcp-batch-4"
+technique = "512 frames of at most 1 MiB, in place of 128"
+program = "tcp_framed"
+base = "self-tcp1"
+why = "the largest batch the program takes"
+b = "--no-verify --batch 128 --batch-bytes 1MiB --batch 512"
+
+[[self]]
+name = "self-tcp0v"
+program = "tcp_framed"
+a = ""
+
+[[delta]]
+name = "tcp-batch-1v"
+technique = "frames per writev, with the payload written and checked"
+program = "tcp_framed"
+base = "self-tcp0v"
+why = "the payload's own work stays, the calls go"
+b = "--batch 128 --batch-bytes 1MiB"
+
+[[self]]
+name = "self-tcp1v"
+program = "tcp_framed"
+a = "--batch 128 --batch-bytes 1MiB"
+
+[[self]]
+name = "self-udp0"
+program = "udp_mmsg"
+a = "--no-verify --chunk {chunk}"
+
+[[delta]]
+name = "udp-batch-2"
+technique = "datagrams per call, 248 in place of 32"
+program = "udp_mmsg"
+base = "self-udp0"
+why = "the calls of one datagram's cost are paid for more"
+b = "--no-verify --chunk {chunk} --batch 248"
+
+[[delta]]
+name = "udp-gso-1"
+technique = "UDP_SEGMENT: runs of datagrams of one size cut by the kernel, up to 62 a message"
+program = "udp_mmsg"
+base = "self-udp0"
+why = "the sender's stack walked once for up to 62 datagrams"
+b = "--no-verify --chunk {chunk} --batch 248 --gso 62"
+
+[[delta]]
+name = "udp-gro-0"
+technique = "UDP_GRO alone"
+program = "udp_mmsg"
+base = "self-udp0"
+why = "the receiver may be handed joined datagrams; nothing joins what was sent one by one"
+b = "--no-verify --chunk {chunk} --gro true"
+
+[[self]]
+name = "self-udp1"
+program = "udp_mmsg"
+a = "--no-verify --chunk {chunk} --batch 248 --gso 62"
+
+[[delta]]
+name = "udp-gro-1"
+technique = "UDP_GRO beside UDP_SEGMENT"
+program = "udp_mmsg"
+base = "self-udp1"
+why = "the receiver's stack and queue walked once for the joined datagrams"
+b = "--no-verify --chunk {chunk} --batch 248 --gso 62 --gro true"
+
+[[self]]
+name = "self-udp2"
+program = "udp_mmsg"
+a = "--no-verify --chunk {chunk} --batch 248 --gso 62 --gro true"
+
+[[delta]]
+name = "udp-chunk-1"
+technique = "the datagram as large as the loopback takes (64 000 B of payload) in place of 8 KiB"
+program = "udp_mmsg"
+base = "self-udp2"
+why = "fewer datagrams for a large message"
+sizes = [65536, 1048576]
+b = "--no-verify --chunk {chunk_max} --batch 248 --gso 62 --gro true"
+
+[[delta]]
+name = "udp-batch-3"
+technique = "datagrams per call, 1000 in place of 248"
+program = "udp_mmsg"
+base = "self-udp2"
+why = "one call for several large messages"
+b = "--no-verify --chunk {chunk} --batch 1000 --gso 62 --gro true"
+
+[[delta]]
+name = "udp-gso-2"
+technique = "up to 16 datagrams a message of the kernel in place of 62"
+program = "udp_mmsg"
+base = "self-udp2"
+why = "a smaller message of the kernel, a shorter hold"
+b = "--no-verify --chunk {chunk} --batch 248 --gso 16 --gro true"
+
+[[self]]
+name = "self-udp0v"
+program = "udp_mmsg"
+a = "--chunk {chunk}"
+
+[[delta]]
+name = "udp-gso-1v"
+technique = "UDP_SEGMENT and UDP_GRO with the payload written and checked"
+program = "udp_mmsg"
+base = "self-udp0v"
+why = "the payload's work stays, the stack is walked less"
+b = "--chunk {chunk} --batch 248 --gso 62 --gro true"
+
+[[self]]
+name = "self-sctp0"
+program = "sctp_msg"
+a = "--no-verify"
+
+[[delta]]
+name = "sctp-batch-1"
+technique = "messages per call, 1 in place of 32"
+program = "sctp_msg"
+base = "self-sctp0"
+why = "one call a message"
+b = "--no-verify --batch 1"
+
+[[delta]]
+name = "sctp-batch-2"
+technique = "messages per call, 128"
+program = "sctp_msg"
+base = "self-sctp0"
+why = "fewer calls"
+b = "--no-verify --batch 128"
+
+[[delta]]
+name = "sctp-nodelay-1"
+technique = "SCTP_NODELAY on"
+program = "sctp_msg"
+base = "self-sctp0"
+why = "every chunk at once, no bundling"
+b = "--no-verify --nodelay true"
+
+[[delta]]
+name = "sctp-read-1"
+technique = "receive buffers of 1 MiB in place of 64 KiB"
+program = "sctp_msg"
+base = "self-sctp0"
+why = "a message of 64 KiB and more in one piece"
+b = "--no-verify --bufsize 1MiB"
+
+[[delta]]
+name = "sctp-buf-1"
+technique = "socket buffers 1 MiB in place of 4 MiB"
+program = "sctp_msg"
+base = "self-sctp0"
+why = "the smaller window of the audit of raw_sctp"
+b = "--no-verify --sndbuf 1MiB --rcvbuf 1MiB"
