@@ -460,7 +460,10 @@ private:
             const bool want = !c->tx.empty();
             if (c->fd >= 0 && want != c->out_armed) {
                 epoll_event e{};
-                e.events = EPOLLIN | (want ? EPOLLOUT : 0);
+                e.events = EPOLLIN;
+                if (want) {
+                    e.events |= EPOLLOUT;
+                }
                 e.data.ptr = c.get();
                 epoll_ctl(epfd_, EPOLL_CTL_MOD, c->fd, &e);
                 c->out_armed = want;
