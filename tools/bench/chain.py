@@ -29,7 +29,7 @@ for _p in (HERE, os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "colle
         sys.path.insert(0, _p)
 import fingerprint  # noqa: E402
 import run as run_tool  # noqa: E402
-from lib import ab, aggregate as ag, hostenv, older, procs, quickset, runner, sides, store  # noqa: E402
+from lib import ab, aggregate as ag, hostenv, procs, quickset, runner, sides, store  # noqa: E402
 
 SCHEMA = 1
 FILE = "chain.json"
@@ -104,7 +104,6 @@ def take(args):
         for name, side in named:
             if p.id not in skip.get(name, ()):
                 r = quickset.runner_of(base, side, p, args.rounds, run_tool.load_sweep, os.path.join(out, name))
-                older.use(r, side.bench_source)
                 runners[(name, i)] = (r, {run["repeat"]: run for run in r.runs() if run["variant"] == quickset.VARIANT})
     identity = {name: side.identity(name) for name, side in named}
     if os.path.exists(os.path.join(out, FILE)):

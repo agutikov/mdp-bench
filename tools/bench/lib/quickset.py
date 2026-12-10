@@ -30,7 +30,7 @@ for _p in (BENCH, os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "coll
 import fingerprint  # noqa: E402
 import plan as planner  # noqa: E402
 import sweep as sw  # noqa: E402
-from lib import ab, ab_report, aggregate as ag, hostenv, noisebound, procs, runner, sides, store  # noqa: E402
+from lib import ab, ab_report, aggregate as ag, hostenv, noisebound, older, procs, runner, sides, store  # noqa: E402
 
 SCHEMA = 1
 FILE = "quick.json"
@@ -123,6 +123,7 @@ def runner_of(args, side, point, rounds, load_sweep, directory):
     a.side, a.runs_dir, a.tag = side, directory, "quick-" + point.id
     r = runner.Runner(a, point.sweep_of(load_sweep, rounds))
     r.quick = point.quick_key()
+    older.use(r, side.bench_source)  # a build of an older tree is judged by that tree's tools
     return r
 
 
