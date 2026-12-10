@@ -28,11 +28,11 @@
    "orientation_only": false,
    "reasons": [],
    "load": [
-    2.88,
-    2.79,
-    2.58
+    2.97,
+    2.84,
+    2.48
    ],
-   "time": "2026-12-10T05:38:33"
+   "time": "2026-12-10T16:09:01"
   }
  },
  "rounds": 6,
@@ -57,9 +57,9 @@
    "mdp": "d71be8e756d8803d20b16dd62f2ce7724e62cc45",
    "bench": "eedeeebdbdd6fc2fe4f56caba128932015d4148f"
   },
-  "head": {
-   "mdp": "95031c60e62718f43e775f6ed7fb8ef078fe7e4c",
-   "bench": "bf31c6ba7118a64faafc43129d4e606a81ce08b4"
+  "datapath-2": {
+   "mdp": "1087c2f18ed3d083724c572692a927a0d3f54c29",
+   "bench": "ddc17db047386eb271c5205ac0b6632620d8ba2a"
   }
  },
  "order": [
@@ -68,7 +68,7 @@
   "memory-1",
   "memcopy-1",
   "largemsg-1",
-  "head"
+  "datapath-2"
  ],
  "apis": [
   "send/receive",
@@ -83,596 +83,19 @@
    "side": "batch-1",
    "api": "send/receive",
    "round": 1,
-   "rate": 5034630.0,
-   "cpu_ns": 778.8689999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    1.23,
-    1.89,
-    2.26
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/receive",
-   "round": 1,
-   "rate": 5079970.0,
-   "cpu_ns": 772.3100000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    1.33,
-    1.89,
-    2.25
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/receive",
-   "round": 1,
-   "rate": 5043740.0,
-   "cpu_ns": 774.165,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    1.23,
-    1.86,
-    2.24
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/receive",
-   "round": 1,
-   "rate": 5005850.0,
-   "cpu_ns": 780.579,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    1.45,
-    1.89,
-    2.25
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/receive",
-   "round": 1,
-   "rate": 4709960.0,
-   "cpu_ns": 827.192,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013978494623655921,
-   "load": [
-    1.37,
-    1.86,
-    2.24
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/receive",
-   "round": 1,
-   "rate": 4762560.0,
-   "cpu_ns": 818.956,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.023041474654377874,
-   "load": [
-    1.66,
-    1.91,
-    2.25
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/take",
-   "round": 1,
-   "rate": 5139350.0,
-   "cpu_ns": 732.597,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    1.7,
-    1.92,
-    2.25
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/take",
-   "round": 1,
-   "rate": 5178220.0,
-   "cpu_ns": 686.548,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    1.89,
-    1.95,
-    2.26
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/take",
-   "round": 1,
-   "rate": 5266980.0,
-   "cpu_ns": 678.698,
+   "rate": 4963390.0,
+   "cpu_ns": 789.231,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.013824884792626715,
    "load": [
-    1.89,
-    1.95,
-    2.26
+    0.72,
+    1.06,
+    1.77
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/take",
-   "round": 1,
-   "rate": 5168600.0,
-   "cpu_ns": 718.943,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.06,
-    1.99,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/take",
-   "round": 1,
-   "rate": 4883880.0,
-   "cpu_ns": 799.744,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.12,
-    2.0,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/take",
-   "round": 1,
-   "rate": 4739560.0,
-   "cpu_ns": 823.047,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013824884792626732,
-   "load": [
-    2.27,
-    2.04,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 5344540.0,
-   "cpu_ns": 722.4409999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013824884792626715,
-   "load": [
-    2.3,
-    2.05,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 5328180.0,
-   "cpu_ns": 726.492,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.018740399385560665,
-   "load": [
-    2.43,
-    2.08,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 5197030.0,
-   "cpu_ns": 751.2339999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.35,
-    2.08,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 5210400.0,
-   "cpu_ns": 749.413,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.49,
-    2.11,
-    2.3
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 4982560.0,
-   "cpu_ns": 777.568,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014132104454685093,
-   "load": [
-    2.4,
-    2.11,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 1,
-   "rate": 4986810.0,
-   "cpu_ns": 780.519,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    2.53,
-    2.14,
-    2.3
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5534850.0,
-   "cpu_ns": 603.999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013824884792626732,
-   "load": [
-    2.43,
-    2.14,
-    2.3
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5376210.0,
-   "cpu_ns": 626.139,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.24,
-    2.1,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5512750.0,
-   "cpu_ns": 598.6907,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    2.26,
-    2.11,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5477110.0,
-   "cpu_ns": 597.1158,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    2.16,
-    2.09,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5128160.0,
-   "cpu_ns": 761.005,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013690476190476189,
-   "load": [
-    2.13,
-    2.09,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/take",
-   "round": 1,
-   "rate": 5096750.0,
-   "cpu_ns": 750.818,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013536866359447,
-   "load": [
-    1.96,
-    2.06,
-    2.26
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -682,160 +105,20 @@
   {
    "side": "examples-1",
    "api": "send/receive",
-   "round": 2,
-   "rate": 4909990.0,
-   "cpu_ns": 796.717,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.03,
-    2.07,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/receive",
-   "round": 2,
-   "rate": 4895930.0,
-   "cpu_ns": 797.502,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    1.86,
-    2.03,
-    2.25
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/receive",
-   "round": 2,
-   "rate": 4964260.0,
-   "cpu_ns": 787.038,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.019068806610519635,
-   "load": [
-    2.19,
-    2.1,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/receive",
-   "round": 2,
-   "rate": 4629040.0,
-   "cpu_ns": 840.77,
+   "round": 1,
+   "rate": 5046270.0,
+   "cpu_ns": 763.585,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.008928571428571428,
    "load": [
-    2.15,
-    2.1,
-    2.27
+    0.74,
+    1.06,
+    1.76
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/receive",
-   "round": 2,
-   "rate": 4738420.0,
-   "cpu_ns": 817.6469999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    2.3,
-    2.13,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/receive",
-   "round": 2,
-   "rate": 5082410.0,
-   "cpu_ns": 714.22,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    2.32,
-    2.14,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/take",
-   "round": 2,
-   "rate": 5060420.0,
-   "cpu_ns": 730.885,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009072580645161286,
-   "load": [
-    2.38,
-    2.15,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -844,23 +127,21 @@
   },
   {
    "side": "memory-1",
-   "api": "send/take",
-   "round": 2,
-   "rate": 5095630.0,
-   "cpu_ns": 720.61,
+   "api": "send/receive",
+   "round": 1,
+   "rate": 4943410.0,
+   "cpu_ns": 790.1410000000001,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.0,
    "load": [
-    2.39,
-    2.17,
-    2.29
+    0.99,
+    1.1,
+    1.77
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -869,23 +150,21 @@
   },
   {
    "side": "memcopy-1",
-   "api": "send/take",
-   "round": 2,
-   "rate": 5286230.0,
-   "cpu_ns": 686.265,
+   "api": "send/receive",
+   "round": 1,
+   "rate": 4912200.0,
+   "cpu_ns": 795.636,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.023348694316436252,
    "load": [
-    2.51,
-    2.2,
-    2.3
+    1.08,
+    1.12,
+    1.77
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -894,23 +173,21 @@
   },
   {
    "side": "largemsg-1",
-   "api": "send/take",
-   "round": 2,
-   "rate": 4753590.0,
-   "cpu_ns": 818.356,
+   "api": "send/receive",
+   "round": 1,
+   "rate": 4763520.0,
+   "cpu_ns": 819.278,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.009534403305259802,
    "load": [
-    2.5,
-    2.21,
-    2.3
+    1.2,
+    1.15,
+    1.77
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -918,24 +195,22 @@
    ]
   },
   {
-   "side": "head",
-   "api": "send/take",
-   "round": 2,
-   "rate": 4961380.0,
-   "cpu_ns": 785.913,
+   "side": "datapath-2",
+   "api": "send/receive",
+   "round": 1,
+   "rate": 5047280.0,
+   "cpu_ns": 774.032,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.013824884792626732,
+   "busy_before": 0.004464285714285714,
    "load": [
-    2.62,
-    2.24,
-    2.31
+    1.19,
+    1.14,
+    1.77
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -945,191 +220,343 @@
   {
    "side": "batch-1",
    "api": "send/take",
-   "round": 2,
-   "rate": 4890600.0,
-   "cpu_ns": 794.8810000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009370199692780332,
-   "load": [
-    2.51,
-    2.23,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 5390910.0,
-   "cpu_ns": 663.636,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.023041474654377874,
-   "load": [
-    2.63,
-    2.26,
-    2.32
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 5085580.0,
-   "cpu_ns": 766.1959999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.45,
-    2.23,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 5168840.0,
-   "cpu_ns": 755.2139999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.57,
-    2.26,
-    2.32
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 4960210.0,
-   "cpu_ns": 785.135,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.55,
-    2.27,
-    2.32
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 5064220.0,
-   "cpu_ns": 769.9590000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009370199692780332,
-   "load": [
-    2.34,
-    2.23,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/receive",
-   "round": 2,
-   "rate": 5253260.0,
-   "cpu_ns": 730.26,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.35,
-    2.24,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/take",
-   "round": 2,
-   "rate": 5483530.0,
-   "cpu_ns": 591.7207999999999,
+   "round": 1,
+   "rate": 4516020.0,
+   "cpu_ns": 852.053,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.009523809523809521,
    "load": [
-    2.16,
-    2.2,
-    2.29
+    1.37,
+    1.19,
+    1.78
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 1,
+   "rate": 5046910.0,
+   "cpu_ns": 741.2249999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    1.26,
+    1.17,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/take",
+   "round": 1,
+   "rate": 4935760.0,
+   "cpu_ns": 771.034,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.023502304147465427,
+   "load": [
+    1.44,
+    1.21,
+    1.78
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/take",
+   "round": 1,
+   "rate": 4895310.0,
+   "cpu_ns": 761.6999999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.32,
+    1.19,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/take",
+   "round": 1,
+   "rate": 4935950.0,
+   "cpu_ns": 790.068,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    1.41,
+    1.22,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/take",
+   "round": 1,
+   "rate": 5119690.0,
+   "cpu_ns": 711.0840000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.3,
+    1.2,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 5518280.0,
+   "cpu_ns": 609.9601,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.39,
+    1.22,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 5367750.0,
+   "cpu_ns": 720.185,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004761904761904761,
+   "load": [
+    1.28,
+    1.2,
+    1.75
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 5221680.0,
+   "cpu_ns": 746.891,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.45,
+    1.24,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 5208090.0,
+   "cpu_ns": 749.962,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.42,
+    1.24,
+    1.75
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 4986180.0,
+   "cpu_ns": 780.716,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009523809523809521,
+   "load": [
+    1.57,
+    1.28,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 1,
+   "rate": 5181650.0,
+   "cpu_ns": 747.0609999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.44,
+    1.26,
+    1.75
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/take",
+   "round": 1,
+   "rate": 5565760.0,
+   "cpu_ns": 595.8647,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.59,
+    1.3,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/take",
+   "round": 1,
+   "rate": 5628910.0,
+   "cpu_ns": 589.9537,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.46,
+    1.28,
+    1.75
    ],
    "reasons": [],
    "command": [
@@ -1147,16 +574,16 @@
   {
    "side": "memory-1",
    "api": "claim/take",
-   "round": 2,
-   "rate": 5372850.0,
-   "cpu_ns": 598.8766,
+   "round": 1,
+   "rate": 5435850.0,
+   "cpu_ns": 594.0323999999999,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009370199692780332,
+   "busy_before": 0.013978494623655904,
    "load": [
-    2.12,
-    2.19,
-    2.29
+    1.74,
+    1.34,
+    1.77
    ],
    "reasons": [],
    "command": [
@@ -1174,16 +601,16 @@
   {
    "side": "memcopy-1",
    "api": "claim/take",
-   "round": 2,
-   "rate": 5515790.0,
-   "cpu_ns": 590.7924,
+   "round": 1,
+   "rate": 5551980.0,
+   "cpu_ns": 593.0098,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.018740399385560665,
+   "busy_before": 0.013978494623655921,
    "load": [
-    1.95,
-    2.16,
-    2.28
+    1.62,
+    1.33,
+    1.76
    ],
    "reasons": [],
    "command": [
@@ -1201,16 +628,508 @@
   {
    "side": "largemsg-1",
    "api": "claim/take",
+   "round": 1,
+   "rate": 5147810.0,
+   "cpu_ns": 755.996,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.67,
+    1.35,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/take",
+   "round": 1,
+   "rate": 5504280.0,
+   "cpu_ns": 625.2539999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.53,
+    1.33,
+    1.75
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/receive",
    "round": 2,
-   "rate": 5343920.0,
-   "cpu_ns": 694.892,
+   "rate": 4987050.0,
+   "cpu_ns": 786.028,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009370199692780332,
+   "load": [
+    1.59,
+    1.35,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/receive",
+   "round": 2,
+   "rate": 4805480.0,
+   "cpu_ns": 811.891,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009523809523809521,
+   "load": [
+    1.55,
+    1.34,
+    1.75
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/receive",
+   "round": 2,
+   "rate": 5005390.0,
+   "cpu_ns": 779.746,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.82,
+    1.4,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/receive",
+   "round": 2,
+   "rate": 4701580.0,
+   "cpu_ns": 811.3340000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009523809523809521,
+   "load": [
+    1.77,
+    1.41,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/receive",
+   "round": 2,
+   "rate": 4920070.0,
+   "cpu_ns": 795.366,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.0,
    "load": [
     1.87,
-    2.14,
-    2.27
+    1.44,
+    1.77
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/receive",
+   "round": 2,
+   "rate": 5067390.0,
+   "cpu_ns": 741.627,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013680875576036857,
+   "load": [
+    1.72,
+    1.42,
+    1.76
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 2,
+   "rate": 5229690.0,
+   "cpu_ns": 705.6379999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004761904761904761,
+   "load": [
+    1.98,
+    1.48,
+    1.78
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/take",
+   "round": 2,
+   "rate": 5015770.0,
+   "cpu_ns": 717.73,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014132104454685093,
+   "load": [
+    2.05,
+    1.51,
+    1.79
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/take",
+   "round": 2,
+   "rate": 5261910.0,
+   "cpu_ns": 670.732,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.21,
+    1.55,
+    1.8
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/take",
+   "round": 2,
+   "rate": 4851260.0,
+   "cpu_ns": 801.386,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018433179723502304,
+   "load": [
+    2.09,
+    1.55,
+    1.8
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/take",
+   "round": 2,
+   "rate": 5273450.0,
+   "cpu_ns": 689.232,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013536866359447,
+   "load": [
+    2.24,
+    1.59,
+    1.81
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/take",
+   "round": 2,
+   "rate": 5153520.0,
+   "cpu_ns": 684.408,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.27,
+    1.62,
+    1.82
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5385240.0,
+   "cpu_ns": 662.9390000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    2.49,
+    1.68,
+    1.84
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5188310.0,
+   "cpu_ns": 752.995,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    2.41,
+    1.69,
+    1.84
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5115560.0,
+   "cpu_ns": 763.0020000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.7,
+    1.76,
+    1.86
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5038100.0,
+   "cpu_ns": 769.371,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009523809523809521,
+   "load": [
+    2.81,
+    1.82,
+    1.88
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5272810.0,
+   "cpu_ns": 721.204,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.99,
+    1.87,
+    1.89
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/receive",
+   "round": 2,
+   "rate": 5254080.0,
+   "cpu_ns": 741.43,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    2.97,
+    1.91,
+    1.91
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/take",
+   "round": 2,
+   "rate": 5563040.0,
+   "cpu_ns": 594.2218,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    3.22,
+    1.97,
+    1.93
    ],
    "reasons": [],
    "command": [
@@ -1226,17 +1145,590 @@
    ]
   },
   {
-   "side": "head",
+   "side": "memory-1",
    "api": "claim/take",
    "round": 2,
-   "rate": 5371070.0,
-   "cpu_ns": 701.55,
+   "rate": 5421500.0,
+   "cpu_ns": 594.5053,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    3.1,
+    1.99,
+    1.93
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/take",
+   "round": 2,
+   "rate": 5530870.0,
+   "cpu_ns": 591.9123,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004761904761904761,
+   "load": [
+    3.33,
+    2.06,
+    1.96
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/take",
+   "round": 2,
+   "rate": 5271190.0,
+   "cpu_ns": 666.514,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.0,
    "load": [
-    1.72,
-    2.1,
+    3.19,
+    2.07,
+    1.96
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/take",
+   "round": 2,
+   "rate": 5501870.0,
+   "cpu_ns": 615.9290000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.01814516129032257,
+   "load": [
+    3.34,
+    2.12,
+    1.98
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/take",
+   "round": 2,
+   "rate": 5542130.0,
+   "cpu_ns": 590.0062,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    3.35,
+    2.17,
+    2.0
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 5027510.0,
+   "cpu_ns": 776.665,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013824884792626715,
+   "load": [
+    3.41,
+    2.2,
+    2.01
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 4869170.0,
+   "cpu_ns": 801.255,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009370199692780332,
+   "load": [
+    3.41,
+    2.24,
+    2.02
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 4695880.0,
+   "cpu_ns": 829.065,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    3.7,
+    2.32,
+    2.05
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 5024420.0,
+   "cpu_ns": 779.693,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.66,
+    2.36,
+    2.07
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 4825740.0,
+   "cpu_ns": 810.112,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751159,
+   "load": [
+    3.77,
+    2.4,
+    2.08
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/receive",
+   "round": 3,
+   "rate": 5000800.0,
+   "cpu_ns": 782.861,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004761904761904761,
+   "load": [
+    3.72,
+    2.44,
+    2.1
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/take",
+   "round": 3,
+   "rate": 5161960.0,
+   "cpu_ns": 666.9100000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014132104454685093,
+   "load": [
+    3.82,
+    2.48,
+    2.11
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/take",
+   "round": 3,
+   "rate": 5164980.0,
+   "cpu_ns": 714.125,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.68,
+    2.5,
+    2.12
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/take",
+   "round": 3,
+   "rate": 4680070.0,
+   "cpu_ns": 831.6410000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018894009216589853,
+   "load": [
+    3.79,
+    2.54,
+    2.14
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/take",
+   "round": 3,
+   "rate": 5134860.0,
+   "cpu_ns": 709.413,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.65,
+    2.55,
+    2.15
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/take",
+   "round": 3,
+   "rate": 5242020.0,
+   "cpu_ns": 686.899,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.032411674347158206,
+   "load": [
+    3.84,
+    2.61,
+    2.17
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 3,
+   "rate": 5145790.0,
+   "cpu_ns": 696.4069999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018586789554531493,
+   "load": [
+    3.7,
+    2.62,
+    2.18
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 5054190.0,
+   "cpu_ns": 770.283,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.8,
+    2.66,
+    2.19
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 5180830.0,
+   "cpu_ns": 740.1949999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751159,
+   "load": [
+    3.82,
+    2.71,
+    2.21
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 4904320.0,
+   "cpu_ns": 793.641,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    3.92,
+    2.74,
+    2.23
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 5176190.0,
+   "cpu_ns": 741.9200000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014132104454685093,
+   "load": [
+    3.77,
+    2.75,
+    2.23
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 5253670.0,
+   "cpu_ns": 733.605,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018780788177339906,
+   "load": [
+    3.79,
+    2.77,
+    2.24
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/receive",
+   "round": 3,
+   "rate": 5309420.0,
+   "cpu_ns": 723.581,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013536866359447,
+   "load": [
+    3.57,
+    2.76,
+    2.25
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/take",
+   "round": 3,
+   "rate": 5503260.0,
+   "cpu_ns": 610.364,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    3.61,
+    2.78,
     2.26
    ],
    "reasons": [],
@@ -1253,17 +1745,71 @@
    ]
   },
   {
-   "side": "batch-1",
+   "side": "memcopy-1",
    "api": "claim/take",
-   "round": 2,
-   "rate": 5038920.0,
-   "cpu_ns": 723.033,
+   "round": 3,
+   "rate": 5448760.0,
+   "cpu_ns": 603.0479,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.018586789554531493,
    "load": [
-    1.91,
-    2.13,
+    3.28,
+    2.74,
+    2.25
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/take",
+   "round": 3,
+   "rate": 5379460.0,
+   "cpu_ns": 641.28,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014285714285714282,
+   "load": [
+    3.42,
+    2.78,
+    2.26
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/take",
+   "round": 3,
+   "rate": 5529940.0,
+   "cpu_ns": 613.713,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014285714285714282,
+   "load": [
+    3.35,
+    2.79,
     2.27
    ],
    "reasons": [],
@@ -1280,22 +1826,53 @@
    ]
   },
   {
-   "side": "memory-1",
-   "api": "send/receive",
+   "side": "batch-1",
+   "api": "claim/take",
    "round": 3,
-   "rate": 4860780.0,
-   "cpu_ns": 802.69,
+   "rate": 5412910.0,
+   "cpu_ns": 620.567,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    1.99,
-    2.14,
-    2.27
+    3.32,
+    2.79,
+    2.28
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/take",
+   "round": 3,
+   "rate": 5489590.0,
+   "cpu_ns": 603.0821000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013824884792626732,
+   "load": [
+    3.26,
+    2.8,
+    2.28
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -1305,16 +1882,16 @@
   {
    "side": "memcopy-1",
    "api": "send/receive",
-   "round": 3,
-   "rate": 4943360.0,
-   "cpu_ns": 789.922,
+   "round": 4,
+   "rate": 4919900.0,
+   "cpu_ns": 784.918,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.23,
-    2.19,
-    2.28
+    3.32,
+    2.82,
+    2.29
    ],
    "reasons": [],
    "command": [
@@ -1328,16 +1905,16 @@
   {
    "side": "largemsg-1",
    "api": "send/receive",
-   "round": 3,
-   "rate": 4645310.0,
-   "cpu_ns": 838.02,
+   "round": 4,
+   "rate": 4699780.0,
+   "cpu_ns": 828.53,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.26,
-    2.2,
-    2.29
+    3.26,
+    2.82,
+    2.3
    ],
    "reasons": [],
    "command": [
@@ -1349,18 +1926,18 @@
    ]
   },
   {
-   "side": "head",
+   "side": "datapath-2",
    "api": "send/receive",
-   "round": 3,
-   "rate": 4621090.0,
-   "cpu_ns": 842.325,
+   "round": 4,
+   "rate": 4961490.0,
+   "cpu_ns": 788.4670000000001,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.0,
    "load": [
-    2.4,
-    2.23,
-    2.3
+    3.32,
+    2.84,
+    2.31
    ],
    "reasons": [],
    "command": [
@@ -1374,16 +1951,16 @@
   {
    "side": "batch-1",
    "api": "send/receive",
-   "round": 3,
-   "rate": 5067090.0,
-   "cpu_ns": 773.906,
+   "round": 4,
+   "rate": 4992930.0,
+   "cpu_ns": 780.1139999999999,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.018740399385560682,
+   "busy_before": 0.018894009216589853,
    "load": [
-    2.33,
-    2.22,
-    2.29
+    3.1,
+    2.81,
+    2.31
    ],
    "reasons": [],
    "command": [
@@ -1397,16 +1974,16 @@
   {
    "side": "examples-1",
    "api": "send/receive",
-   "round": 3,
-   "rate": 5006520.0,
-   "cpu_ns": 781.453,
+   "round": 4,
+   "rate": 5014790.0,
+   "cpu_ns": 780.816,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.46,
-    2.25,
-    2.3
+    3.17,
+    2.83,
+    2.31
    ],
    "reasons": [],
    "command": [
@@ -1419,23 +1996,21 @@
   },
   {
    "side": "memory-1",
-   "api": "send/take",
-   "round": 3,
-   "rate": 5185140.0,
-   "cpu_ns": 711.414,
+   "api": "send/receive",
+   "round": 4,
+   "rate": 4967840.0,
+   "cpu_ns": 785.838,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.38,
-    2.24,
-    2.3
+    3.21,
+    2.85,
+    2.33
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -1445,90 +2020,15 @@
   {
    "side": "memcopy-1",
    "api": "send/take",
-   "round": 3,
-   "rate": 5209640.0,
-   "cpu_ns": 702.672,
+   "round": 4,
+   "rate": 5233720.0,
+   "cpu_ns": 687.909,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009523809523809521,
+   "busy_before": 0.014449917898193752,
    "load": [
-    2.51,
-    2.27,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/take",
-   "round": 3,
-   "rate": 4716210.0,
-   "cpu_ns": 825.5219999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009370199692780332,
-   "load": [
-    2.42,
-    2.26,
-    2.3
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/take",
-   "round": 3,
-   "rate": 4783740.0,
-   "cpu_ns": 812.892,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    2.55,
-    2.29,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/take",
-   "round": 3,
-   "rate": 5135830.0,
-   "cpu_ns": 723.78,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.61,
-    2.32,
+    3.04,
+    2.82,
     2.32
    ],
    "reasons": [],
@@ -1543,17 +2043,42 @@
    ]
   },
   {
-   "side": "examples-1",
+   "side": "largemsg-1",
    "api": "send/take",
-   "round": 3,
-   "rate": 5253640.0,
-   "cpu_ns": 676.047,
+   "round": 4,
+   "rate": 4801690.0,
+   "cpu_ns": 811.834,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.004608294930875572,
+   "busy_before": 0.009688013136288991,
    "load": [
-    2.72,
-    2.35,
+    2.86,
+    2.8,
+    2.32
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/take",
+   "round": 4,
+   "rate": 5121420.0,
+   "cpu_ns": 717.341,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.96,
+    2.82,
     2.33
    ],
    "reasons": [],
@@ -1568,24 +2093,74 @@
    ]
   },
   {
-   "side": "memory-1",
-   "api": "claim/receive",
-   "round": 3,
-   "rate": 5109510.0,
-   "cpu_ns": 760.404,
+   "side": "batch-1",
+   "api": "send/take",
+   "round": 4,
+   "rate": 5184630.0,
+   "cpu_ns": 696.355,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009852216748768476,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.6,
-    2.33,
+    2.87,
+    2.81,
     2.33
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--send",
-    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 4,
+   "rate": 4849060.0,
+   "cpu_ns": 740.309,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014285714285714282,
+   "load": [
+    2.64,
+    2.76,
+    2.32
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/take",
+   "round": 4,
+   "rate": 5192950.0,
+   "cpu_ns": 678.37,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.019047619047619042,
+   "load": [
+    2.6,
+    2.75,
+    2.32
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -1595,65 +2170,15 @@
   {
    "side": "memcopy-1",
    "api": "claim/receive",
-   "round": 3,
-   "rate": 5209820.0,
-   "cpu_ns": 749.904,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    2.39,
-    2.29,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 3,
-   "rate": 4940080.0,
-   "cpu_ns": 777.194,
+   "round": 4,
+   "rate": 5103940.0,
+   "cpu_ns": 760.091,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004608294930875572,
    "load": [
-    2.31,
-    2.28,
-    2.31
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 3,
-   "rate": 4970000.0,
-   "cpu_ns": 783.023,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.008928571428571428,
-   "load": [
-    2.13,
-    2.25,
+    2.39,
+    2.7,
     2.3
    ],
    "reasons": [],
@@ -1668,322 +2193,374 @@
    ]
   },
   {
-   "side": "batch-1",
-   "api": "claim/receive",
-   "round": 3,
-   "rate": 5306850.0,
-   "cpu_ns": 726.67,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.1,
-    2.24,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/receive",
-   "round": 3,
-   "rate": 4391070.0,
-   "cpu_ns": 889.399,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    1.93,
-    2.2,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5606150.0,
-   "cpu_ns": 586.4722,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.0,
-    2.21,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5509970.0,
-   "cpu_ns": 593.3574,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    1.84,
-    2.17,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
    "side": "largemsg-1",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5311900.0,
-   "cpu_ns": 698.515,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.09,
-    2.22,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5341760.0,
-   "cpu_ns": 630.626,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    1.92,
-    2.18,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5526090.0,
-   "cpu_ns": 593.0264999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    2.0,
-    2.19,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/take",
-   "round": 3,
-   "rate": 5357240.0,
-   "cpu_ns": 669.586,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    1.99,
-    2.18,
-    2.27
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/receive",
+   "api": "claim/receive",
    "round": 4,
-   "rate": 4741680.0,
-   "cpu_ns": 820.892,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.07,
-    2.2,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/receive",
-   "round": 4,
-   "rate": 4793410.0,
-   "cpu_ns": 812.363,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.018433179723502304,
-   "load": [
-    2.13,
-    2.21,
-    2.28
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/receive",
-   "round": 4,
-   "rate": 4576500.0,
-   "cpu_ns": 828.306,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.28,
-    2.24,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/receive",
-   "round": 4,
-   "rate": 5157380.0,
-   "cpu_ns": 729.9169999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    2.3,
-    2.25,
-    2.29
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/receive",
-   "round": 4,
-   "rate": 4944000.0,
-   "cpu_ns": 789.763,
+   "rate": 4905590.0,
+   "cpu_ns": 792.5540000000001,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.009216589861751143,
    "load": [
-    2.44,
-    2.28,
-    2.3
+    2.39,
+    2.7,
+    2.31
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 4,
+   "rate": 5127590.0,
+   "cpu_ns": 753.9749999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    2.2,
+    2.65,
+    2.29
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/receive",
+   "round": 4,
+   "rate": 5296090.0,
+   "cpu_ns": 660.9290000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    2.16,
+    2.63,
+    2.29
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/receive",
+   "round": 4,
+   "rate": 5449130.0,
+   "cpu_ns": 617.6499,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014285714285714282,
+   "load": [
+    1.99,
+    2.58,
+    2.28
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/receive",
+   "round": 4,
+   "rate": 5109730.0,
+   "cpu_ns": 763.788,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013824884792626732,
+   "load": [
+    1.9,
+    2.55,
+    2.27
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5473620.0,
+   "cpu_ns": 594.5931,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018433179723502304,
+   "load": [
+    1.75,
+    2.51,
+    2.26
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5040050.0,
+   "cpu_ns": 772.297,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009370199692780332,
+   "load": [
+    1.7,
+    2.47,
+    2.25
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5442310.0,
+   "cpu_ns": 618.643,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.019047619047619042,
+   "load": [
+    1.56,
+    2.43,
+    2.24
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5564950.0,
+   "cpu_ns": 594.9123999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    1.62,
+    2.42,
+    2.23
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5347520.0,
+   "cpu_ns": 630.572,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.57,
+    2.39,
+    2.23
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/take",
+   "round": 4,
+   "rate": 5448180.0,
+   "cpu_ns": 619.6020000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.023041474654377874,
+   "load": [
+    1.7,
+    2.4,
+    2.23
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/receive",
+   "round": 5,
+   "rate": 4749630.0,
+   "cpu_ns": 813.642,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.56,
+    2.36,
+    2.22
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/receive",
+   "round": 5,
+   "rate": 5039030.0,
+   "cpu_ns": 776.985,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009370199692780332,
+   "load": [
+    1.69,
+    2.36,
+    2.22
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/receive",
+   "round": 5,
+   "rate": 4984780.0,
+   "cpu_ns": 785.963,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.55,
+    2.32,
+    2.21
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/receive",
+   "round": 5,
+   "rate": 4869050.0,
+   "cpu_ns": 798.266,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    1.68,
+    2.33,
+    2.21
    ],
    "reasons": [],
    "command": [
@@ -1997,16 +2574,16 @@
   {
    "side": "memory-1",
    "api": "send/receive",
-   "round": 4,
-   "rate": 4910440.0,
-   "cpu_ns": 787.705,
+   "round": 5,
+   "rate": 4734640.0,
+   "cpu_ns": 822.3520000000001,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.013824884792626715,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.51,
-    2.3,
-    2.31
+    1.55,
+    2.29,
+    2.2
    ],
    "reasons": [],
    "command": [
@@ -2019,21 +2596,400 @@
   },
   {
    "side": "memcopy-1",
-   "api": "send/take",
-   "round": 4,
-   "rate": 5183230.0,
-   "cpu_ns": 693.467,
+   "api": "send/receive",
+   "round": 5,
+   "rate": 4921270.0,
+   "cpu_ns": 793.864,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.02321428571428571,
    "load": [
+    1.6,
+    2.28,
+    2.2
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "send/take",
+   "round": 5,
+   "rate": 4682730.0,
+   "cpu_ns": 822.2570000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    1.48,
+    2.24,
+    2.18
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "send/take",
+   "round": 5,
+   "rate": 5222410.0,
+   "cpu_ns": 715.803,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.027649769585253448,
+   "load": [
+    1.54,
+    2.23,
+    2.18
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/take",
+   "round": 5,
+   "rate": 5060370.0,
+   "cpu_ns": 714.355,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    1.58,
+    2.23,
+    2.18
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 5,
+   "rate": 4945110.0,
+   "cpu_ns": 714.622,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013824884792626732,
+   "load": [
+    1.93,
+    2.28,
+    2.2
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "send/take",
+   "round": 5,
+   "rate": 5020490.0,
+   "cpu_ns": 740.422,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013824884792626715,
+   "load": [
+    1.94,
+    2.28,
+    2.2
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "send/take",
+   "round": 5,
+   "rate": 5090190.0,
+   "cpu_ns": 721.28,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    2.26,
+    2.34,
+    2.22
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5077430.0,
+   "cpu_ns": 765.2850000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    2.29,
+    2.35,
+    2.22
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5265340.0,
+   "cpu_ns": 720.008,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.51,
+    2.39,
+    2.24
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5243590.0,
+   "cpu_ns": 742.126,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    2.42,
+    2.38,
+    2.24
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5247250.0,
+   "cpu_ns": 727.075,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009523809523809521,
+   "load": [
     2.63,
-    2.33,
+    2.42,
+    2.25
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5139180.0,
+   "cpu_ns": 759.03,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.014460511679644048,
+   "load": [
+    2.75,
+    2.46,
+    2.26
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/receive",
+   "round": 5,
+   "rate": 5196550.0,
+   "cpu_ns": 751.7529999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.93,
+    2.5,
+    2.28
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5066210.0,
+   "cpu_ns": 739.906,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.013536866359447,
+   "load": [
+    3.01,
+    2.53,
+    2.29
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5486360.0,
+   "cpu_ns": 612.133,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.17,
+    2.57,
+    2.31
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5504410.0,
+   "cpu_ns": 598.5550000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009226190476190475,
+   "load": [
+    3.21,
+    2.6,
     2.32
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
+    "--send",
+    "claim",
     "--recv",
     "take",
     "--duration",
@@ -2043,22 +2999,24 @@
    ]
   },
   {
-   "side": "largemsg-1",
-   "api": "send/take",
-   "round": 4,
-   "rate": 4869890.0,
-   "cpu_ns": 800.126,
+   "side": "examples-1",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5515420.0,
+   "cpu_ns": 598.0492999999999,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004608294930875572,
    "load": [
-    2.52,
-    2.32,
-    2.31
+    3.43,
+    2.66,
+    2.34
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
+    "--send",
+    "claim",
     "--recv",
     "take",
     "--duration",
@@ -2068,294 +3026,44 @@
    ]
   },
   {
-   "side": "head",
-   "api": "send/take",
-   "round": 4,
-   "rate": 5139050.0,
-   "cpu_ns": 750.103,
+   "side": "memory-1",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5476040.0,
+   "cpu_ns": 595.5717999999999,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.004608294930875572,
+   "busy_before": 0.013978494623655904,
    "load": [
+    3.44,
+    2.69,
+    2.35
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/take",
+   "round": 5,
+   "rate": 5481300.0,
+   "cpu_ns": 600.7598,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.02275345622119816,
+   "load": [
+    3.56,
     2.72,
-    2.36,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/take",
-   "round": 4,
-   "rate": 5032500.0,
-   "cpu_ns": 750.3430000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.75,
-    2.38,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/take",
-   "round": 4,
-   "rate": 5283920.0,
-   "cpu_ns": 683.7130000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009370199692780332,
-   "load": [
-    2.61,
-    2.36,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/take",
-   "round": 4,
-   "rate": 5179380.0,
-   "cpu_ns": 697.841,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.58,
-    2.36,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 5150870.0,
-   "cpu_ns": 758.199,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.54,
-    2.36,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 4862930.0,
-   "cpu_ns": 799.79,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751159,
-   "load": [
-    2.67,
-    2.39,
-    2.34
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 4943200.0,
-   "cpu_ns": 787.39,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.008928571428571428,
-   "load": [
-    2.53,
-    2.37,
-    2.33
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 5213150.0,
-   "cpu_ns": 749.317,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.008928571428571428,
-   "load": [
-    2.67,
-    2.41,
-    2.35
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 4887050.0,
-   "cpu_ns": 792.8199999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.53,
-    2.38,
-    2.34
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/receive",
-   "round": 4,
-   "rate": 5130680.0,
-   "cpu_ns": 759.996,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    2.73,
-    2.43,
-    2.35
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5535830.0,
-   "cpu_ns": 591.6701,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.76,
-    2.44,
-    2.36
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5084300.0,
-   "cpu_ns": 766.7090000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014285714285714282,
-   "load": [
-    2.94,
-    2.49,
     2.37
    ],
    "reasons": [],
@@ -2372,149 +3080,18 @@
    ]
   },
   {
-   "side": "head",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5524340.0,
-   "cpu_ns": 639.831,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009216589861751143,
-   "load": [
-    3.02,
-    2.52,
-    2.39
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5526270.0,
-   "cpu_ns": 597.4982,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    3.09,
-    2.54,
-    2.39
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5574780.0,
-   "cpu_ns": 593.5417,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009523809523809521,
-   "load": [
-    3.15,
-    2.58,
-    2.41
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/take",
-   "round": 4,
-   "rate": 5564050.0,
-   "cpu_ns": 589.2001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.008928571428571428,
-   "load": [
-    3.3,
-    2.62,
-    2.42
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
+   "side": "datapath-2",
    "api": "send/receive",
-   "round": 5,
-   "rate": 4746020.0,
-   "cpu_ns": 820.807,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    3.32,
-    2.65,
-    2.43
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/receive",
-   "round": 5,
-   "rate": 4681100.0,
-   "cpu_ns": 831.2959999999999,
+   "round": 6,
+   "rate": 4974020.0,
+   "cpu_ns": 786.63,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.0,
    "load": [
     3.45,
-    2.68,
-    2.45
+    2.73,
+    2.37
    ],
    "reasons": [],
    "command": [
@@ -2528,16 +3105,16 @@
   {
    "side": "batch-1",
    "api": "send/receive",
-   "round": 5,
-   "rate": 4967090.0,
-   "cpu_ns": 774.6980000000001,
+   "round": 6,
+   "rate": 5058370.0,
+   "cpu_ns": 774.598,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.004608294930875572,
+   "busy_before": 0.009216589861751159,
    "load": [
-    3.37,
-    2.69,
-    2.45
+    3.58,
+    2.77,
+    2.39
    ],
    "reasons": [],
    "command": [
@@ -2551,16 +3128,16 @@
   {
    "side": "examples-1",
    "api": "send/receive",
-   "round": 5,
-   "rate": 4876180.0,
-   "cpu_ns": 800.988,
+   "round": 6,
+   "rate": 4908790.0,
+   "cpu_ns": 794.208,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.013824884792626732,
+   "busy_before": 0.004608294930875572,
    "load": [
-    3.5,
-    2.73,
-    2.47
+    3.4,
+    2.76,
+    2.39
    ],
    "reasons": [],
    "command": [
@@ -2574,16 +3151,16 @@
   {
    "side": "memory-1",
    "api": "send/receive",
-   "round": 5,
-   "rate": 4852490.0,
-   "cpu_ns": 803.958,
+   "round": 6,
+   "rate": 4880300.0,
+   "cpu_ns": 798.894,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009370199692780332,
+   "busy_before": 0.009523809523809521,
    "load": [
-    3.41,
-    2.74,
-    2.47
+    3.45,
+    2.78,
+    2.4
    ],
    "reasons": [],
    "command": [
@@ -2597,16 +3174,16 @@
   {
    "side": "memcopy-1",
    "api": "send/receive",
-   "round": 5,
-   "rate": 4875370.0,
-   "cpu_ns": 801.0260000000001,
+   "round": 6,
+   "rate": 4869320.0,
+   "cpu_ns": 801.564,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004608294930875572,
    "load": [
-    3.54,
-    2.78,
-    2.49
+    3.29,
+    2.77,
+    2.4
    ],
    "reasons": [],
    "command": [
@@ -2619,92 +3196,90 @@
   },
   {
    "side": "largemsg-1",
+   "api": "send/receive",
+   "round": 6,
+   "rate": 4657360.0,
+   "cpu_ns": 835.053,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.35,
+    2.79,
+    2.41
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
    "api": "send/take",
-   "round": 5,
-   "rate": 4677160.0,
-   "cpu_ns": 832.63,
+   "round": 6,
+   "rate": 5151690.0,
+   "cpu_ns": 706.904,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.004608294930875572,
+   "load": [
+    3.28,
+    2.8,
+    2.41
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "batch-1",
+   "api": "send/take",
+   "round": 6,
+   "rate": 4986100.0,
+   "cpu_ns": 779.7760000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.009216589861751143,
+   "load": [
+    3.26,
+    2.8,
+    2.42
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "examples-1",
+   "api": "send/take",
+   "round": 6,
+   "rate": 5251230.0,
+   "cpu_ns": 682.8969999999999,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004761904761904761,
    "load": [
-    3.6,
-    2.82,
-    2.5
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/take",
-   "round": 5,
-   "rate": 4788470.0,
-   "cpu_ns": 814.453,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    3.47,
-    2.81,
-    2.5
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/take",
-   "round": 5,
-   "rate": 5136600.0,
-   "cpu_ns": 714.245,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.019376026272578,
-   "load": [
-    3.46,
-    2.83,
-    2.51
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/take",
-   "round": 5,
-   "rate": 5193470.0,
-   "cpu_ns": 703.617,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    3.26,
-    2.8,
-    2.5
+    3.13,
+    2.79,
+    2.42
    ],
    "reasons": [],
    "command": [
@@ -2720,16 +3295,16 @@
   {
    "side": "memory-1",
    "api": "send/take",
-   "round": 5,
-   "rate": 5138140.0,
-   "cpu_ns": 664.589,
+   "round": 6,
+   "rate": 5182020.0,
+   "cpu_ns": 695.6179999999999,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.009852216748768476,
    "load": [
     3.28,
-    2.82,
-    2.51
+    2.83,
+    2.43
    ],
    "reasons": [],
    "command": [
@@ -2745,47 +3320,22 @@
   {
    "side": "memcopy-1",
    "api": "send/take",
-   "round": 5,
-   "rate": 5052500.0,
-   "cpu_ns": 716.255,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    3.1,
-    2.79,
-    2.5
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 5,
-   "rate": 4843650.0,
-   "cpu_ns": 803.663,
+   "round": 6,
+   "rate": 5146260.0,
+   "cpu_ns": 679.1610000000001,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004608294930875572,
    "load": [
     3.07,
-    2.79,
-    2.51
+    2.8,
+    2.43
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
-    "--send",
-    "claim",
+    "--recv",
+    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -2793,18 +3343,43 @@
    ]
   },
   {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 5,
-   "rate": 5065830.0,
-   "cpu_ns": 769.966,
+   "side": "largemsg-1",
+   "api": "send/take",
+   "round": 6,
+   "rate": 4677930.0,
+   "cpu_ns": 831.69,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009852216748768476,
+   "busy_before": 0.018894009216589853,
    "load": [
+    3.15,
     2.82,
-    2.75,
-    2.5
+    2.44
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "datapath-2",
+   "api": "claim/receive",
+   "round": 6,
+   "rate": 5181700.0,
+   "cpu_ns": 742.1769999999999,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018433179723502304,
+   "load": [
+    2.96,
+    2.79,
+    2.43
    ],
    "reasons": [],
    "command": [
@@ -2820,16 +3395,16 @@
   {
    "side": "batch-1",
    "api": "claim/receive",
-   "round": 5,
-   "rate": 5330550.0,
-   "cpu_ns": 720.635,
+   "round": 6,
+   "rate": 5210150.0,
+   "cpu_ns": 744.659,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.013392857142857142,
+   "busy_before": 0.014778325123152707,
    "load": [
-    3.0,
-    2.79,
-    2.51
+    3.04,
+    2.81,
+    2.44
    ],
    "reasons": [],
    "command": [
@@ -2845,16 +3420,16 @@
   {
    "side": "examples-1",
    "api": "claim/receive",
-   "round": 5,
-   "rate": 5299250.0,
-   "cpu_ns": 726.0699999999999,
+   "round": 6,
+   "rate": 5292910.0,
+   "cpu_ns": 705.5039999999999,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009523809523809521,
+   "busy_before": 0.013536866359447,
    "load": [
-    2.69,
-    2.73,
-    2.49
+    2.87,
+    2.79,
+    2.44
    ],
    "reasons": [],
    "command": [
@@ -2870,16 +3445,16 @@
   {
    "side": "memory-1",
    "api": "claim/receive",
-   "round": 5,
-   "rate": 5120230.0,
-   "cpu_ns": 761.758,
+   "round": 6,
+   "rate": 5083430.0,
+   "cpu_ns": 764.4190000000001,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.009523809523809521,
+   "busy_before": 0.0,
    "load": [
-    2.96,
-    2.78,
-    2.51
+    3.04,
+    2.82,
+    2.45
    ],
    "reasons": [],
    "command": [
@@ -2895,16 +3470,16 @@
   {
    "side": "memcopy-1",
    "api": "claim/receive",
-   "round": 5,
-   "rate": 5225150.0,
-   "cpu_ns": 747.5690000000001,
+   "round": 6,
+   "rate": 5093490.0,
+   "cpu_ns": 765.812,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.0,
+   "busy_before": 0.004608294930875572,
    "load": [
-    2.88,
-    2.77,
-    2.51
+    2.95,
+    2.81,
+    2.45
    ],
    "reasons": [],
    "command": [
@@ -2919,25 +3494,23 @@
   },
   {
    "side": "largemsg-1",
-   "api": "claim/take",
-   "round": 5,
-   "rate": 4880700.0,
-   "cpu_ns": 797.377,
+   "api": "claim/receive",
+   "round": 6,
+   "rate": 4880530.0,
+   "cpu_ns": 795.511,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.004608294930875572,
+   "busy_before": 0.004761904761904761,
    "load": [
-    2.97,
-    2.79,
-    2.52
+    3.03,
+    2.83,
+    2.46
    ],
    "reasons": [],
    "command": [
     "mdp_calls",
     "--send",
     "claim",
-    "--recv",
-    "take",
     "--duration",
     "3s",
     "--warmup",
@@ -2945,18 +3518,18 @@
    ]
   },
   {
-   "side": "head",
+   "side": "datapath-2",
    "api": "claim/take",
-   "round": 5,
-   "rate": 5044760.0,
-   "cpu_ns": 764.0799999999999,
+   "round": 6,
+   "rate": 5517030.0,
+   "cpu_ns": 606.0329999999999,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.004608294930875572,
    "load": [
-    2.88,
-    2.78,
-    2.52
+    3.01,
+    2.84,
+    2.46
    ],
    "reasons": [],
    "command": [
@@ -2974,16 +3547,16 @@
   {
    "side": "batch-1",
    "api": "claim/take",
-   "round": 5,
-   "rate": 5549940.0,
-   "cpu_ns": 592.2215,
+   "round": 6,
+   "rate": 5595370.0,
+   "cpu_ns": 587.3846000000001,
    "exit": 0,
    "all_once": true,
-   "busy_before": 0.004608294930875572,
+   "busy_before": 0.018586789554531493,
    "load": [
-    2.97,
-    2.8,
-    2.53
+    3.09,
+    2.86,
+    2.47
    ],
    "reasons": [],
    "command": [
@@ -3001,670 +3574,97 @@
   {
    "side": "examples-1",
    "api": "claim/take",
-   "round": 5,
-   "rate": 5552060.0,
-   "cpu_ns": 593.2175,
+   "round": 6,
+   "rate": 5571380.0,
+   "cpu_ns": 589.6697,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.0,
+   "load": [
+    2.91,
+    2.83,
+    2.47
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memory-1",
+   "api": "claim/take",
+   "round": 6,
+   "rate": 5482240.0,
+   "cpu_ns": 594.4635000000001,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018433179723502304,
+   "load": [
+    2.84,
+    2.81,
+    2.46
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "memcopy-1",
+   "api": "claim/take",
+   "round": 6,
+   "rate": 5290710.0,
+   "cpu_ns": 623.6758,
+   "exit": 0,
+   "all_once": true,
+   "busy_before": 0.018894009216589853,
+   "load": [
+    2.7,
+    2.79,
+    2.46
+   ],
+   "reasons": [],
+   "command": [
+    "mdp_calls",
+    "--send",
+    "claim",
+    "--recv",
+    "take",
+    "--duration",
+    "3s",
+    "--warmup",
+    "1s"
+   ]
+  },
+  {
+   "side": "largemsg-1",
+   "api": "claim/take",
+   "round": 6,
+   "rate": 5112550.0,
+   "cpu_ns": 744.592,
    "exit": 0,
    "all_once": true,
    "busy_before": 0.013824884792626732,
    "load": [
-    2.81,
-    2.78,
-    2.52
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/take",
-   "round": 5,
-   "rate": 5562990.0,
-   "cpu_ns": 591.1723,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.99,
-    2.81,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/take",
-   "round": 5,
-   "rate": 5589360.0,
-   "cpu_ns": 591.0555999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.98,
+    2.88,
     2.82,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4778960.0,
-   "cpu_ns": 815.01,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.023502304147465427,
-   "load": [
-    3.14,
-    2.85,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4979410.0,
-   "cpu_ns": 785.524,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    3.26,
-    2.89,
-    2.57
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4068720.0,
-   "cpu_ns": 960.3720000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009523809523809521,
-   "load": [
-    3.4,
-    2.93,
-    2.58
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4662170.0,
-   "cpu_ns": 834.627,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.013854679802955659,
-   "load": [
-    3.25,
-    2.91,
-    2.58
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4980340.0,
-   "cpu_ns": 784.35,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    2.99,
-    2.86,
-    2.57
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/receive",
-   "round": 6,
-   "rate": 4649440.0,
-   "cpu_ns": 836.841,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.018740399385560665,
-   "load": [
-    2.82,
-    2.83,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "send/take",
-   "round": 6,
-   "rate": 4727720.0,
-   "cpu_ns": 823.665,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.6,
-    2.79,
-    2.55
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "send/take",
-   "round": 6,
-   "rate": 4917990.0,
-   "cpu_ns": 786.137,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.49,
-    2.76,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "send/take",
-   "round": 6,
-   "rate": 5091520.0,
-   "cpu_ns": 707.604,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009523809523809521,
-   "load": [
-    2.29,
-    2.71,
-    2.53
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "send/take",
-   "round": 6,
-   "rate": 5300370.0,
-   "cpu_ns": 660.197,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.39,
-    2.72,
-    2.53
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "send/take",
-   "round": 6,
-   "rate": 5108590.0,
-   "cpu_ns": 721.9590000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.28,
-    2.69,
-    2.52
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "send/take",
-   "round": 6,
-   "rate": 4653640.0,
-   "cpu_ns": 835.942,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004761904761904761,
-   "load": [
-    2.58,
-    2.75,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 4892130.0,
-   "cpu_ns": 795.684,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.009370199692780332,
-   "load": [
-    2.33,
-    2.69,
-    2.53
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 5247250.0,
-   "cpu_ns": 743.825,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0049261083743842304,
-   "load": [
-    2.54,
-    2.73,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 5436870.0,
-   "cpu_ns": 655.9259999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.45,
-    2.71,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 5112080.0,
-   "cpu_ns": 763.6310000000001,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.57,
-    2.73,
-    2.54
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 5076190.0,
-   "cpu_ns": 767.4169999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.01814516129032257,
-   "load": [
-    2.62,
-    2.74,
-    2.55
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/receive",
-   "round": 6,
-   "rate": 4710930.0,
-   "cpu_ns": 824.444,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.73,
-    2.76,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "head",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 5331020.0,
-   "cpu_ns": 716.303,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.014132104454685093,
-   "load": [
-    2.69,
-    2.75,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "batch-1",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 5563190.0,
-   "cpu_ns": 592.0473999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.79,
-    2.77,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "examples-1",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 5515670.0,
-   "cpu_ns": 602.951,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.81,
-    2.78,
-    2.57
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memory-1",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 5384030.0,
-   "cpu_ns": 610.2319,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.91,
-    2.8,
-    2.58
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "memcopy-1",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 5540070.0,
-   "cpu_ns": 595.4603,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.0,
-   "load": [
-    2.68,
-    2.75,
-    2.56
-   ],
-   "reasons": [],
-   "command": [
-    "mdp_calls",
-    "--send",
-    "claim",
-    "--recv",
-    "take",
-    "--duration",
-    "3s",
-    "--warmup",
-    "1s"
-   ]
-  },
-  {
-   "side": "largemsg-1",
-   "api": "claim/take",
-   "round": 6,
-   "rate": 4874540.0,
-   "cpu_ns": 798.3029999999999,
-   "exit": 0,
-   "all_once": true,
-   "busy_before": 0.004608294930875572,
-   "load": [
-    2.79,
-    2.77,
-    2.57
+    2.47
    ],
    "reasons": [],
    "command": [
