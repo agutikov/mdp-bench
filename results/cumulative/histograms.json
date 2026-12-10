@@ -1,0 +1,566 @@
+{
+ "schema": 1,
+ "sides": {
+  "optimized": {
+   "name": "optimized",
+   "mdp": "7467788882a2a502ee454e6b656f9a4650c22cc8",
+   "bench": "8ebc148ce3a4d5dd5f5e78f44174e7b3f89cad2e",
+   "dirty": false,
+   "address": "7467788882a2a502ee454e6b656f9a4650c22cc8/8ebc148ce3a4d5dd5f5e78f44174e7b3f89cad2e"
+  },
+  "no-histograms": {
+   "name": "no-histograms",
+   "mdp": "7467788882a2a502ee454e6b656f9a4650c22cc8",
+   "bench": "8ebc148ce3a4d5dd5f5e78f44174e7b3f89cad2e",
+   "dirty": false,
+   "address": "7467788882a2a502ee454e6b656f9a4650c22cc8/8ebc148ce3a4d5dd5f5e78f44174e7b3f89cad2e+8d774fe8",
+   "made_with": {
+    "config": "latency_histograms=false;recovery_histograms=false"
+   }
+  }
+ },
+ "order": [
+  "optimized",
+  "no-histograms"
+ ],
+ "points": [
+  {
+   "id": "oneway-1k",
+   "set": "quick_1k.toml",
+   "sweep": "msgsize_iops",
+   "what": "one-way 1 KiB, one sender",
+   "latency": false,
+   "class": "iops"
+  },
+  {
+   "id": "oneway-1k-consume",
+   "set": "quick_1k.toml",
+   "sweep": "msgsize_iops",
+   "what": "one-way 1 KiB, one sender, the peers neither write nor read the payload",
+   "latency": false,
+   "class": "iops"
+  },
+  {
+   "id": "oneway-1k-batch-consume",
+   "set": "quick_1k.toml",
+   "sweep": "msgsize_iops",
+   "what": "the same through the batch calls",
+   "latency": false,
+   "class": "iops"
+  }
+ ],
+ "takes": [
+  {
+   "command": [
+    "chain.py",
+    "take",
+    "--out",
+    "runs/histograms",
+    "--rounds",
+    "6",
+    "--set",
+    "tools/bench/quick_1k.toml:oneway-1k,oneway-1k-consume,oneway-1k-batch-consume",
+    "optimized=build/sides/optimized/mdp-bench/build/bench-release",
+    "no-histograms=build/sides/final-no-histograms/bench-release"
+   ],
+   "state_before": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 2
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     1.77,
+     2.46,
+     2.69
+    ]
+   },
+   "state_after": {
+    "ac_online": true,
+    "platform_profile": "performance",
+    "governor": {
+     "performance": 2
+    },
+    "orientation_only": false,
+    "reasons": [],
+    "load_average": [
+     4.0,
+     3.39,
+     3.03
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 1270283.0206,
+   "payload_gbytes_per_s": 1.3008,
+   "cpu_ns_per_unit": 3090.1904,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137804800
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 1277161.9589,
+   "payload_gbytes_per_s": 1.3078,
+   "cpu_ns_per_unit": 3026.9153,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135662592
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 1291133.6675,
+   "payload_gbytes_per_s": 1.3221,
+   "cpu_ns_per_unit": 3056.3595,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2136236032
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 1276198.701,
+   "payload_gbytes_per_s": 1.3068,
+   "cpu_ns_per_unit": 3016.6552,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2138238976
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 1281152.2664,
+   "payload_gbytes_per_s": 1.3119,
+   "cpu_ns_per_unit": 3070.0086,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2136666112
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 1253709.8354,
+   "payload_gbytes_per_s": 1.2838,
+   "cpu_ns_per_unit": 3074.0648,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135805952
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 1300918.2918,
+   "payload_gbytes_per_s": 1.3321,
+   "cpu_ns_per_unit": 3037.6161,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137841664
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 1263847.0276,
+   "payload_gbytes_per_s": 1.2942,
+   "cpu_ns_per_unit": 3040.1222,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2138431488
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 1271034.1682,
+   "payload_gbytes_per_s": 1.3015,
+   "cpu_ns_per_unit": 3098.4881,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2136080384
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 1257768.1112,
+   "payload_gbytes_per_s": 1.288,
+   "cpu_ns_per_unit": 3044.2246,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2136371200
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 1277148.4156,
+   "payload_gbytes_per_s": 1.3078,
+   "cpu_ns_per_unit": 3101.1705,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135568384
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 1264144.3874,
+   "payload_gbytes_per_s": 1.2945,
+   "cpu_ns_per_unit": 3069.5034,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135576576
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 5222317.9307,
+   "payload_gbytes_per_s": 5.3477,
+   "cpu_ns_per_unit": 704.7034,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137182208
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 3633122.9313,
+   "payload_gbytes_per_s": 3.7203,
+   "cpu_ns_per_unit": 1081.0884,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137251840
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 5218424.3022,
+   "payload_gbytes_per_s": 5.3437,
+   "cpu_ns_per_unit": 703.1767,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137329664
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 3663121.7905,
+   "payload_gbytes_per_s": 3.751,
+   "cpu_ns_per_unit": 1073.1955,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137075712
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 5221554.4392,
+   "payload_gbytes_per_s": 5.3469,
+   "cpu_ns_per_unit": 696.4822,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137268224
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 3645571.6127,
+   "payload_gbytes_per_s": 3.7331,
+   "cpu_ns_per_unit": 1076.8129,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137354240
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 5189998.7868,
+   "payload_gbytes_per_s": 5.3146,
+   "cpu_ns_per_unit": 720.6838,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137313280
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 3671338.8943,
+   "payload_gbytes_per_s": 3.7595,
+   "cpu_ns_per_unit": 1061.4233,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137178112
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 5230323.4707,
+   "payload_gbytes_per_s": 5.3559,
+   "cpu_ns_per_unit": 703.1221,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137313280
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 3704620.1935,
+   "payload_gbytes_per_s": 3.7935,
+   "cpu_ns_per_unit": 1056.753,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137264128
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-batch-consume",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 5167529.0335,
+   "payload_gbytes_per_s": 5.2915,
+   "cpu_ns_per_unit": 709.7404,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137149440
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-batch-consume",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 3661268.5223,
+   "payload_gbytes_per_s": 3.7491,
+   "cpu_ns_per_unit": 1054.8111,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137133056
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 3297836.9004,
+   "payload_gbytes_per_s": 3.377,
+   "cpu_ns_per_unit": 1157.5314,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135506944
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 1,
+   "counted": true,
+   "messages_per_s": 2970057.9926,
+   "payload_gbytes_per_s": 3.0413,
+   "cpu_ns_per_unit": 1283.2175,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135375872
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 3099276.2074,
+   "payload_gbytes_per_s": 3.1737,
+   "cpu_ns_per_unit": 1155.9703,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135588864
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 2,
+   "counted": true,
+   "messages_per_s": 2968846.2405,
+   "payload_gbytes_per_s": 3.0401,
+   "cpu_ns_per_unit": 1227.105,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2137853952
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 3196910.9976,
+   "payload_gbytes_per_s": 3.2736,
+   "cpu_ns_per_unit": 1179.3933,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135707648
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 3,
+   "counted": true,
+   "messages_per_s": 3067520.2906,
+   "payload_gbytes_per_s": 3.1411,
+   "cpu_ns_per_unit": 1179.4523,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135580672
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 3113047.779,
+   "payload_gbytes_per_s": 3.1878,
+   "cpu_ns_per_unit": 1202.5765,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135396352
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 4,
+   "counted": true,
+   "messages_per_s": 3200915.9048,
+   "payload_gbytes_per_s": 3.2777,
+   "cpu_ns_per_unit": 1162.9881,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135613440
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 3212980.5918,
+   "payload_gbytes_per_s": 3.2901,
+   "cpu_ns_per_unit": 1159.3162,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135400448
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 5,
+   "counted": true,
+   "messages_per_s": 3035880.7634,
+   "payload_gbytes_per_s": 3.1087,
+   "cpu_ns_per_unit": 1238.7768,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135408640
+  },
+  {
+   "side": "no-histograms",
+   "point": "oneway-1k-consume",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 3005299.513,
+   "payload_gbytes_per_s": 3.0774,
+   "cpu_ns_per_unit": 1259.3696,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135494656
+  },
+  {
+   "side": "optimized",
+   "point": "oneway-1k-consume",
+   "round": 6,
+   "counted": true,
+   "messages_per_s": 2948938.4028,
+   "payload_gbytes_per_s": 3.0197,
+   "cpu_ns_per_unit": 1185.8767,
+   "rtt_p50_us": null,
+   "rtt_p99_us": null,
+   "rtt_p999_us": null,
+   "rss_peak_bytes": 2135547904
+  }
+ ]
+}
