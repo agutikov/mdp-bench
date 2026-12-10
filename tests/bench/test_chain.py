@@ -4,7 +4,8 @@
 Self-test of tools/bench/chain.py and tools/bench/lib/older.py without a measurement: the order of the builds turns at each point and
 is reversed in every second round, so each build runs first and last; the points of the sets are taken as named and a point named twice
 is refused; the summary of a take reads each run by the folder recorded for it and lists a run that does not count with its reason; a
-build whose tree has this tree's layouts is judged by this tree's tools, another by its own. No clock is read and no peer runs.
+build whose tree has this tree's layouts is judged by this tree's tools, another by its own; a recorded take is turned back into its
+command and its builds into the builds to make. No clock is read, no peer runs and nothing is built.
 """
 import json
 import os
@@ -87,7 +88,38 @@ def test_older():
               "an older tree reads the files as its peer wrote them: %s" % kept)
 
 
-for test in (test_order, test_points, test_summary, test_older):
+def test_again():
+    recorded = ["chain.py", "take", "--out", "<repo>/runs/x", "--rounds", "6", "--set", "tools/bench/quick.toml:rr-1", "--set",
+                "<repo>/tools/bench/quick_1k.toml", "--skip", "a:oneway-1k", "a=<repo>/build/sides/a/bench-release", "b=<repo>/b"]
+    got = chain.take_command(recorded, "/o", {"a": "/A", "b": "/B"}, 2)
+    check(got == ["take", "--out", "/o", "--rounds", "2", "--set", os.path.join(ROOT, "tools/bench/quick.toml:rr-1"), "--set",
+                  os.path.join(ROOT, "tools/bench/quick_1k.toml"), "--skip", "a:oneway-1k", "a=/A", "b=/B"], "the take with new folders: %s" % got)
+    check(chain.take_command(recorded, "/o", {"a": "/A", "b": "/B"})[4] == "6", "the rounds as recorded")
+    made = []
+
+    def make(name, mdp, bench, root, mdp_options, bench_options):
+        made.append(("make", name, mdp, bench, mdp_options, bench_options))
+        return "/made/" + name
+
+    def config(name, source, keys, root):
+        made.append(("config", name, source, keys))
+        return "/made/" + name
+
+    plain = {"name": "a", "mdp": "1" * 40, "bench": "2" * 40, "dirty": False}
+    with_keys = dict(plain, name="b", made_with={"config": "k=1", "mdp_options": ["o=2"]})
+    first, second = chain.build_of(plain, make, config, "/r"), chain.build_of(with_keys, make, config, "/r")
+    check(first == "/made/again-1111111111-2222222222" and second != first, "one folder a build: %s %s" % (first, second))
+    check([m[0] for m in made] == ["make", "make", "config"] and made[1][4] == ["o=2"] and made[2][3] == "k=1" and made[2][2] == "/made/" + made[1][1],
+          "options are built, keys are set on that build: %s" % made)
+    for bad in (dict(plain, dirty=True), dict(plain, made_with={"preload": "x.so"})):
+        try:
+            chain.build_of(bad, make, config, "/r")
+            check(False, "refused: %s" % bad)
+        except chain.ChainError:
+            pass
+
+
+for test in (test_order, test_points, test_summary, test_older, test_again):
     test()
 print("test_chain: %d failed" % len(failures))
 sys.exit(1 if failures else 0)

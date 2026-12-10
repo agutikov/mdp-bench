@@ -300,7 +300,7 @@ Notes and the BL checklist are written against one build. `--reference COMMIT` r
 
 To measure another build of the library: build it, commit, then run the suite with the variant `unoptimized` (the name the sweep files give the library under test) and a label for the directory, and
 compare the two directories. The baselines' rows (`tcp_framed`, `udp_mmsg`, iperf) are not taken again: `--variants unoptimized` runs the library's rows only, and `compare` reads the baselines from the directory it is given.
-(When the tag `mdp-optimized` exists the sweep files list `optimized` and `--variants optimized` selects it.)
+(`sweep.py` also knows a variant `optimized`, the tree at a tag `mdp-optimized`; no sweep file lists it.)
 
 ```sh guide-test
 ./run_benchmarks.sh all --profile smoke                                       # the baseline build: FIRST
@@ -715,6 +715,13 @@ A build of an older tree writes documents this tree's tools do not read: in `qui
 and the schema of the source tree its folder was built from (`lib/older.py`); the processes, the window, the collectors and the bench
 section are this tree's for every build. The summary has one entry a run (rate, CPU a unit, round-trip percentiles, the peak resident
 memory of all processes), and a run that does not count stays in it with its reason.
+
+A summary can be taken again: every build of it is made at its recorded revisions, options and keys, the recorded `take` commands run
+into a new folder, and the file is written back. On mains power, with nothing else running:
+
+```
+tools/bench/chain.py again results/cumulative/headline-1k.json
+```
 
 ## Microbenchmarks
 
