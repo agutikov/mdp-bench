@@ -33,8 +33,8 @@ TRIM = 1.0                      # seconds cut from both ends of a run for the CP
 SAMPLE = 0.1                    # seconds between two readings of the threads' CPU time
 ECHO_COUNT = 150000
 STREAM_COUNT = 20000000
-FILECOPY_MESSAGES = 4096        # messages of 1 MiB: a file of 4 GiB on a tmpfs, written by the sink to /dev/null
-FILECOPY_TRIM = 0.3             # the run is short (2 s): less is cut from its ends for the CPU window
+FILECOPY_MESSAGES = 6144        # messages of 1 MiB: a file of 6 GiB on a tmpfs, written by the sink to /dev/null
+FILECOPY_TRIM = 0.15            # the run is short (1.3 s): less is cut from its ends for the CPU window
 BLOCKFILE_SIZE = "64M"
 BLOCKFILE_SECONDS = 6
 REST = 15                       # seconds of rest before a run
@@ -64,7 +64,7 @@ def cases():
             Case("blockfile-32", "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked", "blockfile", args=load(4, 32)),
             Case("blockfile-simple", "blockfile: the server on receive() and send(), 4 connections, 128 outstanding each, 70 % reads, checked", "blockfile",
                  args=load(4, 128), server="blockfile_server_simple", needs=("blockfile/blockfile_server_simple",)),
-            Case("filecopy", "filecopy: a file of 4 GiB from a tmpfs, messages of 1 MiB, the sink writes to /dev/null", "filecopy", messages=FILECOPY_MESSAGES, needs=("filecopy/file_sink",))]
+            Case("filecopy", "filecopy: a file of 6 GiB from a tmpfs, messages of 1 MiB, the sink writes to /dev/null", "filecopy", messages=FILECOPY_MESSAGES, needs=("filecopy/file_sink",))]
 
 
 # ------------------------------------------------------------------------------------------------------------------ processes
