@@ -1,0 +1,5 @@
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::receive_loop;mdp::context::receive;wait_for_work<>;mdp::spin_yield;std::this_thread::yield;__gthread_yield 5
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::receive_loop;mdp::context::receive;wait_for_work<>;mdp::spin_yield;std::this_thread::yield;__gthread_yield;__sched_yield 14
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::receive_loop;mdp::context::receive;wait_for_work<>;operator_call;mdp::spsc_ring<>::unpassed;std::__atomic_base<>::load 2
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::receive_loop;mdp::context::receive;wait_for_work<>;std::chrono::_V2::steady_clock::now 2
+[libc.so.6];[libstdc++.so.6.0.36];peer::{anon}::runner::receive_loop;mdp::context::receive;wait_for_work<>;std::chrono::_V2::steady_clock::now;clock_gettime;__vdso_clock_gettime 15

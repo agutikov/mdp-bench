@@ -1,0 +1,82 @@
+<!-- mdp-flamegraph source=req-mdp_peer.folded sha256=b0e210deef8c477b8428b282901599ac73d3e3b3cd8760428b44cf6dc1d9a8c7 tool=flamegraph.py 1 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="128" font-family="monospace" font-size="11">
+<text id="title" x="4" y="12">bulk_1mib_4k_bound7 req mdp_peer (results, profile=performance, governor=performance) (38 samples)</text>
+<g><title>all (38 samples, 100.00%)</title><rect x="0.0" y="112" width="1400.0" height="15" fill="hsl(47,76%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="124">all</text>
+</g>
+<g><title>mdp::context::stats_snapshot (19 samples, 50.00%)</title><rect x="0.0" y="96" width="700.0" height="15" fill="hsl(29,92%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="108">mdp::context::stats_snapshot</text>
+</g>
+<g><title>mdp::mdp_peer::stats_snapshot (19 samples, 50.00%)</title><rect x="0.0" y="80" width="700.0" height="15" fill="hsl(44,81%,55%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="92">mdp::mdp_peer::stats_snapshot</text>
+</g>
+<g><title>mdp::latency_set::summary (11 samples, 28.95%)</title><rect x="0.0" y="64" width="405.3" height="15" fill="hsl(26,79%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="76">mdp::latency_set::summary</text>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (11 samples, 28.95%)</title><rect x="0.0" y="48" width="405.3" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="60">mdp::concurrent_histogram::snapshot</text>
+</g>
+<g><title>mdp::recovery_set::summary (8 samples, 21.05%)</title><rect x="405.3" y="64" width="294.7" height="15" fill="hsl(11,78%,58%)" stroke="white" stroke-width="0.3"/>
+<text x="407.3" y="76">mdp::recovery_set::summary</text>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (8 samples, 21.05%)</title><rect x="405.3" y="48" width="294.7" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="407.3" y="60">mdp::concurrent_histogram::snapshot</text>
+</g>
+<g><title>peer::run (2 samples, 5.26%)</title><rect x="700.0" y="96" width="73.7" height="15" fill="hsl(30,77%,55%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="108">peer::run</text>
+</g>
+<g><title>peer::{anon}::runner::run (2 samples, 5.26%)</title><rect x="700.0" y="80" width="73.7" height="15" fill="hsl(31,91%,53%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="92">peer::{anon</text>
+</g>
+<g><title>await_load_end (2 samples, 5.26%)</title><rect x="700.0" y="64" width="73.7" height="15" fill="hsl(24,83%,52%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="76">await_load_</text>
+</g>
+<g><title>std::atomic&lt;&gt;::operator_bool (2 samples, 5.26%)</title><rect x="700.0" y="48" width="73.7" height="15" fill="hsl(49,87%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="60">std::atomic</text>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::load (2 samples, 5.26%)</title><rect x="700.0" y="32" width="73.7" height="15" fill="hsl(28,92%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="702.0" y="44">std::__atom</text>
+</g>
+<g><title>peer::{anon}::runner::sample_series (3 samples, 7.89%)</title><rect x="773.7" y="96" width="110.5" height="15" fill="hsl(23,87%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="775.7" y="108">peer::{anon}::ru</text>
+</g>
+<g><title>mdp::context::stats_snapshot (3 samples, 7.89%)</title><rect x="773.7" y="80" width="110.5" height="15" fill="hsl(29,92%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="775.7" y="92">mdp::context::st</text>
+</g>
+<g><title>mdp::recovery_set::summary (3 samples, 7.89%)</title><rect x="773.7" y="64" width="110.5" height="15" fill="hsl(11,78%,58%)" stroke="white" stroke-width="0.3"/>
+<text x="775.7" y="76">mdp::recovery_se</text>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (3 samples, 7.89%)</title><rect x="773.7" y="48" width="110.5" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="775.7" y="60">mdp::concurrent_</text>
+</g>
+<g><title>peer::{anon}::runner::tick (14 samples, 36.84%)</title><rect x="884.2" y="96" width="515.8" height="15" fill="hsl(31,91%,58%)" stroke="white" stroke-width="0.3"/>
+<text x="886.2" y="108">peer::{anon}::runner::tick</text>
+</g>
+<g><title>mdp::context::stats_snapshot (14 samples, 36.84%)</title><rect x="884.2" y="80" width="515.8" height="15" fill="hsl(29,92%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="886.2" y="92">mdp::context::stats_snapshot</text>
+</g>
+<g><title>mdp::latency_set::summary (6 samples, 15.79%)</title><rect x="884.2" y="64" width="221.1" height="15" fill="hsl(26,79%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="886.2" y="76">mdp::latency_set::summary</text>
+</g>
+<g><title>fill (2 samples, 5.26%)</title><rect x="884.2" y="48" width="73.7" height="15" fill="hsl(14,84%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="886.2" y="60">fill</text>
+</g>
+<g><title>mdp::histogram::quantile (2 samples, 5.26%)</title><rect x="884.2" y="32" width="73.7" height="15" fill="hsl(43,93%,65%)" stroke="white" stroke-width="0.3"/>
+<text x="886.2" y="44">mdp::histog</text>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (4 samples, 10.53%)</title><rect x="957.9" y="48" width="147.4" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="959.9" y="60">mdp::concurrent_histog</text>
+</g>
+<g><title>mdp::recovery_set::summary (8 samples, 21.05%)</title><rect x="1105.3" y="64" width="294.7" height="15" fill="hsl(11,78%,58%)" stroke="white" stroke-width="0.3"/>
+<text x="1107.3" y="76">mdp::recovery_set::summary</text>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (6 samples, 15.79%)</title><rect x="1105.3" y="48" width="221.1" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="1107.3" y="60">mdp::concurrent_histogram::snapsh</text>
+</g>
+<g><title>mdp::{anon}::fill (2 samples, 5.26%)</title><rect x="1326.3" y="48" width="73.7" height="15" fill="hsl(19,89%,62%)" stroke="white" stroke-width="0.3"/>
+<text x="1328.3" y="60">mdp::{anon}</text>
+</g>
+<g><title>mdp::histogram::quantile (2 samples, 5.26%)</title><rect x="1326.3" y="32" width="73.7" height="15" fill="hsl(43,93%,65%)" stroke="white" stroke-width="0.3"/>
+<text x="1328.3" y="44">mdp::histog</text>
+</g>
+</svg>

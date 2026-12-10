@@ -1,0 +1,79 @@
+<!-- mdp-flamegraph source=resp-peer-rx.folded sha256=c7ffd9dcf9604ffa91a52c1324d1b6fc3010dd0a6ca83099e7d3de7f6116c5bb tool=flamegraph.py 1 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="256" font-family="monospace" font-size="11">
+<text id="title" x="4" y="12">bulk_1mib_4k_bound7 resp peer-rx (results, profile=performance, governor=performance) (2424 samples)</text>
+<g><title>all (2424 samples, 100.00%)</title><rect x="0.0" y="240" width="1400.0" height="15" fill="hsl(47,76%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="252">all</text>
+</g>
+<g><title>[libc.so.6] (2424 samples, 100.00%)</title><rect x="0.0" y="224" width="1400.0" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="236">[libc.so.6]</text>
+</g>
+<g><title>[libstdc++.so.6.0.36] (2424 samples, 100.00%)</title><rect x="0.0" y="208" width="1400.0" height="15" fill="hsl(25,86%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="220">[libstdc++.so.6.0.36]</text>
+</g>
+<g><title>peer::{anon}::runner::receive_loop (2424 samples, 100.00%)</title><rect x="0.0" y="192" width="1400.0" height="15" fill="hsl(34,86%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="204">peer::{anon}::runner::receive_loop</text>
+</g>
+<g><title>mdp::context::receive (441 samples, 18.19%)</title><rect x="0.0" y="176" width="254.7" height="15" fill="hsl(34,93%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="188">mdp::context::receive</text>
+</g>
+<g><title>mdp::copy_payload (437 samples, 18.03%)</title><rect x="0.0" y="160" width="252.4" height="15" fill="hsl(12,94%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="172">mdp::copy_payload</text>
+</g>
+<g><title>[libc.so.6] (437 samples, 18.03%)</title><rect x="0.0" y="144" width="252.4" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="156">[libc.so.6]</text>
+</g>
+<g><title>wait_for_work&lt;&gt; (2 samples, 0.08%)</title><rect x="252.4" y="160" width="1.2" height="15" fill="hsl(41,70%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::spin_yield (2 samples, 0.08%)</title><rect x="252.4" y="144" width="1.2" height="15" fill="hsl(35,73%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::this_thread::yield (2 samples, 0.08%)</title><rect x="252.4" y="128" width="1.2" height="15" fill="hsl(46,71%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_yield (2 samples, 0.08%)</title><rect x="252.4" y="112" width="1.2" height="15" fill="hsl(44,92%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__sched_yield (2 samples, 0.08%)</title><rect x="252.4" y="96" width="1.2" height="15" fill="hsl(13,73%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>on_message (1981 samples, 81.72%)</title><rect x="254.7" y="176" width="1144.1" height="15" fill="hsl(24,80%,62%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="188">on_message</text>
+</g>
+<g><title>peer::verifier::check (1981 samples, 81.72%)</title><rect x="254.7" y="160" width="1144.1" height="15" fill="hsl(20,94%,55%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="172">peer::verifier::check</text>
+</g>
+<g><title>peer::payload::check (1981 samples, 81.72%)</title><rect x="254.7" y="144" width="1144.1" height="15" fill="hsl(24,74%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="156">peer::payload::check</text>
+</g>
+<g><title>fill_ok (754 samples, 31.11%)</title><rect x="254.7" y="128" width="435.5" height="15" fill="hsl(19,78%,54%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="140">fill_ok</text>
+</g>
+<g><title>fill_word (321 samples, 13.24%)</title><rect x="254.7" y="112" width="185.4" height="15" fill="hsl(25,82%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="124">fill_word</text>
+</g>
+<g><title>mix (321 samples, 13.24%)</title><rect x="254.7" y="96" width="185.4" height="15" fill="hsl(27,73%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="256.7" y="108">mix</text>
+</g>
+<g><title>get64 (339 samples, 13.99%)</title><rect x="440.1" y="112" width="195.8" height="15" fill="hsl(23,72%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="442.1" y="124">get64</text>
+</g>
+<g><title>peer::payload::crc32 (1227 samples, 50.62%)</title><rect x="690.2" y="128" width="708.7" height="15" fill="hsl(29,91%,52%)" stroke="white" stroke-width="0.3"/>
+<text x="692.2" y="140">peer::payload::crc32</text>
+</g>
+<g><title>std::vector&lt;&gt;::clear (2 samples, 0.08%)</title><rect x="1398.8" y="176" width="1.2" height="15" fill="hsl(13,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::vector&lt;&gt;::_M_erase_at_end (2 samples, 0.08%)</title><rect x="1398.8" y="160" width="1.2" height="15" fill="hsl(34,91%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (2 samples, 0.08%)</title><rect x="1398.8" y="144" width="1.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (2 samples, 0.08%)</title><rect x="1398.8" y="128" width="1.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (2 samples, 0.08%)</title><rect x="1398.8" y="112" width="1.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::destroy_at&lt;&gt; (2 samples, 0.08%)</title><rect x="1398.8" y="96" width="1.2" height="15" fill="hsl(27,86%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::received_message::~received_message (2 samples, 0.08%)</title><rect x="1398.8" y="80" width="1.2" height="15" fill="hsl(36,76%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::buffer::~buffer (2 samples, 0.08%)</title><rect x="1398.8" y="64" width="1.2" height="15" fill="hsl(28,75%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::buffer::give_back (2 samples, 0.08%)</title><rect x="1398.8" y="48" width="1.2" height="15" fill="hsl(26,89%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (2 samples, 0.08%)</title><rect x="1398.8" y="32" width="1.2" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+</svg>

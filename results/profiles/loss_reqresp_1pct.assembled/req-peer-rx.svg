@@ -1,0 +1,340 @@
+<!-- mdp-flamegraph source=req-peer-rx.folded sha256=ac9b9c4ea0d08e96c6be4dcac6fe9c93f8fc639d38505652d6a9576de8bb9ec6 tool=flamegraph.py 1 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" font-family="monospace" font-size="11">
+<text id="title" x="4" y="12">loss_reqresp_1pct req peer-rx (results, profile=performance, governor=performance) (2321 samples)</text>
+<g><title>all (2321 samples, 100.00%)</title><rect x="0.0" y="304" width="1400.0" height="15" fill="hsl(47,76%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="316">all</text>
+</g>
+<g><title>[libc.so.6] (2319 samples, 99.91%)</title><rect x="0.0" y="288" width="1398.8" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="300">[libc.so.6]</text>
+</g>
+<g><title>[libstdc++.so.6.0.36] (2317 samples, 99.83%)</title><rect x="0.0" y="272" width="1397.6" height="15" fill="hsl(25,86%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="284">[libstdc++.so.6.0.36]</text>
+</g>
+<g><title>peer::{anon}::runner::receive_loop (2317 samples, 99.83%)</title><rect x="0.0" y="256" width="1397.6" height="15" fill="hsl(34,86%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="268">peer::{anon}::runner::receive_loop</text>
+</g>
+<g><title>mdp::context::receive (312 samples, 13.44%)</title><rect x="0.0" y="240" width="188.2" height="15" fill="hsl(34,93%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="2.0" y="252">mdp::context::receive</text>
+</g>
+<g><title>mdp::buffer::buffer (31 samples, 1.34%)</title><rect x="0.0" y="224" width="18.7" height="15" fill="hsl(48,94%,60%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>operator_new (31 samples, 1.34%)</title><rect x="0.0" y="208" width="18.7" height="15" fill="hsl(38,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (31 samples, 1.34%)</title><rect x="0.0" y="192" width="18.7" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::context::impl::hand_out (37 samples, 1.59%)</title><rect x="18.7" y="224" width="22.3" height="15" fill="hsl(11,84%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::latency_set::record (34 samples, 1.46%)</title><rect x="18.7" y="208" width="20.5" height="15" fill="hsl(48,80%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::concurrent_histogram::record (34 samples, 1.46%)</title><rect x="18.7" y="192" width="20.5" height="15" fill="hsl(41,83%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::load (25 samples, 1.08%)</title><rect x="18.7" y="176" width="15.1" height="15" fill="hsl(28,92%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::context::impl::pop_done (3 samples, 0.13%)</title><rect x="41.0" y="224" width="1.8" height="15" fill="hsl(40,83%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::copy_payload (104 samples, 4.48%)</title><rect x="42.8" y="224" width="62.7" height="15" fill="hsl(12,94%,60%)" stroke="white" stroke-width="0.3"/>
+<text x="44.8" y="236">mdp::copy</text>
+</g>
+<g><title>[libc.so.6] (104 samples, 4.48%)</title><rect x="42.8" y="208" width="62.7" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="44.8" y="220">[libc.so.</text>
+</g>
+<g><title>mdp::spsc_ring&lt;&gt;::pass (4 samples, 0.17%)</title><rect x="105.6" y="224" width="2.4" height="15" fill="hsl(41,76%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::spsc_ring&lt;&gt;::peek (4 samples, 0.17%)</title><rect x="108.0" y="224" width="2.4" height="15" fill="hsl(12,80%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::vector&lt;&gt;::operator[] (2 samples, 0.09%)</title><rect x="108.0" y="208" width="1.2" height="15" fill="hsl(12,76%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::vector&lt;&gt;::size (2 samples, 0.09%)</title><rect x="108.0" y="192" width="1.2" height="15" fill="hsl(19,81%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::chrono::_V2::steady_clock::now (2 samples, 0.09%)</title><rect x="110.4" y="224" width="1.2" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>clock_gettime (2 samples, 0.09%)</title><rect x="110.4" y="208" width="1.2" height="15" fill="hsl(35,76%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__vdso_clock_gettime (2 samples, 0.09%)</title><rect x="110.4" y="192" width="1.2" height="15" fill="hsl(20,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::unique_lock&lt;&gt;::~unique_lock (3 samples, 0.13%)</title><rect x="111.6" y="224" width="1.8" height="15" fill="hsl(12,75%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::unique_lock&lt;&gt;::unlock (3 samples, 0.13%)</title><rect x="111.6" y="208" width="1.8" height="15" fill="hsl(36,84%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::unlock (3 samples, 0.13%)</title><rect x="111.6" y="192" width="1.8" height="15" fill="hsl(20,91%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_unlock (3 samples, 0.13%)</title><rect x="111.6" y="176" width="1.8" height="15" fill="hsl(44,90%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (3 samples, 0.13%)</title><rect x="111.6" y="160" width="1.8" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>wait_for_work&lt;&gt; (118 samples, 5.08%)</title><rect x="113.4" y="224" width="71.2" height="15" fill="hsl(41,70%,54%)" stroke="white" stroke-width="0.3"/>
+<text x="115.4" y="236">wait_for_w</text>
+</g>
+<g><title>mdp::spin_yield (51 samples, 2.20%)</title><rect x="113.4" y="208" width="30.8" height="15" fill="hsl(35,73%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::this_thread::yield (51 samples, 2.20%)</title><rect x="113.4" y="192" width="30.8" height="15" fill="hsl(46,71%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_yield (51 samples, 2.20%)</title><rect x="113.4" y="176" width="30.8" height="15" fill="hsl(44,92%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__sched_yield (46 samples, 1.98%)</title><rect x="113.4" y="160" width="27.7" height="15" fill="hsl(13,73%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>operator_call (21 samples, 0.90%)</title><rect x="144.2" y="208" width="12.7" height="15" fill="hsl(27,85%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::spsc_ring&lt;&gt;::unpassed (19 samples, 0.82%)</title><rect x="144.2" y="192" width="11.5" height="15" fill="hsl(30,93%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::load (19 samples, 0.82%)</title><rect x="144.2" y="176" width="11.5" height="15" fill="hsl(28,92%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::chrono::_V2::steady_clock::now (44 samples, 1.90%)</title><rect x="156.8" y="208" width="26.5" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>clock_gettime (36 samples, 1.55%)</title><rect x="156.8" y="192" width="21.7" height="15" fill="hsl(35,76%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__vdso_clock_gettime (34 samples, 1.46%)</title><rect x="156.8" y="176" width="20.5" height="15" fill="hsl(20,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>wait_for&lt;&gt; (2 samples, 0.09%)</title><rect x="183.4" y="208" width="1.2" height="15" fill="hsl(34,94%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>wait_for&lt;&gt; (2 samples, 0.09%)</title><rect x="183.4" y="192" width="1.2" height="15" fill="hsl(34,94%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>wait_until&lt;&gt; (2 samples, 0.09%)</title><rect x="183.4" y="176" width="1.2" height="15" fill="hsl(31,83%,53%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::cv_status_std::condition_variable::wait_until&lt;&gt; (2 samples, 0.09%)</title><rect x="183.4" y="160" width="1.2" height="15" fill="hsl(20,94%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::cv_status_std::condition_variable::__wait_until_impl&lt;&gt; (2 samples, 0.09%)</title><rect x="183.4" y="144" width="1.2" height="15" fill="hsl(28,83%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__condvar::wait_until (2 samples, 0.09%)</title><rect x="183.4" y="128" width="1.2" height="15" fill="hsl(14,90%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>pthread_cond_clockwait (2 samples, 0.09%)</title><rect x="183.4" y="112" width="1.2" height="15" fill="hsl(16,84%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>on_message (1998 samples, 86.08%)</title><rect x="188.2" y="240" width="1205.2" height="15" fill="hsl(24,80%,62%)" stroke="white" stroke-width="0.3"/>
+<text x="190.2" y="252">on_message</text>
+</g>
+<g><title>long_const&amp;_std::max&lt;&gt; (4 samples, 0.17%)</title><rect x="188.2" y="224" width="2.4" height="15" fill="hsl(13,94%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>note_size (12 samples, 0.52%)</title><rect x="190.6" y="224" width="7.2" height="15" fill="hsl(36,71%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::load (12 samples, 0.52%)</title><rect x="190.6" y="208" width="7.2" height="15" fill="hsl(28,92%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>now_ns (7 samples, 0.30%)</title><rect x="197.8" y="224" width="4.2" height="15" fill="hsl(12,94%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::chrono::_V2::steady_clock::now (7 samples, 0.30%)</title><rect x="197.8" y="208" width="4.2" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>clock_gettime (7 samples, 0.30%)</title><rect x="197.8" y="192" width="4.2" height="15" fill="hsl(35,76%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__vdso_clock_gettime (7 samples, 0.30%)</title><rect x="197.8" y="176" width="4.2" height="15" fill="hsl(20,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::id_table&lt;&gt;::take (19 samples, 0.82%)</title><rect x="202.1" y="224" width="11.5" height="15" fill="hsl(18,72%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::optional&lt;&gt;::optional&lt;&gt; (17 samples, 0.73%)</title><rect x="202.1" y="208" width="10.3" height="15" fill="hsl(25,71%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Optional_base&lt;&gt;::_Optional_base&lt;&gt; (17 samples, 0.73%)</title><rect x="202.1" y="192" width="10.3" height="15" fill="hsl(29,76%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Optional_payload&lt;&gt;::_Optional_payload_base&lt;&gt; (17 samples, 0.73%)</title><rect x="202.1" y="176" width="10.3" height="15" fill="hsl(35,84%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Optional_payload_base&lt;&gt;::_Optional_payload_base&lt;&gt; (17 samples, 0.73%)</title><rect x="202.1" y="160" width="10.3" height="15" fill="hsl(15,79%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Optional_payload_base&lt;&gt;::_Storage&lt;&gt;::_Storage&lt;&gt; (17 samples, 0.73%)</title><rect x="202.1" y="144" width="10.3" height="15" fill="hsl(42,92%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::room_gate::release (10 samples, 0.43%)</title><rect x="213.5" y="224" width="6.0" height="15" fill="hsl(38,71%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::room_gate::pass (2 samples, 0.09%)</title><rect x="213.5" y="208" width="1.2" height="15" fill="hsl(41,83%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::scoped_lock&lt;&gt;::scoped_lock (2 samples, 0.09%)</title><rect x="213.5" y="192" width="1.2" height="15" fill="hsl(27,72%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::lock (2 samples, 0.09%)</title><rect x="213.5" y="176" width="1.2" height="15" fill="hsl(10,70%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_lock (2 samples, 0.09%)</title><rect x="213.5" y="160" width="1.2" height="15" fill="hsl(44,94%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>pthread_mutex_lock (2 samples, 0.09%)</title><rect x="213.5" y="144" width="1.2" height="15" fill="hsl(42,88%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::atomic&lt;&gt;::load (3 samples, 0.13%)</title><rect x="214.7" y="208" width="1.8" height="15" fill="hsl(33,74%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::load (3 samples, 0.13%)</title><rect x="214.7" y="192" width="1.8" height="15" fill="hsl(28,92%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::condition_variable::notify_one (5 samples, 0.22%)</title><rect x="216.5" y="208" width="3.0" height="15" fill="hsl(36,72%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__condvar::notify_one (5 samples, 0.22%)</title><rect x="216.5" y="192" width="3.0" height="15" fill="hsl(28,80%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_cond_signal (5 samples, 0.22%)</title><rect x="216.5" y="176" width="3.0" height="15" fill="hsl(18,79%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>pthread_cond_signal (5 samples, 0.22%)</title><rect x="216.5" y="160" width="3.0" height="15" fill="hsl(30,84%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::verifier::check (1773 samples, 76.39%)</title><rect x="219.6" y="224" width="1069.5" height="15" fill="hsl(20,94%,55%)" stroke="white" stroke-width="0.3"/>
+<text x="221.6" y="236">peer::verifier::check</text>
+</g>
+<g><title>peer::payload::check (1770 samples, 76.26%)</title><rect x="219.6" y="208" width="1067.6" height="15" fill="hsl(24,74%,57%)" stroke="white" stroke-width="0.3"/>
+<text x="221.6" y="220">peer::payload::check</text>
+</g>
+<g><title>fill_ok (606 samples, 26.11%)</title><rect x="219.6" y="192" width="365.5" height="15" fill="hsl(19,78%,54%)" stroke="white" stroke-width="0.3"/>
+<text x="221.6" y="204">fill_ok</text>
+</g>
+<g><title>fill_word (195 samples, 8.40%)</title><rect x="219.6" y="176" width="117.6" height="15" fill="hsl(25,82%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="221.6" y="188">fill_word</text>
+</g>
+<g><title>mix (195 samples, 8.40%)</title><rect x="219.6" y="160" width="117.6" height="15" fill="hsl(27,73%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="221.6" y="172">mix</text>
+</g>
+<g><title>get64 (377 samples, 16.24%)</title><rect x="337.2" y="176" width="227.4" height="15" fill="hsl(23,72%,56%)" stroke="white" stroke-width="0.3"/>
+<text x="339.2" y="188">get64</text>
+</g>
+<g><title>get64 (4 samples, 0.17%)</title><rect x="585.1" y="192" width="2.4" height="15" fill="hsl(23,72%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::payload::crc32 (1142 samples, 49.20%)</title><rect x="587.5" y="192" width="688.8" height="15" fill="hsl(29,91%,52%)" stroke="white" stroke-width="0.3"/>
+<text x="589.5" y="204">peer::payload::crc32</text>
+</g>
+<g><title>peer::payload::{anon}::payload_crc (18 samples, 0.78%)</title><rect x="1276.3" y="192" width="10.9" height="15" fill="hsl(26,77%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::payload::crc32 (18 samples, 0.78%)</title><rect x="1276.3" y="176" width="10.9" height="15" fill="hsl(29,91%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::verifier::judge (100 samples, 4.31%)</title><rect x="1289.0" y="224" width="60.3" height="15" fill="hsl(23,84%,62%)" stroke="white" stroke-width="0.3"/>
+<text x="1291.0" y="236">peer::ver</text>
+</g>
+<g><title>mark_seen (79 samples, 3.40%)</title><rect x="1289.0" y="208" width="47.7" height="15" fill="hsl(23,80%,63%)" stroke="white" stroke-width="0.3"/>
+<text x="1291.0" y="220">mark_se</text>
+</g>
+<g><title>std::set&lt;&gt;::contains (26 samples, 1.12%)</title><rect x="1289.0" y="192" width="15.7" height="15" fill="hsl(28,88%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::find (26 samples, 1.12%)</title><rect x="1289.0" y="176" width="15.7" height="15" fill="hsl(19,85%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_lower_bound (26 samples, 1.12%)</title><rect x="1289.0" y="160" width="15.7" height="15" fill="hsl(29,81%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_S_right (17 samples, 0.73%)</title><rect x="1289.0" y="144" width="10.3" height="15" fill="hsl(27,82%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::set&lt;&gt;::erase[abi:cxx11] (16 samples, 0.69%)</title><rect x="1304.7" y="192" width="9.7" height="15" fill="hsl(10,84%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::erase[abi:cxx11] (16 samples, 0.69%)</title><rect x="1304.7" y="176" width="9.7" height="15" fill="hsl(26,72%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_erase_aux (16 samples, 0.69%)</title><rect x="1304.7" y="160" width="9.7" height="15" fill="hsl(23,73%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_drop_node (12 samples, 0.52%)</title><rect x="1304.7" y="144" width="7.2" height="15" fill="hsl(47,70%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_put_node (12 samples, 0.52%)</title><rect x="1304.7" y="128" width="7.2" height="15" fill="hsl(45,78%,53%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::allocator_traits&lt;&gt;::deallocate (12 samples, 0.52%)</title><rect x="1304.7" y="112" width="7.2" height="15" fill="hsl(35,93%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::allocator&lt;&gt;::deallocate (12 samples, 0.52%)</title><rect x="1304.7" y="96" width="7.2" height="15" fill="hsl(25,71%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__new_allocator&lt;&gt;::deallocate (12 samples, 0.52%)</title><rect x="1304.7" y="80" width="7.2" height="15" fill="hsl(43,92%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (9 samples, 0.39%)</title><rect x="1304.7" y="64" width="5.4" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>cfree (3 samples, 0.13%)</title><rect x="1310.1" y="64" width="1.8" height="15" fill="hsl(46,82%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__rb_tree::_Node_traits&lt;&gt;::_S_rebalance_for_erase (4 samples, 0.17%)</title><rect x="1311.9" y="144" width="2.4" height="15" fill="hsl(19,86%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree_rebalance_for_erase (4 samples, 0.17%)</title><rect x="1311.9" y="128" width="2.4" height="15" fill="hsl(28,75%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::set&lt;&gt;::insert (37 samples, 1.59%)</title><rect x="1314.3" y="192" width="22.3" height="15" fill="hsl(11,71%,60%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::pair&lt;&gt;_std::_Rb_tree&lt;&gt;::_M_insert_unique&lt;&gt; (37 samples, 1.59%)</title><rect x="1314.3" y="176" width="22.3" height="15" fill="hsl(16,78%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_get_insert_unique_pos (11 samples, 0.47%)</title><rect x="1314.3" y="160" width="6.6" height="15" fill="hsl(34,87%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_S_right (4 samples, 0.17%)</title><rect x="1314.3" y="144" width="2.4" height="15" fill="hsl(27,82%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree_iterator&lt;&gt;_std::_Rb_tree&lt;&gt;::_M_insert_&lt;&gt; (26 samples, 1.12%)</title><rect x="1321.0" y="160" width="15.7" height="15" fill="hsl(36,82%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree_node&lt;&gt;*_std::_Rb_tree&lt;&gt;::_Alloc_node::operator_call&lt;&gt; (19 samples, 0.82%)</title><rect x="1321.0" y="144" width="11.5" height="15" fill="hsl(39,74%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree_node&lt;&gt;*_std::_Rb_tree&lt;&gt;::_M_create_node&lt;&gt; (19 samples, 0.82%)</title><rect x="1321.0" y="128" width="11.5" height="15" fill="hsl(14,77%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree&lt;&gt;::_M_get_node (19 samples, 0.82%)</title><rect x="1321.0" y="112" width="11.5" height="15" fill="hsl(33,72%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::allocator_traits&lt;&gt;::allocate (19 samples, 0.82%)</title><rect x="1321.0" y="96" width="11.5" height="15" fill="hsl(36,75%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::allocator&lt;&gt;::allocate (19 samples, 0.82%)</title><rect x="1321.0" y="80" width="11.5" height="15" fill="hsl(14,84%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__new_allocator&lt;&gt;::allocate (19 samples, 0.82%)</title><rect x="1321.0" y="64" width="11.5" height="15" fill="hsl(16,70%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>operator_new (19 samples, 0.82%)</title><rect x="1321.0" y="48" width="11.5" height="15" fill="hsl(38,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (17 samples, 0.73%)</title><rect x="1321.0" y="32" width="10.3" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>malloc (2 samples, 0.09%)</title><rect x="1331.2" y="32" width="1.2" height="15" fill="hsl(49,79%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__rb_tree::_Node_traits&lt;&gt;::_S_insert_and_rebalance (7 samples, 0.30%)</title><rect x="1332.4" y="144" width="4.2" height="15" fill="hsl(16,72%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Rb_tree_insert_and_rebalance (7 samples, 0.30%)</title><rect x="1332.4" y="128" width="4.2" height="15" fill="hsl(31,78%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::verifier::hash (3 samples, 0.13%)</title><rect x="1336.7" y="208" width="1.8" height="15" fill="hsl(31,78%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::scoped_lock&lt;&gt;::scoped_lock (8 samples, 0.34%)</title><rect x="1338.5" y="208" width="4.8" height="15" fill="hsl(27,72%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::lock (8 samples, 0.34%)</title><rect x="1338.5" y="192" width="4.8" height="15" fill="hsl(10,70%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_lock (5 samples, 0.22%)</title><rect x="1338.5" y="176" width="3.0" height="15" fill="hsl(44,94%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>pthread_mutex_lock (5 samples, 0.22%)</title><rect x="1338.5" y="160" width="3.0" height="15" fill="hsl(42,88%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::scoped_lock&lt;&gt;::~scoped_lock (6 samples, 0.26%)</title><rect x="1343.3" y="208" width="3.6" height="15" fill="hsl(35,85%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::unlock (6 samples, 0.26%)</title><rect x="1343.3" y="192" width="3.6" height="15" fill="hsl(20,91%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_unlock (6 samples, 0.26%)</title><rect x="1343.3" y="176" width="3.6" height="15" fill="hsl(44,90%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (6 samples, 0.26%)</title><rect x="1343.3" y="160" width="3.6" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::{anon}::runner::sample_series (24 samples, 1.03%)</title><rect x="1349.3" y="224" width="14.5" height="15" fill="hsl(23,87%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>now_ns (9 samples, 0.39%)</title><rect x="1349.3" y="208" width="5.4" height="15" fill="hsl(12,94%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::chrono::_V2::steady_clock::now (9 samples, 0.39%)</title><rect x="1349.3" y="192" width="5.4" height="15" fill="hsl(24,75%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>clock_gettime (9 samples, 0.39%)</title><rect x="1349.3" y="176" width="5.4" height="15" fill="hsl(35,76%,61%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__vdso_clock_gettime (9 samples, 0.39%)</title><rect x="1349.3" y="160" width="5.4" height="15" fill="hsl(20,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::operator+= (7 samples, 0.30%)</title><rect x="1363.8" y="224" width="4.2" height="15" fill="hsl(14,85%,60%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::operator= (12 samples, 0.52%)</title><rect x="1368.0" y="224" width="7.2" height="15" fill="hsl(19,76%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__atomic_base&lt;&gt;::store (12 samples, 0.52%)</title><rect x="1368.0" y="208" width="7.2" height="15" fill="hsl(21,71%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::scoped_lock&lt;&gt;::scoped_lock (10 samples, 0.43%)</title><rect x="1375.3" y="224" width="6.0" height="15" fill="hsl(27,72%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::lock (10 samples, 0.43%)</title><rect x="1375.3" y="208" width="6.0" height="15" fill="hsl(10,70%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_lock (10 samples, 0.43%)</title><rect x="1375.3" y="192" width="6.0" height="15" fill="hsl(44,94%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>pthread_mutex_lock (10 samples, 0.43%)</title><rect x="1375.3" y="176" width="6.0" height="15" fill="hsl(42,88%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::scoped_lock&lt;&gt;::~scoped_lock (4 samples, 0.17%)</title><rect x="1381.3" y="224" width="2.4" height="15" fill="hsl(35,85%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::mutex::unlock (4 samples, 0.17%)</title><rect x="1381.3" y="208" width="2.4" height="15" fill="hsl(20,91%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>__gthread_mutex_unlock (4 samples, 0.17%)</title><rect x="1381.3" y="192" width="2.4" height="15" fill="hsl(44,90%,64%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (4 samples, 0.17%)</title><rect x="1381.3" y="176" width="2.4" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::unordered_map&lt;&gt;::operator[] (2 samples, 0.09%)</title><rect x="1383.7" y="224" width="1.2" height="15" fill="hsl(35,74%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__detail::_Map_base&lt;&gt;::operator[] (2 samples, 0.09%)</title><rect x="1383.7" y="208" width="1.2" height="15" fill="hsl(28,93%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Hashtable&lt;&gt;::_M_find_node (2 samples, 0.09%)</title><rect x="1383.7" y="192" width="1.2" height="15" fill="hsl(23,93%,52%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::_Hashtable&lt;&gt;::_M_find_before_node (2 samples, 0.09%)</title><rect x="1383.7" y="176" width="1.2" height="15" fill="hsl(17,73%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::__detail::_Hash_node_base*_std::_Hashtable&lt;&gt;::_M_find_before_node_tr&lt;&gt; (2 samples, 0.09%)</title><rect x="1383.7" y="160" width="1.2" height="15" fill="hsl(41,74%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::vector&lt;&gt;::clear (7 samples, 0.30%)</title><rect x="1393.4" y="240" width="4.2" height="15" fill="hsl(13,75%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>std::vector&lt;&gt;::_M_erase_at_end (7 samples, 0.30%)</title><rect x="1393.4" y="224" width="4.2" height="15" fill="hsl(34,91%,65%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (7 samples, 0.30%)</title><rect x="1393.4" y="208" width="4.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (7 samples, 0.30%)</title><rect x="1393.4" y="192" width="4.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::_Destroy&lt;&gt; (7 samples, 0.30%)</title><rect x="1393.4" y="176" width="4.2" height="15" fill="hsl(25,90%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>void_std::destroy_at&lt;&gt; (7 samples, 0.30%)</title><rect x="1393.4" y="160" width="4.2" height="15" fill="hsl(27,86%,54%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::received_message::~received_message (7 samples, 0.30%)</title><rect x="1393.4" y="144" width="4.2" height="15" fill="hsl(36,76%,59%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::buffer::~buffer (7 samples, 0.30%)</title><rect x="1393.4" y="128" width="4.2" height="15" fill="hsl(28,75%,62%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::buffer::give_back (7 samples, 0.30%)</title><rect x="1393.4" y="112" width="4.2" height="15" fill="hsl(26,89%,55%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>[libc.so.6] (7 samples, 0.30%)</title><rect x="1393.4" y="96" width="4.2" height="15" fill="hsl(27,89%,63%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>peer::{anon}::runner::sample_series (2 samples, 0.09%)</title><rect x="1398.8" y="288" width="1.2" height="15" fill="hsl(23,87%,56%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::context::stats_snapshot (2 samples, 0.09%)</title><rect x="1398.8" y="272" width="1.2" height="15" fill="hsl(29,92%,57%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::recovery_set::summary (2 samples, 0.09%)</title><rect x="1398.8" y="256" width="1.2" height="15" fill="hsl(11,78%,58%)" stroke="white" stroke-width="0.3"/>
+</g>
+<g><title>mdp::concurrent_histogram::snapshot (2 samples, 0.09%)</title><rect x="1398.8" y="240" width="1.2" height="15" fill="hsl(44,91%,60%)" stroke="white" stroke-width="0.3"/>
+</g>
+</svg>
