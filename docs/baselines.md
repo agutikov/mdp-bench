@@ -57,7 +57,7 @@ One connection a pair, one thread. With no flags: a call a frame, reads of 64 Ki
 | `--rcvbuf B`, `--sndbuf B` | 4 MiB | socket buffers |
 | `--reassembly-limit B` | 64 MiB | bytes of incomplete messages kept |
 
-The sender's socket is connected to its destination and the receiver reads before it waits. **The tuned set**: `--batch 248 --gso 62 --gro true` (the datagram is chosen by `--chunk`; 8 KiB at most in the comparison, 64000 B in a row of its own).
+The sender's socket is connected to its destination and the receiver reads before it waits. **The tuned set**: `--batch 248 --gso 62 --gro true`; for messages of 1 MiB the datagram of `--chunk 64000` with `--batch 16` (the receive buffer of 4 MiB holds 65 such datagrams, a call of more loses them, and a datagram that large is not cut by the kernel). `--chunk` is the datagram's payload: 8 KiB in the comparison's main rows. The messages a call holds are at most `--batch` and at most 16 MiB.
 
 ### `sctp_msg`
 

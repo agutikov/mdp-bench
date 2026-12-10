@@ -1,0 +1,8890 @@
+{
+ "schema": 1,
+ "fingerprint": {
+  "kernel": "Linux 7.3.4-3-MANJARO x86_64",
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "iperf": "iperf version 2.2.1 (4 Nov 2024) pthreads",
+  "iperf3": "iperf 3.22 (cJSON 1.7.15)",
+  "sctp": "4 759816\t1013089\t1519632",
+  "rmem_max": "4194304",
+  "wmem_max": "4194304",
+  "send_cpus": [
+   2,
+   6,
+   8,
+   10
+  ],
+  "recv_cpus": [
+   4,
+   12,
+   14
+  ],
+  "state": {
+   "ac_online": true,
+   "platform_profile": "performance",
+   "governor": {
+    "performance": 7
+   },
+   "orientation_only": false,
+   "reasons": [],
+   "load": [
+    0.77,
+    1.15,
+    1.31
+   ],
+   "time": "2026-12-10T09:54:29"
+  }
+ },
+ "rounds": 3,
+ "seconds": 3.0,
+ "warmup": 1.0,
+ "sizes": [
+  1024,
+  4096,
+  65536,
+  1048576
+ ],
+ "revisions": {
+  "mdp": "95031c60e62718f43e775f6ed7fb8ef078fe7e4c",
+  "bench": "a6749ddb7eacec4535f6730b92269edd00c8b3af"
+ },
+ "before": {
+  "bench": "d0026b9205fb627a5fdaab840c2e33f6331a9cb5",
+  "tag": "mdp-ladder-raw"
+ },
+ "library_cpus": "2,4,6,8",
+ "baseline_cpus": "2 (sender), 4 (receiver)",
+ "cases": [
+  {
+   "key": "mdp-calls-sendrecv-1024",
+   "size": 1024,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: send(), poll_events(), receive()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 4654630.0,
+     "send_ns": 415.03999999999996,
+     "recv_ns": 421.764,
+     "threads": {
+      "sender/app": 214.517,
+      "sender/mdp-engine": 200.523,
+      "receiver/app": 214.215,
+      "receiver/mdp-engine": 207.549
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0245195,
+       "send": 0.999925
+      },
+      "receiver": {
+       "receive": 0.0412715
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1024,
+      "placed": 1024,
+      "out": 1024,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 18650598,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 4.76634112,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.022753456221198145,
+     "load": [
+      0.77,
+      1.15,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 4734260.0,
+     "send_ns": 405.914,
+     "recv_ns": 415.315,
+     "threads": {
+      "sender/app": 209.425,
+      "sender/mdp-engine": 196.489,
+      "receiver/app": 210.078,
+      "receiver/mdp-engine": 205.237
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0204934,
+       "send": 1
+      },
+      "receiver": {
+       "receive": 0.0337573
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1024,
+      "placed": 1024,
+      "out": 1024,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 18906110,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 4.84788224,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.018894009216589853,
+     "load": [
+      1.15,
+      1.24,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 4850590.0,
+     "send_ns": 395.953,
+     "recv_ns": 404.477,
+     "threads": {
+      "sender/app": 204.137,
+      "sender/mdp-engine": 191.816,
+      "receiver/app": 204.143,
+      "receiver/mdp-engine": 200.334
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0194576,
+       "send": 0.999959
+      },
+      "receiver": {
+       "receive": 0.0396026
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1024,
+      "placed": 1024,
+      "out": 1024,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 19419972,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 4.96700416,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      0.88,
+      1.19,
+      1.3
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-batch-1024",
+   "size": 1024,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: claim(), commit(), completed(); take(), release()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 4933440.0,
+     "send_ns": 390.26199999999994,
+     "recv_ns": 398.40200000000004,
+     "threads": {
+      "sender/app": 201.259,
+      "sender/mdp-engine": 189.003,
+      "receiver/app": 202.365,
+      "receiver/mdp-engine": 196.037
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.0161281,
+       "commit": 0.0161281,
+       "completed": 0.0156084
+      },
+      "receiver": {
+       "release": 0.279606,
+       "take": 0.279606
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1024,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 19684938,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 5.05184256,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.02,
+      1.2,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 5261620.0,
+     "send_ns": 331.68,
+     "recv_ns": 370.589,
+     "threads": {
+      "sender/app": 154.222,
+      "sender/mdp-engine": 177.458,
+      "receiver/app": 184.579,
+      "receiver/mdp-engine": 186.01
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.0161305,
+       "commit": 0.0161305,
+       "completed": 0.0113867
+      },
+      "receiver": {
+       "release": 0.327383,
+       "take": 0.327383
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1024,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 20764234,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 5.38789888,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.05,
+      1.22,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 5253430.0,
+     "send_ns": 303.536,
+     "recv_ns": 354.382,
+     "threads": {
+      "sender/app": 125.494,
+      "sender/mdp-engine": 178.042,
+      "receiver/app": 168.602,
+      "receiver/mdp-engine": 185.78
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.016127,
+       "commit": 0.016127,
+       "completed": 0.0110834
+      },
+      "receiver": {
+       "release": 0.289867,
+       "take": 0.289867
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1024,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1024,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 20782896,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1024",
+      "--window",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 5.37951232,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.04,
+      1.22,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-consume-1024",
+   "size": 1024,
+   "group": "mdp",
+   "label": "MDP, mdp_peer consuming (neither side writes or reads the payload)",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 3036038.9246940087,
+     "send_ns": 932.6756691420328,
+     "recv_ns": 329.0394958158943,
+     "threads": {
+      "sender/mdp_peer": 0.14961966492459153,
+      "sender/mdp-engine": 309.9559048008208,
+      "sender/peer-evt": 314.3485587352962,
+      "sender/peer-rx": 0.02541523666737258,
+      "sender/peer-gen": 308.19617070432383,
+      "receiver/mdp_peer": 0.1274110918753065,
+      "receiver/mdp-engine": 193.40172127401067,
+      "receiver/peer-evt": 0.025746719705422968,
+      "receiver/peer-rx": 135.48461673030295
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:39024",
+      "--dest",
+      "127.0.0.1:55228",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 3.1089038588866647,
+     "round": 1,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.26,
+      1.25,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3043082.7055531326,
+     "send_ns": 863.5497296671723,
+     "recv_ns": 361.41507781599114,
+     "threads": {
+      "sender/mdp_peer": 0.1897634104873361,
+      "sender/mdp-engine": 295.4077092586736,
+      "sender/peer-evt": 266.0797982298727,
+      "sender/peer-rx": 0.03967360595951739,
+      "sender/peer-gen": 301.8327851621791,
+      "receiver/mdp_peer": 0.1801241441676445,
+      "receiver/mdp-engine": 219.5893447988829,
+      "receiver/peer-evt": 0.03875489830496503,
+      "receiver/peer-rx": 141.6068539746356
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:52383",
+      "--dest",
+      "127.0.0.1:47764",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 3.116116690486408,
+     "round": 2,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.19,
+      1.25,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3352737.18640725,
+     "send_ns": 783.9957111752612,
+     "recv_ns": 305.2526567326308,
+     "threads": {
+      "sender/mdp_peer": 0.14330930872694064,
+      "sender/mdp-engine": 262.37918251141554,
+      "sender/peer-evt": 252.06068630939836,
+      "sender/peer-rx": 0.04768247421802355,
+      "sender/peer-gen": 269.3648505715024,
+      "receiver/mdp_peer": 0.15017597348861997,
+      "receiver/mdp-engine": 179.1256968259983,
+      "receiver/peer-evt": 0.05910655319905944,
+      "receiver/peer-rx": 125.91767737994485
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:46268",
+      "--dest",
+      "127.0.0.1:34831",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 3.433202878881024,
+     "round": 3,
+     "busy_before": 0.028110599078341014,
+     "load": [
+      1.19,
+      1.25,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-writing-1024",
+   "size": 1024,
+   "group": "mdp",
+   "label": "MDP, mdp_peer writing and checking the payload",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 1262373.966715008,
+     "send_ns": 1678.7542713717078,
+     "recv_ns": 1428.5932539481896,
+     "threads": {
+      "sender/mdp_peer": 0.28234653900111767,
+      "sender/mdp-engine": 559.3665535548922,
+      "sender/peer-evt": 342.1940330108804,
+      "sender/peer-rx": 0.10375686266893283,
+      "sender/peer-gen": 776.8075814042651,
+      "receiver/mdp_peer": 0.2779466031478604,
+      "receiver/mdp-engine": 668.8345294758789,
+      "receiver/peer-evt": 0.08904435931746792,
+      "receiver/peer-rx": 759.3917335098455
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:49522",
+      "--dest",
+      "127.0.0.1:45898",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 1.2926709419161682,
+     "round": 1,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.43,
+      1.29,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1296863.0385793198,
+     "send_ns": 1910.1891374456727,
+     "recv_ns": 1132.972096452355,
+     "threads": {
+      "sender/mdp_peer": 0.2195237041155065,
+      "sender/mdp-engine": 419.04513322048115,
+      "sender/peer-evt": 736.2999761122495,
+      "sender/peer-rx": 0.1766254207631853,
+      "sender/peer-gen": 754.4478789880633,
+      "receiver/mdp_peer": 0.3129456589882842,
+      "receiver/mdp-engine": 366.49708862725873,
+      "receiver/peer-evt": 0.17635553100316917,
+      "receiver/peer-rx": 765.9857066351047
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:39883",
+      "--dest",
+      "127.0.0.1:41243",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 1.3279877515052234,
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.09,
+      1.23,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1294802.5891553583,
+     "send_ns": 1833.1491748374328,
+     "recv_ns": 1175.0516302182255,
+     "threads": {
+      "sender/mdp_peer": 0.34435581940256765,
+      "sender/mdp-engine": 446.68290762803423,
+      "sender/peer-evt": 627.8534251556817,
+      "sender/peer-rx": 0.1273444432941489,
+      "sender/peer-gen": 758.14114179102,
+      "receiver/mdp_peer": 0.3884731959357871,
+      "receiver/mdp-engine": 420.56184150670174,
+      "receiver/peer-evt": 0.12874202335868462,
+      "receiver/peer-rx": 753.9725734922292
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "1KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:47514",
+      "--dest",
+      "127.0.0.1:34261",
+      "--size",
+      "1024",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "4096"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1024,
+     "window": 4096,
+     "pattern": "uni",
+     "gbytes": 1.3258778512950868,
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.46,
+      1.31,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-consume-1024",
+   "size": 1024,
+   "group": "tcp",
+   "label": "tcp_framed as it was, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 612949.2834142521,
+     "gbytes": 0.6276600662161942,
+     "send_ns": 1087.9784976150183,
+     "recv_ns": 1200.132260560625,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.65,
+      1.34,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 609419.1727944389,
+     "gbytes": 0.6240452329415054,
+     "send_ns": 1100.24190359886,
+     "recv_ns": 1224.511094676403,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.29,
+      1.27,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 614846.5843599496,
+     "gbytes": 0.6296029023845884,
+     "send_ns": 1092.2051160641552,
+     "recv_ns": 1213.2915824683082,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.6,
+      1.34,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-consume-1024",
+   "size": 1024,
+   "group": "udp",
+   "label": "udp_mmsg as it was, consume, datagrams of 1024 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1123854.448340956,
+     "gbytes": 1.1508269551011387,
+     "send_ns": 525.2568995600476,
+     "recv_ns": 817.409255402068,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.52,
+      1.32,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1105278.6959772627,
+     "gbytes": 1.131805384680717,
+     "send_ns": 529.927869547114,
+     "recv_ns": 817.7307357541094,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.35,
+      1.28,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1107799.1666994228,
+     "gbytes": 1.1343863467002089,
+     "send_ns": 529.8952909620579,
+     "recv_ns": 822.405757163591,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.63,
+      1.35,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-consume-1024",
+   "size": 1024,
+   "group": "tcp",
+   "label": "tcp_framed tuned, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 10139746.533248711,
+     "gbytes": 10.38310045004668,
+     "send_ns": 87.46745345938878,
+     "recv_ns": 72.96383430808515,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.51,
+      1.32,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10309164.624960914,
+     "gbytes": 10.556584575959976,
+     "send_ns": 88.09321251704209,
+     "recv_ns": 71.54120965642325,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.37,
+      1.29,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10064984.358855108,
+     "gbytes": 10.30654398346763,
+     "send_ns": 89.95300931215971,
+     "recv_ns": 71.74171285165599,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.53,
+      1.34,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-consume-1024",
+   "size": 1024,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 1024 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 7214280.468731382,
+     "gbytes": 7.387423199980935,
+     "send_ns": 126.53385339098368,
+     "recv_ns": 95.11923495333367,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.63,
+      1.35,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 7199138.596196095,
+     "gbytes": 7.371917922504802,
+     "send_ns": 127.01793276016825,
+     "recv_ns": 94.98876705686105,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.42,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 7208976.014771399,
+     "gbytes": 7.381991439125913,
+     "send_ns": 126.45920194184616,
+     "recv_ns": 95.36937834523704,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.65,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-consume-1024",
+   "size": 1024,
+   "group": "sctp",
+   "label": "sctp_msg, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1375954.0371176465,
+     "gbytes": 1.4089769340084701,
+     "send_ns": 516.4163620092455,
+     "recv_ns": 440.8222277538418,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0049261083743842304,
+     "load": [
+      1.53,
+      1.34,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1179304.2819432386,
+     "gbytes": 1.2076075847098764,
+     "send_ns": 613.2576190244545,
+     "recv_ns": 506.68911412062283,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.01922241644154881,
+     "load": [
+      1.2,
+      1.4,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1371483.8875746736,
+     "gbytes": 1.4043995008764658,
+     "send_ns": 517.2869547216985,
+     "recv_ns": 443.84333007764764,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.62,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-verified-1024",
+   "size": 1024,
+   "group": "tcp",
+   "label": "tcp_framed as it was, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 480190.8694653874,
+     "gbytes": 0.4917154503325567,
+     "send_ns": 1558.0195758691434,
+     "recv_ns": 1559.440460982659,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.51,
+      1.35,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 480254.47522858315,
+     "gbytes": 0.49178058263406915,
+     "send_ns": 1547.085943203446,
+     "recv_ns": 1590.6060467626114,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.09,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 479833.41234429483,
+     "gbytes": 0.4913494142405579,
+     "send_ns": 1559.5011066430213,
+     "recv_ns": 1608.8453780851914,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.75,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-verified-1024",
+   "size": 1024,
+   "group": "udp",
+   "label": "udp_mmsg as it was, verified, datagrams of 1024 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 745748.0237850258,
+     "gbytes": 0.7636459763558664,
+     "send_ns": 1016.1664524700067,
+     "recv_ns": 907.3331176880483,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.018433179723502304,
+     "load": [
+      1.47,
+      1.34,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 740412.4683851226,
+     "gbytes": 0.7581823676263656,
+     "send_ns": 1028.347649337907,
+     "recv_ns": 911.0268773394804,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.018894009216589853,
+     "load": [
+      1.16,
+      1.38,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 742330.0053814308,
+     "gbytes": 0.7601459255105852,
+     "send_ns": 1020.3175551872012,
+     "recv_ns": 912.2086306646366,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=32;chunk=1024;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.85,
+      1.44,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-verified-1024",
+   "size": 1024,
+   "group": "tcp",
+   "label": "tcp_framed tuned, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1724954.4088420996,
+     "gbytes": 1.76635331465431,
+     "send_ns": 567.2721588413722,
+     "recv_ns": 517.7302606057725,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.47,
+      1.34,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1721799.4708826966,
+     "gbytes": 1.7631226581838813,
+     "send_ns": 568.191670075419,
+     "recv_ns": 519.6257213567071,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.14,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1729795.7255212695,
+     "gbytes": 1.77131082293378,
+     "send_ns": 565.3815264697487,
+     "recv_ns": 517.1114258841675,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.87,
+      1.46,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-verified-1024",
+   "size": 1024,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 1024 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1625976.645723337,
+     "gbytes": 1.6650000852206972,
+     "send_ns": 603.5969846750442,
+     "recv_ns": 535.7581281389917,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.51,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1625737.775396127,
+     "gbytes": 1.664755482005634,
+     "send_ns": 603.7950513887922,
+     "recv_ns": 533.561367721923,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.023060675883256523,
+     "load": [
+      1.2,
+      1.38,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1624027.4945737028,
+     "gbytes": 1.6630041544434717,
+     "send_ns": 604.4068195215192,
+     "recv_ns": 532.8299337588521,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "1024",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=udp;batch=248;chunk=1024;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.96,
+      1.48,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-verified-1024",
+   "size": 1024,
+   "group": "sctp",
+   "label": "sctp_msg, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 811396.747447082,
+     "gbytes": 0.8308702693858119,
+     "send_ns": 1021.4866003352175,
+     "recv_ns": 1064.346141778994,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.58,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 811452.8507053616,
+     "gbytes": 0.8309277191222902,
+     "send_ns": 1024.1898846869528,
+     "recv_ns": 922.6671907663435,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.25,
+      1.38,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 812951.56767028,
+     "gbytes": 0.8324624052943668,
+     "send_ns": 1021.9841806957062,
+     "recv_ns": 923.1884263531626,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1024"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.96,
+      1.5,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-tcp-1024",
+   "size": 1024,
+   "group": "raw",
+   "label": "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 14036200.0,
+     "send_ns": 71.47376070446417,
+     "recv_ns": 51.51544484430254,
+     "recv_wait_rate": 12810100.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1024",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.3730688,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.62,
+      1.39,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 12953900.0,
+     "send_ns": 77.19065300797443,
+     "recv_ns": 52.51895594108837,
+     "recv_wait_rate": 12819200.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1024",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 13.2647936,
+     "round": 2,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.2,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 12910900.0,
+     "send_ns": 77.18927417918194,
+     "recv_ns": 50.879636120067914,
+     "recv_wait_rate": 12839400.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1024",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 13.2207616,
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.38,
+      1.29,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-mmsg-1024",
+   "size": 1024,
+   "group": "raw",
+   "label": "raw_mmsg: UDP_SEGMENT 62 datagrams a message and UDP_GRO, no payload (the ceiling of UDP)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 14447100.0,
+     "send_ns": 68.98270241086446,
+     "recv_ns": 52.30334463727641,
+     "recv_wait_rate": 15039000.0,
+     "loss_percent": 0.0002860804687142399,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "1044",
+      "--iov",
+      "64728",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.7938304,
+     "round": 1,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.47,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 14481600.0,
+     "send_ns": 69.50751298199094,
+     "recv_ns": 51.730071075998694,
+     "recv_wait_rate": 15012100.0,
+     "loss_percent": 0.0005707827714928253,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "1044",
+      "--iov",
+      "64728",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.8291584,
+     "round": 2,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.16,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 14478600.0,
+     "send_ns": 69.29053914052463,
+     "recv_ns": 51.05136281606478,
+     "recv_wait_rate": 15016700.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "1044",
+      "--iov",
+      "64728",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.8260864,
+     "round": 3,
+     "busy_before": 0.01814516129032257,
+     "load": [
+      1.31,
+      1.28,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-sendrecv-4096",
+   "size": 4096,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: send(), poll_events(), receive()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 2270060.0,
+     "send_ns": 813.985,
+     "recv_ns": 862.167,
+     "threads": {
+      "sender/app": 431.221,
+      "sender/mdp-engine": 382.764,
+      "receiver/app": 437.583,
+      "receiver/mdp-engine": 424.584
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0310523,
+       "send": 1.00006
+      },
+      "receiver": {
+       "receive": 0.0353983
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 4096,
+      "placed": 4096,
+      "out": 4096,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 9079098,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 9.29816576,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.39,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 2219210.0,
+     "send_ns": 813.637,
+     "recv_ns": 877.848,
+     "threads": {
+      "sender/app": 424.329,
+      "sender/mdp-engine": 389.308,
+      "receiver/app": 444.609,
+      "receiver/mdp-engine": 433.239
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0289714,
+       "send": 0.999815
+      },
+      "receiver": {
+       "receive": 0.0336676
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 4096,
+      "placed": 4096,
+      "out": 4096,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 8869288,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 9.08988416,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.009852216748768476,
+     "load": [
+      1.29,
+      1.38,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 2196820.0,
+     "send_ns": 832.438,
+     "recv_ns": 886.178,
+     "threads": {
+      "sender/app": 440.436,
+      "sender/mdp-engine": 392.002,
+      "receiver/app": 450.288,
+      "receiver/mdp-engine": 435.89
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.0308732,
+       "send": 0.999946
+      },
+      "receiver": {
+       "receive": 0.0373327
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 4096,
+      "placed": 4096,
+      "out": 4096,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 8837037,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096"
+     ],
+     "build": "main",
+     "gbytes": 8.99817472,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.33,
+      1.29,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-batch-4096",
+   "size": 4096,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: claim(), commit(), completed(); take(), release()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 2356330.0,
+     "send_ns": 624.288,
+     "recv_ns": 674.485,
+     "threads": {
+      "sender/app": 253.39,
+      "sender/mdp-engine": 370.898,
+      "receiver/app": 259.851,
+      "receiver/mdp-engine": 414.634
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.0161288,
+       "commit": 0.0161288,
+       "completed": 0.015877
+      },
+      "receiver": {
+       "release": 0.230933,
+       "take": 0.230933
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 4096,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 9387792,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 9.65152768,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.47,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 2234670.0,
+     "send_ns": 611.22,
+     "recv_ns": 668.867,
+     "threads": {
+      "sender/app": 226.306,
+      "sender/mdp-engine": 384.914,
+      "receiver/app": 230.588,
+      "receiver/mdp-engine": 438.279
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.0161308,
+       "commit": 0.0161306,
+       "completed": 0.0132969
+      },
+      "receiver": {
+       "release": 0.184257,
+       "take": 0.184257
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 4096,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 8969850,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 9.15320832,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.39,
+      1.4,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 2298710.0,
+     "send_ns": 508.62199999999996,
+     "recv_ns": 563.755,
+     "threads": {
+      "sender/app": 128.79,
+      "sender/mdp-engine": 379.832,
+      "receiver/app": 133.01,
+      "receiver/mdp-engine": 430.745
+     },
+     "calls": {
+      "sender": {
+       "claim": 0.0161281,
+       "commit": 0.0161281,
+       "completed": 0.00461056
+      },
+      "receiver": {
+       "release": 0.0388955,
+       "take": 0.0388953
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim(want)|batch_sender::commit(n)|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 4096,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 4096,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 9147356,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "4096",
+      "--window",
+      "1024",
+      "--block",
+      "4096",
+      "--send",
+      "claim",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 9.41551616,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.008928571428571428,
+     "load": [
+      1.57,
+      1.35,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-consume-4096",
+   "size": 4096,
+   "group": "mdp",
+   "label": "MDP, mdp_peer consuming (neither side writes or reads the payload)",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 1297083.2179603884,
+     "send_ns": 1108.7593501811207,
+     "recv_ns": 913.3954004815112,
+     "threads": {
+      "sender/mdp_peer": 1.0135027267405015,
+      "sender/mdp-engine": 492.7836901981621,
+      "sender/peer-evt": 258.13035462395106,
+      "sender/peer-rx": 0.26694387760175214,
+      "sender/peer-gen": 356.56485875466524,
+      "receiver/mdp_peer": 1.3533937748428726,
+      "receiver/mdp-engine": 473.66821672773847,
+      "receiver/peer-evt": 0.328277377975998,
+      "receiver/peer-rx": 438.0455126009538
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:56191",
+      "--dest",
+      "127.0.0.1:55571",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 5.312852860765751,
+     "round": 1,
+     "busy_before": 0.01906880661051962,
+     "load": [
+      1.35,
+      1.35,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1309908.564627608,
+     "send_ns": 1122.6837977077766,
+     "recv_ns": 857.3576092693611,
+     "threads": {
+      "sender/mdp_peer": 0.9317077937984686,
+      "sender/mdp-engine": 495.6162458130421,
+      "sender/peer-evt": 262.19788550588925,
+      "sender/peer-rx": 0.28080546696608005,
+      "sender/peer-gen": 363.65715312808067,
+      "receiver/mdp_peer": 1.1447114122080644,
+      "receiver/mdp-engine": 441.6337811756865,
+      "receiver/peer-evt": 0.2658809677310728,
+      "receiver/peer-rx": 414.3132357137354
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:56654",
+      "--dest",
+      "127.0.0.1:46418",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 5.365385480714683,
+     "round": 2,
+     "busy_before": 0.019047619047619042,
+     "load": [
+      1.6,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1287947.1086803733,
+     "send_ns": 1102.9534489650791,
+     "recv_ns": 950.4836870371954,
+     "threads": {
+      "sender/mdp_peer": 1.0580012826145204,
+      "sender/mdp-engine": 494.7012792192194,
+      "sender/peer-evt": 251.02363011256173,
+      "sender/peer-rx": 0.25382168106040426,
+      "sender/peer-gen": 355.91671666962304,
+      "receiver/mdp_peer": 1.2741934791696716,
+      "receiver/mdp-engine": 486.90316175718453,
+      "receiver/peer-evt": 0.2532337591871091,
+      "receiver/peer-rx": 462.0530980416541
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:44832",
+      "--dest",
+      "127.0.0.1:38958",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 5.275431357154809,
+     "round": 3,
+     "busy_before": 0.014132104454685093,
+     "load": [
+      1.44,
+      1.32,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-writing-4096",
+   "size": 4096,
+   "group": "mdp",
+   "label": "MDP, mdp_peer writing and checking the payload",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 416105.00991069485,
+     "send_ns": 5093.281901699156,
+     "recv_ns": 3289.852925945915,
+     "threads": {
+      "sender/mdp_peer": 1.1193086078364125,
+      "sender/mdp-engine": 2271.3480903967256,
+      "sender/peer-evt": 441.5118897248075,
+      "sender/peer-rx": 0.6348495388254165,
+      "sender/peer-gen": 2378.6677634309613,
+      "receiver/mdp_peer": 1.2996491273647157,
+      "receiver/mdp-engine": 926.6492106608331,
+      "receiver/peer-evt": 0.6791728438776601,
+      "receiver/peer-rx": 2361.2248933138394
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:47013",
+      "--dest",
+      "127.0.0.1:37407",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 1.704366120594206,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.37,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 412053.49324297457,
+     "send_ns": 5076.08386223091,
+     "recv_ns": 3247.2401834462985,
+     "threads": {
+      "sender/mdp_peer": 1.5059022501610484,
+      "sender/mdp-engine": 2248.4434407196877,
+      "sender/peer-evt": 437.30118188651744,
+      "sender/peer-rx": 0.9097786094000775,
+      "sender/peer-gen": 2387.9235587651438,
+      "receiver/mdp_peer": 1.7349195166042612,
+      "receiver/mdp-engine": 878.9900260162548,
+      "receiver/peer-evt": 0.8151839301956129,
+      "receiver/peer-rx": 2365.700053983244
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:34333",
+      "--dest",
+      "127.0.0.1:53411",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 1.6877711083232239,
+     "round": 2,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.58,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 416578.35981403483,
+     "send_ns": 5083.182036607762,
+     "recv_ns": 3266.6850779167225,
+     "threads": {
+      "sender/mdp_peer": 1.1792725205798105,
+      "sender/mdp-engine": 2255.199810833443,
+      "sender/peer-evt": 448.8654573168064,
+      "sender/peer-rx": 0.7861570352529984,
+      "sender/peer-gen": 2377.15133890168,
+      "receiver/mdp_peer": 1.2346424540483887,
+      "receiver/mdp-engine": 900.0782157326772,
+      "receiver/peer-evt": 0.6579588117680973,
+      "receiver/peer-rx": 2364.714260918229
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "4KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:36564",
+      "--dest",
+      "127.0.0.1:36965",
+      "--size",
+      "4096",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "1024"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 4096,
+     "window": 1024,
+     "pattern": "uni",
+     "gbytes": 1.7063049617982866,
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.52,
+      1.35,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-consume-4096",
+   "size": 4096,
+   "group": "tcp",
+   "label": "tcp_framed as it was, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 590399.6677942825,
+     "gbytes": 2.4182770392853814,
+     "send_ns": 1229.1704373850373,
+     "recv_ns": 1292.533711269071,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.66,
+      1.42,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 581830.6153603197,
+     "gbytes": 2.3831782005158697,
+     "send_ns": 1242.8462429522501,
+     "recv_ns": 1305.8400654990014,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004464285714285714,
+     "load": [
+      1.85,
+      1.5,
+      1.42
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 582039.0858101519,
+     "gbytes": 2.384032095478382,
+     "send_ns": 1246.6353604044623,
+     "recv_ns": 1299.912538088518,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.72,
+      1.39,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-consume-4096",
+   "size": 4096,
+   "group": "udp",
+   "label": "udp_mmsg as it was, consume, datagrams of 4096 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 954851.7760997991,
+     "gbytes": 3.911072874904777,
+     "send_ns": 689.7290242867172,
+     "recv_ns": 995.7974276813494,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.63,
+      1.42,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 949763.2047507785,
+     "gbytes": 3.8902300866591886,
+     "send_ns": 691.6556607487178,
+     "recv_ns": 988.3418015042339,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.57,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 942615.6844874611,
+     "gbytes": 3.8609538436606408,
+     "send_ns": 688.6871166536607,
+     "recv_ns": 986.0142663581944,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.76,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-consume-4096",
+   "size": 4096,
+   "group": "tcp",
+   "label": "tcp_framed tuned, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 3573303.1594528495,
+     "gbytes": 14.636249741118872,
+     "send_ns": 244.26227444958124,
+     "recv_ns": 220.7983481560212,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.013824884792626715,
+     "load": [
+      1.6,
+      1.42,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3597405.8891550535,
+     "gbytes": 14.7349745219791,
+     "send_ns": 242.565828004318,
+     "recv_ns": 223.22731697884615,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.013978494623655904,
+     "load": [
+      1.55,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3561881.368801176,
+     "gbytes": 14.589466086609617,
+     "send_ns": 244.9007748100917,
+     "recv_ns": 221.61715940110128,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.78,
+      1.43,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-consume-4096",
+   "size": 4096,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 4096 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 3138376.718921612,
+     "gbytes": 12.854791040702922,
+     "send_ns": 271.5252124468128,
+     "recv_ns": 268.41291985390194,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.47,
+      1.4,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3138678.784066767,
+     "gbytes": 12.856028299537478,
+     "send_ns": 270.94875181377023,
+     "recv_ns": 267.7235347284178,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.018894009216589853,
+     "load": [
+      1.5,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3126690.2860412984,
+     "gbytes": 12.806923411625158,
+     "send_ns": 272.23096030468986,
+     "recv_ns": 269.09567030494975,
+     "loss_percent": 0.0019753817845167177,
+     "exit": [
+      1,
+      0
+     ],
+     "eligible": false,
+     "failed": [
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.64,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-consume-4096",
+   "size": 4096,
+   "group": "sctp",
+   "label": "sctp_msg, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 897423.2640356536,
+     "gbytes": 3.675845689490037,
+     "send_ns": 802.4142599307953,
+     "recv_ns": 676.2685788421763,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.39,
+      1.39,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 894972.597698351,
+     "gbytes": 3.665807760172446,
+     "send_ns": 801.5604599384187,
+     "recv_ns": 681.2358344132955,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.43,
+      1.43,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 897088.3480576475,
+     "gbytes": 3.674473873644124,
+     "send_ns": 801.4282866395483,
+     "recv_ns": 672.7143491663477,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.54,
+      1.39,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-verified-4096",
+   "size": 4096,
+   "group": "tcp",
+   "label": "tcp_framed as it was, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 277352.12851007964,
+     "gbytes": 1.1360343183772863,
+     "send_ns": 3079.392676211544,
+     "recv_ns": 3018.5438390987015,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.36,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 276941.48982878623,
+     "gbytes": 1.1343523423387083,
+     "send_ns": 3086.946488944195,
+     "recv_ns": 3034.251370592318,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.47,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 277258.9370408506,
+     "gbytes": 1.135652606119324,
+     "send_ns": 3083.041879791099,
+     "recv_ns": 3039.0272873623153,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.023655913978494616,
+     "load": [
+      1.57,
+      1.4,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-verified-4096",
+   "size": 4096,
+   "group": "udp",
+   "label": "udp_mmsg as it was, verified, datagrams of 4096 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 335715.37944044644,
+     "gbytes": 1.3750901941880687,
+     "send_ns": 2680.639233825183,
+     "recv_ns": 2295.8566500034985,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.38,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 335718.27207275166,
+     "gbytes": 1.3751020424099907,
+     "send_ns": 2677.8509387989366,
+     "recv_ns": 2297.6582027616737,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.014132104454685093,
+     "load": [
+      1.25,
+      1.39,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 335424.8745796634,
+     "gbytes": 1.3739002862783012,
+     "send_ns": 2682.056638625226,
+     "recv_ns": 2296.100540627837,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=32;chunk=4096;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0049261083743842304,
+     "load": [
+      1.56,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-verified-4096",
+   "size": 4096,
+   "group": "tcp",
+   "label": "tcp_framed tuned, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 449110.2835806229,
+     "gbytes": 1.8395557215462315,
+     "send_ns": 2194.272610063059,
+     "recv_ns": 1977.895999450159,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.43,
+      1.39,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 445099.86039236176,
+     "gbytes": 1.8231290281671138,
+     "send_ns": 2200.8087984359017,
+     "recv_ns": 1957.203610710489,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.014132104454685093,
+     "load": [
+      1.28,
+      1.39,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 445332.66722458816,
+     "gbytes": 1.8240826049519132,
+     "send_ns": 2199.9595077939243,
+     "recv_ns": 1956.8885107544756,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.027361751152073732,
+     "load": [
+      1.54,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-verified-4096",
+   "size": 4096,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 4096 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 443335.10246897605,
+     "gbytes": 1.815900579712926,
+     "send_ns": 2216.1548097968075,
+     "recv_ns": 1968.8861349518993,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.018894009216589853,
+     "load": [
+      1.21,
+      1.35,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 443011.7743271822,
+     "gbytes": 1.8145762276441384,
+     "send_ns": 2218.8782724352527,
+     "recv_ns": 1961.5666477394634,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.18,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 442997.447460984,
+     "gbytes": 1.8145175448001905,
+     "send_ns": 2219.153392275744,
+     "recv_ns": 1974.4434493523872,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "4096",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=udp;batch=248;chunk=4096;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013978494623655904,
+     "load": [
+      1.5,
+      1.4,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-verified-4096",
+   "size": 4096,
+   "group": "sctp",
+   "label": "sctp_msg, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 317571.46684062167,
+     "gbytes": 1.3007727281791863,
+     "send_ns": 2863.788794047952,
+     "recv_ns": 2418.780685767115,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.24,
+      1.35,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 317140.7660673398,
+     "gbytes": 1.2990085778118239,
+     "send_ns": 2866.9001791459427,
+     "recv_ns": 2420.3679183821578,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.027649769585253465,
+     "load": [
+      1.14,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 331701.06896063103,
+     "gbytes": 1.3586475784627448,
+     "send_ns": 2742.1119747869675,
+     "recv_ns": 2314.3363644154265,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "4096"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.41,
+      1.39,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-tcp-4096",
+   "size": 4096,
+   "group": "raw",
+   "label": "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 3527320.0,
+     "send_ns": 283.475273011805,
+     "recv_ns": 208.5508815431808,
+     "recv_wait_rate": 3436020.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "4096",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.44790272,
+     "round": 1,
+     "busy_before": 0.03600230414746543,
+     "load": [
+      1.3,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3518280.0,
+     "send_ns": 284.20137112452676,
+     "recv_ns": 212.4250035488422,
+     "recv_wait_rate": 3451830.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "4096",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.41087488,
+     "round": 2,
+     "busy_before": 0.018433179723502304,
+     "load": [
+      1.21,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3621180.0,
+     "send_ns": 275.2022821290298,
+     "recv_ns": 208.46066755272173,
+     "recv_wait_rate": 3453510.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "4096",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.83235328,
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.46,
+      1.4,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-mmsg-4096",
+   "size": 4096,
+   "group": "raw",
+   "label": "raw_mmsg: UDP_SEGMENT 15 datagrams a message and UDP_GRO, no payload (the ceiling of UDP)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 3593000.0,
+     "send_ns": 277.36932925132203,
+     "recv_ns": 209.5386141713067,
+     "recv_wait_rate": 3769730.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "4116",
+      "--iov",
+      "61740",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.716928,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.49,
+      1.4,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3665880.0,
+     "send_ns": 273.6750793806671,
+     "recv_ns": 206.6939570735031,
+     "recv_wait_rate": 3757120.0,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "4116",
+      "--iov",
+      "61740",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 15.01544448,
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.23,
+      1.37,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 3719130.0,
+     "send_ns": 268.8580393801776,
+     "recv_ns": 204.68884503138847,
+     "recv_wait_rate": 3810320.0,
+     "loss_percent": 0.0002688576774998387,
+     "command": [
+      "raw_mmsg",
+      "--gso",
+      "4116",
+      "--iov",
+      "61740",
+      "--batch",
+      "8",
+      "--gro",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 15.23355648,
+     "round": 3,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.42,
+      1.39,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-sendrecv-65536",
+   "size": 65536,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: send(), poll_events(), receive()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 105461,
+     "send_ns": 13165.05,
+     "recv_ns": 14115.99,
+     "threads": {
+      "sender/app": 6853.27,
+      "sender/mdp-engine": 6311.78,
+      "receiver/app": 7173,
+      "receiver/mdp-engine": 6942.99
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.255623,
+       "send": 1.00001
+      },
+      "receiver": {
+       "receive": 0.395169
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 65536,
+      "placed": 65536,
+      "out": 65536,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 3507,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 378533,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 6.911492096,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.44,
+      1.4,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 93892.3,
+     "send_ns": 12517.68,
+     "recv_ns": 13794.82,
+     "threads": {
+      "sender/app": 6355.37,
+      "sender/mdp-engine": 6162.31,
+      "receiver/app": 7026.27,
+      "receiver/mdp-engine": 6768.55
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.215705,
+       "send": 1.00019
+      },
+      "receiver": {
+       "receive": 0.325497
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 65536,
+      "placed": 65536,
+      "out": 65536,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 4042,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 377412,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 6.153325772800001,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.19,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 74793.7,
+     "send_ns": 13917.84,
+     "recv_ns": 15169.32,
+     "threads": {
+      "sender/app": 7039.35,
+      "sender/mdp-engine": 6878.49,
+      "receiver/app": 7749.38,
+      "receiver/mdp-engine": 7419.94
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.25282,
+       "send": 0.999813
+      },
+      "receiver": {
+       "receive": 0.374747
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 65536,
+      "placed": 65536,
+      "out": 65536,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 4945,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 285549,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 4.9016799232,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.43,
+      1.4,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-batch-65536",
+   "size": 65536,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: claim_message(), commit_message(), completed(); take(), release()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 134557,
+     "send_ns": 13576.24,
+     "recv_ns": 14556.33,
+     "threads": {
+      "sender/app": 7333.83,
+      "sender/mdp-engine": 6242.41,
+      "receiver/app": 7384.69,
+      "receiver/mdp-engine": 7171.64
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 0.999995,
+       "commit_message": 0.999995,
+       "completed": 0.498341
+      },
+      "receiver": {
+       "release": 0.998454,
+       "take": 0.998454
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 65536,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 538246,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 8.818327552,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.018586789554531493,
+     "load": [
+      1.64,
+      1.44,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 136422,
+     "send_ns": 13349.33,
+     "recv_ns": 14394.25,
+     "threads": {
+      "sender/app": 7261.74,
+      "sender/mdp-engine": 6087.59,
+      "receiver/app": 7296.02,
+      "receiver/mdp-engine": 7098.23
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 0.999951,
+       "commit_message": 0.999951,
+       "completed": 0.485742
+      },
+      "receiver": {
+       "release": 0.997535,
+       "take": 0.997535
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 65536,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 543466,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 8.940552192,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.41,
+      1.4,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 134710,
+     "send_ns": 13511.99,
+     "recv_ns": 14546.619999999999,
+     "threads": {
+      "sender/app": 7355.42,
+      "sender/mdp-engine": 6156.57,
+      "receiver/app": 7356.61,
+      "receiver/mdp-engine": 7190.01
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 0.999899,
+       "commit_message": 0.999899,
+       "completed": 0.489584
+      },
+      "receiver": {
+       "release": 0.994237,
+       "take": 0.994237
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 65536,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 65536,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 540133,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "65536",
+      "--window",
+      "64",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 8.82835456,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.023195084485407063,
+     "load": [
+      1.31,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-consume-65536",
+   "size": 65536,
+   "group": "mdp",
+   "label": "MDP, mdp_peer consuming (neither side writes or reads the payload)",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 157485.68199249785,
+     "send_ns": 11724.875498577283,
+     "recv_ns": 12478.309617676223,
+     "threads": {
+      "sender/mdp_peer": 3.06626331401811,
+      "sender/mdp-engine": 5409.212792080357,
+      "sender/peer-evt": 1495.5744270569696,
+      "sender/peer-rx": 0.29371036976026665,
+      "sender/peer-gen": 4816.728305756178,
+      "receiver/mdp_peer": 2.478883213093161,
+      "receiver/mdp-engine": 6161.526075853874,
+      "receiver/peer-evt": 0.45235074735981434,
+      "receiver/peer-rx": 6313.8523078618955
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:46078",
+      "--dest",
+      "127.0.0.1:51572",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 10.320981655060338,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.77,
+      1.47,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 155535.4085947032,
+     "send_ns": 11798.558898407618,
+     "recv_ns": 12578.688923772264,
+     "threads": {
+      "sender/mdp_peer": 3.322247956322746,
+      "sender/mdp-engine": 5479.99038248314,
+      "sender/peer-evt": 1501.944622098368,
+      "sender/peer-rx": 0.2349350221942479,
+      "sender/peer-gen": 4813.066710847594,
+      "receiver/mdp_peer": 2.703475831519757,
+      "receiver/mdp-engine": 6214.424589337902,
+      "receiver/peer-evt": 0.7778917904173431,
+      "receiver/peer-rx": 6360.782966812425
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:40694",
+      "--dest",
+      "127.0.0.1:51179",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 10.19316853766247,
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.57,
+      1.43,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 155606.55256800202,
+     "send_ns": 11782.652629118018,
+     "recv_ns": 12535.723719885333,
+     "threads": {
+      "sender/mdp_peer": 3.361831443411192,
+      "sender/mdp-engine": 5447.541617702987,
+      "sender/peer-evt": 1502.968840796596,
+      "sender/peer-rx": 0.606714579614742,
+      "sender/peer-gen": 4828.17362459541,
+      "receiver/mdp_peer": 2.9664600685723,
+      "receiver/mdp-engine": 6205.2316741567165,
+      "receiver/peer-evt": 0.5506141356497212,
+      "receiver/peer-rx": 6326.974971524394
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:35036",
+      "--dest",
+      "127.0.0.1:47716",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 10.19783102909658,
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.49,
+      1.41,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-writing-65536",
+   "size": 65536,
+   "group": "mdp",
+   "label": "MDP, mdp_peer writing and checking the payload",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 27628.0778032871,
+     "send_ns": 73640.60471460973,
+     "recv_ns": 47175.46600875029,
+     "threads": {
+      "sender/mdp_peer": 17.500085363851184,
+      "sender/mdp-engine": 34132.52476056589,
+      "sender/peer-evt": 3363.391154818833,
+      "sender/peer-rx": 12.14613374210185,
+      "sender/peer-gen": 36115.04258011905,
+      "receiver/mdp_peer": 17.41870450001474,
+      "receiver/mdp-engine": 11232.197048177191,
+      "receiver/peer-evt": 13.83112735104631,
+      "receiver/peer-rx": 35912.019128722044
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:59565",
+      "--dest",
+      "127.0.0.1:49791",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 1.8106337069162233,
+     "round": 1,
+     "busy_before": 0.014460511679644048,
+     "load": [
+      2.03,
+      1.53,
+      1.42
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27532.830689425482,
+     "send_ns": 74711.77550523168,
+     "recv_ns": 46615.80319050211,
+     "threads": {
+      "sender/mdp_peer": 16.1445648851489,
+      "sender/mdp-engine": 34982.31657221751,
+      "sender/peer-evt": 3524.5782919008147,
+      "sender/peer-rx": 15.05602882693695,
+      "sender/peer-gen": 36173.680047401256,
+      "receiver/mdp_peer": 16.62963070891609,
+      "receiver/mdp-engine": 10370.89553883513,
+      "receiver/peer-evt": 14.157390198414141,
+      "receiver/peer-rx": 36214.12063075965
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:50775",
+      "--dest",
+      "127.0.0.1:38705",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 1.8043915920621885,
+     "round": 2,
+     "busy_before": 0.02246543778801843,
+     "load": [
+      1.62,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27201.254402680683,
+     "send_ns": 75140.40780334732,
+     "recv_ns": 47634.8627621173,
+     "threads": {
+      "sender/mdp_peer": 19.461046454158296,
+      "sender/mdp-engine": 35119.68303979539,
+      "sender/peer-evt": 3486.9797405337736,
+      "sender/peer-rx": 13.838920290949178,
+      "sender/peer-gen": 36500.445056273056,
+      "receiver/mdp_peer": 20.23110161372999,
+      "receiver/mdp-engine": 10946.333240407055,
+      "receiver/peer-evt": 13.122054023257157,
+      "receiver/peer-rx": 36655.176366073254
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:47942",
+      "--dest",
+      "127.0.0.1:48811",
+      "--size",
+      "65536",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "64"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 65536,
+     "window": 64,
+     "pattern": "uni",
+     "gbytes": 1.7826614085340813,
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.85,
+      1.49,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-consume-65536",
+   "size": 65536,
+   "group": "tcp",
+   "label": "tcp_framed as it was, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 193663.34301686467,
+     "gbytes": 12.691920847953243,
+     "send_ns": 4214.803229372656,
+     "recv_ns": 4742.169563089085,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.79,
+      1.5,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 240971.7375616045,
+     "gbytes": 15.792323792837312,
+     "send_ns": 3425.9640468356156,
+     "recv_ns": 3830.899975353893,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.49,
+      1.43,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 271455.2589564778,
+     "gbytes": 17.79009185097173,
+     "send_ns": 3095.7222246399974,
+     "recv_ns": 3452.3748256836225,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.017316017316017316,
+     "load": [
+      1.56,
+      1.44,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-consume-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg as it was, consume, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 92000.30919748767,
+     "gbytes": 6.029332263566552,
+     "send_ns": 7297.517980101835,
+     "recv_ns": 10335.97106290308,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.66,
+      1.48,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 91489.94708438934,
+     "gbytes": 5.99588517212254,
+     "send_ns": 7297.021864878629,
+     "recv_ns": 10471.103281310961,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.023195084485407063,
+     "load": [
+      1.41,
+      1.41,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 91707.17283904256,
+     "gbytes": 6.010121279179493,
+     "send_ns": 7300.896083916227,
+     "recv_ns": 10453.339058260453,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.55,
+      1.44,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-consume-65536",
+   "size": 65536,
+   "group": "tcp",
+   "label": "tcp_framed tuned, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 277966.5143226592,
+     "gbytes": 18.21681348264979,
+     "send_ns": 2951.5886838022807,
+     "recv_ns": 3467.2783797745055,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.53,
+      1.46,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 304117.5925551294,
+     "gbytes": 19.93065054569296,
+     "send_ns": 2695.298200376853,
+     "recv_ns": 3168.959606807647,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.46,
+      1.42,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 288387.3215985305,
+     "gbytes": 18.899751508281295,
+     "send_ns": 2841.9596665426893,
+     "recv_ns": 3345.203089204775,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.59,
+      1.45,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-consume-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 220637.25698230925,
+     "gbytes": 14.459683273592619,
+     "send_ns": 3827.708544422323,
+     "recv_ns": 4522.282934157958,
+     "loss_percent": 15.554796414686122,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.37,
+      1.43,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 215517.97686922702,
+     "gbytes": 14.124186132101661,
+     "send_ns": 3907.6483267125627,
+     "recv_ns": 4629.126372835839,
+     "loss_percent": 18.290470449065015,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.23,
+      1.38,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 228553.01312128964,
+     "gbytes": 14.978450267916838,
+     "send_ns": 3687.315958131142,
+     "recv_ns": 4365.311140259865,
+     "loss_percent": 12.92619968376736,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.49,
+      1.44,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-max-consume-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 64000 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 215808.2339951052,
+     "gbytes": 14.143208423103214,
+     "send_ns": 3593.1420600740107,
+     "recv_ns": 4494.554925267942,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.014460511679644048,
+     "load": [
+      1.42,
+      1.43,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 215619.4233040958,
+     "gbytes": 14.130834525657223,
+     "send_ns": 3606.023744742002,
+     "recv_ns": 4514.30157013399,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.019047619047619042,
+     "load": [
+      1.19,
+      1.36,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 216078.0735546289,
+     "gbytes": 14.16089262847616,
+     "send_ns": 3606.66543128221,
+     "recv_ns": 4499.343963948402,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.53,
+      1.45,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-consume-65536",
+   "size": 65536,
+   "group": "sctp",
+   "label": "sctp_msg, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 76376.7872434395,
+     "gbytes": 5.005429128786051,
+     "send_ns": 7105.60500044621,
+     "recv_ns": 5298.657576344873,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.2,
+      1.39,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 76245.29807698612,
+     "gbytes": 4.996811854773362,
+     "send_ns": 7107.127214233091,
+     "recv_ns": 5308.161286632254,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.09,
+      1.34,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 76169.79730730134,
+     "gbytes": 4.991863836331301,
+     "send_ns": 7109.253578601572,
+     "recv_ns": 5317.396750295804,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013536866359447,
+     "load": [
+      1.3,
+      1.4,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-verified-65536",
+   "size": 65536,
+   "group": "tcp",
+   "label": "tcp_framed as it was, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 26962.58741366548,
+     "gbytes": 1.7670201287419809,
+     "send_ns": 35713.31414237786,
+     "recv_ns": 34141.56664006926,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.09,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 26915.771631812815,
+     "gbytes": 1.7639520096624846,
+     "send_ns": 35759.128810779766,
+     "recv_ns": 34210.398116002834,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.07,
+      1.33,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 26974.211581889835,
+     "gbytes": 1.7677819302307323,
+     "send_ns": 35668.313659476444,
+     "recv_ns": 34140.38407537705,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.17,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-verified-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg as it was, verified, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 23868.077317593266,
+     "gbytes": 1.5642183150857922,
+     "send_ns": 38786.675317888534,
+     "recv_ns": 34781.433669004626,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.023195084485407063,
+     "load": [
+      1.16,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 23845.266401557343,
+     "gbytes": 1.562723378892462,
+     "send_ns": 38810.03364158768,
+     "recv_ns": 34894.63525357009,
+     "loss_percent": 0.025157496409815617,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting",
+      "unique_delivery"
+     ],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.018740399385560665,
+     "load": [
+      1.23,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 23890.118200209126,
+     "gbytes": 1.5656627863689052,
+     "send_ns": 38741.820883484324,
+     "recv_ns": 34754.02663078909,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.008928571428571428,
+     "load": [
+      1.24,
+      1.38,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-verified-65536",
+   "size": 65536,
+   "group": "tcp",
+   "label": "tcp_framed tuned, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 28059.419506108145,
+     "gbytes": 1.8389021167523034,
+     "send_ns": 34919.53279522785,
+     "recv_ns": 31679.30544657239,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.13,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 28147.580835149893,
+     "gbytes": 1.8446798576123833,
+     "send_ns": 34833.77197713535,
+     "recv_ns": 31632.6375431755,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      0.75,
+      1.22,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 28363.025120911036,
+     "gbytes": 1.8587992143240257,
+     "send_ns": 34721.689998161535,
+     "recv_ns": 31753.661744652356,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.27,
+      1.38,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-verified-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 27602.816729673308,
+     "gbytes": 1.8089781971958698,
+     "send_ns": 35497.641945487834,
+     "recv_ns": 32591.358842147518,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.018586789554531493,
+     "load": [
+      1.2,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27609.07590083746,
+     "gbytes": 1.8093883982372838,
+     "send_ns": 35505.33269278198,
+     "recv_ns": 32604.944692623852,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      0.85,
+      1.23,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27475.83504297552,
+     "gbytes": 1.8006563253764436,
+     "send_ns": 35666.19340769714,
+     "recv_ns": 32617.02903780605,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.25,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-max-verified-65536",
+   "size": 65536,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 64000 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 27832.903095201433,
+     "gbytes": 1.824057137247121,
+     "send_ns": 35025.54710697142,
+     "recv_ns": 32102.09536243435,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.041781874039938556,
+     "load": [
+      1.16,
+      1.35,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27801.967955271568,
+     "gbytes": 1.8220297719166774,
+     "send_ns": 35053.675422465465,
+     "recv_ns": 32132.75884677142,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      0.72,
+      1.19,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 27750.936071098607,
+     "gbytes": 1.8186853463555184,
+     "send_ns": 35117.62313400897,
+     "recv_ns": 32158.812279924816,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.06,
+      1.33,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-verified-65536",
+   "size": 65536,
+   "group": "sctp",
+   "label": "sctp_msg, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 22989.024697975074,
+     "gbytes": 1.5066087226064944,
+     "send_ns": 39987.69926259558,
+     "recv_ns": 34006.456091199885,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.2,
+      1.36,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 22966.361968934736,
+     "gbytes": 1.5051234979961068,
+     "send_ns": 40048.51397190104,
+     "recv_ns": 34109.79859934139,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.013536866359447,
+     "load": [
+      0.75,
+      1.18,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 22989.612117753717,
+     "gbytes": 1.5066472197491076,
+     "send_ns": 39983.31082960436,
+     "recv_ns": 34039.12322245579,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "65536"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009216589861751159,
+     "load": [
+      1.04,
+      1.32,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-tcp-65536",
+   "size": 65536,
+   "group": "raw",
+   "label": "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 213601,
+     "send_ns": 4696.70085814205,
+     "recv_ns": 3286.2595045376506,
+     "recv_wait_rate": 203850,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "65536",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 13.998555136,
+     "round": 1,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.27,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 208191,
+     "send_ns": 4818.844234380929,
+     "recv_ns": 3479.4915955471315,
+     "recv_wait_rate": 207866,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "65536",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 13.644005376,
+     "round": 2,
+     "busy_before": 0.013536866359447,
+     "load": [
+      0.85,
+      1.2,
+      1.31
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 214183,
+     "send_ns": 4668.493764677869,
+     "recv_ns": 3430.5026756315015,
+     "recv_wait_rate": 209857,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "65536",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 14.036697088,
+     "round": 3,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.12,
+      1.33,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-mmsg-65536",
+   "size": 65536,
+   "group": "raw",
+   "label": "raw_mmsg: one datagram of 65000 B a message of the kernel, no payload (the ceiling of UDP)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 267940,
+     "send_ns": 3731.932522206464,
+     "recv_ns": 3152.314723291431,
+     "recv_wait_rate": 257979,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_mmsg",
+      "--iov",
+      "65000",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 17.55971584,
+     "round": 1,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.3,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 262303,
+     "send_ns": 3811.927427440784,
+     "recv_ns": 3165.7129510685504,
+     "recv_wait_rate": 256890,
+     "loss_percent": 0.0007623810685533057,
+     "command": [
+      "raw_mmsg",
+      "--iov",
+      "65000",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 17.190289408,
+     "round": 2,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.17,
+      1.25,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 266158,
+     "send_ns": 3756.776050315978,
+     "recv_ns": 3106.2053432743087,
+     "recv_wait_rate": 257520,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_mmsg",
+      "--iov",
+      "65000",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--rcvbuf",
+      "8M",
+      "--linger",
+      "100ms",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 17.442930688,
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.16,
+      1.33,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-sendrecv-1048576",
+   "size": 1048576,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: send(), poll_events(), receive()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 10583.7,
+     "send_ns": 140090.4,
+     "recv_ns": 158617.7,
+     "threads": {
+      "sender/app": 58805,
+      "sender/mdp-engine": 81285.4,
+      "receiver/app": 65022.5,
+      "receiver/mdp-engine": 93595.2
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.554723,
+       "send": 0.999748
+      },
+      "receiver": {
+       "receive": 0.704891
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1048580.0,
+      "placed": 1048580.0,
+      "out": 1048580.0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 826,
+      "resent_early": 108,
+      "queue_full": 0
+     },
+     "delivered": 40487,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 11.0978138112,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.3,
+      1.37,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 9936.67,
+     "send_ns": 151746.8,
+     "recv_ns": 172708.0,
+     "threads": {
+      "sender/app": 70611.4,
+      "sender/mdp-engine": 81135.4,
+      "receiver/app": 78748.5,
+      "receiver/mdp-engine": 93959.5
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.783697,
+       "send": 0.999899
+      },
+      "receiver": {
+       "receive": 0.838443
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1048580.0,
+      "placed": 1048580.0,
+      "out": 1048580.0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 4925,
+      "resent_early": 686,
+      "queue_full": 0
+     },
+     "delivered": 32784,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 10.41935368192,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.14,
+      1.24,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10605.7,
+     "send_ns": 134955.2,
+     "recv_ns": 153264.0,
+     "threads": {
+      "sender/app": 53083,
+      "sender/mdp-engine": 81872.2,
+      "receiver/app": 59780.3,
+      "receiver/mdp-engine": 93483.7
+     },
+     "calls": {
+      "sender": {
+       "poll_events": 0.430587,
+       "send": 1.00003
+      },
+      "receiver": {
+       "receive": 0.622937
+      }
+     },
+     "functions": "send(peer, payload)|poll_events(out, max, timeout)|receive(out, max, timeout)",
+     "copies": {
+      "in": 1048580.0,
+      "placed": 1048580.0,
+      "out": 1048580.0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 1628,
+      "resent_early": 266,
+      "queue_full": 0
+     },
+     "delivered": 38987,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192"
+     ],
+     "build": "main",
+     "gbytes": 11.1208824832,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.12,
+      1.32,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-calls-batch-1048576",
+   "size": 1048576,
+   "group": "mdp",
+   "label": "MDP, mdp_calls: claim_message(), commit_message(), completed(); take(), release()",
+   "kind": "calls",
+   "runs": [
+    {
+     "rate": 10892.3,
+     "send_ns": 117849.7,
+     "recv_ns": 130082.0,
+     "threads": {
+      "sender/app": 39804.7,
+      "sender/mdp-engine": 78045,
+      "receiver/app": 39413.2,
+      "receiver/mdp-engine": 90668.8
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 0.999908,
+       "commit_message": 0.999908,
+       "completed": 0.761575
+      },
+      "receiver": {
+       "release": 0.761851,
+       "take": 0.761851
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1048580.0,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 14,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 43940,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 11.421404364799999,
+     "eligible": true,
+     "round": 1,
+     "busy_before": 0.022609447004608287,
+     "load": [
+      1.51,
+      1.42,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 11018,
+     "send_ns": 124717.2,
+     "recv_ns": 137494.5,
+     "threads": {
+      "sender/app": 47951,
+      "sender/mdp-engine": 76766.2,
+      "receiver/app": 47525.5,
+      "receiver/mdp-engine": 89969
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 0.999909,
+       "commit_message": 0.999909,
+       "completed": 0.919677
+      },
+      "receiver": {
+       "release": 0.919707,
+       "take": 0.919707
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1048580.0,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 44016,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 11.553210368,
+     "eligible": true,
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.37,
+      1.29,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10915.3,
+     "send_ns": 125258.90000000001,
+     "recv_ns": 137862.9,
+     "threads": {
+      "sender/app": 47580.3,
+      "sender/mdp-engine": 77678.6,
+      "receiver/app": 47110.7,
+      "receiver/mdp-engine": 90752.2
+     },
+     "calls": {
+      "sender": {
+       "claim_message": 1.00015,
+       "commit_message": 1.00015,
+       "completed": 0.911837
+      },
+      "receiver": {
+       "release": 0.912081,
+       "take": 0.912081
+      }
+     },
+     "functions": "open_sender(peer)|batch_sender::claim_message(bytes)|batch_sender::commit_message(c, bytes)|message_claim::blocks()|batch_sender::completed(out, timeout)|open_receiver()|batch_receiver::take(max, timeout)|batch_receiver::release(n)",
+     "copies": {
+      "in": 0,
+      "placed": 1048580.0,
+      "out": 0,
+      "linearized": 0
+     },
+     "size": 1048576,
+     "repair": {
+      "injected": 0,
+      "resent": 0,
+      "resent_early": 0,
+      "queue_full": 0
+     },
+     "delivered": 43645,
+     "all_once": true,
+     "exit": 0,
+     "command": [
+      "mdp_calls",
+      "--size",
+      "1048576",
+      "--window",
+      "8",
+      "--block",
+      "8192",
+      "--send",
+      "claim-message",
+      "--recv",
+      "take"
+     ],
+     "build": "main",
+     "gbytes": 11.445521612799999,
+     "eligible": true,
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.36,
+      1.36,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-consume-1048576",
+   "size": 1048576,
+   "group": "mdp",
+   "label": "MDP, mdp_peer consuming (neither side writes or reads the payload)",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 10097.956692288888,
+     "send_ns": 139825.51624874034,
+     "recv_ns": 171042.60341892383,
+     "threads": {
+      "sender/mdp_peer": 71.75932308751005,
+      "sender/mdp-engine": 84615.3732770021,
+      "sender/peer-evt": 16884.95738950941,
+      "sender/peer-rx": 41.384040449819075,
+      "sender/peer-gen": 38212.042218691495,
+      "receiver/mdp_peer": 72.87237954636613,
+      "receiver/mdp-engine": 97581.33195894511,
+      "receiver/peer-evt": 38.034888859377325,
+      "receiver/peer-rx": 73350.36419157298
+     },
+     "resent_share": 0.00019051247025206645,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:60820",
+      "--dest",
+      "127.0.0.1:33332",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 10.588475036573513,
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.57,
+      1.43,
+      1.39
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 2718.238315289711,
+     "send_ns": 160401.79427117613,
+     "recv_ns": 227152.29656430206,
+     "threads": {
+      "sender/mdp_peer": 755.1536312868423,
+      "sender/mdp-engine": 101278.4346265193,
+      "sender/peer-evt": 20027.565578842656,
+      "sender/peer-rx": 196.11278078034164,
+      "sender/peer-gen": 38144.527653746976,
+      "receiver/mdp_peer": 799.6627446540139,
+      "receiver/mdp-engine": 102713.71726520671,
+      "receiver/peer-evt": 190.72227184774604,
+      "receiver/peer-rx": 123448.19428259358
+     },
+     "resent_share": 0.011062894662757191,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:43179",
+      "--dest",
+      "127.0.0.1:60489",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 2.850279459693224,
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.38,
+      1.3,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 9741.571470036959,
+     "send_ns": 144024.07580224605,
+     "recv_ns": 175471.4187732074,
+     "threads": {
+      "sender/mdp_peer": 79.78174075186914,
+      "sender/mdp-engine": 87858.4943401882,
+      "sender/peer-evt": 16944.12329773295,
+      "sender/peer-rx": 42.60288587223072,
+      "sender/peer-gen": 39099.07353770077,
+      "receiver/mdp_peer": 82.46098934582086,
+      "receiver/mdp-engine": 101135.74253844802,
+      "receiver/peer-evt": 36.90965712052811,
+      "receiver/peer-rx": 74216.30558829305
+     },
+     "resent_share": 0.0003953288397057125,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--consume-only",
+      "--listen",
+      "127.0.0.1:37311",
+      "--dest",
+      "127.0.0.1:43383",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 10.214778045765474,
+     "round": 3,
+     "busy_before": 0.014132104454685093,
+     "load": [
+      1.44,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "mdp-peer-writing-1048576",
+   "size": 1048576,
+   "group": "mdp",
+   "label": "MDP, mdp_peer writing and checking the payload",
+   "kind": "peer",
+   "runs": [
+    {
+     "rate": 1731.158048210366,
+     "send_ns": 781332.1515772312,
+     "recv_ns": 698637.3461268174,
+     "threads": {
+      "sender/mdp_peer": 501.5395723375918,
+      "sender/mdp-engine": 177691.69942836624,
+      "sender/peer-evt": 27106.903905238167,
+      "sender/peer-rx": 256.469443454211,
+      "sender/peer-gen": 575775.539227835,
+      "receiver/mdp_peer": 509.0279758224612,
+      "receiver/mdp-engine": 152793.36760688224,
+      "receiver/peer-evt": 272.3448403573837,
+      "receiver/peer-rx": 545062.6057037553
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:53092",
+      "--dest",
+      "127.0.0.1:33109",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 1.8152507815602326,
+     "round": 1,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.85,
+      1.49,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1738.2487968895684,
+     "send_ns": 773030.0109526746,
+     "recv_ns": 711196.5645832254,
+     "threads": {
+      "sender/mdp_peer": 558.6921254161332,
+      "sender/mdp-engine": 172958.24948699115,
+      "sender/peer-evt": 25972.54867091923,
+      "sender/peer-rx": 289.8481577359655,
+      "sender/peer-gen": 573250.6725116121,
+      "receiver/mdp_peer": 505.6587028989143,
+      "receiver/mdp-engine": 157351.24133940492,
+      "receiver/peer-evt": 263.15379394683754,
+      "receiver/peer-rx": 553076.5107469747
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:57373",
+      "--dest",
+      "127.0.0.1:55748",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 1.8226859704472762,
+     "round": 2,
+     "busy_before": 0.013536866359447,
+     "load": [
+      1.46,
+      1.32,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1729.8329787964326,
+     "send_ns": 779903.8923215375,
+     "recv_ns": 700082.6900219768,
+     "threads": {
+      "sender/mdp_peer": 580.9662708634673,
+      "sender/mdp-engine": 176381.65253403832,
+      "sender/peer-evt": 26774.896296207055,
+      "sender/peer-rx": 246.0161302729051,
+      "sender/peer-gen": 575920.3610901557,
+      "receiver/mdp_peer": 562.4328505318772,
+      "receiver/mdp-engine": 154110.21874977415,
+      "receiver/peer-evt": 246.14654798325725,
+      "receiver/peer-rx": 545163.8918736875
+     },
+     "resent_share": 0,
+     "command": [
+      "mdp_peer",
+      "--log-level",
+      "error",
+      "--quiet",
+      "--block-size",
+      "8KiB",
+      "--pattern",
+      "uni",
+      "--listen",
+      "127.0.0.1:39296",
+      "--dest",
+      "127.0.0.1:37428",
+      "--size",
+      "1048576",
+      "--duration",
+      "4s",
+      "--warmup",
+      "1s",
+      "--seed",
+      "1",
+      "--outstanding",
+      "8"
+     ],
+     "build": "main",
+     "cpus": "2,4,6,8",
+     "env": {},
+     "size": 1048576,
+     "window": 8,
+     "pattern": "uni",
+     "gbytes": 1.8138613455744481,
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.65,
+      1.43,
+      1.38
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-consume-1048576",
+   "size": 1048576,
+   "group": "tcp",
+   "label": "tcp_framed as it was, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 17397.324275175,
+     "gbytes": 18.2424166991659,
+     "send_ns": 41553.07220204853,
+     "recv_ns": 52899.88676024411,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.93,
+      1.53,
+      1.42
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17885.54704169108,
+     "gbytes": 18.754355374788265,
+     "send_ns": 40824.50046950922,
+     "recv_ns": 51726.96363361978,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.34,
+      1.3,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17910.688194304115,
+     "gbytes": 18.78071778403063,
+     "send_ns": 40805.62351135625,
+     "recv_ns": 51727.05897587313,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009370199692780332,
+     "load": [
+      1.39,
+      1.38,
+      1.37
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-consume-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg as it was, consume, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 5634.409579041093,
+     "gbytes": 5.908106658752593,
+     "send_ns": 117485.70749945803,
+     "recv_ns": 166486.46298937092,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.019047619047619042,
+     "load": [
+      1.78,
+      1.51,
+      1.42
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 5698.45427170002,
+     "gbytes": 5.975262386402121,
+     "send_ns": 116943.7931214039,
+     "recv_ns": 164667.41955075416,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.28,
+      1.29,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 5596.764457405186,
+     "gbytes": 5.8686328876881,
+     "send_ns": 117588.31818944198,
+     "recv_ns": 167263.33254829652,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009534403305259802,
+     "load": [
+      1.33,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-consume-1048576",
+   "size": 1048576,
+   "group": "tcp",
+   "label": "tcp_framed tuned, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 17630.142754832417,
+     "gbytes": 18.48654456929116,
+     "send_ns": 40373.77544830163,
+     "recv_ns": 52130.37163937952,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.019047619047619042,
+     "load": [
+      1.64,
+      1.48,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17781.081213763828,
+     "gbytes": 18.64481501480362,
+     "send_ns": 40576.06329629362,
+     "recv_ns": 51968.50510565694,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.018749999999999996,
+     "load": [
+      1.34,
+      1.3,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17758.657944411938,
+     "gbytes": 18.62130251271969,
+     "send_ns": 40248.848606829655,
+     "recv_ns": 51908.70704111956,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "tcp_framed",
+      "--no-verify",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      1.38,
+      1.38,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-consume-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 11532.338298883838,
+     "gbytes": 12.092533164090419,
+     "send_ns": 72597.92200144516,
+     "recv_ns": 86496.1734573548,
+     "loss_percent": 36.996667213025184,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.54,
+      1.47,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 11463.940220294553,
+     "gbytes": 12.020812580435582,
+     "send_ns": 73150.23746285813,
+     "recv_ns": 87021.69572088272,
+     "loss_percent": 37.76230420501127,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.36,
+      1.31,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 11737.386298664915,
+     "gbytes": 12.307541575508862,
+     "send_ns": 71366.34638518847,
+     "recv_ns": 84994.39698698411,
+     "loss_percent": 36.03003297631701,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting"
+     ],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.31,
+      1.37,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-max-consume-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg tuned, consume, datagrams of 64000 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 17637.273711466274,
+     "gbytes": 18.49402191927446,
+     "send_ns": 46760.35976451536,
+     "recv_ns": 56621.7832357762,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.009852216748768476,
+     "load": [
+      1.57,
+      1.48,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17906.07447393418,
+     "gbytes": 18.775879947580005,
+     "send_ns": 46125.300131075506,
+     "recv_ns": 55758.001762611246,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.3,
+      1.29,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 17535.00841386074,
+     "gbytes": 18.38678898257244,
+     "send_ns": 47179.46360617797,
+     "recv_ns": 56948.70509625395,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "udp_mmsg",
+      "--no-verify",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013690476190476189,
+     "load": [
+      1.37,
+      1.38,
+      1.36
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-consume-1048576",
+   "size": 1048576,
+   "group": "sctp",
+   "label": "sctp_msg, consume",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 6776.170326097427,
+     "gbytes": 7.105329575857936,
+     "send_ns": 129544.99582223779,
+     "recv_ns": 64064.69146341376,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.56,
+      1.48,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 6737.4294764452925,
+     "gbytes": 7.064706850693099,
+     "send_ns": 130167.00207688547,
+     "recv_ns": 64517.36123458381,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009523809523809521,
+     "load": [
+      1.2,
+      1.27,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 6766.812847472523,
+     "gbytes": 7.0955175483513475,
+     "send_ns": 129571.45371822266,
+     "recv_ns": 64288.69834453169,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": false,
+     "failed": [],
+     "label": "wire rate",
+     "verify": false,
+     "command": [
+      "sctp_msg",
+      "--no-verify",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.16,
+      1.33,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-before-verified-1048576",
+   "size": 1048576,
+   "group": "tcp",
+   "label": "tcp_framed as it was, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1766.823459215275,
+     "gbytes": 1.8526486755701164,
+     "send_ns": 556570.9068258106,
+     "recv_ns": 519007.5502299678,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.013824884792626732,
+     "load": [
+      1.47,
+      1.46,
+      1.41
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1766.5544839132176,
+     "gbytes": 1.8523666345237861,
+     "send_ns": 556925.2014499515,
+     "recv_ns": 518930.78616998735,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.09,
+      1.25,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1769.987884327903,
+     "gbytes": 1.8559668157970153,
+     "send_ns": 555791.1408563615,
+     "recv_ns": 518569.54335444694,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=1;cork=0;nodelay=1;sndbuf=0;rcvbuf=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.13,
+      1.32,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-before-verified-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg as it was, verified, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1428.8047574912011,
+     "gbytes": 1.4982103773910938,
+     "send_ns": 633691.8414383653,
+     "recv_ns": 625148.0584864543,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.0,
+     "load": [
+      1.35,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1433.3780747380326,
+     "gbytes": 1.5030058480965074,
+     "send_ns": 631620.4454484521,
+     "recv_ns": 626258.980902641,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.16,
+      1.26,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1423.7527715959247,
+     "gbytes": 1.4929129862289683,
+     "send_ns": 635435.7350069019,
+     "recv_ns": 625505.3445599973,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=32;chunk=8192;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.018433179723502304,
+     "load": [
+      1.2,
+      1.33,
+      1.35
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "tcp-main-verified-1048576",
+   "size": 1048576,
+   "group": "tcp",
+   "label": "tcp_framed tuned, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1768.906417305041,
+     "gbytes": 1.8548328154320508,
+     "send_ns": 555857.0620617637,
+     "recv_ns": 517412.1991106525,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.014285714285714282,
+     "load": [
+      1.36,
+      1.44,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1770.7822790025498,
+     "gbytes": 1.8567997989873777,
+     "send_ns": 555307.7244705198,
+     "recv_ns": 517692.7826295619,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.009216589861751143,
+     "load": [
+      1.13,
+      1.25,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1769.5442392566815,
+     "gbytes": 1.855501620222814,
+     "send_ns": 555621.5505420419,
+     "recv_ns": 517751.24095228995,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "tcp_framed",
+      "--batch",
+      "512",
+      "--batch-bytes",
+      "1MiB",
+      "--one-iov",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=tcp;bufsize=65536;batch=512;batch_bytes=1048576;cork=0;nodelay=1;sndbuf=0;rcvbuf=0;one_iov=1;recv_first=0;direct_read=0;lowat=0;quickack=0;epoll=0",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013978494623655904,
+     "load": [
+      1.09,
+      1.3,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-verified-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 8192 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1733.8464197614712,
+     "gbytes": 1.8180697434478044,
+     "send_ns": 566913.3727445626,
+     "recv_ns": 531458.0095689126,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.008928571428571428,
+     "load": [
+      1.41,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1735.5135973468582,
+     "gbytes": 1.819817905851579,
+     "send_ns": 566417.4984031423,
+     "recv_ns": 531843.5199723308,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.28,
+      1.28,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1728.1692387358366,
+     "gbytes": 1.8121167876766686,
+     "send_ns": 568496.9820709013,
+     "recv_ns": 530980.8884202101,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "8192",
+      "--batch",
+      "248",
+      "--gso",
+      "62",
+      "--gro",
+      "true",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=248;chunk=8192;gso=62;gro=1;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.019211822660098514,
+     "load": [
+      1.08,
+      1.3,
+      1.34
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "udp-main-max-verified-1048576",
+   "size": 1048576,
+   "group": "udp",
+   "label": "udp_mmsg tuned, verified, datagrams of 64000 B",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1761.0016045775487,
+     "gbytes": 1.8465440185215078,
+     "send_ns": 557315.422548558,
+     "recv_ns": 520687.9487830485,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.014132104454685093,
+     "load": [
+      1.42,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1762.9977758107584,
+     "gbytes": 1.8486371557685417,
+     "send_ns": 556638.100582993,
+     "recv_ns": 520725.1737910635,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.08,
+      1.24,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1761.790570484932,
+     "gbytes": 1.847371309236808,
+     "send_ns": 556923.6711046194,
+     "recv_ns": 520794.21278675104,
+     "loss_percent": 0.09923447689254324,
+     "exit": [
+      1,
+      1
+     ],
+     "eligible": false,
+     "failed": [
+      "eventual_completion",
+      "loss_accounting",
+      "unique_delivery"
+     ],
+     "label": "wire rate",
+     "verify": true,
+     "command": [
+      "udp_mmsg",
+      "--chunk",
+      "64000",
+      "--batch",
+      "16",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=udp;batch=16;chunk=64000;gso=1;gro=0;rcvbuf=4194304;sndbuf=4194304;reassembly_limit=67108864",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.013392857142857142,
+     "load": [
+      1.06,
+      1.29,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "sctp-verified-1048576",
+   "size": 1048576,
+   "group": "sctp",
+   "label": "sctp_msg, verified",
+   "kind": "bench",
+   "runs": [
+    {
+     "rate": 1526.0576375860915,
+     "gbytes": 1.6001874133894733,
+     "send_ns": 635841.1494914374,
+     "recv_ns": 531026.4879984284,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 1,
+     "busy_before": 0.018894009216589853,
+     "load": [
+      1.43,
+      1.45,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1525.5913025429807,
+     "gbytes": 1.5996984256553084,
+     "send_ns": 636092.6638468846,
+     "recv_ns": 534748.8932650043,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 2,
+     "busy_before": 0.004608294930875572,
+     "load": [
+      1.14,
+      1.25,
+      1.32
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 1528.0355779707163,
+     "gbytes": 1.6022614342062218,
+     "send_ns": 634962.2845714608,
+     "recv_ns": 530440.6357642087,
+     "loss_percent": 0.0,
+     "exit": [
+      0,
+      0
+     ],
+     "eligible": true,
+     "failed": [],
+     "label": "goodput",
+     "verify": true,
+     "command": [
+      "sctp_msg",
+      "--size",
+      "1048576"
+     ],
+     "settings": "transport=sctp;bufsize=65536;batch=32;batch_bytes=1048576;nodelay=0;sndbuf=4194304;rcvbuf=4194304",
+     "cpus": "2,4",
+     "round": 3,
+     "busy_before": 0.009852216748768476,
+     "load": [
+      0.73,
+      1.18,
+      1.3
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  },
+  {
+   "key": "raw-tcp-1048576",
+   "size": 1048576,
+   "group": "raw",
+   "label": "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)",
+   "kind": "raw",
+   "runs": [
+    {
+     "rate": 10571.6,
+     "send_ns": 94900.48810019298,
+     "recv_ns": 54927.47235901662,
+     "recv_wait_rate": 10437.4,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1048576",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 11.0851260416,
+     "round": 1,
+     "busy_before": 0.004761904761904761,
+     "load": [
+      1.31,
+      1.43,
+      1.4
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10597.8,
+     "send_ns": 94033.85608333806,
+     "recv_ns": 55244.126777296595,
+     "recv_wait_rate": 10437.2,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1048576",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 11.112598732799999,
+     "round": 2,
+     "busy_before": 0.0,
+     "load": [
+      1.2,
+      1.26,
+      1.33
+     ],
+     "reasons": [],
+     "discarded": []
+    },
+    {
+     "rate": 10480.8,
+     "send_ns": 95407.88871078544,
+     "recv_ns": 55429.9007921249,
+     "recv_wait_rate": 10402.4,
+     "loss_percent": 0.0,
+     "command": [
+      "raw_tcp",
+      "--iov",
+      "1048576",
+      "--send-cpus",
+      "2",
+      "--recv-cpus",
+      "4",
+      "--duration",
+      "3s",
+      "--warmup",
+      "1s"
+     ],
+     "gbytes": 10.9899153408,
+     "round": 3,
+     "busy_before": 0.0,
+     "load": [
+      0.67,
+      1.16,
+      1.29
+     ],
+     "reasons": [],
+     "discarded": []
+    }
+   ],
+   "failed": []
+  }
+ ],
+ "state_end": {
+  "ac_online": true,
+  "platform_profile": "performance",
+  "governor": {
+   "performance": 7
+  },
+  "orientation_only": false,
+  "reasons": [],
+  "load": [
+   2.04,
+   1.52,
+   1.41
+  ],
+  "time": "2026-12-10T10:23:16"
+ }
+}
