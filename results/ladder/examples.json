@@ -1,5 +1,5 @@
 {
- "bench": "37096a8904969d8022761ad5265fb5328cb9b960",
+ "bench": "8eb028334307d67c99297f8972b08c47eac93415",
  "cases": [
   {
    "allocations": {
@@ -6699,7 +6699,7 @@
    "label": "echo: one message at a time, waiting for each echo",
    "runs": [
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.03321150484665501,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6713,37 +6713,37 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 48532.71117933522,
-      "server": 49224.128641636635
+      "client": 45487.28729183258,
+      "server": 46294.47674986099
      },
      "discarded": [],
-     "elapsed_s": 14.599258626927622,
+     "elapsed_s": 13.794841816998087,
      "exit": 0,
      "load": [
-      2.56,
-      3.48,
-      3.77
+      3.16,
+      3.81,
+      3.08
      ],
      "operations": 150000,
-     "rate": 10274.494331056805,
+     "rate": 10873.629577627276,
      "reasons": [],
      "round": 1,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 22051.68342789151,
-       "mdp-engine": 26481.02775144372
+       "echo_client": 20717.17914805071,
+       "mdp-engine": 24770.108143781872
       },
       "server": {
-       "echo_server": 22476.463920670318,
-       "mdp-engine": 26747.66472096632
+       "echo_server": 21226.48804939443,
+       "mdp-engine": 25067.988700466558
       }
      },
      "unit": "round trips/s",
-     "window_s": 12.599258626927622
+     "window_s": 11.794841816998087
     },
     {
-     "busy_before": 0.009370199692780332,
+     "busy_before": 0.032565284178187395,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6757,37 +6757,37 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 14401.256100137289,
-      "server": 16663.225227720548
+      "client": 38485.94912223205,
+      "server": 38799.20759242978
      },
      "discarded": [],
-     "elapsed_s": 4.400185286998749,
+     "elapsed_s": 11.254713588044979,
      "exit": 0,
      "load": [
-      2.92,
-      3.31,
-      3.55
+      1.96,
+      2.87,
+      2.87
      ],
      "operations": 150000,
-     "rate": 34089.47355994435,
+     "rate": 13327.749198285554,
      "reasons": [],
      "round": 2,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 5343.806252736197,
-       "mdp-engine": 9057.449847401092
+       "echo_client": 17135.78546973806,
+       "mdp-engine": 21350.16365249399
       },
       "server": {
-       "echo_server": 6629.722757726537,
-       "mdp-engine": 10033.502469994011
+       "echo_server": 17316.513324630112,
+       "mdp-engine": 21482.694267799667
       }
      },
      "unit": "round trips/s",
-     "window_s": 2.400185286998749
+     "window_s": 9.254713588044979
     },
     {
-     "busy_before": 0.05084485407066053,
+     "busy_before": 0.04746543778801842,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6801,34 +6801,34 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 36918.70831714633,
-      "server": 37665.49195724754
+      "client": 44510.41753430084,
+      "server": 45803.50737104811
      },
      "discarded": [],
-     "elapsed_s": 10.979078428004868,
+     "elapsed_s": 13.64436050702352,
      "exit": 0,
      "load": [
-      1.48,
-      2.88,
-      3.34
+      2.87,
+      2.92,
+      2.86
      ],
      "operations": 150000,
-     "rate": 13662.348892361286,
+     "rate": 10993.552971778088,
      "reasons": [],
      "round": 3,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 16321.312106817975,
-       "mdp-engine": 20597.39621032836
+       "echo_client": 20140.918345542377,
+       "mdp-engine": 24369.499188758466
       },
       "server": {
-       "echo_server": 16738.767487601835,
-       "mdp-engine": 20926.724469645706
+       "echo_server": 20977.362738373675,
+       "mdp-engine": 24826.144632674437
       }
      },
      "unit": "round trips/s",
-     "window_s": 8.979078428004868
+     "window_s": 11.64436050702352
     }
    ],
    "side": "split"
@@ -6856,7 +6856,7 @@
    "label": "echo: one message at a time, waiting for each echo",
    "runs": [
     {
-     "busy_before": 0.004761904761904761,
+     "busy_before": 0.023502304147465427,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6870,37 +6870,37 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 50338.40045221955,
-      "server": 50996.82618508738
+      "client": 41043.46180402958,
+      "server": 41825.37964049849
      },
      "discarded": [],
-     "elapsed_s": 15.205062751076184,
+     "elapsed_s": 12.247290165978484,
      "exit": 0,
      "load": [
-      2.24,
-      3.3,
-      3.7
+      2.69,
+      3.64,
+      3.05
      ],
      "operations": 150000,
-     "rate": 9865.135215530978,
+     "rate": 12247.607263905787,
      "reasons": [],
      "round": 1,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 23035.68905031838,
-       "mdp-engine": 27302.711401901168
+       "echo_client": 18351.93117724646,
+       "mdp-engine": 22691.530626783122
       },
       "server": {
-       "echo_server": 23462.213077508208,
-       "mdp-engine": 27534.613107579175
+       "echo_server": 18842.521868100055,
+       "mdp-engine": 22982.857772398434
       }
      },
      "unit": "round trips/s",
-     "window_s": 13.205062751076184
+     "window_s": 10.247290165978484
     },
     {
-     "busy_before": 0.04181166905026749,
+     "busy_before": 0.03674155145929338,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6914,37 +6914,37 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 18786.428671341433,
-      "server": 19907.48685708572
+      "client": 44808.89000115752,
+      "server": 45701.31343381504
      },
      "discarded": [],
-     "elapsed_s": 5.435008108965121,
+     "elapsed_s": 13.560987033997662,
      "exit": 0,
      "load": [
-      2.73,
-      3.24,
-      3.52
+      1.44,
+      2.67,
+      2.8
      ],
      "operations": 150000,
-     "rate": 27598.854866945447,
+     "rate": 11061.141760842853,
      "reasons": [],
      "round": 2,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 7687.359767090364,
-       "mdp-engine": 11099.06890425107
+       "echo_client": 20272.88416966064,
+       "mdp-engine": 24536.005831496874
       },
       "server": {
-       "echo_server": 8347.435737550326,
-       "mdp-engine": 11560.051119535396
+       "echo_server": 20823.90390241086,
+       "mdp-engine": 24877.409531404177
       }
      },
      "unit": "round trips/s",
-     "window_s": 3.435008108965121
+     "window_s": 11.560987033997662
     },
     {
-     "busy_before": 0.02398432120345357,
+     "busy_before": 0.04105222734254992,
      "client_command": [
       "echo_client",
       "127.0.0.1",
@@ -6958,34 +6958,34 @@
       "150000"
      ],
      "cpu_ns": {
-      "client": 39977.09616902518,
-      "server": 40940.499196665914
+      "client": 46048.21086678788,
+      "server": 46658.70834654968
      },
      "discarded": [],
-     "elapsed_s": 11.985968712018803,
+     "elapsed_s": 13.93929707200732,
      "exit": 0,
      "load": [
-      1.91,
-      2.86,
-      3.32
+      2.77,
+      2.9,
+      2.85
      ],
      "operations": 150000,
-     "rate": 12514.633035007766,
+     "rate": 10760.944344979034,
      "reasons": [],
      "round": 3,
      "says": "echoed 150000 of 150000 messages",
      "threads": {
       "client": {
-       "echo_client": 17883.96803631851,
-       "mdp-engine": 22093.128132706668
+       "echo_client": 21057.588270410946,
+       "mdp-engine": 24990.622596376936
       },
       "server": {
-       "echo_server": 18483.857894525994,
-       "mdp-engine": 22456.641302139917
+       "echo_server": 21440.491016053264,
+       "mdp-engine": 25218.217330496424
       }
      },
      "unit": "round trips/s",
-     "window_s": 9.985968712018803
+     "window_s": 11.93929707200732
     }
    ],
    "side": "examples"
@@ -7013,7 +7013,7 @@
    "label": "stream: 1 KiB messages through the batch calls, 62 to a call",
    "runs": [
     {
-     "busy_before": 0.0,
+     "busy_before": 0.03225806451612904,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7027,37 +7027,37 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 436.1138602963685,
-      "source": 244.83219614160538
+      "sink": 373.6483505132479,
+      "source": 315.06639222983
      },
      "discarded": [],
-     "elapsed_s": 4.5339306549867615,
+     "elapsed_s": 3.895174933015369,
      "exit": 0,
      "load": [
-      1.83,
-      3.01,
-      3.58
+      2.02,
+      3.41,
+      2.99
      ],
      "operations": 20000000,
-     "rate": 4411183.478953848,
+     "rate": 5134557.585714748,
      "reasons": [],
      "round": 1,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 221.47869767639068,
-       "stream_sink": 214.63516261997782
+       "mdp-engine": 192.43874715149713,
+       "stream_sink": 181.20960336175082
       },
       "source": {
-       "mdp-engine": 204.7742917277655,
-       "stream_source": 40.05790441383989
+       "mdp-engine": 183.0656586509119,
+       "stream_source": 132.0007335789181
       }
      },
      "unit": "messages/s",
-     "window_s": 2.5339306549867615
+     "window_s": 1.8951749330153689
     },
     {
-     "busy_before": 0.08004032258064515,
+     "busy_before": 0.05070084485407067,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7071,37 +7071,37 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 405.1420620424294,
-      "source": 417.8075129159704
+      "sink": 370.05613082390437,
+      "source": 298.90039188030266
      },
      "discarded": [],
-     "elapsed_s": 4.840947110089473,
+     "elapsed_s": 3.9402361949905753,
      "exit": 0,
      "load": [
-      3.1,
-      3.29,
-      3.53
+      1.07,
+      2.46,
+      2.72
      ],
      "operations": 20000000,
-     "rate": 4131422.9519913816,
+     "rate": 5075837.84581925,
      "reasons": [],
      "round": 2,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 222.2835697647219,
-       "stream_sink": 182.8584922777075
+       "mdp-engine": 194.99103653034194,
+       "stream_sink": 175.06509429356245
       },
       "source": {
-       "mdp-engine": 226.09909423479664,
-       "stream_source": 191.70841868117378
+       "mdp-engine": 185.5762215439451,
+       "stream_source": 113.32417033635758
       }
      },
      "unit": "messages/s",
-     "window_s": 2.8409471100894734
+     "window_s": 1.9402361949905753
     },
     {
-     "busy_before": 0.05593317972350231,
+     "busy_before": 0.019047619047619042,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7115,34 +7115,34 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 387.507557461959,
-      "source": 273.97158293509017
+      "sink": 373.9530928075543,
+      "source": 284.3834205810506
      },
      "discarded": [],
-     "elapsed_s": 4.104396417969838,
+     "elapsed_s": 4.034555146936327,
      "exit": 0,
      "load": [
-      1.88,
-      2.69,
-      3.24
+      2.23,
+      2.76,
+      2.81
      ],
      "operations": 20000000,
-     "rate": 4872823.665968557,
+     "rate": 4957176.013615074,
      "reasons": [],
      "round": 3,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 202.8024542511652,
-       "stream_sink": 184.70510321079377
+       "mdp-engine": 199.7470945503459,
+       "stream_sink": 174.20599825720842
       },
       "source": {
-       "mdp-engine": 191.13744536884718,
-       "stream_source": 82.83413756624302
+       "mdp-engine": 189.525505097772,
+       "stream_source": 94.85791548327862
       }
      },
      "unit": "messages/s",
-     "window_s": 2.104396417969838
+     "window_s": 2.034555146936327
     }
    ],
    "side": "split"
@@ -7170,7 +7170,7 @@
    "label": "stream: 1 KiB messages through the batch calls, 62 to a call",
    "runs": [
     {
-     "busy_before": 0.013824884792626732,
+     "busy_before": 0.040773809523809525,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7184,37 +7184,37 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 426.40491359515863,
-      "source": 335.6676369705655
+      "sink": 362.1037331377404,
+      "source": 288.3037545605097
      },
      "discarded": [],
-     "elapsed_s": 4.485942855011672,
+     "elapsed_s": 3.881666067056358,
      "exit": 0,
      "load": [
-      2.0,
-      2.98,
-      3.55
+      1.85,
+      3.28,
+      2.96
      ],
      "operations": 20000000,
-     "rate": 4458371.550064689,
+     "rate": 5152426.729784847,
      "reasons": [],
      "round": 1,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 212.34307474162696,
-       "stream_sink": 214.06183885353164
+       "mdp-engine": 191.99582781600967,
+       "stream_sink": 170.10790532173075
       },
       "source": {
-       "mdp-engine": 204.71026217668543,
-       "stream_source": 130.9573747938801
+       "mdp-engine": 182.29559536644177,
+       "stream_source": 106.0081591940679
       }
      },
      "unit": "messages/s",
-     "window_s": 2.485942855011672
+     "window_s": 1.8816660670563579
     },
     {
-     "busy_before": 0.02350230414746544,
+     "busy_before": 0.037327188940092175,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7228,37 +7228,37 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 452.02868524204155,
-      "source": 418.86276179651725
+      "sink": 388.41667737962894,
+      "source": 285.9790094272328
      },
      "discarded": [],
-     "elapsed_s": 4.678227692958899,
+     "elapsed_s": 4.064064251026139,
      "exit": 0,
      "load": [
-      2.99,
-      3.27,
-      3.51
+      1.21,
+      2.41,
+      2.7
      ],
      "operations": 20000000,
-     "rate": 4275123.254496906,
+     "rate": 4921182.03961716,
      "reasons": [],
      "round": 2,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 228.2667543343396,
-       "stream_sink": 223.76193090770192
+       "mdp-engine": 200.96197514390656,
+       "stream_sink": 187.45470223572238
       },
       "source": {
-       "mdp-engine": 219.24640003594592,
-       "stream_source": 199.61636176057135
+       "mdp-engine": 188.9805191147231,
+       "stream_source": 96.9984903125097
       }
      },
      "unit": "messages/s",
-     "window_s": 2.678227692958899
+     "window_s": 2.0640642510261387
     },
     {
-     "busy_before": 0.05594278033794163,
+     "busy_before": 0.04061059907834102,
      "client_command": [
       "stream_source",
       "127.0.0.1",
@@ -7272,34 +7272,34 @@
       "20000000"
      ],
      "cpu_ns": {
-      "sink": 401.236205745275,
-      "source": 326.0222784158358
+      "sink": 387.250430571485,
+      "source": 306.7028920059906
      },
      "discarded": [],
-     "elapsed_s": 4.113254523952492,
+     "elapsed_s": 4.07455316092819,
      "exit": 0,
      "load": [
-      1.96,
-      2.66,
-      3.22
+      1.91,
+      2.65,
+      2.77
      ],
      "operations": 20000000,
-     "rate": 4862329.788622388,
+     "rate": 4908513.6971053695,
      "reasons": [],
      "round": 3,
      "says": "delivered 20000000 of 20000000 messages; received 20000000 of 20000000 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "mdp-engine": 202.30131586452973,
-       "stream_sink": 198.93488988074532
+       "mdp-engine": 201.6885589627992,
+       "stream_sink": 185.56187160868583
       },
       "source": {
-       "mdp-engine": 191.9935813413052,
-       "stream_source": 134.0286970745306
+       "mdp-engine": 191.7534016960684,
+       "stream_source": 114.94949030992217
       }
      },
      "unit": "messages/s",
-     "window_s": 2.1132545239524916
+     "window_s": 2.0745531609281898
     }
    ],
    "side": "examples"
@@ -7327,36 +7327,36 @@
    "label": "blockfile: 4 connections, 128 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.009523809523809521,
+     "busy_before": 0.0560963901689708,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6436282,
-      "confirmations": 273246,
+      "checked_blocks": 5896289,
+      "confirmations": 241970,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5985.2,
-      "never_written": 37994,
-      "ops_per_s": 1532420.1666666667,
+      "mib_s": 5483.3,
+      "never_written": 38028,
+      "ops_per_s": 1403809.6666666667,
       "read": {
-       "iops": 1072561,
-       "mib_s": 4189.7,
-       "ops": 6436282,
-       "p50_us": 319,
-       "p99_us": 575
+       "iops": 982653,
+       "mib_s": 3838.5,
+       "ops": 5896289,
+       "p50_us": 351,
+       "p99_us": 703
       },
-      "says": "read   6436282 ops  1072561 IOPS  4189.7 MiB/s  p50 319 us  p99 575 us | write  2758239 ops  459641 IOPS  1795.5 MiB/s  p50 319 us  p99 639 us | write confirmations: 2758239 writes in 273246 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 6436282 blocks read, 37994 never written, 0 wrong",
+      "says": "read   5896289 ops  982653 IOPS  3838.5 MiB/s  p50 351 us  p99 703 us | write  2526569 ops  421068 IOPS  1644.8 MiB/s  p50 351 us  p99 767 us | write confirmations: 2526569 writes in 241970 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 5896289 blocks read, 38028 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 459641,
-       "mib_s": 1795.5,
-       "ops": 2758239,
-       "p50_us": 319,
-       "p99_us": 639
+       "iops": 421068,
+       "mib_s": 1644.8,
+       "ops": 2526569,
+       "p50_us": 351,
+       "p99_us": 767
       },
       "wrong": 0
      },
@@ -7383,202 +7383,202 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2592.714968531705,
-      "server": 1037.1952550117671
+      "client": 2673.7762922476054,
+      "server": 1068.9310445492342
+     },
+     "discarded": [],
+     "elapsed_s": 6.0,
+     "exit": 0,
+     "load": [
+      1.71,
+      3.17,
+      2.92
+     ],
+     "operations": 8422858.0,
+     "rate": 1403809.6666666667,
+     "reasons": [],
+     "round": 1,
+     "says": "read   5896289 ops  982653 IOPS  3838.5 MiB/s  p50 351 us  p99 703 us | write  2526569 ops  421068 IOPS  1644.8 MiB/s  p50 351 us  p99 767 us | write confirmations: 2526569 writes in 241970 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 5896289 blocks read, 38028 never written, 0 wrong",
+     "threads": {
+      "client": {
+       "blockfile_clien": 781.4149670315593,
+       "mdp-engine": 1892.3613252160462
+      },
+      "server": {
+       "blockfile_serve": 453.546017686478,
+       "mdp-engine": 615.3850268627563
+      }
+     },
+     "unit": "operations/s",
+     "window_s": 4.0
+    },
+    {
+     "busy_before": 0.045417888563049846,
+     "client": {
+      "blocks": 16384,
+      "checked_blocks": 5919458,
+      "confirmations": 243073,
+      "connections": 4,
+      "depth": 128,
+      "error_replies": 0,
+      "mib_s": 5504.8,
+      "never_written": 38059,
+      "ops_per_s": 1409370.8333333335,
+      "read": {
+       "iops": 986482,
+       "mib_s": 3853.4,
+       "ops": 5919458,
+       "p50_us": 351,
+       "p99_us": 703
+      },
+      "says": "read   5919458 ops  986482 IOPS  3853.4 MiB/s  p50 351 us  p99 703 us | write  2536767 ops  422754 IOPS  1651.4 MiB/s  p50 351 us  p99 703 us | write confirmations: 2536767 writes in 243073 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 5919458 blocks read, 38059 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 422754,
+       "mib_s": 1651.4,
+       "ops": 2536767,
+       "p50_us": 351,
+       "p99_us": 703
+      },
+      "wrong": 0
+     },
+     "client_command": [
+      "blockfile_client",
+      "127.0.0.1",
+      "PORT",
+      "--connections",
+      "4",
+      "--depth",
+      "128",
+      "--read-percent",
+      "70",
+      "--seconds",
+      "6",
+      "--check"
+     ],
+     "command": [
+      "blockfile_server",
+      "127.0.0.1",
+      "0",
+      "FILE",
+      "--size",
+      "64M"
+     ],
+     "cpu_ns": {
+      "client": 2729.1812766109474,
+      "server": 1101.1103039510576
+     },
+     "discarded": [],
+     "elapsed_s": 6.0,
+     "exit": 0,
+     "load": [
+      1.12,
+      2.32,
+      2.67
+     ],
+     "operations": 8456225.0,
+     "rate": 1409370.8333333335,
+     "reasons": [],
+     "round": 2,
+     "says": "read   5919458 ops  986482 IOPS  3853.4 MiB/s  p50 351 us  p99 703 us | write  2536767 ops  422754 IOPS  1651.4 MiB/s  p50 351 us  p99 703 us | write confirmations: 2536767 writes in 243073 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 5919458 blocks read, 38059 never written, 0 wrong",
+     "threads": {
+      "client": {
+       "blockfile_clien": 797.2813483529069,
+       "mdp-engine": 1931.8999282580405
+      },
+      "server": {
+       "blockfile_serve": 471.8408921475959,
+       "mdp-engine": 629.2694118034618
+      }
+     },
+     "unit": "operations/s",
+     "window_s": 4.0
+    },
+    {
+     "busy_before": 0.028264208909370186,
+     "client": {
+      "blocks": 16384,
+      "checked_blocks": 5786493,
+      "confirmations": 233010,
+      "connections": 4,
+      "depth": 128,
+      "error_replies": 0,
+      "mib_s": 5381.2,
+      "never_written": 38091,
+      "ops_per_s": 1377700.6666666667,
+      "read": {
+       "iops": 964333,
+       "mib_s": 3766.9,
+       "ops": 5786493,
+       "p50_us": 351,
+       "p99_us": 767
+      },
+      "says": "read   5786493 ops  964333 IOPS  3766.9 MiB/s  p50 351 us  p99 767 us | write  2479711 ops  413250 IOPS  1614.3 MiB/s  p50 351 us  p99 767 us | write confirmations: 2479711 writes in 233010 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 5786493 blocks read, 38091 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 413250,
+       "mib_s": 1614.3,
+       "ops": 2479711,
+       "p50_us": 351,
+       "p99_us": 767
+      },
+      "wrong": 0
+     },
+     "client_command": [
+      "blockfile_client",
+      "127.0.0.1",
+      "PORT",
+      "--connections",
+      "4",
+      "--depth",
+      "128",
+      "--read-percent",
+      "70",
+      "--seconds",
+      "6",
+      "--check"
+     ],
+     "command": [
+      "blockfile_server",
+      "127.0.0.1",
+      "0",
+      "FILE",
+      "--size",
+      "64M"
+     ],
+     "cpu_ns": {
+      "client": 2708.326757994115,
+      "server": 1090.7325989465953
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
       1.63,
-      1.75,
-      2.41
+      2.55,
+      2.73
      ],
-     "operations": 9194521.0,
-     "rate": 1532420.1666666667,
-     "reasons": [],
-     "round": 1,
-     "says": "read   6436282 ops  1072561 IOPS  4189.7 MiB/s  p50 319 us  p99 575 us | write  2758239 ops  459641 IOPS  1795.5 MiB/s  p50 319 us  p99 639 us | write confirmations: 2758239 writes in 273246 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 6436282 blocks read, 37994 never written, 0 wrong",
-     "threads": {
-      "client": {
-       "blockfile_clien": 770.8836879094182,
-       "mdp-engine": 1821.8312806222868
-      },
-      "server": {
-       "blockfile_serve": 451.35341263748916,
-       "mdp-engine": 585.841842374278
-      }
-     },
-     "unit": "operations/s",
-     "window_s": 4.0
-    },
-    {
-     "busy_before": 0.0,
-     "client": {
-      "blocks": 16384,
-      "checked_blocks": 6383129,
-      "confirmations": 274528,
-      "connections": 4,
-      "depth": 128,
-      "error_replies": 0,
-      "mib_s": 5936.4,
-      "never_written": 38018,
-      "ops_per_s": 1519790.6666666665,
-      "read": {
-       "iops": 1063810,
-       "mib_s": 4155.5,
-       "ops": 6383129,
-       "p50_us": 319,
-       "p99_us": 575
-      },
-      "says": "read   6383129 ops  1063810 IOPS  4155.5 MiB/s  p50 319 us  p99 575 us | write  2735615 ops  455917 IOPS  1780.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2735615 writes in 274528 messages (10.0 each) | failed: 0 timeouts, 0 error replies | checked: 6383129 blocks read, 38018 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 455917,
-       "mib_s": 1780.9,
-       "ops": 2735615,
-       "p50_us": 351,
-       "p99_us": 639
-      },
-      "wrong": 0
-     },
-     "client_command": [
-      "blockfile_client",
-      "127.0.0.1",
-      "PORT",
-      "--connections",
-      "4",
-      "--depth",
-      "128",
-      "--read-percent",
-      "70",
-      "--seconds",
-      "6",
-      "--check"
-     ],
-     "command": [
-      "blockfile_server",
-      "127.0.0.1",
-      "0",
-      "FILE",
-      "--size",
-      "64M"
-     ],
-     "cpu_ns": {
-      "client": 2624.385798455546,
-      "server": 1052.6831618041533
-     },
-     "discarded": [],
-     "elapsed_s": 6.0,
-     "exit": 0,
-     "load": [
-      1.95,
-      1.88,
-      2.39
-     ],
-     "operations": 9118744.0,
-     "rate": 1519790.6666666665,
-     "reasons": [],
-     "round": 2,
-     "says": "read   6383129 ops  1063810 IOPS  4155.5 MiB/s  p50 319 us  p99 575 us | write  2735615 ops  455917 IOPS  1780.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2735615 writes in 274528 messages (10.0 each) | failed: 0 timeouts, 0 error replies | checked: 6383129 blocks read, 38018 never written, 0 wrong",
-     "threads": {
-      "client": {
-       "blockfile_clien": 779.9339325090023,
-       "mdp-engine": 1844.4518659465439
-      },
-      "server": {
-       "blockfile_serve": 458.58996069800344,
-       "mdp-engine": 594.0932011061498
-      }
-     },
-     "unit": "operations/s",
-     "window_s": 4.0
-    },
-    {
-     "busy_before": 0.004608294930875572,
-     "client": {
-      "blocks": 16384,
-      "checked_blocks": 6135286,
-      "confirmations": 253904,
-      "connections": 4,
-      "depth": 128,
-      "error_replies": 0,
-      "mib_s": 5705.5,
-      "never_written": 38009,
-      "ops_per_s": 1460740.8333333333,
-      "read": {
-       "iops": 1022455,
-       "mib_s": 3994.0,
-       "ops": 6135286,
-       "p50_us": 319,
-       "p99_us": 639
-      },
-      "says": "read   6135286 ops  1022455 IOPS  3994.0 MiB/s  p50 319 us  p99 639 us | write  2629159 ops  438153 IOPS  1711.5 MiB/s  p50 351 us  p99 703 us | write confirmations: 2629159 writes in 253904 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 6135286 blocks read, 38009 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 438153,
-       "mib_s": 1711.5,
-       "ops": 2629159,
-       "p50_us": 351,
-       "p99_us": 703
-      },
-      "wrong": 0
-     },
-     "client_command": [
-      "blockfile_client",
-      "127.0.0.1",
-      "PORT",
-      "--connections",
-      "4",
-      "--depth",
-      "128",
-      "--read-percent",
-      "70",
-      "--seconds",
-      "6",
-      "--check"
-     ],
-     "command": [
-      "blockfile_server",
-      "127.0.0.1",
-      "0",
-      "FILE",
-      "--size",
-      "64M"
-     ],
-     "cpu_ns": {
-      "client": 2676.495545272496,
-      "server": 1063.5457768850254
-     },
-     "discarded": [],
-     "elapsed_s": 6.0,
-     "exit": 0,
-     "load": [
-      2.08,
-      2.02,
-      2.38
-     ],
-     "operations": 8764445.0,
-     "rate": 1460740.8333333333,
+     "operations": 8266204.0,
+     "rate": 1377700.6666666667,
      "reasons": [],
      "round": 3,
-     "says": "read   6135286 ops  1022455 IOPS  3994.0 MiB/s  p50 319 us  p99 639 us | write  2629159 ops  438153 IOPS  1711.5 MiB/s  p50 351 us  p99 703 us | write confirmations: 2629159 writes in 253904 messages (10.4 each) | failed: 0 timeouts, 0 error replies | checked: 6135286 blocks read, 38009 never written, 0 wrong",
+     "says": "read   5786493 ops  964333 IOPS  3766.9 MiB/s  p50 351 us  p99 767 us | write  2479711 ops  413250 IOPS  1614.3 MiB/s  p50 351 us  p99 767 us | write confirmations: 2479711 writes in 233010 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 5786493 blocks read, 38091 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 788.29967067751,
-       "mdp-engine": 1888.195874594986
+       "blockfile_clien": 794.5278448714481,
+       "mdp-engine": 1913.7989131226666
       },
       "server": {
-       "blockfile_serve": 456.8878799958968,
-       "mdp-engine": 606.6578968891286
+       "blockfile_serve": 462.15942175358197,
+       "mdp-engine": 628.5731771930133
       }
      },
      "unit": "operations/s",
@@ -7610,36 +7610,36 @@
    "label": "blockfile: 4 connections, 128 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.051171274961597533,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6365393,
-      "confirmations": 257951,
+      "checked_blocks": 5838193,
+      "confirmations": 230257,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5919.299999999999,
-      "never_written": 38041,
-      "ops_per_s": 1515505.8333333333,
+      "mib_s": 5429.2,
+      "never_written": 38015,
+      "ops_per_s": 1389982.8333333333,
       "read": {
-       "iops": 1060787,
-       "mib_s": 4143.7,
-       "ops": 6365393,
-       "p50_us": 319,
-       "p99_us": 575
+       "iops": 972944,
+       "mib_s": 3800.6,
+       "ops": 5838193,
+       "p50_us": 351,
+       "p99_us": 703
       },
-      "says": "read   6365393 ops  1060787 IOPS  4143.7 MiB/s  p50 319 us  p99 575 us | write  2727642 ops  454559 IOPS  1775.6 MiB/s  p50 351 us  p99 639 us | write confirmations: 2727642 writes in 257951 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 6365393 blocks read, 38041 never written, 0 wrong",
+      "says": "read   5838193 ops  972944 IOPS  3800.6 MiB/s  p50 351 us  p99 703 us | write  2501704 ops  416913 IOPS  1628.6 MiB/s  p50 351 us  p99 767 us | write confirmations: 2501704 writes in 230257 messages (10.9 each) | failed: 0 timeouts, 0 error replies | checked: 5838193 blocks read, 38015 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 454559,
-       "mib_s": 1775.6,
-       "ops": 2727642,
+       "iops": 416913,
+       "mib_s": 1628.6,
+       "ops": 2501704,
        "p50_us": 351,
-       "p99_us": 639
+       "p99_us": 767
       },
       "wrong": 0
      },
@@ -7666,66 +7666,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2625.1054244487673,
-      "server": 1046.3716867629169
+      "client": 2702.7582392891245,
+      "server": 1070.875565120699
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      1.57,
-      1.74,
-      2.39
+      1.42,
+      2.99,
+      2.87
      ],
-     "operations": 9093035.0,
-     "rate": 1515505.8333333333,
+     "operations": 8339897.0,
+     "rate": 1389982.8333333333,
      "reasons": [],
      "round": 1,
-     "says": "read   6365393 ops  1060787 IOPS  4143.7 MiB/s  p50 319 us  p99 575 us | write  2727642 ops  454559 IOPS  1775.6 MiB/s  p50 351 us  p99 639 us | write confirmations: 2727642 writes in 257951 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 6365393 blocks read, 38041 never written, 0 wrong",
+     "says": "read   5838193 ops  972944 IOPS  3800.6 MiB/s  p50 351 us  p99 703 us | write  2501704 ops  416913 IOPS  1628.6 MiB/s  p50 351 us  p99 767 us | write confirmations: 2501704 writes in 230257 messages (10.9 each) | failed: 0 timeouts, 0 error replies | checked: 5838193 blocks read, 38015 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 785.2991068708769,
-       "mdp-engine": 1839.8063175778905
+       "blockfile_clien": 790.2120233682435,
+       "mdp-engine": 1912.5462159208807
       },
       "server": {
-       "blockfile_serve": 454.743468705596,
-       "mdp-engine": 591.628218057321
+       "blockfile_serve": 453.0580982673679,
+       "mdp-engine": 617.8174668533312
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.0,
+     "busy_before": 0.041831863446157115,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6348239,
-      "confirmations": 259718,
+      "checked_blocks": 5692878,
+      "confirmations": 218284,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5903.4,
-      "never_written": 38017,
-      "ops_per_s": 1511430.8333333333,
+      "mib_s": 5294.1,
+      "never_written": 38157,
+      "ops_per_s": 1355434.3333333333,
       "read": {
-       "iops": 1057922,
-       "mib_s": 4132.5,
-       "ops": 6348239,
-       "p50_us": 319,
-       "p99_us": 575
+       "iops": 948704,
+       "mib_s": 3705.9,
+       "ops": 5692878,
+       "p50_us": 351,
+       "p99_us": 767
       },
-      "says": "read   6348239 ops  1057922 IOPS  4132.5 MiB/s  p50 319 us  p99 575 us | write  2720346 ops  453341 IOPS  1770.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2720346 writes in 259718 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 6348239 blocks read, 38017 never written, 0 wrong",
+      "says": "read   5692878 ops  948704 IOPS  3705.9 MiB/s  p50 351 us  p99 767 us | write  2439728 ops  406575 IOPS  1588.2 MiB/s  p50 383 us  p99 831 us | write confirmations: 2439728 writes in 218284 messages (11.2 each) | failed: 0 timeouts, 0 error replies | checked: 5692878 blocks read, 38157 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 453341,
-       "mib_s": 1770.9,
-       "ops": 2720346,
-       "p50_us": 351,
-       "p99_us": 639
+       "iops": 406575,
+       "mib_s": 1588.2,
+       "ops": 2439728,
+       "p50_us": 383,
+       "p99_us": 831
       },
       "wrong": 0
      },
@@ -7752,66 +7752,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2633.9031441054976,
-      "server": 1059.0227444072416
+      "client": 2708.5980357741178,
+      "server": 1078.8145405109537
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.01,
-      1.92,
-      2.39
+      1.77,
+      2.41,
+      2.69
      ],
-     "operations": 9068585.0,
-     "rate": 1511430.8333333333,
+     "operations": 8132606.0,
+     "rate": 1355434.3333333333,
      "reasons": [],
      "round": 2,
-     "says": "read   6348239 ops  1057922 IOPS  4132.5 MiB/s  p50 319 us  p99 575 us | write  2720346 ops  453341 IOPS  1770.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2720346 writes in 259718 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 6348239 blocks read, 38017 never written, 0 wrong",
+     "says": "read   5692878 ops  948704 IOPS  3705.9 MiB/s  p50 351 us  p99 767 us | write  2439728 ops  406575 IOPS  1588.2 MiB/s  p50 383 us  p99 831 us | write confirmations: 2439728 writes in 218284 messages (11.2 each) | failed: 0 timeouts, 0 error replies | checked: 5692878 blocks read, 38157 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 784.348927123377,
-       "mdp-engine": 1849.5542169821204
+       "blockfile_clien": 787.6975280884377,
+       "mdp-engine": 1920.9005076856802
       },
       "server": {
-       "blockfile_serve": 461.79462022061193,
-       "mdp-engine": 597.2281241866297
+       "blockfile_serve": 454.22946570591677,
+       "mdp-engine": 624.5850748050369
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.004761904761904761,
+     "busy_before": 0.05161290322580644,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6300866,
-      "confirmations": 255960,
+      "checked_blocks": 5995463,
+      "confirmations": 244502,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5859.6,
-      "never_written": 38101,
-      "ops_per_s": 1500209.8333333333,
+      "mib_s": 5575.4,
+      "never_written": 38030,
+      "ops_per_s": 1427409.0,
       "read": {
-       "iops": 1050031,
-       "mib_s": 4101.7,
-       "ops": 6300866,
-       "p50_us": 319,
-       "p99_us": 575
+       "iops": 999158,
+       "mib_s": 3903.0,
+       "ops": 5995463,
+       "p50_us": 351,
+       "p99_us": 639
       },
-      "says": "read   6300866 ops  1050031 IOPS  4101.7 MiB/s  p50 319 us  p99 575 us | write  2700393 ops  450017 IOPS  1757.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2700393 writes in 255960 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 6300866 blocks read, 38101 never written, 0 wrong",
+      "says": "read   5995463 ops  999158 IOPS  3903.0 MiB/s  p50 351 us  p99 639 us | write  2568991 ops  428128 IOPS  1672.4 MiB/s  p50 351 us  p99 703 us | write confirmations: 2568991 writes in 244502 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 5995463 blocks read, 38030 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 450017,
-       "mib_s": 1757.9,
-       "ops": 2700393,
+       "iops": 428128,
+       "mib_s": 1672.4,
+       "ops": 2568991,
        "p50_us": 351,
-       "p99_us": 639
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -7838,30 +7838,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2654.767729991418,
-      "server": 1064.6984146194204
+      "client": 2743.168118686647,
+      "server": 1107.7556411090218
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.15,
-      2.07,
-      2.39
+      1.82,
+      2.53,
+      2.72
      ],
-     "operations": 9001259.0,
-     "rate": 1500209.8333333333,
+     "operations": 8564454.0,
+     "rate": 1427409.0,
      "reasons": [],
      "round": 3,
-     "says": "read   6300866 ops  1050031 IOPS  4101.7 MiB/s  p50 319 us  p99 575 us | write  2700393 ops  450017 IOPS  1757.9 MiB/s  p50 351 us  p99 639 us | write confirmations: 2700393 writes in 255960 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 6300866 blocks read, 38101 never written, 0 wrong",
+     "says": "read   5995463 ops  999158 IOPS  3903.0 MiB/s  p50 351 us  p99 639 us | write  2568991 ops  428128 IOPS  1672.4 MiB/s  p50 351 us  p99 703 us | write confirmations: 2568991 writes in 244502 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 5995463 blocks read, 38030 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 788.2408803024933,
-       "mdp-engine": 1866.5268496889246
+       "blockfile_clien": 807.1106705655039,
+       "mdp-engine": 1936.0574481211431
       },
       "server": {
-       "blockfile_serve": 463.42327050190465,
-       "mdp-engine": 601.2751441175158
+       "blockfile_serve": 478.09097670418544,
+       "mdp-engine": 629.6646644048362
       }
      },
      "unit": "operations/s",
@@ -7877,36 +7877,36 @@
    "label": "blockfile: two servers with a client each at the same time (4 x 128 on each)",
    "runs": [
     {
-     "busy_before": 0.09359605911330049,
+     "busy_before": 0.02782258064516128,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 5612646,
-      "confirmations": 223642,
+      "checked_blocks": 5005244,
+      "confirmations": 209481,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5219.4,
-      "never_written": 38328,
-      "ops_per_s": 1336293.1666666667,
+      "mib_s": 4654.2,
+      "never_written": 38025,
+      "ops_per_s": 1191566.5,
       "read": {
-       "iops": 935342,
-       "mib_s": 3653.7,
-       "ops": 5612646,
-       "p50_us": 351,
-       "p99_us": 639
+       "iops": 834157,
+       "mib_s": 3258.4,
+       "ops": 5005244,
+       "p50_us": 415,
+       "p99_us": 703
       },
-      "says": "read   5612646 ops  935342 IOPS  3653.7 MiB/s  p50 351 us  p99 639 us | write  2405113 ops  400810 IOPS  1565.7 MiB/s  p50 383 us  p99 703 us | write confirmations: 2405113 writes in 223642 messages (10.8 each) | failed: 0 timeouts, 0 error replies | checked: 5612646 blocks read, 38328 never written, 0 wrong",
+      "says": "read   5005244 ops  834157 IOPS  3258.4 MiB/s  p50 415 us  p99 703 us | write  2144155 ops  357337 IOPS  1395.8 MiB/s  p50 415 us  p99 767 us | write confirmations: 2144155 writes in 209481 messages (10.2 each) | failed: 0 timeouts, 0 error replies | checked: 5005244 blocks read, 38025 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 400810,
-       "mib_s": 1565.7,
-       "ops": 2405113,
-       "p50_us": 383,
-       "p99_us": 703
+       "iops": 357337,
+       "mib_s": 1395.8,
+       "ops": 2144155,
+       "p50_us": 415,
+       "p99_us": 767
       },
       "wrong": 0
      },
@@ -7933,56 +7933,56 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2431.4424711075753,
-      "server": 1170.5310655753187
+      "client": 2705.3805159819094,
+      "server": 1291.9736050664787
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      3.95,
-      3.34,
-      3.61
+      1.52,
+      2.92,
+      2.85
      ],
-     "operations": 8017759.0,
+     "operations": 7149399.0,
      "pairs": [
-      1336293.1666666667,
-      1292724.1666666667
+      1191566.5,
+      1141818.0
      ],
-     "rate": 2629017.3333333335,
+     "rate": 2333384.5,
      "reasons": [],
      "round": 1,
-     "says": "read   5612646 ops  935342 IOPS  3653.7 MiB/s  p50 351 us  p99 639 us | write  2405113 ops  400810 IOPS  1565.7 MiB/s  p50 383 us  p99 703 us | write confirmations: 2405113 writes in 223642 messages (10.8 each) | failed: 0 timeouts, 0 error replies | checked: 5612646 blocks read, 38328 never written, 0 wrong",
+     "says": "read   5005244 ops  834157 IOPS  3258.4 MiB/s  p50 415 us  p99 703 us | write  2144155 ops  357337 IOPS  1395.8 MiB/s  p50 415 us  p99 767 us | write confirmations: 2144155 writes in 209481 messages (10.2 each) | failed: 0 timeouts, 0 error replies | checked: 5005244 blocks read, 38025 never written, 0 wrong",
      "second": {
       "client": {
        "blocks": 16384,
-       "checked_blocks": 5429906,
-       "confirmations": 250106,
+       "checked_blocks": 4796195,
+       "confirmations": 248401,
        "connections": 4,
        "depth": 128,
        "error_replies": 0,
-       "mib_s": 5049.4,
-       "never_written": 37981,
-       "ops_per_s": 1292724.1666666667,
+       "mib_s": 4459.9,
+       "never_written": 37961,
+       "ops_per_s": 1141818.0,
        "read": {
-        "iops": 904933,
-        "mib_s": 3534.9,
-        "ops": 5429906,
-        "p50_us": 383,
-        "p99_us": 703
+        "iops": 799314,
+        "mib_s": 3122.3,
+        "ops": 4796195,
+        "p50_us": 415,
+        "p99_us": 895
        },
-       "says": "read   5429906 ops  904933 IOPS  3534.9 MiB/s  p50 383 us  p99 703 us | write  2326439 ops  387718 IOPS  1514.5 MiB/s  p50 415 us  p99 767 us | write confirmations: 2326439 writes in 250106 messages (9.3 each) | failed: 0 timeouts, 0 error replies | checked: 5429906 blocks read, 37981 never written, 0 wrong",
+       "says": "read   4796195 ops  799314 IOPS  3122.3 MiB/s  p50 415 us  p99 895 us | write  2054713 ops  342430 IOPS  1337.6 MiB/s  p50 447 us  p99 959 us | write confirmations: 2054713 writes in 248401 messages (8.3 each) | failed: 0 timeouts, 0 error replies | checked: 4796195 blocks read, 37961 never written, 0 wrong",
        "seconds": 6.0,
        "server_malformed": 0,
        "server_not_sent": 0,
        "server_refused": 0,
        "timeouts": 0,
        "write": {
-        "iops": 387718,
-        "mib_s": 1514.5,
-        "ops": 2326439,
-        "p50_us": 415,
-        "p99_us": 767
+        "iops": 342430,
+        "mib_s": 1337.6,
+        "ops": 2054713,
+        "p50_us": 447,
+        "p99_us": 959
        },
        "wrong": 0
       },
@@ -8009,22 +8009,22 @@
        "64M"
       ],
       "cpu_ns": {
-       "client": 3491.9849278632237,
-       "server": 1466.8578163325815
+       "client": 4036.558341008362,
+       "server": 1632.957754640459
       },
       "elapsed_s": 6.0,
       "exit": 0,
-      "operations": 7756345.0,
-      "rate": 1292724.1666666667,
-      "says": "read   5429906 ops  904933 IOPS  3534.9 MiB/s  p50 383 us  p99 703 us | write  2326439 ops  387718 IOPS  1514.5 MiB/s  p50 415 us  p99 767 us | write confirmations: 2326439 writes in 250106 messages (9.3 each) | failed: 0 timeouts, 0 error replies | checked: 5429906 blocks read, 37981 never written, 0 wrong",
+      "operations": 6850908.0,
+      "rate": 1141818.0,
+      "says": "read   4796195 ops  799314 IOPS  3122.3 MiB/s  p50 415 us  p99 895 us | write  2054713 ops  342430 IOPS  1337.6 MiB/s  p50 447 us  p99 959 us | write confirmations: 2054713 writes in 248401 messages (8.3 each) | failed: 0 timeouts, 0 error replies | checked: 4796195 blocks read, 37961 never written, 0 wrong",
       "threads": {
        "client": {
-        "blockfile_clien": 1163.0905279762085,
-        "mdp-engine": 2328.8943998870154
+        "blockfile_clien": 1374.2921209510657,
+        "mdp-engine": 2662.266220057296
        },
        "server": {
-        "blockfile_serve": 767.1653799319116,
-        "mdp-engine": 699.6924364006699
+        "blockfile_serve": 843.401694885744,
+        "mdp-engine": 789.5560597547151
        }
       },
       "unit": "operations/s",
@@ -8032,216 +8032,49 @@
      },
      "threads": {
       "client": {
-       "blockfile_clien": 682.2088115856263,
-       "mdp-engine": 1749.233659521949
+       "blockfile_clien": 733.6792608328896,
+       "mdp-engine": 1971.70125514902
       },
       "server": {
-       "blockfile_serve": 499.2223544159802,
-       "mdp-engine": 671.3087111593386
+       "blockfile_serve": 540.1861943041707,
+       "mdp-engine": 751.7874107623079
       }
      },
      "unit": "operations/s, two pairs",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.009370199692780332,
+     "busy_before": 0.05130568356374808,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 5337539,
-      "confirmations": 216609,
+      "checked_blocks": 4858589,
+      "confirmations": 202561,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 4963.4,
-      "never_written": 38004,
-      "ops_per_s": 1270753.6666666667,
+      "mib_s": 4517.700000000001,
+      "never_written": 38131,
+      "ops_per_s": 1156655.5,
       "read": {
-       "iops": 889489,
-       "mib_s": 3474.6,
-       "ops": 5337539,
-       "p50_us": 383,
-       "p99_us": 831
-      },
-      "says": "read   5337539 ops  889489 IOPS  3474.6 MiB/s  p50 383 us  p99 831 us | write  2286983 ops  381121 IOPS  1488.8 MiB/s  p50 415 us  p99 895 us | write confirmations: 2286983 writes in 216609 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 5337539 blocks read, 38004 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 381121,
-       "mib_s": 1488.8,
-       "ops": 2286983,
+       "iops": 809676,
+       "mib_s": 3162.8,
+       "ops": 4858589,
        "p50_us": 415,
-       "p99_us": 895
-      },
-      "wrong": 0
-     },
-     "client_command": [
-      "blockfile_client",
-      "127.0.0.1",
-      "PORT",
-      "--connections",
-      "4",
-      "--depth",
-      "128",
-      "--read-percent",
-      "70",
-      "--seconds",
-      "6",
-      "--check"
-     ],
-     "command": [
-      "blockfile_server",
-      "127.0.0.1",
-      "0",
-      "FILE",
-      "--size",
-      "64M"
-     ],
-     "cpu_ns": {
-      "client": 2511.162077875249,
-      "server": 1213.1515416750162
-     },
-     "discarded": [],
-     "elapsed_s": 6.0,
-     "exit": 0,
-     "load": [
-      3.35,
-      3.36,
-      3.52
-     ],
-     "operations": 7624522.0,
-     "pairs": [
-      1270753.6666666667,
-      1256344.1666666667
-     ],
-     "rate": 2527097.8333333335,
-     "reasons": [],
-     "round": 2,
-     "says": "read   5337539 ops  889489 IOPS  3474.6 MiB/s  p50 383 us  p99 831 us | write  2286983 ops  381121 IOPS  1488.8 MiB/s  p50 415 us  p99 895 us | write confirmations: 2286983 writes in 216609 messages (10.6 each) | failed: 0 timeouts, 0 error replies | checked: 5337539 blocks read, 38004 never written, 0 wrong",
-     "second": {
-      "client": {
-       "blocks": 16384,
-       "checked_blocks": 5277467,
-       "confirmations": 243694,
-       "connections": 4,
-       "depth": 128,
-       "error_replies": 0,
-       "mib_s": 4907.2,
-       "never_written": 38009,
-       "ops_per_s": 1256344.1666666667,
-       "read": {
-        "iops": 879509,
-        "mib_s": 3435.6,
-        "ops": 5277467,
-        "p50_us": 383,
-        "p99_us": 703
-       },
-       "says": "read   5277467 ops  879509 IOPS  3435.6 MiB/s  p50 383 us  p99 703 us | write  2260598 ops  376737 IOPS  1471.6 MiB/s  p50 415 us  p99 767 us | write confirmations: 2260598 writes in 243694 messages (9.3 each) | failed: 0 timeouts, 0 error replies | checked: 5277467 blocks read, 38009 never written, 0 wrong",
-       "seconds": 6.0,
-       "server_malformed": 0,
-       "server_not_sent": 0,
-       "server_refused": 0,
-       "timeouts": 0,
-       "write": {
-        "iops": 376737,
-        "mib_s": 1471.6,
-        "ops": 2260598,
-        "p50_us": 415,
-        "p99_us": 767
-       },
-       "wrong": 0
-      },
-      "client_command": [
-       "blockfile_client",
-       "127.0.0.1",
-       "PORT",
-       "--connections",
-       "4",
-       "--depth",
-       "128",
-       "--read-percent",
-       "70",
-       "--seconds",
-       "6",
-       "--check"
-      ],
-      "command": [
-       "blockfile_server",
-       "127.0.0.1",
-       "0",
-       "FILE",
-       "--size",
-       "64M"
-      ],
-      "cpu_ns": {
-       "client": 3709.99574487443,
-       "server": 1510.5435149286286
-      },
-      "elapsed_s": 6.0,
-      "exit": 0,
-      "operations": 7538065.0,
-      "rate": 1256344.1666666667,
-      "says": "read   5277467 ops  879509 IOPS  3435.6 MiB/s  p50 383 us  p99 703 us | write  2260598 ops  376737 IOPS  1471.6 MiB/s  p50 415 us  p99 767 us | write confirmations: 2260598 writes in 243694 messages (9.3 each) | failed: 0 timeouts, 0 error replies | checked: 5277467 blocks read, 38009 never written, 0 wrong",
-      "threads": {
-       "client": {
-        "blockfile_clien": 1277.4001105477162,
-        "mdp-engine": 2432.5956343267135
-       },
-       "server": {
-        "blockfile_serve": 788.4656695827038,
-        "mdp-engine": 722.0778453459249
-       }
-      },
-      "unit": "operations/s",
-      "window_s": 4.0
-     },
-     "threads": {
-      "client": {
-       "blockfile_clien": 675.7369343961569,
-       "mdp-engine": 1835.4251434790922
-      },
-      "server": {
-       "blockfile_serve": 513.0211677824495,
-       "mdp-engine": 700.1303738925667
-      }
-     },
-     "unit": "operations/s, two pairs",
-     "window_s": 4.0
-    },
-    {
-     "busy_before": 0.027803379416282636,
-     "client": {
-      "blocks": 16384,
-      "checked_blocks": 5571077,
-      "confirmations": 226448,
-      "connections": 4,
-      "depth": 128,
-      "error_replies": 0,
-      "mib_s": 5180.7,
-      "never_written": 38014,
-      "ops_per_s": 1326365.3333333335,
-      "read": {
-       "iops": 928427,
-       "mib_s": 3626.7,
-       "ops": 5571077,
-       "p50_us": 383,
-       "p99_us": 639
-      },
-      "says": "read   5571077 ops  928427 IOPS  3626.7 MiB/s  p50 383 us  p99 639 us | write  2387115 ops  397816 IOPS  1554.0 MiB/s  p50 383 us  p99 703 us | write confirmations: 2387115 writes in 226448 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 5571077 blocks read, 38014 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 397816,
-       "mib_s": 1554.0,
-       "ops": 2387115,
-       "p50_us": 383,
        "p99_us": 703
       },
+      "says": "read   4858589 ops  809676 IOPS  3162.8 MiB/s  p50 415 us  p99 703 us | write  2081344 ops  346853 IOPS  1354.9 MiB/s  p50 447 us  p99 767 us | write confirmations: 2081344 writes in 202561 messages (10.3 each) | failed: 0 timeouts, 0 error replies | checked: 4858589 blocks read, 38131 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 346853,
+       "mib_s": 1354.9,
+       "ops": 2081344,
+       "p50_us": 447,
+       "p99_us": 767
+      },
       "wrong": 0
      },
      "client_command": [
@@ -8267,56 +8100,56 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2461.6766059988404,
-      "server": 1180.718425765146
+      "client": 2766.3345750183817,
+      "server": 1318.7977614857602
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.4,
-      2.66,
-      3.16
+      1.96,
+      2.42,
+      2.69
      ],
-     "operations": 7958192.000000001,
+     "operations": 6939933.0,
      "pairs": [
-      1326365.3333333335,
-      1282281.3333333335
+      1156655.5,
+      1130864.6666666667
      ],
-     "rate": 2608646.666666667,
+     "rate": 2287520.166666667,
      "reasons": [],
-     "round": 3,
-     "says": "read   5571077 ops  928427 IOPS  3626.7 MiB/s  p50 383 us  p99 639 us | write  2387115 ops  397816 IOPS  1554.0 MiB/s  p50 383 us  p99 703 us | write confirmations: 2387115 writes in 226448 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 5571077 blocks read, 38014 never written, 0 wrong",
+     "round": 2,
+     "says": "read   4858589 ops  809676 IOPS  3162.8 MiB/s  p50 415 us  p99 703 us | write  2081344 ops  346853 IOPS  1354.9 MiB/s  p50 447 us  p99 767 us | write confirmations: 2081344 writes in 202561 messages (10.3 each) | failed: 0 timeouts, 0 error replies | checked: 4858589 blocks read, 38131 never written, 0 wrong",
      "second": {
       "client": {
        "blocks": 16384,
-       "checked_blocks": 5385938,
-       "confirmations": 268000,
+       "checked_blocks": 4750191,
+       "confirmations": 241096,
        "connections": 4,
        "depth": 128,
        "error_replies": 0,
-       "mib_s": 5008.4,
-       "never_written": 37996,
-       "ops_per_s": 1282281.3333333335,
+       "mib_s": 4417.1,
+       "never_written": 38008,
+       "ops_per_s": 1130864.6666666667,
        "read": {
-        "iops": 897569,
-        "mib_s": 3506.1,
-        "ops": 5385938,
-        "p50_us": 383,
-        "p99_us": 703
+        "iops": 791639,
+        "mib_s": 3092.3,
+        "ops": 4750191,
+        "p50_us": 447,
+        "p99_us": 831
        },
-       "says": "read   5385938 ops  897569 IOPS  3506.1 MiB/s  p50 383 us  p99 703 us | write  2307750 ops  384587 IOPS  1502.3 MiB/s  p50 415 us  p99 703 us | write confirmations: 2307750 writes in 268000 messages (8.6 each) | failed: 0 timeouts, 0 error replies | checked: 5385938 blocks read, 37996 never written, 0 wrong",
+       "says": "read   4750191 ops  791639 IOPS  3092.3 MiB/s  p50 447 us  p99 831 us | write  2034997 ops  339141 IOPS  1324.8 MiB/s  p50 447 us  p99 895 us | write confirmations: 2034997 writes in 241096 messages (8.4 each) | failed: 0 timeouts, 0 error replies | checked: 4750191 blocks read, 38008 never written, 0 wrong",
        "seconds": 6.0,
        "server_malformed": 0,
        "server_not_sent": 0,
        "server_refused": 0,
        "timeouts": 0,
        "write": {
-        "iops": 384587,
-        "mib_s": 1502.3,
-        "ops": 2307750,
-        "p50_us": 415,
-        "p99_us": 703
+        "iops": 339141,
+        "mib_s": 1324.8,
+        "ops": 2034997,
+        "p50_us": 447,
+        "p99_us": 895
        },
        "wrong": 0
       },
@@ -8343,22 +8176,22 @@
        "64M"
       ],
       "cpu_ns": {
-       "client": 3760.0355968310355,
-       "server": 1479.768176745058
+       "client": 4078.635589639328,
+       "server": 1625.0019368764945
       },
       "elapsed_s": 6.0,
       "exit": 0,
-      "operations": 7693688.000000001,
-      "rate": 1282281.3333333335,
-      "says": "read   5385938 ops  897569 IOPS  3506.1 MiB/s  p50 383 us  p99 703 us | write  2307750 ops  384587 IOPS  1502.3 MiB/s  p50 415 us  p99 703 us | write confirmations: 2307750 writes in 268000 messages (8.6 each) | failed: 0 timeouts, 0 error replies | checked: 5385938 blocks read, 37996 never written, 0 wrong",
+      "operations": 6785188.0,
+      "rate": 1130864.6666666667,
+      "says": "read   4750191 ops  791639 IOPS  3092.3 MiB/s  p50 447 us  p99 831 us | write  2034997 ops  339141 IOPS  1324.8 MiB/s  p50 447 us  p99 895 us | write confirmations: 2034997 writes in 241096 messages (8.4 each) | failed: 0 timeouts, 0 error replies | checked: 4750191 blocks read, 38008 never written, 0 wrong",
       "threads": {
        "client": {
-        "blockfile_clien": 1320.4003538708716,
-        "mdp-engine": 2439.635242960164
+        "blockfile_clien": 1387.826027322005,
+        "mdp-engine": 2690.8095623173226
        },
        "server": {
-        "blockfile_serve": 772.6221652624425,
-        "mdp-engine": 707.1460114826154
+        "blockfile_serve": 831.9877962561687,
+        "mdp-engine": 793.0141406203257
        }
       },
       "unit": "operations/s",
@@ -8366,12 +8199,179 @@
      },
      "threads": {
       "client": {
-       "blockfile_clien": 683.8708763620843,
-       "mdp-engine": 1777.805729636756
+       "blockfile_clien": 754.1432520021251,
+       "mdp-engine": 2012.1913230162565
       },
       "server": {
-       "blockfile_serve": 503.2459752890837,
-       "mdp-engine": 677.4724504760624
+       "blockfile_serve": 544.1050147752757,
+       "mdp-engine": 774.6927467104846
+      }
+     },
+     "unit": "operations/s, two pairs",
+     "window_s": 4.0
+    },
+    {
+     "busy_before": 0.018740399385560682,
+     "client": {
+      "blocks": 16384,
+      "checked_blocks": 4976919,
+      "confirmations": 208445,
+      "connections": 4,
+      "depth": 128,
+      "error_replies": 0,
+      "mib_s": 4627.6,
+      "never_written": 37991,
+      "ops_per_s": 1184802.5,
+      "read": {
+       "iops": 829391,
+       "mib_s": 3239.8,
+       "ops": 4976919,
+       "p50_us": 415,
+       "p99_us": 703
+      },
+      "says": "read   4976919 ops  829391 IOPS  3239.8 MiB/s  p50 415 us  p99 703 us | write  2131896 ops  355275 IOPS  1387.8 MiB/s  p50 447 us  p99 767 us | write confirmations: 2131896 writes in 208445 messages (10.2 each) | failed: 0 timeouts, 0 error replies | checked: 4976919 blocks read, 37991 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 355275,
+       "mib_s": 1387.8,
+       "ops": 2131896,
+       "p50_us": 447,
+       "p99_us": 767
+      },
+      "wrong": 0
+     },
+     "client_command": [
+      "blockfile_client",
+      "127.0.0.1",
+      "PORT",
+      "--connections",
+      "4",
+      "--depth",
+      "128",
+      "--read-percent",
+      "70",
+      "--seconds",
+      "6",
+      "--check"
+     ],
+     "command": [
+      "blockfile_server",
+      "127.0.0.1",
+      "0",
+      "FILE",
+      "--size",
+      "64M"
+     ],
+     "cpu_ns": {
+      "client": 2720.8953450611475,
+      "server": 1300.1436769609645
+     },
+     "discarded": [],
+     "elapsed_s": 6.0,
+     "exit": 0,
+     "load": [
+      2.23,
+      2.59,
+      2.74
+     ],
+     "operations": 7108815.0,
+     "pairs": [
+      1184802.5,
+      1139724.6666666667
+     ],
+     "rate": 2324527.166666667,
+     "reasons": [],
+     "round": 3,
+     "says": "read   4976919 ops  829391 IOPS  3239.8 MiB/s  p50 415 us  p99 703 us | write  2131896 ops  355275 IOPS  1387.8 MiB/s  p50 447 us  p99 767 us | write confirmations: 2131896 writes in 208445 messages (10.2 each) | failed: 0 timeouts, 0 error replies | checked: 4976919 blocks read, 37991 never written, 0 wrong",
+     "second": {
+      "client": {
+       "blocks": 16384,
+       "checked_blocks": 4787439,
+       "confirmations": 244140,
+       "connections": 4,
+       "depth": 128,
+       "error_replies": 0,
+       "mib_s": 4451.7,
+       "never_written": 37963,
+       "ops_per_s": 1139724.6666666667,
+       "read": {
+        "iops": 797858,
+        "mib_s": 3116.6,
+        "ops": 4787439,
+        "p50_us": 447,
+        "p99_us": 767
+       },
+       "says": "read   4787439 ops  797858 IOPS  3116.6 MiB/s  p50 447 us  p99 767 us | write  2050909 ops  341798 IOPS  1335.1 MiB/s  p50 447 us  p99 831 us | write confirmations: 2050909 writes in 244140 messages (8.4 each) | failed: 0 timeouts, 0 error replies | checked: 4787439 blocks read, 37963 never written, 0 wrong",
+       "seconds": 6.0,
+       "server_malformed": 0,
+       "server_not_sent": 0,
+       "server_refused": 0,
+       "timeouts": 0,
+       "write": {
+        "iops": 341798,
+        "mib_s": 1335.1,
+        "ops": 2050909,
+        "p50_us": 447,
+        "p99_us": 831
+       },
+       "wrong": 0
+      },
+      "client_command": [
+       "blockfile_client",
+       "127.0.0.1",
+       "PORT",
+       "--connections",
+       "4",
+       "--depth",
+       "128",
+       "--read-percent",
+       "70",
+       "--seconds",
+       "6",
+       "--check"
+      ],
+      "command": [
+       "blockfile_server",
+       "127.0.0.1",
+       "0",
+       "FILE",
+       "--size",
+       "64M"
+      ],
+      "cpu_ns": {
+       "client": 4102.263631560865,
+       "server": 1638.4598559616697
+      },
+      "elapsed_s": 6.0,
+      "exit": 0,
+      "operations": 6838348.0,
+      "rate": 1139724.6666666667,
+      "says": "read   4787439 ops  797858 IOPS  3116.6 MiB/s  p50 447 us  p99 767 us | write  2050909 ops  341798 IOPS  1335.1 MiB/s  p50 447 us  p99 831 us | write confirmations: 2050909 writes in 244140 messages (8.4 each) | failed: 0 timeouts, 0 error replies | checked: 4787439 blocks read, 37963 never written, 0 wrong",
+      "threads": {
+       "client": {
+        "blockfile_clien": 1396.7661802880416,
+        "mdp-engine": 2705.4974512728236
+       },
+       "server": {
+        "blockfile_serve": 846.3652630145104,
+        "mdp-engine": 792.0945929471592
+       }
+      },
+      "unit": "operations/s",
+      "window_s": 4.0
+     },
+     "threads": {
+      "client": {
+       "blockfile_clien": 743.5205352923783,
+       "mdp-engine": 1977.3748097687692
+      },
+      "server": {
+       "blockfile_serve": 543.904815617106,
+       "mdp-engine": 756.2388613438586
       }
      },
      "unit": "operations/s, two pairs",
@@ -8387,371 +8387,37 @@
    "label": "blockfile: two servers with a client each at the same time (4 x 128 on each)",
    "runs": [
     {
-     "busy_before": 0.004761904761904761,
+     "busy_before": 0.0505568356374808,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 5412361,
-      "confirmations": 203171,
+      "checked_blocks": 4957871,
+      "confirmations": 202692,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5032.9,
-      "never_written": 38093,
-      "ops_per_s": 1288559.6666666665,
+      "mib_s": 4610.1,
+      "never_written": 38022,
+      "ops_per_s": 1180332.0,
       "read": {
-       "iops": 901976,
-       "mib_s": 3523.3,
-       "ops": 5412361,
-       "p50_us": 383,
-       "p99_us": 831
-      },
-      "says": "read   5412361 ops  901976 IOPS  3523.3 MiB/s  p50 383 us  p99 831 us | write  2318997 ops  386463 IOPS  1509.6 MiB/s  p50 383 us  p99 831 us | write confirmations: 2318997 writes in 203171 messages (11.4 each) | failed: 0 timeouts, 0 error replies | checked: 5412361 blocks read, 38093 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 386463,
-       "mib_s": 1509.6,
-       "ops": 2318997,
-       "p50_us": 383,
-       "p99_us": 831
-      },
-      "wrong": 0
-     },
-     "client_command": [
-      "blockfile_client",
-      "127.0.0.1",
-      "PORT",
-      "--connections",
-      "4",
-      "--depth",
-      "128",
-      "--read-percent",
-      "70",
-      "--seconds",
-      "6",
-      "--check"
-     ],
-     "command": [
-      "blockfile_server",
-      "127.0.0.1",
-      "0",
-      "FILE",
-      "--size",
-      "64M"
-     ],
-     "cpu_ns": {
-      "client": 2407.3984902646926,
-      "server": 1153.909879419388
-     },
-     "discarded": [],
-     "elapsed_s": 6.0,
-     "exit": 0,
-     "load": [
-      4.52,
-      3.56,
-      3.67
-     ],
-     "operations": 7731357.999999999,
-     "pairs": [
-      1288559.6666666665,
-      1277821.6666666667
-     ],
-     "rate": 2566381.333333333,
-     "reasons": [],
-     "round": 1,
-     "says": "read   5412361 ops  901976 IOPS  3523.3 MiB/s  p50 383 us  p99 831 us | write  2318997 ops  386463 IOPS  1509.6 MiB/s  p50 383 us  p99 831 us | write confirmations: 2318997 writes in 203171 messages (11.4 each) | failed: 0 timeouts, 0 error replies | checked: 5412361 blocks read, 38093 never written, 0 wrong",
-     "second": {
-      "client": {
-       "blocks": 16384,
-       "checked_blocks": 5367545,
-       "confirmations": 228684,
-       "connections": 4,
-       "depth": 128,
-       "error_replies": 0,
-       "mib_s": 4990.9,
-       "never_written": 38006,
-       "ops_per_s": 1277821.6666666667,
-       "read": {
-        "iops": 894482,
-        "mib_s": 3494.1,
-        "ops": 5367545,
-        "p50_us": 383,
-        "p99_us": 703
-       },
-       "says": "read   5367545 ops  894482 IOPS  3494.1 MiB/s  p50 383 us  p99 703 us | write  2299385 ops  383184 IOPS  1496.8 MiB/s  p50 415 us  p99 767 us | write confirmations: 2299385 writes in 228684 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 5367545 blocks read, 38006 never written, 0 wrong",
-       "seconds": 6.0,
-       "server_malformed": 0,
-       "server_not_sent": 0,
-       "server_refused": 0,
-       "timeouts": 0,
-       "write": {
-        "iops": 383184,
-        "mib_s": 1496.8,
-        "ops": 2299385,
-        "p50_us": 415,
-        "p99_us": 767
-       },
-       "wrong": 0
-      },
-      "client_command": [
-       "blockfile_client",
-       "127.0.0.1",
-       "PORT",
-       "--connections",
-       "4",
-       "--depth",
-       "128",
-       "--read-percent",
-       "70",
-       "--seconds",
-       "6",
-       "--check"
-      ],
-      "command": [
-       "blockfile_server",
-       "127.0.0.1",
-       "0",
-       "FILE",
-       "--size",
-       "64M"
-      ],
-      "cpu_ns": {
-       "client": 3737.6711404659004,
-       "server": 1479.9634555448415
-      },
-      "elapsed_s": 6.0,
-      "exit": 0,
-      "operations": 7666930.0,
-      "rate": 1277821.6666666667,
-      "says": "read   5367545 ops  894482 IOPS  3494.1 MiB/s  p50 383 us  p99 703 us | write  2299385 ops  383184 IOPS  1496.8 MiB/s  p50 415 us  p99 767 us | write confirmations: 2299385 writes in 228684 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 5367545 blocks read, 38006 never written, 0 wrong",
-      "threads": {
-       "client": {
-        "blockfile_clien": 1298.9661454625175,
-        "mdp-engine": 2438.704995003383
-       },
-       "server": {
-        "blockfile_serve": 773.7636536129331,
-        "mdp-engine": 706.1998019319084
-       }
-      },
-      "unit": "operations/s",
-      "window_s": 4.0
-     },
-     "threads": {
-      "client": {
-       "blockfile_clien": 673.8492101310756,
-       "mdp-engine": 1733.549280133617
-      },
-      "server": {
-       "blockfile_serve": 489.6365671868079,
-       "mdp-engine": 664.2733122325801
-      }
-     },
-     "unit": "operations/s, two pairs",
-     "window_s": 4.0
-    },
-    {
-     "busy_before": 0.04120583717357911,
-     "client": {
-      "blocks": 16384,
-      "checked_blocks": 5462676,
-      "confirmations": 211162,
-      "connections": 4,
-      "depth": 128,
-      "error_replies": 0,
-      "mib_s": 5080.1,
-      "never_written": 38015,
-      "ops_per_s": 1300579.8333333333,
-      "read": {
-       "iops": 910394,
-       "mib_s": 3556.2,
-       "ops": 5462676,
-       "p50_us": 351,
-       "p99_us": 831
-      },
-      "says": "read   5462676 ops  910394 IOPS  3556.2 MiB/s  p50 351 us  p99 831 us | write  2340803 ops  390111 IOPS  1523.9 MiB/s  p50 383 us  p99 895 us | write confirmations: 2340803 writes in 211162 messages (11.1 each) | failed: 0 timeouts, 0 error replies | checked: 5462676 blocks read, 38015 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 390111,
-       "mib_s": 1523.9,
-       "ops": 2340803,
-       "p50_us": 383,
-       "p99_us": 895
-      },
-      "wrong": 0
-     },
-     "client_command": [
-      "blockfile_client",
-      "127.0.0.1",
-      "PORT",
-      "--connections",
-      "4",
-      "--depth",
-      "128",
-      "--read-percent",
-      "70",
-      "--seconds",
-      "6",
-      "--check"
-     ],
-     "command": [
-      "blockfile_server",
-      "127.0.0.1",
-      "0",
-      "FILE",
-      "--size",
-      "64M"
-     ],
-     "cpu_ns": {
-      "client": 2467.5813296564065,
-      "server": 1189.9910848183365
-     },
-     "discarded": [],
-     "elapsed_s": 6.0,
-     "exit": 0,
-     "load": [
-      4.27,
-      3.66,
-      3.62
-     ],
-     "operations": 7803479.0,
-     "pairs": [
-      1300579.8333333333,
-      1302371.8333333335
-     ],
-     "rate": 2602951.666666667,
-     "reasons": [],
-     "round": 2,
-     "says": "read   5462676 ops  910394 IOPS  3556.2 MiB/s  p50 351 us  p99 831 us | write  2340803 ops  390111 IOPS  1523.9 MiB/s  p50 383 us  p99 895 us | write confirmations: 2340803 writes in 211162 messages (11.1 each) | failed: 0 timeouts, 0 error replies | checked: 5462676 blocks read, 38015 never written, 0 wrong",
-     "second": {
-      "client": {
-       "blocks": 16384,
-       "checked_blocks": 5470175,
-       "confirmations": 233053,
-       "connections": 4,
-       "depth": 128,
-       "error_replies": 0,
-       "mib_s": 5087.1,
-       "never_written": 38004,
-       "ops_per_s": 1302371.8333333335,
-       "read": {
-        "iops": 911640,
-        "mib_s": 3561.1,
-        "ops": 5470175,
-        "p50_us": 383,
-        "p99_us": 639
-       },
-       "says": "read   5470175 ops  911640 IOPS  3561.1 MiB/s  p50 383 us  p99 639 us | write  2344056 ops  390652 IOPS  1526.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2344056 writes in 233053 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 5470175 blocks read, 38004 never written, 0 wrong",
-       "seconds": 6.0,
-       "server_malformed": 0,
-       "server_not_sent": 0,
-       "server_refused": 0,
-       "timeouts": 0,
-       "write": {
-        "iops": 390652,
-        "mib_s": 1526.0,
-        "ops": 2344056,
-        "p50_us": 415,
-        "p99_us": 703
-       },
-       "wrong": 0
-      },
-      "client_command": [
-       "blockfile_client",
-       "127.0.0.1",
-       "PORT",
-       "--connections",
-       "4",
-       "--depth",
-       "128",
-       "--read-percent",
-       "70",
-       "--seconds",
-       "6",
-       "--check"
-      ],
-      "command": [
-       "blockfile_server",
-       "127.0.0.1",
-       "0",
-       "FILE",
-       "--size",
-       "64M"
-      ],
-      "cpu_ns": {
-       "client": 3766.6659528916525,
-       "server": 1458.7737751398909
-      },
-      "elapsed_s": 6.0,
-      "exit": 0,
-      "operations": 7814231.000000001,
-      "rate": 1302371.8333333335,
-      "says": "read   5470175 ops  911640 IOPS  3561.1 MiB/s  p50 383 us  p99 639 us | write  2344056 ops  390652 IOPS  1526.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2344056 writes in 233053 messages (10.1 each) | failed: 0 timeouts, 0 error replies | checked: 5470175 blocks read, 38004 never written, 0 wrong",
-      "threads": {
-       "client": {
-        "blockfile_clien": 1323.9654693450586,
-        "mdp-engine": 2442.700483546594
-       },
-       "server": {
-        "blockfile_serve": 762.9235604662194,
-        "mdp-engine": 695.8502146736715
-       }
-      },
-      "unit": "operations/s",
-      "window_s": 4.0
-     },
-     "threads": {
-      "client": {
-       "blockfile_clien": 686.7230697908892,
-       "mdp-engine": 1780.8582598655175
-      },
-      "server": {
-       "blockfile_serve": 506.34202281105416,
-       "mdp-engine": 683.6490620072824
-      }
-     },
-     "unit": "operations/s, two pairs",
-     "window_s": 4.0
-    },
-    {
-     "busy_before": 0.0515304703638964,
-     "client": {
-      "blocks": 16384,
-      "checked_blocks": 5450507,
-      "confirmations": 214938,
-      "connections": 4,
-      "depth": 128,
-      "error_replies": 0,
-      "mib_s": 5068.2,
-      "never_written": 38053,
-      "ops_per_s": 1297563.6666666667,
-      "read": {
-       "iops": 908346,
-       "mib_s": 3548.2,
-       "ops": 5450507,
-       "p50_us": 383,
-       "p99_us": 639
-      },
-      "says": "read   5450507 ops  908346 IOPS  3548.2 MiB/s  p50 383 us  p99 639 us | write  2334875 ops  389115 IOPS  1520.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2334875 writes in 214938 messages (10.9 each) | failed: 0 timeouts, 0 error replies | checked: 5450507 blocks read, 38053 never written, 0 wrong",
-      "seconds": 6.0,
-      "server_malformed": 0,
-      "server_not_sent": 0,
-      "server_refused": 0,
-      "timeouts": 0,
-      "write": {
-       "iops": 389115,
-       "mib_s": 1520.0,
-       "ops": 2334875,
+       "iops": 826222,
+       "mib_s": 3227.4,
+       "ops": 4957871,
        "p50_us": 415,
        "p99_us": 703
       },
+      "says": "read   4957871 ops  826222 IOPS  3227.4 MiB/s  p50 415 us  p99 703 us | write  2124121 ops  353982 IOPS  1382.7 MiB/s  p50 447 us  p99 767 us | write confirmations: 2124121 writes in 202692 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4957871 blocks read, 38022 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 353982,
+       "mib_s": 1382.7,
+       "ops": 2124121,
+       "p50_us": 447,
+       "p99_us": 767
+      },
       "wrong": 0
      },
      "client_command": [
@@ -8777,56 +8443,56 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2519.8539836005575,
-      "server": 1210.0523376949345
+      "client": 2725.4601694771727,
+      "server": 1306.2292734299986
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.99,
-      2.81,
-      3.19
+      2.22,
+      3.02,
+      2.89
      ],
-     "operations": 7785382.0,
+     "operations": 7081992.0,
      "pairs": [
-      1297563.6666666667,
-      1266370.1666666665
+      1180332.0,
+      1139873.5
      ],
-     "rate": 2563933.833333333,
+     "rate": 2320205.5,
      "reasons": [],
-     "round": 3,
-     "says": "read   5450507 ops  908346 IOPS  3548.2 MiB/s  p50 383 us  p99 639 us | write  2334875 ops  389115 IOPS  1520.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2334875 writes in 214938 messages (10.9 each) | failed: 0 timeouts, 0 error replies | checked: 5450507 blocks read, 38053 never written, 0 wrong",
+     "round": 1,
+     "says": "read   4957871 ops  826222 IOPS  3227.4 MiB/s  p50 415 us  p99 703 us | write  2124121 ops  353982 IOPS  1382.7 MiB/s  p50 447 us  p99 767 us | write confirmations: 2124121 writes in 202692 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4957871 blocks read, 38022 never written, 0 wrong",
      "second": {
       "client": {
        "blocks": 16384,
-       "checked_blocks": 5319409,
-       "confirmations": 247287,
+       "checked_blocks": 4788146,
+       "confirmations": 231563,
        "connections": 4,
        "depth": 128,
        "error_replies": 0,
-       "mib_s": 4946.5,
-       "never_written": 38093,
-       "ops_per_s": 1266370.1666666665,
+       "mib_s": 4452.2,
+       "never_written": 38022,
+       "ops_per_s": 1139873.5,
        "read": {
-        "iops": 886531,
-        "mib_s": 3463.0,
-        "ops": 5319409,
-        "p50_us": 383,
-        "p99_us": 703
+        "iops": 797940,
+        "mib_s": 3117.0,
+        "ops": 4788146,
+        "p50_us": 415,
+        "p99_us": 767
        },
-       "says": "read   5319409 ops  886531 IOPS  3463.0 MiB/s  p50 383 us  p99 703 us | write  2278812 ops  379786 IOPS  1483.5 MiB/s  p50 415 us  p99 767 us | write confirmations: 2278812 writes in 247287 messages (9.2 each) | failed: 0 timeouts, 0 error replies | checked: 5319409 blocks read, 38093 never written, 0 wrong",
+       "says": "read   4788146 ops  797940 IOPS  3117.0 MiB/s  p50 415 us  p99 767 us | write  2051095 ops  341813 IOPS  1335.2 MiB/s  p50 447 us  p99 831 us | write confirmations: 2051095 writes in 231563 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4788146 blocks read, 38022 never written, 0 wrong",
        "seconds": 6.0,
        "server_malformed": 0,
        "server_not_sent": 0,
        "server_refused": 0,
        "timeouts": 0,
        "write": {
-        "iops": 379786,
-        "mib_s": 1483.5,
-        "ops": 2278812,
-        "p50_us": 415,
-        "p99_us": 767
+        "iops": 341813,
+        "mib_s": 1335.2,
+        "ops": 2051095,
+        "p50_us": 447,
+        "p99_us": 831
        },
        "wrong": 0
       },
@@ -8853,22 +8519,22 @@
        "64M"
       ],
       "cpu_ns": {
-       "client": 3776.454283010151,
-       "server": 1488.954318668022
+       "client": 4038.21904675283,
+       "server": 1625.3367230631343
       },
       "elapsed_s": 6.0,
       "exit": 0,
-      "operations": 7598220.999999999,
-      "rate": 1266370.1666666665,
-      "says": "read   5319409 ops  886531 IOPS  3463.0 MiB/s  p50 383 us  p99 703 us | write  2278812 ops  379786 IOPS  1483.5 MiB/s  p50 415 us  p99 767 us | write confirmations: 2278812 writes in 247287 messages (9.2 each) | failed: 0 timeouts, 0 error replies | checked: 5319409 blocks read, 38093 never written, 0 wrong",
+      "operations": 6839241.0,
+      "rate": 1139873.5,
+      "says": "read   4788146 ops  797940 IOPS  3117.0 MiB/s  p50 415 us  p99 767 us | write  2051095 ops  341813 IOPS  1335.2 MiB/s  p50 447 us  p99 831 us | write confirmations: 2051095 writes in 231563 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4788146 blocks read, 38022 never written, 0 wrong",
       "threads": {
        "client": {
-        "blockfile_clien": 1325.7236651106,
-        "mdp-engine": 2450.730617899551
+        "blockfile_clien": 1379.705910925902,
+        "mdp-engine": 2658.5131358269277
        },
        "server": {
-        "blockfile_serve": 775.9186306580722,
-        "mdp-engine": 713.0356880099499
+        "blockfile_serve": 838.1223941775322,
+        "mdp-engine": 787.2143288856021
        }
       },
       "unit": "operations/s",
@@ -8876,12 +8542,346 @@
      },
      "threads": {
       "client": {
-       "blockfile_clien": 704.4952959168259,
-       "mdp-engine": 1815.3586876837317
+       "blockfile_clien": 750.1889854311655,
+       "mdp-engine": 1975.2711840460072
       },
       "server": {
-       "blockfile_serve": 517.4186285933467,
-       "mdp-engine": 692.6337091015877
+       "blockfile_serve": 548.079101408487,
+       "mdp-engine": 758.1501720215116
+      }
+     },
+     "unit": "operations/s, two pairs",
+     "window_s": 4.0
+    },
+    {
+     "busy_before": 0.028264208909370186,
+     "client": {
+      "blocks": 16384,
+      "checked_blocks": 4923736,
+      "confirmations": 201259,
+      "connections": 4,
+      "depth": 128,
+      "error_replies": 0,
+      "mib_s": 4578.299999999999,
+      "never_written": 38052,
+      "ops_per_s": 1172181.5,
+      "read": {
+       "iops": 820539,
+       "mib_s": 3205.2,
+       "ops": 4923736,
+       "p50_us": 415,
+       "p99_us": 703
+      },
+      "says": "read   4923736 ops  820539 IOPS  3205.2 MiB/s  p50 415 us  p99 703 us | write  2109353 ops  351523 IOPS  1373.1 MiB/s  p50 447 us  p99 767 us | write confirmations: 2109353 writes in 201259 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4923736 blocks read, 38052 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 351523,
+       "mib_s": 1373.1,
+       "ops": 2109353,
+       "p50_us": 447,
+       "p99_us": 767
+      },
+      "wrong": 0
+     },
+     "client_command": [
+      "blockfile_client",
+      "127.0.0.1",
+      "PORT",
+      "--connections",
+      "4",
+      "--depth",
+      "128",
+      "--read-percent",
+      "70",
+      "--seconds",
+      "6",
+      "--check"
+     ],
+     "command": [
+      "blockfile_server",
+      "127.0.0.1",
+      "0",
+      "FILE",
+      "--size",
+      "64M"
+     ],
+     "cpu_ns": {
+      "client": 2725.970100051766,
+      "server": 1309.9356210646258
+     },
+     "discarded": [],
+     "elapsed_s": 6.0,
+     "exit": 0,
+     "load": [
+      2.69,
+      2.58,
+      2.73
+     ],
+     "operations": 7033089.0,
+     "pairs": [
+      1172181.5,
+      1131287.8333333333
+     ],
+     "rate": 2303469.333333333,
+     "reasons": [],
+     "round": 2,
+     "says": "read   4923736 ops  820539 IOPS  3205.2 MiB/s  p50 415 us  p99 703 us | write  2109353 ops  351523 IOPS  1373.1 MiB/s  p50 447 us  p99 767 us | write confirmations: 2109353 writes in 201259 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4923736 blocks read, 38052 never written, 0 wrong",
+     "second": {
+      "client": {
+       "blocks": 16384,
+       "checked_blocks": 4751968,
+       "confirmations": 227904,
+       "connections": 4,
+       "depth": 128,
+       "error_replies": 0,
+       "mib_s": 4418.9,
+       "never_written": 38047,
+       "ops_per_s": 1131287.8333333333,
+       "read": {
+        "iops": 791957,
+        "mib_s": 3093.6,
+        "ops": 4751968,
+        "p50_us": 415,
+        "p99_us": 831
+       },
+       "says": "read   4751968 ops  791957 IOPS  3093.6 MiB/s  p50 415 us  p99 831 us | write  2035759 ops  339277 IOPS  1325.3 MiB/s  p50 447 us  p99 831 us | write confirmations: 2035759 writes in 227904 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4751968 blocks read, 38047 never written, 0 wrong",
+       "seconds": 6.0,
+       "server_malformed": 0,
+       "server_not_sent": 0,
+       "server_refused": 0,
+       "timeouts": 0,
+       "write": {
+        "iops": 339277,
+        "mib_s": 1325.3,
+        "ops": 2035759,
+        "p50_us": 447,
+        "p99_us": 831
+       },
+       "wrong": 0
+      },
+      "client_command": [
+       "blockfile_client",
+       "127.0.0.1",
+       "PORT",
+       "--connections",
+       "4",
+       "--depth",
+       "128",
+       "--read-percent",
+       "70",
+       "--seconds",
+       "6",
+       "--check"
+      ],
+      "command": [
+       "blockfile_server",
+       "127.0.0.1",
+       "0",
+       "FILE",
+       "--size",
+       "64M"
+      ],
+      "cpu_ns": {
+       "client": 4046.766254888178,
+       "server": 1597.5174923787104
+      },
+      "elapsed_s": 6.0,
+      "exit": 0,
+      "operations": 6787727.0,
+      "rate": 1131287.8333333333,
+      "says": "read   4751968 ops  791957 IOPS  3093.6 MiB/s  p50 415 us  p99 831 us | write  2035759 ops  339277 IOPS  1325.3 MiB/s  p50 447 us  p99 831 us | write confirmations: 2035759 writes in 227904 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4751968 blocks read, 38047 never written, 0 wrong",
+      "threads": {
+       "client": {
+        "blockfile_clien": 1374.1039595311065,
+        "mdp-engine": 2672.6622953570713
+       },
+       "server": {
+        "blockfile_serve": 817.2129323633894,
+        "mdp-engine": 780.3045600153209
+       }
+      },
+      "unit": "operations/s",
+      "window_s": 4.0
+     },
+     "threads": {
+      "client": {
+       "blockfile_clien": 745.4911145010917,
+       "mdp-engine": 1980.4789855506745
+      },
+      "server": {
+       "blockfile_serve": 547.0919265161799,
+       "mdp-engine": 762.8436945484459
+      }
+     },
+     "unit": "operations/s, two pairs",
+     "window_s": 4.0
+    },
+    {
+     "busy_before": 0.03259507918851633,
+     "client": {
+      "blocks": 16384,
+      "checked_blocks": 4921710,
+      "confirmations": 200755,
+      "connections": 4,
+      "depth": 128,
+      "error_replies": 0,
+      "mib_s": 4576.3,
+      "never_written": 38062,
+      "ops_per_s": 1171647.6666666667,
+      "read": {
+       "iops": 820202,
+       "mib_s": 3203.9,
+       "ops": 4921710,
+       "p50_us": 415,
+       "p99_us": 703
+      },
+      "says": "read   4921710 ops  820202 IOPS  3203.9 MiB/s  p50 415 us  p99 703 us | write  2108176 ops  351327 IOPS  1372.4 MiB/s  p50 447 us  p99 767 us | write confirmations: 2108176 writes in 200755 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4921710 blocks read, 38062 never written, 0 wrong",
+      "seconds": 6.0,
+      "server_malformed": 0,
+      "server_not_sent": 0,
+      "server_refused": 0,
+      "timeouts": 0,
+      "write": {
+       "iops": 351327,
+       "mib_s": 1372.4,
+       "ops": 2108176,
+       "p50_us": 447,
+       "p99_us": 767
+      },
+      "wrong": 0
+     },
+     "client_command": [
+      "blockfile_client",
+      "127.0.0.1",
+      "PORT",
+      "--connections",
+      "4",
+      "--depth",
+      "128",
+      "--read-percent",
+      "70",
+      "--seconds",
+      "6",
+      "--check"
+     ],
+     "command": [
+      "blockfile_server",
+      "127.0.0.1",
+      "0",
+      "FILE",
+      "--size",
+      "64M"
+     ],
+     "cpu_ns": {
+      "client": 2745.757654884065,
+      "server": 1314.0722841461516
+     },
+     "discarded": [],
+     "elapsed_s": 6.0,
+     "exit": 0,
+     "load": [
+      3.27,
+      2.85,
+      2.83
+     ],
+     "operations": 7029886.0,
+     "pairs": [
+      1171647.6666666667,
+      1135675.0
+     ],
+     "rate": 2307322.666666667,
+     "reasons": [],
+     "round": 3,
+     "says": "read   4921710 ops  820202 IOPS  3203.9 MiB/s  p50 415 us  p99 703 us | write  2108176 ops  351327 IOPS  1372.4 MiB/s  p50 447 us  p99 767 us | write confirmations: 2108176 writes in 200755 messages (10.5 each) | failed: 0 timeouts, 0 error replies | checked: 4921710 blocks read, 38062 never written, 0 wrong",
+     "second": {
+      "client": {
+       "blocks": 16384,
+       "checked_blocks": 4770415,
+       "confirmations": 230512,
+       "connections": 4,
+       "depth": 128,
+       "error_replies": 0,
+       "mib_s": 4435.7,
+       "never_written": 37981,
+       "ops_per_s": 1135675.0,
+       "read": {
+        "iops": 794978,
+        "mib_s": 3105.4,
+        "ops": 4770415,
+        "p50_us": 447,
+        "p99_us": 767
+       },
+       "says": "read   4770415 ops  794978 IOPS  3105.4 MiB/s  p50 447 us  p99 767 us | write  2043635 ops  340567 IOPS  1330.3 MiB/s  p50 447 us  p99 831 us | write confirmations: 2043635 writes in 230512 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4770415 blocks read, 37981 never written, 0 wrong",
+       "seconds": 6.0,
+       "server_malformed": 0,
+       "server_not_sent": 0,
+       "server_refused": 0,
+       "timeouts": 0,
+       "write": {
+        "iops": 340567,
+        "mib_s": 1330.3,
+        "ops": 2043635,
+        "p50_us": 447,
+        "p99_us": 831
+       },
+       "wrong": 0
+      },
+      "client_command": [
+       "blockfile_client",
+       "127.0.0.1",
+       "PORT",
+       "--connections",
+       "4",
+       "--depth",
+       "128",
+       "--read-percent",
+       "70",
+       "--seconds",
+       "6",
+       "--check"
+      ],
+      "command": [
+       "blockfile_server",
+       "127.0.0.1",
+       "0",
+       "FILE",
+       "--size",
+       "64M"
+      ],
+      "cpu_ns": {
+       "client": 4119.554767950435,
+       "server": 1652.2575557605785
+      },
+      "elapsed_s": 6.0,
+      "exit": 0,
+      "operations": 6814050.0,
+      "rate": 1135675.0,
+      "says": "read   4770415 ops  794978 IOPS  3105.4 MiB/s  p50 447 us  p99 767 us | write  2043635 ops  340567 IOPS  1330.3 MiB/s  p50 447 us  p99 831 us | write confirmations: 2043635 writes in 230512 messages (8.9 each) | failed: 0 timeouts, 0 error replies | checked: 4770415 blocks read, 37981 never written, 0 wrong",
+      "threads": {
+       "client": {
+        "blockfile_clien": 1406.8230810545565,
+        "mdp-engine": 2712.7316868958787
+       },
+       "server": {
+        "blockfile_serve": 855.3775403181185,
+        "mdp-engine": 796.88001544246
+       }
+      },
+      "unit": "operations/s",
+      "window_s": 4.0
+     },
+     "threads": {
+      "client": {
+       "blockfile_clien": 755.7284784343948,
+       "mdp-engine": 1990.02917644967
+      },
+      "server": {
+       "blockfile_serve": 549.0407265041864,
+       "mdp-engine": 765.0315576419652
       }
      },
      "unit": "operations/s, two pairs",
@@ -8897,36 +8897,36 @@
    "label": "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.009216589861751143,
+     "busy_before": 0.036146313364055285,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1828170,
-      "confirmations": 255900,
+      "checked_blocks": 1797578,
+      "confirmations": 265544,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1700.1,
-      "never_written": 37987,
-      "ops_per_s": 435241.6666666667,
+      "mib_s": 1671.6,
+      "never_written": 37990,
+      "ops_per_s": 427953.0,
       "read": {
-       "iops": 304686,
-       "mib_s": 1190.2,
-       "ops": 1828170,
+       "iops": 299584,
+       "mib_s": 1170.2,
+       "ops": 1797578,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
-      "says": "read   1828170 ops  304686 IOPS  1190.2 MiB/s  p50 287 us  p99 639 us | write  783280 ops  130543 IOPS  509.9 MiB/s  p50 287 us  p99 639 us | write confirmations: 783280 writes in 255900 messages (3.1 each) | failed: 0 timeouts, 0 error replies | checked: 1828170 blocks read, 37987 never written, 0 wrong",
+      "says": "read   1797578 ops  299584 IOPS  1170.2 MiB/s  p50 287 us  p99 703 us | write  770140 ops  128351 IOPS  501.4 MiB/s  p50 287 us  p99 703 us | write confirmations: 770140 writes in 265544 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1797578 blocks read, 37990 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 130543,
-       "mib_s": 509.9,
-       "ops": 783280,
+       "iops": 128351,
+       "mib_s": 501.4,
+       "ops": 770140,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -8953,30 +8953,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4338.670968098024,
-      "server": 2636.273576466442
+      "client": 4848.6045590119265,
+      "server": 2658.348275943815
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      4.13,
-      3.65,
-      3.7
+      3.06,
+      3.18,
+      2.95
      ],
-     "operations": 2611450.0,
-     "rate": 435241.6666666667,
+     "operations": 2567718.0,
+     "rate": 427953.0,
      "reasons": [],
      "round": 1,
-     "says": "read   1828170 ops  304686 IOPS  1190.2 MiB/s  p50 287 us  p99 639 us | write  783280 ops  130543 IOPS  509.9 MiB/s  p50 287 us  p99 639 us | write confirmations: 783280 writes in 255900 messages (3.1 each) | failed: 0 timeouts, 0 error replies | checked: 1828170 blocks read, 37987 never written, 0 wrong",
+     "says": "read   1797578 ops  299584 IOPS  1170.2 MiB/s  p50 287 us  p99 703 us | write  770140 ops  128351 IOPS  501.4 MiB/s  p50 287 us  p99 703 us | write confirmations: 770140 writes in 265544 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1797578 blocks read, 37990 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1014.0521669650616,
-       "mdp-engine": 3324.618801132962
+       "blockfile_clien": 1314.5859797336939,
+       "mdp-engine": 3534.018579278233
       },
       "server": {
-       "blockfile_serve": 1164.6504082879471,
-       "mdp-engine": 1471.6231681784948
+       "blockfile_serve": 1171.6018866314625,
+       "mdp-engine": 1486.7463893123527
       }
      },
      "unit": "operations/s",
@@ -8986,33 +8986,33 @@
      "busy_before": 0.023348694316436252,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1827142,
-      "confirmations": 261450,
+      "checked_blocks": 1799726,
+      "confirmations": 270593,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1699.2,
-      "never_written": 38026,
-      "ops_per_s": 435013.0,
+      "mib_s": 1673.6,
+      "never_written": 37994,
+      "ops_per_s": 428486.0,
       "read": {
-       "iops": 304508,
-       "mib_s": 1189.5,
-       "ops": 1827142,
+       "iops": 299933,
+       "mib_s": 1171.6,
+       "ops": 1799726,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
-      "says": "read   1827142 ops  304508 IOPS  1189.5 MiB/s  p50 287 us  p99 639 us | write  782936 ops  130483 IOPS  509.7 MiB/s  p50 287 us  p99 639 us | write confirmations: 782936 writes in 261450 messages (3.0 each) | failed: 0 timeouts, 0 error replies | checked: 1827142 blocks read, 38026 never written, 0 wrong",
+      "says": "read   1799726 ops  299933 IOPS  1171.6 MiB/s  p50 287 us  p99 703 us | write  771190 ops  128523 IOPS  502.0 MiB/s  p50 287 us  p99 703 us | write confirmations: 771190 writes in 270593 messages (2.8 each) | failed: 0 timeouts, 0 error replies | checked: 1799726 blocks read, 37994 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 130483,
-       "mib_s": 509.7,
-       "ops": 782936,
+       "iops": 128523,
+       "mib_s": 502.0,
+       "ops": 771190,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -9039,66 +9039,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4623.706848942378,
-      "server": 2626.092959731829
+      "client": 4852.356795052887,
+      "server": 2681.6841294350907
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      3.52,
-      3.6,
-      3.6
+      3.85,
+      2.91,
+      2.84
      ],
-     "operations": 2610078.0,
-     "rate": 435013.0,
+     "operations": 2570916.0,
+     "rate": 428486.0,
      "reasons": [],
      "round": 2,
-     "says": "read   1827142 ops  304508 IOPS  1189.5 MiB/s  p50 287 us  p99 639 us | write  782936 ops  130483 IOPS  509.7 MiB/s  p50 287 us  p99 639 us | write confirmations: 782936 writes in 261450 messages (3.0 each) | failed: 0 timeouts, 0 error replies | checked: 1827142 blocks read, 38026 never written, 0 wrong",
+     "says": "read   1799726 ops  299933 IOPS  1171.6 MiB/s  p50 287 us  p99 703 us | write  771190 ops  128523 IOPS  502.0 MiB/s  p50 287 us  p99 703 us | write confirmations: 771190 writes in 270593 messages (2.8 each) | failed: 0 timeouts, 0 error replies | checked: 1799726 blocks read, 37994 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1202.9117435393027,
-       "mdp-engine": 3420.7951054030755
+       "blockfile_clien": 1317.544076238406,
+       "mdp-engine": 3534.812718814481
       },
       "server": {
-       "blockfile_serve": 1160.9828503766835,
-       "mdp-engine": 1465.1101093551456
+       "blockfile_serve": 1185.1808277225114,
+       "mdp-engine": 1496.5033017125795
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.06072587266274697,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1822392,
-      "confirmations": 272375,
+      "checked_blocks": 1798743,
+      "confirmations": 265965,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1694.8000000000002,
-      "never_written": 38041,
-      "ops_per_s": 433887.8333333333,
+      "mib_s": 1672.7,
+      "never_written": 38047,
+      "ops_per_s": 428230.5,
       "read": {
-       "iops": 303723,
-       "mib_s": 1186.4,
-       "ops": 1822392,
+       "iops": 299783,
+       "mib_s": 1171.0,
+       "ops": 1798743,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
-      "says": "read   1822392 ops  303723 IOPS  1186.4 MiB/s  p50 287 us  p99 639 us | write  780935 ops  130152 IOPS  508.4 MiB/s  p50 287 us  p99 639 us | write confirmations: 780935 writes in 272375 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1822392 blocks read, 38041 never written, 0 wrong",
+      "says": "read   1798743 ops  299783 IOPS  1171.0 MiB/s  p50 287 us  p99 703 us | write  770640 ops  128437 IOPS  501.7 MiB/s  p50 287 us  p99 703 us | write confirmations: 770640 writes in 265965 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1798743 blocks read, 38047 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 130152,
-       "mib_s": 508.4,
-       "ops": 780935,
+       "iops": 128437,
+       "mib_s": 501.7,
+       "ops": 770640,
        "p50_us": 287,
-       "p99_us": 639
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -9125,30 +9125,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4815.004626160832,
-      "server": 2632.4705829348604
+      "client": 4867.19048088006,
+      "server": 2658.3976301335515
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      3.27,
+      3.56,
       2.97,
-      3.24
+      2.87
      ],
-     "operations": 2603327.0,
-     "rate": 433887.8333333333,
+     "operations": 2569383.0,
+     "rate": 428230.5,
      "reasons": [],
      "round": 3,
-     "says": "read   1822392 ops  303723 IOPS  1186.4 MiB/s  p50 287 us  p99 639 us | write  780935 ops  130152 IOPS  508.4 MiB/s  p50 287 us  p99 639 us | write confirmations: 780935 writes in 272375 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1822392 blocks read, 38041 never written, 0 wrong",
+     "says": "read   1798743 ops  299783 IOPS  1171.0 MiB/s  p50 287 us  p99 703 us | write  770640 ops  128437 IOPS  501.7 MiB/s  p50 287 us  p99 703 us | write confirmations: 770640 writes in 265965 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1798743 blocks read, 38047 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1311.5633396788107,
-       "mdp-engine": 3503.4412864820215
+       "blockfile_clien": 1315.5858116016354,
+       "mdp-engine": 3551.604669278425
       },
       "server": {
-       "blockfile_serve": 1165.069204193334,
-       "mdp-engine": 1467.4013787415263
+       "blockfile_serve": 1172.3837660660242,
+       "mdp-engine": 1486.013864067527
       }
      },
      "unit": "operations/s",
@@ -9164,36 +9164,36 @@
    "label": "blockfile: 4 connections, 32 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.008928571428571428,
+     "busy_before": 0.022763056835637476,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1832302,
-      "confirmations": 239835,
+      "checked_blocks": 1689981,
+      "confirmations": 214873,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1703.9,
-      "never_written": 37997,
-      "ops_per_s": 436237.3333333334,
+      "mib_s": 1571.3999999999999,
+      "never_written": 38020,
+      "ops_per_s": 402317.0,
       "read": {
-       "iops": 305369,
-       "mib_s": 1192.8,
-       "ops": 1832302,
-       "p50_us": 287,
-       "p99_us": 639
+       "iops": 281638,
+       "mib_s": 1100.1,
+       "ops": 1689981,
+       "p50_us": 319,
+       "p99_us": 703
       },
-      "says": "read   1832302 ops  305369 IOPS  1192.8 MiB/s  p50 287 us  p99 639 us | write  785122 ops  130848 IOPS  511.1 MiB/s  p50 287 us  p99 639 us | write confirmations: 785122 writes in 239835 messages (3.3 each) | failed: 0 timeouts, 0 error replies | checked: 1832302 blocks read, 37997 never written, 0 wrong",
+      "says": "read   1689981 ops  281638 IOPS  1100.1 MiB/s  p50 319 us  p99 703 us | write  723921 ops  120642 IOPS  471.3 MiB/s  p50 319 us  p99 703 us | write confirmations: 723921 writes in 214873 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1689981 blocks read, 38020 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 130848,
-       "mib_s": 511.1,
-       "ops": 785122,
-       "p50_us": 287,
-       "p99_us": 639
+       "iops": 120642,
+       "mib_s": 471.3,
+       "ops": 723921,
+       "p50_us": 319,
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -9220,65 +9220,65 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4320.316529237592,
-      "server": 2604.7843399612784
+      "client": 4687.948932107247,
+      "server": 2573.33490243329
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
+      2.5,
       3.06,
-      3.43,
-      3.63
+      2.91
      ],
-     "operations": 2617424.0,
-     "rate": 436237.3333333334,
+     "operations": 2413902.0,
+     "rate": 402317.0,
      "reasons": [],
      "round": 1,
-     "says": "read   1832302 ops  305369 IOPS  1192.8 MiB/s  p50 287 us  p99 639 us | write  785122 ops  130848 IOPS  511.1 MiB/s  p50 287 us  p99 639 us | write confirmations: 785122 writes in 239835 messages (3.3 each) | failed: 0 timeouts, 0 error replies | checked: 1832302 blocks read, 37997 never written, 0 wrong",
+     "says": "read   1689981 ops  281638 IOPS  1100.1 MiB/s  p50 319 us  p99 703 us | write  723921 ops  120642 IOPS  471.3 MiB/s  p50 319 us  p99 703 us | write confirmations: 723921 writes in 214873 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1689981 blocks read, 38020 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1002.7243481114092,
-       "mdp-engine": 3317.5921811261824
+       "blockfile_clien": 1224.3929345390613,
+       "mdp-engine": 3463.5559975681854
       },
       "server": {
-       "blockfile_serve": 1145.9404193834607,
-       "mdp-engine": 1458.843920577818
+       "blockfile_serve": 1111.5566948701487,
+       "mdp-engine": 1461.7782075631415
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.013392857142857142,
+     "busy_before": 0.027803379416282636,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1821200,
-      "confirmations": 270289,
+      "checked_blocks": 1707444,
+      "confirmations": 217771,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1693.8000000000002,
-      "never_written": 37990,
-      "ops_per_s": 433600.8333333333,
+      "mib_s": 1587.8,
+      "never_written": 37974,
+      "ops_per_s": 406495.1666666667,
       "read": {
-       "iops": 303529,
-       "mib_s": 1185.7,
-       "ops": 1821200,
-       "p50_us": 287,
+       "iops": 284559,
+       "mib_s": 1111.6,
+       "ops": 1707444,
+       "p50_us": 319,
        "p99_us": 639
       },
-      "says": "read   1821200 ops  303529 IOPS  1185.7 MiB/s  p50 287 us  p99 639 us | write  780405 ops  130066 IOPS  508.1 MiB/s  p50 287 us  p99 639 us | write confirmations: 780405 writes in 270289 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1821200 blocks read, 37990 never written, 0 wrong",
+      "says": "read   1707444 ops  284559 IOPS  1111.6 MiB/s  p50 319 us  p99 639 us | write  731527 ops  121915 IOPS  476.2 MiB/s  p50 319 us  p99 639 us | write confirmations: 731527 writes in 217771 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1707444 blocks read, 37974 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 130066,
-       "mib_s": 508.1,
-       "ops": 780405,
-       "p50_us": 287,
+       "iops": 121915,
+       "mib_s": 476.2,
+       "ops": 731527,
+       "p50_us": 319,
        "p99_us": 639
       },
       "wrong": 0
@@ -9306,66 +9306,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4830.810009749071,
-      "server": 2647.644476846834
+      "client": 4740.078630464878,
+      "server": 2551.184228967143
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      3.33,
-      3.58,
-      3.6
+      3.83,
+      2.97,
+      2.87
      ],
-     "operations": 2601605.0,
-     "rate": 433600.8333333333,
+     "operations": 2438971.0,
+     "rate": 406495.1666666667,
      "reasons": [],
      "round": 2,
-     "says": "read   1821200 ops  303529 IOPS  1185.7 MiB/s  p50 287 us  p99 639 us | write  780405 ops  130066 IOPS  508.1 MiB/s  p50 287 us  p99 639 us | write confirmations: 780405 writes in 270289 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1821200 blocks read, 37990 never written, 0 wrong",
+     "says": "read   1707444 ops  284559 IOPS  1111.6 MiB/s  p50 319 us  p99 639 us | write  731527 ops  121915 IOPS  476.2 MiB/s  p50 319 us  p99 639 us | write confirmations: 731527 writes in 217771 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1707444 blocks read, 37974 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1321.9543604855658,
-       "mdp-engine": 3508.855649263505
+       "blockfile_clien": 1250.676017594603,
+       "mdp-engine": 3489.4026128702753
       },
       "server": {
-       "blockfile_serve": 1177.0680787473457,
-       "mdp-engine": 1470.5763980994884
+       "blockfile_serve": 1103.6661348845798,
+       "mdp-engine": 1447.5180940825635
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.009216589861751143,
+     "busy_before": 0.009370199692780332,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 1810998,
-      "confirmations": 271593,
+      "checked_blocks": 1699438,
+      "confirmations": 214178,
       "connections": 4,
       "depth": 32,
       "error_replies": 0,
-      "mib_s": 1684.2,
-      "never_written": 37989,
-      "ops_per_s": 431163.0,
+      "mib_s": 1580.4,
+      "never_written": 37991,
+      "ops_per_s": 404606.3333333334,
       "read": {
-       "iops": 301823,
-       "mib_s": 1179.0,
-       "ops": 1810998,
-       "p50_us": 287,
-       "p99_us": 639
+       "iops": 283221,
+       "mib_s": 1106.3,
+       "ops": 1699438,
+       "p50_us": 319,
+       "p99_us": 703
       },
-      "says": "read   1810998 ops  301823 IOPS  1179.0 MiB/s  p50 287 us  p99 639 us | write  775980 ops  129326 IOPS  505.2 MiB/s  p50 287 us  p99 639 us | write confirmations: 775980 writes in 271593 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1810998 blocks read, 37989 never written, 0 wrong",
+      "says": "read   1699438 ops  283221 IOPS  1106.3 MiB/s  p50 319 us  p99 703 us | write  728200 ops  121359 IOPS  474.1 MiB/s  p50 319 us  p99 703 us | write confirmations: 728200 writes in 214178 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1699438 blocks read, 37991 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 129326,
-       "mib_s": 505.2,
-       "ops": 775980,
-       "p50_us": 287,
-       "p99_us": 639
+       "iops": 121359,
+       "mib_s": 474.1,
+       "ops": 728200,
+       "p50_us": 319,
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -9392,30 +9392,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 4822.404337961476,
-      "server": 2655.682356947833
+      "client": 4748.0003836513215,
+      "server": 2564.497614258304
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.72,
-      2.87,
-      3.2
+      2.41,
+      2.75,
+      2.79
      ],
-     "operations": 2586978.0,
-     "rate": 431163.0,
+     "operations": 2427638.0,
+     "rate": 404606.3333333334,
      "reasons": [],
      "round": 3,
-     "says": "read   1810998 ops  301823 IOPS  1179.0 MiB/s  p50 287 us  p99 639 us | write  775980 ops  129326 IOPS  505.2 MiB/s  p50 287 us  p99 639 us | write confirmations: 775980 writes in 271593 messages (2.9 each) | failed: 0 timeouts, 0 error replies | checked: 1810998 blocks read, 37989 never written, 0 wrong",
+     "says": "read   1699438 ops  283221 IOPS  1106.3 MiB/s  p50 319 us  p99 703 us | write  728200 ops  121359 IOPS  474.1 MiB/s  p50 319 us  p99 703 us | write confirmations: 728200 writes in 214178 messages (3.4 each) | failed: 0 timeouts, 0 error replies | checked: 1699438 blocks read, 37991 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 1307.8425760400662,
-       "mdp-engine": 3514.5617619214095
+       "blockfile_clien": 1248.0199626109122,
+       "mdp-engine": 3499.9804210404095
       },
       "server": {
-       "blockfile_serve": 1176.623075178802,
-       "mdp-engine": 1479.0592817690306
+       "blockfile_serve": 1107.3967032317619,
+       "mdp-engine": 1457.1009110265422
       }
      },
      "unit": "operations/s",
@@ -9447,36 +9447,36 @@
    "label": "blockfile: the server on receive() and send(), 4 connections, 128 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.014460511679644048,
+     "busy_before": 0.028264208909370186,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6022826,
-      "confirmations": 211122,
+      "checked_blocks": 5156969,
+      "confirmations": 169684,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5601.0,
-      "never_written": 38015,
-      "ops_per_s": 1433922.5,
+      "mib_s": 4795.4,
+      "never_written": 38060,
+      "ops_per_s": 1227704.8333333335,
       "read": {
-       "iops": 1003746,
-       "mib_s": 3920.9,
-       "ops": 6022826,
-       "p50_us": 351,
-       "p99_us": 575
+       "iops": 859451,
+       "mib_s": 3357.2,
+       "ops": 5156969,
+       "p50_us": 383,
+       "p99_us": 895
       },
-      "says": "read   6022826 ops  1003746 IOPS  3920.9 MiB/s  p50 351 us  p99 575 us | write  2580709 ops  430093 IOPS  1680.1 MiB/s  p50 383 us  p99 639 us | write confirmations: 2580709 writes in 211122 messages (12.2 each) | failed: 0 timeouts, 0 error replies | checked: 6022826 blocks read, 38015 never written, 0 wrong",
+      "says": "read   5156969 ops  859451 IOPS  3357.2 MiB/s  p50 383 us  p99 895 us | write  2209260 ops  368191 IOPS  1438.2 MiB/s  p50 415 us  p99 959 us | write confirmations: 2209260 writes in 169684 messages (13.0 each) | failed: 0 timeouts, 0 error replies | checked: 5156969 blocks read, 38060 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 430093,
-       "mib_s": 1680.1,
-       "ops": 2580709,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 368191,
+       "mib_s": 1438.2,
+       "ops": 2209260,
+       "p50_us": 415,
+       "p99_us": 959
       },
       "wrong": 0
      },
@@ -9503,66 +9503,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2756.0376367012404,
-      "server": 1209.4936164950427
+      "client": 2871.64283083547,
+      "server": 1253.309903681863
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      1.89,
-      1.81,
-      2.4
+      2.87,
+      3.12,
+      2.94
      ],
-     "operations": 8603535.0,
-     "rate": 1433922.5,
+     "operations": 7366229.000000001,
+     "rate": 1227704.8333333335,
      "reasons": [],
      "round": 1,
-     "says": "read   6022826 ops  1003746 IOPS  3920.9 MiB/s  p50 351 us  p99 575 us | write  2580709 ops  430093 IOPS  1680.1 MiB/s  p50 383 us  p99 639 us | write confirmations: 2580709 writes in 211122 messages (12.2 each) | failed: 0 timeouts, 0 error replies | checked: 6022826 blocks read, 38015 never written, 0 wrong",
+     "says": "read   5156969 ops  859451 IOPS  3357.2 MiB/s  p50 383 us  p99 895 us | write  2209260 ops  368191 IOPS  1438.2 MiB/s  p50 415 us  p99 959 us | write confirmations: 2209260 writes in 169684 messages (13.0 each) | failed: 0 timeouts, 0 error replies | checked: 5156969 blocks read, 38060 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 812.4427228496261,
-       "mdp-engine": 1943.5949138516144
+       "blockfile_clien": 824.5717018445933,
+       "mdp-engine": 2047.0711289908766
       },
       "server": {
-       "blockfile_serve": 577.2818772128294,
-       "mdp-engine": 632.2117392822132
+       "blockfile_serve": 590.2825935841444,
+       "mdp-engine": 663.0273100977187
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.03644393241167433,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6021676,
-      "confirmations": 216542,
+      "checked_blocks": 5699491,
+      "confirmations": 196254,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5599.7,
-      "never_written": 38027,
-      "ops_per_s": 1433659.1666666665,
+      "mib_s": 5300.4,
+      "never_written": 38022,
+      "ops_per_s": 1356974.5,
       "read": {
-       "iops": 1003517,
-       "mib_s": 3920.0,
-       "ops": 6021676,
+       "iops": 949857,
+       "mib_s": 3710.4,
+       "ops": 5699491,
        "p50_us": 351,
-       "p99_us": 575
+       "p99_us": 639
       },
-      "says": "read   6021676 ops  1003517 IOPS  3920.0 MiB/s  p50 351 us  p99 575 us | write  2580279 ops  430006 IOPS  1679.7 MiB/s  p50 383 us  p99 639 us | write confirmations: 2580279 writes in 216542 messages (11.9 each) | failed: 0 timeouts, 0 error replies | checked: 6021676 blocks read, 38027 never written, 0 wrong",
+      "says": "read   5699491 ops  949857 IOPS  3710.4 MiB/s  p50 351 us  p99 639 us | write  2442356 ops  407034 IOPS  1590.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2442356 writes in 196254 messages (12.4 each) | failed: 0 timeouts, 0 error replies | checked: 5699491 blocks read, 38022 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 430006,
-       "mib_s": 1679.7,
-       "ops": 2580279,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 407034,
+       "mib_s": 1590.0,
+       "ops": 2442356,
+       "p50_us": 415,
+       "p99_us": 703
       },
       "wrong": 0
      },
@@ -9589,66 +9589,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2729.9743975241745,
-      "server": 1207.12406833347
+      "client": 2847.039063167039,
+      "server": 1256.6993393573066
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.02,
-      1.94,
-      2.38
+      3.43,
+      2.96,
+      2.86
      ],
-     "operations": 8601955.0,
-     "rate": 1433659.1666666665,
+     "operations": 8141847.0,
+     "rate": 1356974.5,
      "reasons": [],
      "round": 2,
-     "says": "read   6021676 ops  1003517 IOPS  3920.0 MiB/s  p50 351 us  p99 575 us | write  2580279 ops  430006 IOPS  1679.7 MiB/s  p50 383 us  p99 639 us | write confirmations: 2580279 writes in 216542 messages (11.9 each) | failed: 0 timeouts, 0 error replies | checked: 6021676 blocks read, 38027 never written, 0 wrong",
+     "says": "read   5699491 ops  949857 IOPS  3710.4 MiB/s  p50 351 us  p99 639 us | write  2442356 ops  407034 IOPS  1590.0 MiB/s  p50 415 us  p99 703 us | write confirmations: 2442356 writes in 196254 messages (12.4 each) | failed: 0 timeouts, 0 error replies | checked: 5699491 blocks read, 38022 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 807.1111901774404,
-       "mdp-engine": 1922.8632073467338
+       "blockfile_clien": 834.7380251978598,
+       "mdp-engine": 2012.3010379691793
       },
       "server": {
-       "blockfile_serve": 582.9921158617832,
-       "mdp-engine": 624.1319524716868
+       "blockfile_serve": 596.9894580252698,
+       "mdp-engine": 659.7098813320367
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.009226190476190475,
+     "busy_before": 0.018586789554531493,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6074689,
-      "confirmations": 215761,
+      "checked_blocks": 5415343,
+      "confirmations": 184829,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5649.1,
-      "never_written": 37993,
-      "ops_per_s": 1446278.8333333333,
+      "mib_s": 5036.2,
+      "never_written": 37988,
+      "ops_per_s": 1289305.1666666665,
       "read": {
-       "iops": 1012374,
-       "mib_s": 3954.6,
-       "ops": 6074689,
-       "p50_us": 351,
-       "p99_us": 575
+       "iops": 902515,
+       "mib_s": 3525.5,
+       "ops": 5415343,
+       "p50_us": 383,
+       "p99_us": 831
       },
-      "says": "read   6074689 ops  1012374 IOPS  3954.6 MiB/s  p50 351 us  p99 575 us | write  2602984 ops  433799 IOPS  1694.5 MiB/s  p50 383 us  p99 639 us | write confirmations: 2602984 writes in 215761 messages (12.1 each) | failed: 0 timeouts, 0 error replies | checked: 6074689 blocks read, 37993 never written, 0 wrong",
+      "says": "read   5415343 ops  902515 IOPS  3525.5 MiB/s  p50 383 us  p99 831 us | write  2320488 ops  386730 IOPS  1510.7 MiB/s  p50 415 us  p99 895 us | write confirmations: 2320488 writes in 184829 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5415343 blocks read, 37988 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 433799,
-       "mib_s": 1694.5,
-       "ops": 2602984,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 386730,
+       "mib_s": 1510.7,
+       "ops": 2320488,
+       "p50_us": 415,
+       "p99_us": 895
       },
       "wrong": 0
      },
@@ -9675,30 +9675,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2736.269172817537,
-      "server": 1210.2917264569978
+      "client": 2801.038399544274,
+      "server": 1218.849361741283
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      1.98,
-      2.04,
-      2.37
+      2.22,
+      2.69,
+      2.78
      ],
-     "operations": 8677673.0,
-     "rate": 1446278.8333333333,
+     "operations": 7735830.999999999,
+     "rate": 1289305.1666666665,
      "reasons": [],
      "round": 3,
-     "says": "read   6074689 ops  1012374 IOPS  3954.6 MiB/s  p50 351 us  p99 575 us | write  2602984 ops  433799 IOPS  1694.5 MiB/s  p50 383 us  p99 639 us | write confirmations: 2602984 writes in 215761 messages (12.1 each) | failed: 0 timeouts, 0 error replies | checked: 6074689 blocks read, 37993 never written, 0 wrong",
+     "says": "read   5415343 ops  902515 IOPS  3525.5 MiB/s  p50 383 us  p99 831 us | write  2320488 ops  386730 IOPS  1510.7 MiB/s  p50 415 us  p99 895 us | write confirmations: 2320488 writes in 184829 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5415343 blocks read, 37988 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 810.8100646867929,
-       "mdp-engine": 1925.4591081307437
+       "blockfile_clien": 810.4346618125227,
+       "mdp-engine": 1990.6037377317514
       },
       "server": {
-       "blockfile_serve": 582.718164112848,
-       "mdp-engine": 627.57356234415
+       "blockfile_serve": 576.6430943103825,
+       "mdp-engine": 642.2062674309005
       }
      },
      "unit": "operations/s",
@@ -9730,36 +9730,36 @@
    "label": "blockfile: the server on receive() and send(), 4 connections, 128 outstanding each, 70 % reads, checked",
    "runs": [
     {
-     "busy_before": 0.013824884792626732,
+     "busy_before": 0.05652841781874039,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6096733,
-      "confirmations": 216276,
+      "checked_blocks": 5306706,
+      "confirmations": 180715,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5670.2,
-      "never_written": 38074,
-      "ops_per_s": 1451655.1666666665,
+      "mib_s": 4934.6,
+      "never_written": 38033,
+      "ops_per_s": 1263318.3333333333,
       "read": {
-       "iops": 1016067,
-       "mib_s": 3969.0,
-       "ops": 6096733,
-       "p50_us": 351,
-       "p99_us": 575
+       "iops": 884403,
+       "mib_s": 3454.7,
+       "ops": 5306706,
+       "p50_us": 383,
+       "p99_us": 831
       },
-      "says": "read   6096733 ops  1016067 IOPS  3969.0 MiB/s  p50 351 us  p99 575 us | write  2613198 ops  435509 IOPS  1701.2 MiB/s  p50 383 us  p99 639 us | write confirmations: 2613198 writes in 216276 messages (12.1 each) | failed: 0 timeouts, 0 error replies | checked: 6096733 blocks read, 38074 never written, 0 wrong",
+      "says": "read   5306706 ops  884403 IOPS  3454.7 MiB/s  p50 383 us  p99 831 us | write  2273204 ops  378847 IOPS  1479.9 MiB/s  p50 415 us  p99 831 us | write confirmations: 2273204 writes in 180715 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5306706 blocks read, 38033 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 435509,
-       "mib_s": 1701.2,
-       "ops": 2613198,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 378847,
+       "mib_s": 1479.9,
+       "ops": 2273204,
+       "p50_us": 415,
+       "p99_us": 831
       },
       "wrong": 0
      },
@@ -9786,66 +9786,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2725.131693527884,
-      "server": 1211.6533287115342
+      "client": 2810.758238047897,
+      "server": 1245.4624608150466
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      1.91,
-      1.84,
-      2.39
+      2.77,
+      3.1,
+      2.93
      ],
-     "operations": 8709931.0,
-     "rate": 1451655.1666666665,
+     "operations": 7579910.0,
+     "rate": 1263318.3333333333,
      "reasons": [],
      "round": 1,
-     "says": "read   6096733 ops  1016067 IOPS  3969.0 MiB/s  p50 351 us  p99 575 us | write  2613198 ops  435509 IOPS  1701.2 MiB/s  p50 383 us  p99 639 us | write confirmations: 2613198 writes in 216276 messages (12.1 each) | failed: 0 timeouts, 0 error replies | checked: 6096733 blocks read, 38074 never written, 0 wrong",
+     "says": "read   5306706 ops  884403 IOPS  3454.7 MiB/s  p50 383 us  p99 831 us | write  2273204 ops  378847 IOPS  1479.9 MiB/s  p50 415 us  p99 831 us | write confirmations: 2273204 writes in 180715 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5306706 blocks read, 38033 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 808.9618946021523,
-       "mdp-engine": 1916.169798925732
+       "blockfile_clien": 802.3225527024642,
+       "mdp-engine": 2008.435685345433
       },
       "server": {
-       "blockfile_serve": 586.573401783125,
-       "mdp-engine": 625.0799269284092
+       "blockfile_serve": 599.586514362631,
+       "mdp-engine": 645.8759464524155
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.013978494623655904,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6056468,
-      "confirmations": 213284,
+      "checked_blocks": 5562824,
+      "confirmations": 189464,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5632.0,
-      "never_written": 37986,
-      "ops_per_s": 1441942.8333333335,
+      "mib_s": 5172.9,
+      "never_written": 37959,
+      "ops_per_s": 1324380.0,
       "read": {
-       "iops": 1009304,
-       "mib_s": 3942.6,
-       "ops": 6056468,
+       "iops": 927058,
+       "mib_s": 3621.3,
+       "ops": 5562824,
        "p50_us": 351,
-       "p99_us": 575
+       "p99_us": 767
       },
-      "says": "read   6056468 ops  1009304 IOPS  3942.6 MiB/s  p50 351 us  p99 575 us | write  2595189 ops  432486 IOPS  1689.4 MiB/s  p50 383 us  p99 639 us | write confirmations: 2595189 writes in 213284 messages (12.2 each) | failed: 0 timeouts, 0 error replies | checked: 6056468 blocks read, 37986 never written, 0 wrong",
+      "says": "read   5562824 ops  927058 IOPS  3621.3 MiB/s  p50 351 us  p99 767 us | write  2383456 ops  397209 IOPS  1551.6 MiB/s  p50 415 us  p99 767 us | write confirmations: 2383456 writes in 189464 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5562824 blocks read, 37959 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 432486,
-       "mib_s": 1689.4,
-       "ops": 2595189,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 397209,
+       "mib_s": 1551.6,
+       "ops": 2383456,
+       "p50_us": 415,
+       "p99_us": 767
       },
       "wrong": 0
      },
@@ -9872,66 +9872,66 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2722.11848483918,
-      "server": 1211.5389710212926
+      "client": 2850.0337498740296,
+      "server": 1259.2163286904183
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      2.1,
-      1.99,
-      2.39
+      3.36,
+      2.99,
+      2.88
      ],
-     "operations": 8651657.0,
-     "rate": 1441942.8333333335,
+     "operations": 7946280.0,
+     "rate": 1324380.0,
      "reasons": [],
      "round": 2,
-     "says": "read   6056468 ops  1009304 IOPS  3942.6 MiB/s  p50 351 us  p99 575 us | write  2595189 ops  432486 IOPS  1689.4 MiB/s  p50 383 us  p99 639 us | write confirmations: 2595189 writes in 213284 messages (12.2 each) | failed: 0 timeouts, 0 error replies | checked: 6056468 blocks read, 37986 never written, 0 wrong",
+     "says": "read   5562824 ops  927058 IOPS  3621.3 MiB/s  p50 351 us  p99 767 us | write  2383456 ops  397209 IOPS  1551.6 MiB/s  p50 415 us  p99 767 us | write confirmations: 2383456 writes in 189464 messages (12.6 each) | failed: 0 timeouts, 0 error replies | checked: 5562824 blocks read, 37959 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 804.6245727306022,
-       "mdp-engine": 1917.493912108578
+       "blockfile_clien": 828.2587987684138,
+       "mdp-engine": 2021.7749511056159
       },
       "server": {
-       "blockfile_serve": 587.6754438284423,
-       "mdp-engine": 623.8635271928504
+       "blockfile_serve": 602.6577853299734,
+       "mdp-engine": 656.5585433604449
       }
      },
      "unit": "operations/s",
      "window_s": 4.0
     },
     {
-     "busy_before": 0.009534403305259802,
+     "busy_before": 0.018894009216589853,
      "client": {
       "blocks": 16384,
-      "checked_blocks": 6023829,
-      "confirmations": 209357,
+      "checked_blocks": 5389711,
+      "confirmations": 180448,
       "connections": 4,
       "depth": 128,
       "error_replies": 0,
-      "mib_s": 5601.8,
-      "never_written": 38061,
-      "ops_per_s": 1434201.0,
+      "mib_s": 5011.9,
+      "never_written": 38069,
+      "ops_per_s": 1283119.5,
       "read": {
-       "iops": 1003879,
-       "mib_s": 3921.4,
-       "ops": 6023829,
+       "iops": 898239,
+       "mib_s": 3508.7,
+       "ops": 5389711,
        "p50_us": 351,
-       "p99_us": 575
+       "p99_us": 831
       },
-      "says": "read   6023829 ops  1003879 IOPS  3921.4 MiB/s  p50 351 us  p99 575 us | write  2581377 ops  430190 IOPS  1680.4 MiB/s  p50 383 us  p99 639 us | write confirmations: 2581377 writes in 209357 messages (12.3 each) | failed: 0 timeouts, 0 error replies | checked: 6023829 blocks read, 38061 never written, 0 wrong",
+      "says": "read   5389711 ops  898239 IOPS  3508.7 MiB/s  p50 351 us  p99 831 us | write  2309006 ops  384814 IOPS  1503.2 MiB/s  p50 415 us  p99 831 us | write confirmations: 2309006 writes in 180448 messages (12.8 each) | failed: 0 timeouts, 0 error replies | checked: 5389711 blocks read, 38069 never written, 0 wrong",
       "seconds": 6.0,
       "server_malformed": 0,
       "server_not_sent": 0,
       "server_refused": 0,
       "timeouts": 0,
       "write": {
-       "iops": 430190,
-       "mib_s": 1680.4,
-       "ops": 2581377,
-       "p50_us": 383,
-       "p99_us": 639
+       "iops": 384814,
+       "mib_s": 1503.2,
+       "ops": 2309006,
+       "p50_us": 415,
+       "p99_us": 831
       },
       "wrong": 0
      },
@@ -9958,30 +9958,30 @@
       "64M"
      ],
      "cpu_ns": {
-      "client": 2732.4137761760026,
-      "server": 1209.43201738288
+      "client": 2816.046323051825,
+      "server": 1238.7251673884048
      },
      "discarded": [],
      "elapsed_s": 6.0,
      "exit": 0,
      "load": [
-      1.88,
-      2.03,
-      2.36
+      2.36,
+      2.71,
+      2.78
      ],
-     "operations": 8605206.0,
-     "rate": 1434201.0,
+     "operations": 7698717.0,
+     "rate": 1283119.5,
      "reasons": [],
      "round": 3,
-     "says": "read   6023829 ops  1003879 IOPS  3921.4 MiB/s  p50 351 us  p99 575 us | write  2581377 ops  430190 IOPS  1680.4 MiB/s  p50 383 us  p99 639 us | write confirmations: 2581377 writes in 209357 messages (12.3 each) | failed: 0 timeouts, 0 error replies | checked: 6023829 blocks read, 38061 never written, 0 wrong",
+     "says": "read   5389711 ops  898239 IOPS  3508.7 MiB/s  p50 351 us  p99 831 us | write  2309006 ops  384814 IOPS  1503.2 MiB/s  p50 415 us  p99 831 us | write confirmations: 2309006 writes in 180448 messages (12.8 each) | failed: 0 timeouts, 0 error replies | checked: 5389711 blocks read, 38069 never written, 0 wrong",
      "threads": {
       "client": {
-       "blockfile_clien": 803.998710405404,
-       "mdp-engine": 1928.4150657705986
+       "blockfile_clien": 807.678633317032,
+       "mdp-engine": 2008.367689734793
       },
       "server": {
-       "blockfile_serve": 582.3594934030062,
-       "mdp-engine": 627.072523979874
+       "blockfile_serve": 587.590585131292,
+       "mdp-engine": 651.1345822571128
       }
      },
      "unit": "operations/s",
@@ -10013,7 +10013,7 @@
    "label": "filecopy: a file of 6 GiB from a tmpfs, messages of 1 MiB, the sink writes to /dev/null",
    "runs": [
     {
-     "busy_before": 0.014285714285714282,
+     "busy_before": 0.0464603527729223,
      "client_command": [
       "file_source",
       "127.0.0.1",
@@ -10028,37 +10028,37 @@
       "6442450944"
      ],
      "cpu_ns": {
-      "sink": 207562.93394577774,
-      "source": 285083.5531203336
+      "sink": 229873.80469436423,
+      "source": 317366.82801293745
      },
      "discarded": [],
-     "elapsed_s": 0.9363447930663824,
+     "elapsed_s": 1.059133118018508,
      "exit": 0,
      "load": [
-      1.34,
-      1.62,
-      2.52
+      2.42,
+      3.0,
+      2.91
      ],
      "operations": 6144,
-     "rate": 6561.68544482355,
+     "rate": 5800.970525305239,
      "reasons": [],
      "round": 1,
      "says": "delivered 6144 of 6144 messages (6442450944 bytes); received 6144 of 6144 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "file_sink": 55992.633089291194,
-       "mdp-engine": 151570.30085648654
+       "file_sink": 58650.82920025281,
+       "mdp-engine": 171222.97549411142
       },
       "source": {
-       "file_source": 149404.6661163756,
-       "mdp-engine": 135678.88700395802
+       "file_source": 163879.65159036493,
+       "mdp-engine": 153487.17642257252
       }
      },
      "unit": "messages of 1 MiB/s",
-     "window_s": 0.6363447930198163
+     "window_s": 0.7591331179719418
     },
     {
-     "busy_before": 0.004608294930875572,
+     "busy_before": 0.028110599078340997,
      "client_command": [
       "file_source",
       "127.0.0.1",
@@ -10073,37 +10073,37 @@
       "6442450944"
      ],
      "cpu_ns": {
-      "sink": 212730.70901610423,
-      "source": 294072.3178721635
+      "sink": 223482.97628547982,
+      "source": 307831.7578318879
      },
      "discarded": [],
-     "elapsed_s": 0.969625950907357,
+     "elapsed_s": 1.021655875025317,
      "exit": 0,
      "load": [
-      2.04,
-      1.78,
-      2.52
+      3.19,
+      2.99,
+      2.88
      ],
      "operations": 6144,
-     "rate": 6336.464070759002,
+     "rate": 6013.766621610969,
      "reasons": [],
      "round": 2,
      "says": "delivered 6144 of 6144 messages (6442450944 bytes); received 6144 of 6144 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "file_sink": 55876.49524935054,
-       "mdp-engine": 156854.2137667537
+       "file_sink": 58241.61722864975,
+       "mdp-engine": 165241.35905683006
       },
       "source": {
-       "file_source": 153266.95957634522,
-       "mdp-engine": 140805.35829581824
+       "file_source": 159581.74403237633,
+       "mdp-engine": 148250.0137995116
       }
      },
      "unit": "messages of 1 MiB/s",
-     "window_s": 0.6696259508607909
+     "window_s": 0.7216558749787509
     },
     {
-     "busy_before": 0.018894009216589853,
+     "busy_before": 0.009370199692780332,
      "client_command": [
       "file_source",
       "127.0.0.1",
@@ -10118,34 +10118,34 @@
       "6442450944"
      ],
      "cpu_ns": {
-      "sink": 208939.59456974713,
-      "source": 287168.3964385771
+      "sink": 230157.29209182196,
+      "source": 318062.21815044514
      },
      "discarded": [],
-     "elapsed_s": 0.9450063320109621,
+     "elapsed_s": 1.0679582019802183,
      "exit": 0,
      "load": [
-      1.93,
-      1.79,
-      2.47
+      2.35,
+      2.7,
+      2.78
      ],
      "operations": 6144,
-     "rate": 6501.54373772887,
+     "rate": 5753.034143665675,
      "reasons": [],
      "round": 3,
      "says": "delivered 6144 of 6144 messages (6442450944 bytes); received 6144 of 6144 messages, 0 wrong or repeated",
      "threads": {
       "sink": {
-       "file_sink": 56156.965878976946,
-       "mdp-engine": 152782.6286907702
+       "file_sink": 57491.43459572726,
+       "mdp-engine": 172665.8574960947
       },
       "source": {
-       "file_source": 150307.05236372596,
-       "mdp-engine": 136861.3440748511
+       "file_source": 162979.1257896677,
+       "mdp-engine": 155083.09236077746
       }
      },
      "unit": "messages of 1 MiB/s",
-     "window_s": 0.6450063319643959
+     "window_s": 0.7679582019336522
     }
    ],
    "side": "examples"
@@ -10175,14 +10175,14 @@
     "performance": 7
    },
    "load": [
-    2.96,
-    2.26,
-    2.43
+    2.27,
+    2.6,
+    2.74
    ],
    "orientation_only": false,
    "platform_profile": "performance",
    "reasons": [],
-   "time": "2026-12-10T05:17:03"
+   "time": "2026-12-11T03:10:25"
   },
   "wmem_max": "4194304"
  },
@@ -10237,7 +10237,7 @@
    "mdp": "5da4d4d8c1c70c8a479ecf68d6a5ff3d80d01042"
   },
   "examples": {
-   "mdp": "95031c60e62718f43e775f6ed7fb8ef078fe7e4c"
+   "mdp": "7467788882a2a502ee454e6b656f9a4650c22cc8"
   },
   "server": {
    "mdp": "be074f1128caef8d1ee68f6ecd26f9a7f20fe213"
