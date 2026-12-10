@@ -657,7 +657,8 @@ int main(int argc, char** argv)
     app.add_option("--bufsize", f.bufsize, "Bytes of each receive buffer (64 B to 16 MiB); a larger message comes in pieces")
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();
-    app.add_option("--batch", f.batch, "Messages per sendmmsg()/recvmmsg() call (1: one call per message)")->capture_default_str();
+    app.add_option("--batch", f.batch, "Messages per sendmmsg()/recvmmsg() call (1: one call per message)")
+        ->capture_default_str();
     app.add_option("--batch-bytes", f.batch_bytes, "Bytes a batch may hold before it is sent (0: only --batch counts)")
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();

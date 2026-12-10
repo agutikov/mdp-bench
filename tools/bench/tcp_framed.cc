@@ -9,8 +9,9 @@
 // --rcvbuf set the socket buffers (0: the kernel's own). The techniques of the audit, each one flag (docs/baselines.md):
 // --one-iov (the header and the message in one buffer, one iovec a frame), --recv-first (a read before the wait),
 // --direct-read (the body of a large message read into the message's own buffer), --lowat (SO_RCVLOWAT until the stream
-// goes idle), --quickack, --epoll. A "packet" in the statistics is a frame. At the end the receiver reports how many messages it got (one more frame), so that the sender's
-// accounting of what was confirmed is the same as for every baseline; TCP delivers or the connection fails.
+// goes idle), --quickack, --epoll. A "packet" in the statistics is a frame. At the end the receiver reports how many messages
+// it got (one more frame), so that the sender's accounting of what was confirmed is the same as for every baseline; TCP
+// delivers or the connection fails.
 
 #include "bench_common.h"
 
@@ -87,7 +88,7 @@ struct frame
 {
     std::unique_ptr<std::byte[]> mem; // the 4-byte length, then the message
     size_t cap = 0;
-    uint32_t len = 0;                 // the message's
+    uint32_t len = 0; // the message's
     bool report = false;
     std::byte* body() { return mem.get() + 4; }
     const uint8_t* hdr() const { return reinterpret_cast<const uint8_t*>(mem.get()); }
@@ -442,7 +443,8 @@ private:
         return k;
     }
 
-    // epoll_wait in place of poll: the descriptors are registered once (watch), the interest in room to write follows the queue.
+    // epoll_wait in place of poll: the descriptors are registered once (watch), the interest in room to write follows the
+    // queue.
     void watch(connection* c, int fd)
     {
         if (epfd_ < 0) {
@@ -508,8 +510,8 @@ private:
         const size_t n = f_.epoll ? wait_epoll(timeout_ms, r) : wait_poll(timeout_ms, r);
         if (n == 0) {
             if (f_.lowat > 0 && !lowat_released_ && !o_.sends() && !conns_.empty() && timeout_ms > 0) {
-                // nothing came for the wait: the stream is at its end (the sender waits for the report), so what is queued below
-                // the mark is read, and the mark goes
+                // nothing came for the wait: the stream is at its end (the sender waits for the report), so what is queued
+                // below the mark is read, and the mark goes
                 lowat_released_ = true;
                 for (auto& c : conns_) {
                     set_lowat(c->fd, 1);
@@ -612,7 +614,8 @@ int tcp_baseline::end(bool drained)
     char settings[400];
     snprintf(settings,
              sizeof(settings),
-             "transport=tcp;bufsize=%llu;batch=%d;batch_bytes=%llu;cork=%d;nodelay=%d;sndbuf=%llu;rcvbuf=%llu;one_iov=%d;recv_first=%d;"
+             "transport=tcp;bufsize=%llu;batch=%d;batch_bytes=%llu;cork=%d;nodelay=%d;sndbuf=%llu;rcvbuf=%llu;one_iov=%d;recv_"
+             "first=%d;"
              "direct_read=%d;lowat=%llu;quickack=%d;epoll=%d",
              static_cast<unsigned long long>(f_.bufsize),
              f_.batch,
@@ -703,8 +706,7 @@ int tcp_baseline::run_sender()
             }
             frame fr = make_frame(size);
             const uint64_t id = ++seq;
-            acc_.build(
-                std::span<std::byte>(fr.body(), size), reqresp ? payload::kind::request : payload::kind::data, id, 0, 0);
+            acc_.build(std::span<std::byte>(fr.body(), size), reqresp ? payload::kind::request : payload::kind::data, id, 0, 0);
             acc_.sent_load(size, reqresp);
             acc_.progress_made(now);
             if (reqresp) {
@@ -849,9 +851,11 @@ int main(int argc, char** argv)
         ->transform(CLI::AsSizeValue(false))
         ->capture_default_str();
     app.add_flag("--cork", f.cork, "Wrap each batch in TCP_CORK");
-    app.add_option("--one-iov", f.one_iov, "The header and the message in one buffer: one iovec a frame")->capture_default_str();
+    app.add_option("--one-iov", f.one_iov, "The header and the message in one buffer: one iovec a frame")
+        ->capture_default_str();
     app.add_option("--recv-first", f.recv_first, "Read before waiting, wait only when nothing is there")->capture_default_str();
-    app.add_option("--direct-read", f.direct_read, "Read the body of a message of at least a read straight into the message's buffer")
+    app.add_option(
+           "--direct-read", f.direct_read, "Read the body of a message of at least a read straight into the message's buffer")
         ->capture_default_str();
     app.add_option("--lowat", f.lowat, "SO_RCVLOWAT of the receiving sockets until the stream goes idle (0: not set)")
         ->transform(CLI::AsSizeValue(false))

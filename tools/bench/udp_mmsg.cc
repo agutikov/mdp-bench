@@ -83,8 +83,8 @@ struct udp_flags
     uint32_t chunk = 1024;
     uint64_t rcvbuf = 4 * 1024 * 1024, sndbuf = 4 * 1024 * 1024;
     uint64_t reassembly_limit = 64 * 1024 * 1024;
-    int gso = 1;       // datagrams of a message of the kernel at most (1: UDP_SEGMENT is not used)
-    bool gro = false;  // UDP_GRO on the sockets
+    int gso = 1;      // datagrams of a message of the kernel at most (1: UDP_SEGMENT is not used)
+    bool gro = false; // UDP_GRO on the sockets
 };
 
 // What the kernel takes in one datagram: no more than this payload with GSO (a 16-bit length less the headers).
@@ -230,7 +230,8 @@ private:
 
     std::span<std::byte> next_slot(size_t size)
     {
-        // The slots are the messages a call holds: at most --batch of them and, as a message may be a megabyte, at most slot_budget bytes
+        // The slots are the messages a call holds: at most --batch of them and, as a message may be a megabyte, at most
+        // slot_budget bytes
         if (slot_pos_ == slot_count_ || (slot_pos_ > 0 && slot_bytes_ + size > slot_budget)) {
             flush();
             slot_pos_ = 0;
@@ -281,8 +282,8 @@ private:
     {
         size_t off = 0;
         while (off < pending_.size() && !stop_) {
-            // A call: up to --batch messages of the kernel, each one datagram or, with --gso, a run of datagrams of one size (the
-            // last may be shorter) to one destination, cut by the kernel
+            // A call: up to --batch messages of the kernel, each one datagram or, with --gso, a run of datagrams of one size
+            // (the last may be shorter) to one destination, cut by the kernel
             size_t msgs = 0, dgrams = 0, iovs = 0;
             while (off + dgrams < pending_.size() && msgs < static_cast<size_t>(f_.batch)) {
                 const size_t first = off + dgrams;
@@ -417,7 +418,8 @@ private:
             for (int i = 0; i < n; i++) {
                 const size_t k = static_cast<size_t>(i);
                 const std::byte* d = rx_buf_.get() + k * rx_stride_;
-                size_t seg = rx_mm_[k].msg_len; // a datagram, unless the kernel joined several (UDP_GRO) and said how long each is
+                size_t seg =
+                    rx_mm_[k].msg_len; // a datagram, unless the kernel joined several (UDP_GRO) and said how long each is
                 if (f_.gro) {
                     for (cmsghdr* c = CMSG_FIRSTHDR(&rx_mm_[k].msg_hdr); c != nullptr; c = CMSG_NXTHDR(&rx_mm_[k].msg_hdr, c)) {
                         int size = 0;
@@ -618,7 +620,7 @@ private:
     std::vector<pend> pending_;
     std::vector<mmsghdr> mm_;
     std::vector<iovec> iov_;
-    std::vector<size_t> in_msg_;                                   // datagrams in each message of the call being built
+    std::vector<size_t> in_msg_; // datagrams in each message of the call being built
     std::vector<std::array<char, CMSG_SPACE(sizeof(uint16_t))>> tx_ctl_;
     std::vector<std::array<char, CMSG_SPACE(sizeof(int))>> rx_ctl_;
     size_t rx_stride_ = 0;
@@ -808,8 +810,10 @@ int main(int argc, char** argv)
     app.add_option("--batch", f.batch, "Datagrams per sendmmsg()/recvmmsg() call (1: unbatched)")->capture_default_str();
     app.add_option("--chunk", f.chunk, "Payload bytes per datagram; a larger message is cut into several")
         ->capture_default_str();
-    app.add_option("--gso", f.gso, "Datagrams of one message of the kernel at most, UDP_SEGMENT (1: not used)")->capture_default_str();
-    app.add_option("--gro", f.gro, "UDP_GRO: the kernel may hand received datagrams over joined, split here")->capture_default_str();
+    app.add_option("--gso", f.gso, "Datagrams of one message of the kernel at most, UDP_SEGMENT (1: not used)")
+        ->capture_default_str();
+    app.add_option("--gro", f.gro, "UDP_GRO: the kernel may hand received datagrams over joined, split here")
+        ->capture_default_str();
     app.add_option("--rcvbuf", f.rcvbuf, "SO_RCVBUF requested")->transform(CLI::AsSizeValue(false))->capture_default_str();
     app.add_option("--sndbuf", f.sndbuf, "SO_SNDBUF requested")->transform(CLI::AsSizeValue(false))->capture_default_str();
     app.add_option("--reassembly-limit", f.reassembly_limit, "Bytes of incomplete messages kept")
