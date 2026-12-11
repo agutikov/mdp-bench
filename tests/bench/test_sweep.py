@@ -97,7 +97,7 @@ def accepts(name, change, what):
 
 
 def change_variant():
-    """A sweep lists `opt-<area>-<n>` once mdp has the tag of that change; asked of a made-up source tree."""
+    """A sweep lists `opt-<area>-<n>` or `optimized` once mdp has its tag; asked of a made-up source tree."""
     with tempfile.TemporaryDirectory(prefix="test-sweep-tag-") as repo:
         for argv in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "one"], ["tag", "mdp-opt-sched-1"]):
             subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-C", repo] + argv, check=True, capture_output=True)
@@ -106,6 +106,10 @@ def change_variant():
         try:
             s = accepts("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "opt-sched-1"]), "a change that has its tag")
             check(s is not None and s.variants == ["unoptimized", "opt-sched-1"] and sw.VARIANTS["opt-sched-1"].kind == "mdp", "it is a variant of the library")
+            rejects("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized without its tag",
+                    "'optimized' cannot be built: mdp has no git tag mdp-optimized")
+            subprocess.run(["git", "-C", repo, "tag", "mdp-optimized"], check=True, capture_output=True)
+            accepts("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized with its tag")
         finally:
             sw.mdp_tree.source = real
 
@@ -219,7 +223,6 @@ def rejections():
     r(lambda d: d.update(variants=["unoptimized", "sctp"]), "unknown variant", "unknown variant 'sctp'")
     r(lambda d: d.update(variants=["unoptimized", "unoptimized"]), "variant twice", "listed twice")
     r(lambda d: d.update(variants=[]), "no variant", "variants: required")
-    r(lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized cannot be built yet", "'optimized' cannot be built")
     r(lambda d: d.update(variants=["unoptimized", "opt-absent-9"]), "a change without its tag", "'opt-absent-9' cannot be built: mdp has no git tag mdp-opt-absent-9")
     for name in ("opt-sched", "opt-1", "opt-sched-0", "opt-Sched-1"):
         r(lambda d, n=name: d.update(variants=["unoptimized", n]), "not the name of a change: " + name, "unknown variant %r" % name)
