@@ -61,7 +61,6 @@ CHAIN = (
     ("s-old-calls-datagram", "beside it: the clock read and the statistics added for every datagram", "s-old-calls",
      "not a step of the library, which reads the clock once a receive call and counts with plain stores"),
     ("c-base", "**the library at its defaults**, a smallest application (mdp_calls)", "s-old-calls", "everything else the library does"),
-    ("c-keys-tcmalloc", "beside it: the settings that go further and tcmalloc", "c-base", "(a configuration and an allocator)"),
     ("c-claim-take", "**the library's batch calls**, a smallest application: claim(), commit(), completed(); take(), release()", "s-threads",
      "what the library does beside the stripped program's two threads"),
     ("p-batch-consume", "the batch calls under mdp_peer, which neither writes nor reads the payload", "c-claim-take",
@@ -86,7 +85,7 @@ LIBRARY_GROUPS = (
     (("batch-api",), "The batch calls under mdp_peer (--api batch), 4096 open", "p-batch-consume", "Defaults of the library but for the setting a row names."),
     (("window",), "Messages open, and more CPUs", "p-consume", "The base has 4096 open on four CPUs."),
     (("further",), "Settings that go further, and another allocator", "p-consume",
-     "The keys are `send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call` (the last is the default); the allocator is the meson option of `mdp-bench`."),
+     "The allocator is the meson option of `mdp-bench`."),
     (("offloads",), "Segmentation and coalescing off", "p-consume", ""),
     (("keys",), "Single settings", "p-consume",
      "Each alone against the defaults. The takes that chose the defaults are of other conditions: [`results/build-pair/quick-set/data-path-options/`](../build-pair/quick-set/data-path-options/)."),
@@ -140,12 +139,19 @@ def thread_name(name):
     return "%s %s" % ({"tx": "sender", "rx": "receiver"}[side], thread)
 
 
+# Cases of the committed take whose settings the library no longer has: their rows keep the numbers and say so.
+SETTING_REMOVED = frozenset(("c-keys-tcmalloc", "p-keys", "p-keys-tcmalloc", "p-keys-tcmalloc-writing", "p-keys-tcmalloc-rr", "p-window-map",
+                             "p-clock-datagram", "p-no-peer-counters", "p-wait-short", "p-wait-round", "p-wait-sleep"))
+
+
 class Level:
     """One case of the levels: the medians of its rounds."""
 
     def __init__(self, case):
         self.key, self.kind = case["key"], case["kind"]
         self.label = case["label"].replace("today's calls", "the single-message calls")
+        if self.key in SETTING_REMOVED:
+            self.label += " *(a setting the library no longer has)*"
         self.runs, self.failed = case["runs"], case.get("failed", [])
         if not self.runs:
             self.rate = self.ns = None

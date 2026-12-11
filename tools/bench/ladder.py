@@ -460,13 +460,10 @@ def prepare(args, rungs, revs):
     mdp_rev, bench_rev = revs["mdp"].split("+")[0], revs["bench"].split("+")[0]
     tag = "ladder-%s-%s" % (mdp_rev[:8], bench_rev[:8])
     sides = {"jemalloc": {"bench_options": ["allocator=jemalloc"]}, "tcmalloc": {"bench_options": ["allocator=tcmalloc"]},
-             "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]}}
+             "mimalloc": {"bench_options": ["allocator=mimalloc"]}}
     for name, how in sides.items() if "k" in rungs else ():
         print("ladder: build %s" % name, file=sys.stderr, flush=True)
-        out[name] = side.make("%s-%s" % (tag, name), mdp_rev, bench_rev, mdp_options=how.get("mdp_options", ()),
-                              bench_options=how.get("bench_options", ()))
-    if "k" in rungs:
-        shell(["ninja", "-C", out["tcmalloc"], "tools/mdp_calls/mdp_calls"], stdout=subprocess.DEVNULL)
+        out[name] = side.make("%s-%s" % (tag, name), mdp_rev, bench_rev, bench_options=how["bench_options"])
     if "f" in rungs:
         shell([os.path.join(ROOT, "tools", "bench_build.sh")], stdout=subprocess.DEVNULL, env=dict(os.environ, BENCH_CPP_ARGS="-g"))
         nohist = os.path.join(ROOT, "build", "sides", tag + "-nohist")

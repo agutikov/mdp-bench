@@ -637,7 +637,7 @@ python3 tools/builds.py show BUILD_DIR                         # the commits a b
 python3 tools/builds.py rev NAME mdp|bench                     # a commit of a recorded build
 python3 tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY   # the same build with an allocator in LD_PRELOAD, build/sides/NAME/
 python3 tools/builds.py config NAME --from BUILD_DIR --config KEYS    # the same build with library keys added to its peer, build/sides/NAME/
-python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option sender_window=map     # the library built with a Meson option
+python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option mdp_trace=true        # the library built with a Meson option
 python3 tools/builds.py make NAME --mdp REV --bench REV --bench-option allocator=tcmalloc  # the peer built with a Meson option of this tree
 ```
 

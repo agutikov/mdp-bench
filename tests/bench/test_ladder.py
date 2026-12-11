@@ -168,7 +168,7 @@ def test_levels_list():
     check(keys is None or len(keys) > 30, "the keys of the library were read")
     peers = [c for c in every if c.kind == "peer"]
     check(all(c.how["size"] == (4096 if c.group == "library4k" else 1024) for c in peers), "the size of a peer's case is that of its group")
-    check(all(c.how["build"] in ("main", "jemalloc", "tcmalloc", "mimalloc", "map") for c in peers), "a case names a build the take makes")
+    check(all(c.how["build"] in ("main", "jemalloc", "tcmalloc", "mimalloc") for c in peers), "a case names a build the take makes")
 
 
 def test_levels_rounds():

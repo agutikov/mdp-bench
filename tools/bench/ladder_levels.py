@@ -33,7 +33,6 @@ LIBRARY_CPUS_7 = "2,4,6,8,10,12,14"
 RAW_MDP_CPUS = "2,4,6,8,10,12"
 WINDOW = 4096                      # messages (or requests) open at a time, where a case does not say otherwise
 DATAGRAM = 1044                    # the library's datagram of a 1 KiB message: a header of 20 bytes and the block
-KEYS = "send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call"
 HISTOGRAMS = "latency_histograms=true;recovery_histograms=true"
 LOCAL = "127.0.0.1"
 
@@ -131,8 +130,8 @@ LARGE_CALLS = (
 
 
 def calls_cases():
-    def c(key, label, args=(), build="main", group="api"):
-        return Case("c-" + key, group, label, "calls", args=list(args), build=build)
+    def c(key, label, args=(), group="api"):
+        return Case("c-" + key, group, label, "calls", args=list(args), build="main")
 
     large = [Case("c-large-%d-%d-%s" % (size, block, key), "large", what, "calls", args=["--size", str(size), "--block", str(block), "--window", str(window)] + list(args),
                   build="main", copies=copies)
@@ -150,7 +149,6 @@ def calls_cases():
         c("trace", "with the message trace (message_trace_capacity=65536)", ["--config", "message_trace_capacity=65536"]),
         c("checksum", "with checksum=crc32c", ["--config", "checksum=crc32c"]),
         c("snapshot", "with stats_snapshot() every millisecond on both sides", ["--snapshot-ms", "1"]),
-        c("keys-tcmalloc", "the base with the settings that go further and tcmalloc", ["--config", KEYS], build="tcmalloc"),
         c("loss100", "one data datagram in 100 dropped by the receiver", ["--drop", "100"], group="repair"),
         c("loss100-timer", "the same, early_retransmission_distance=0", ["--drop", "100", "--config", "early_retransmission_distance=0"], group="repair"),
         c("loss10000", "one in 10000 dropped", ["--drop", "10000"], group="repair"),
@@ -183,23 +181,13 @@ def peer_cases():
         c("window16384", "window", "16384 open (max_enqueued_messages=16384: the default is 8192)", window=16384, config="max_enqueued_messages=16384"),
         c("writing-1024", "window", "writing, 1024 open", window=1024, consume=False),
         c("cpus7", "window", "both processes on seven CPUs instead of four", cpus=LIBRARY_CPUS_7),
-        c("keys", "further", KEYS, config=KEYS),
         c("tcmalloc", "further", "tcmalloc", build="tcmalloc"),
         c("jemalloc", "further", "jemalloc", build="jemalloc"),
         c("mimalloc", "further", "mimalloc", build="mimalloc"),
-        c("keys-tcmalloc", "further", "the keys above and tcmalloc", config=KEYS, build="tcmalloc"),
-        c("keys-tcmalloc-writing", "further", "the same, writing", config=KEYS, build="tcmalloc", consume=False),
-        c("keys-tcmalloc-rr", "further", "the same, request/response consuming (requests/s)", config=KEYS, build="tcmalloc", pattern="reqresp"),
         c("no-segmentation", "offloads", "send_segmentation=false", config="send_segmentation=false"),
         c("no-coalescing", "offloads", "receive_coalescing=false", config="receive_coalescing=false"),
         c("no-offloads", "offloads", "both off", config="send_segmentation=false;receive_coalescing=false"),
-        c("window-map", "keys", "meson option sender_window=map (the default is ring)", build="map"),
-        c("clock-datagram", "keys", "receive_clock=datagram (the default is call)", config="receive_clock=datagram"),
-        c("no-peer-counters", "keys", "peer_traffic_counters=false", config="peer_traffic_counters=false"),
         c("wait-no-gather", "keys", "send_wait=no_gather", config="send_wait=no_gather"),
-        c("wait-short", "keys", "send_wait=gather_after_short_wait, send_wait_interval=50us", config="send_wait=gather_after_short_wait;send_wait_interval=50us"),
-        c("wait-round", "keys", "send_wait=gather_after_round", config="send_wait=gather_after_round"),
-        c("wait-sleep", "keys", "send_wait=fixed_sleep, send_wait_pause=20us", config="send_wait=fixed_sleep;send_wait_pause=20us"),
         c("pause50us", "keys", "send_wait_pause=50us", config="send_wait_pause=50us"),
         c("pause500us", "keys", "send_wait_pause=500us", config="send_wait_pause=500us"),
         c("pause2ms", "keys", "send_wait_pause=2ms", config="send_wait_pause=2ms"),

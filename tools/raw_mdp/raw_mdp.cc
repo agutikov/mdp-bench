@@ -52,7 +52,7 @@ namespace {
 namespace wire = mdp::wire;
 using mdp::receiver_window;
 using mdp::time_point;
-using window_t = mdp::basic_sender_window<mdp::pending_ring>;
+using window_t = mdp::sender_window;
 using clk = std::chrono::steady_clock;
 using raw::bump;
 

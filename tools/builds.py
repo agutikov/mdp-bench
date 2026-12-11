@@ -30,7 +30,7 @@ taken with `--no-build`.
 library keys KEYS (`key=value` separated by `;`) added to its `--config`, over a key the harness gave there: the same build at another
 setting of the library, as a side of a comparison.
 
---mdp-option gives the library's build a Meson option (`sender_window=map`), --bench-option the build of this repository
+--mdp-option gives the library's build a Meson option (`mdp_trace=true`), --bench-option the build of this repository
 (`allocator=tcmalloc`: the allocator linked into the peer); both need --bench.
 
 What a side was made with, beyond its revisions, is written to `side.json` in its build folder and is part of its name in the takes.

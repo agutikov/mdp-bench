@@ -232,7 +232,7 @@ program**: a function the library gains fails the test until it has its run or i
 ## The ladder
 
 `python3 tools/bench/ladder.py take` takes everything the ladder of raw limits is made of, in one command: it first builds what it needs from the committed trees (this build, the builds with
-each allocator, with `sender_window=map`, with the probes of two costs, and with symbols for the profile), so that nothing is built while it measures; then
+each allocator, with the probes of two costs, and with symbols for the profile), so that nothing is built while it measures; then
 
 * the rungs at 64 B, 1 KiB and 4 KiB (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp` with their grids of threads, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed`):
   `results/ladder/ladder.json`;

@@ -193,8 +193,9 @@ def index():
                   ["before, consume-only points", "`%s`" % rec["unoptimized-consume"]["mdp"], "`%s` + patch" % rec["unoptimized-consume"]["bench"],
                    "the same, its peer given `--consume-only` ([`builds.toml`](../../tools/builds.toml))"]])
     out += ["Version 0.0.1 holds one change of code after the measured commit: `stop()` waits until every peer has been sent its closing notice "
-            "(`git -C ../mdp diff %s -- src include`, from the root of this repository). It acts only while a context closes; the version was not "
+            "(`git -C ../mdp diff %s v0.0.1 -- src include`, from the root of this repository). It acts only while a context closes; the version was not "
             "measured again with it." % rec["optimized"]["mdp"][:12], "",
+            "Settings that these pages name and the library no longer has were removed after version 0.0.1.", "",
             "## Pages", ""]
     out += table(["Page", "What it answers"],
                  [["[headline.md](headline.md)", "the quick set before and after, 4 KiB and 1 KiB; shares of the reference lines; histograms; busy threads; memory"],

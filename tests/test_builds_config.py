@@ -44,7 +44,7 @@ def main():
         got = run("--config", "checksum=crc32c;latency_histograms=true", "--y")
         check(got == ["[--config]", "[latency_histograms=true;send_wait=no_gather;checksum=off]", "[--y]"],
               "the keys join the --config given and replace its own: %s" % got)
-        got = run("--config=block_size=4K,send_wait=fixed_sleep")
+        got = run("--config=block_size=4K,send_wait=gather_by_rate")
         check(got == ["[--config=block_size=4K;send_wait=no_gather;checksum=off]"], "the form with '=' too: %s" % got)
         with open(os.path.join(build, "side.json")) as f:
             made = json.load(f)
@@ -52,8 +52,8 @@ def main():
         name = sides.describe({"mdp": "a" * 40, "bench": "b" * 40, "dirty": False, "made_with": made})
         check(name == "mdp=aaaaaaaaaaaa bench=bbbbbbbbbbbb config=send_wait=no_gather;checksum=off", "the side is called by them: " + name)
         name = sides.describe({"mdp": "a" * 40, "bench": None, "dirty": True,
-                               "made_with": {"mdp_options": ["sender_window=map"], "bench_options": ["allocator=tcmalloc"]}})
-        check(name == "mdp=aaaaaaaaaaaa bench=own bench_options=allocator=tcmalloc mdp_options=sender_window=map DIRTY", "and by the options: " + name)
+                               "made_with": {"mdp_options": ["mdp_trace=true"], "bench_options": ["allocator=tcmalloc"]}})
+        check(name == "mdp=aaaaaaaaaaaa bench=own bench_options=allocator=tcmalloc mdp_options=mdp_trace=true DIRTY", "and by the options: " + name)
         for what, kw in (("a bench option without '='", {"bench_rev": "HEAD", "bench_options": ["allocator"]}),
                          ("a bench option without --bench", {"bench_options": ["allocator=tcmalloc"]})):
             try:

@@ -25,13 +25,12 @@ One sender and one receiver. **ns a message** is the time between two messages a
 | 9 | + what the single-message calls cost by their shape | 8.30 M (8.13..8.32) | 121 | +4 | all bytes written and read, a mutex a message, a copy on send, an owned buffer on receive, events | 170 / 198 | sender protocol 120 | 138 % |
 | 10 | beside it: the clock read and the statistics added for every datagram | 6.45 M (6.29..6.47) | 155 | +34 | not a step of the library, which reads the clock once a receive call and counts with plain stores | 205 / 198 | sender protocol 155 | 108 % |
 | 11 | **the library at its defaults**, a smallest application (mdp_calls) | 5.11 M (5.08..5.12) | 196 | +75 over 9 | everything else the library does | 379 / 389 | receiver app 195 | 85 % |
-| 12 | beside it: the settings that go further and tcmalloc | 5.19 M (5.18..5.23) | 193 | -3 | (a configuration and an allocator) | 367 / 382 | receiver mdp-engine 191 | 86 % |
-| 13 | **the library's batch calls**, a smallest application: claim(), commit(), completed(); take(), release() | 5.53 M (5.51..5.58) | 181 | +64 over 8 | what the library does beside the stripped program's two threads | 275 / 333 | receiver mdp-engine 177 | 92 % |
-| 14 | the batch calls under mdp_peer, which neither writes nor reads the payload | 5.35 M (5.31..5.36) | 187 | +6 | ids stamped and checked, one clock read a batch, latency of one message in 64 | 320 / 368 | receiver mdp-engine 185 | 89 % |
-| 15 | the library under mdp_peer, which neither writes nor reads the payload | 3.19 M (3.19..3.26) | 313 | +118 over 11 | another application: a generator, a consumer and an event thread with their own bookkeeping | 895 / 309 | sender peer-evt 305 | 53 % |
-| 16 | + both histograms, as the sweeps and the quick set run | 3.05 M (3.05..3.32) | 328 | +15 ~ | latency and recovery measured per message | 891 / 335 | sender peer-evt 301 | 51 % |
-| 17 | mdp_peer writing and checking the payload | 1.30 M (1.29..1.31) | 767 | +454 over 15 | the application's work on 1 KiB, both ends | 1824 / 1209 | receiver peer-rx 756 | 22 % |
-| 18 | request/response under mdp_peer, consuming (requests/s: two messages each) | 1.66 M (1.64..1.69) | 602 | +289 over 15 | a message back for every message | 1196 / 766 | sender mdp-engine 410 | 28 % |
+| 12 | **the library's batch calls**, a smallest application: claim(), commit(), completed(); take(), release() | 5.53 M (5.51..5.58) | 181 | +64 over 8 | what the library does beside the stripped program's two threads | 275 / 333 | receiver mdp-engine 177 | 92 % |
+| 13 | the batch calls under mdp_peer, which neither writes nor reads the payload | 5.35 M (5.31..5.36) | 187 | +6 | ids stamped and checked, one clock read a batch, latency of one message in 64 | 320 / 368 | receiver mdp-engine 185 | 89 % |
+| 14 | the library under mdp_peer, which neither writes nor reads the payload | 3.19 M (3.19..3.26) | 313 | +118 over 11 | another application: a generator, a consumer and an event thread with their own bookkeeping | 895 / 309 | sender peer-evt 305 | 53 % |
+| 15 | + both histograms, as the sweeps and the quick set run | 3.05 M (3.05..3.32) | 328 | +15 ~ | latency and recovery measured per message | 891 / 335 | sender peer-evt 301 | 51 % |
+| 16 | mdp_peer writing and checking the payload | 1.30 M (1.29..1.31) | 767 | +454 over 14 | the application's work on 1 KiB, both ends | 1824 / 1209 | receiver peer-rx 756 | 22 % |
+| 17 | request/response under mdp_peer, consuming (requests/s: two messages each) | 1.66 M (1.64..1.69) | 602 | +289 over 14 | a message back for every message | 1196 / 766 | sender mdp-engine 410 | 28 % |
 
 **The 196 ns a message of the library at its defaults** (smallest application): 69 the kernel's path; +40 the header, a copy and reliability (one thread a side); +8 two threads a side instead of one; +4 what the single-message calls cost by their shape; **+75 that the stripped program does not reproduce**: what the library does beyond all of the above. The busiest thread of that row: receiver app 195 ns on CPU a message (the profile below says where the receiver's engine spends its time).
 
@@ -227,7 +226,7 @@ Every thread of both processes, by the same rules (`tools/profile/cost_split.py`
 | with the message trace (message_trace_capacity=65536) | 4.80 M (4.76..4.83) | +13 | 403 / 414 | 207 / 208 | poll_events 0.013, send 1 / receive 0.0054 | 80 % |
 | with checksum=crc32c | 4.63 M (4.60..4.64) | +20 | 417 / 430 | 214 / 216 | poll_events 0.0079, send 1 / receive 0.011 | 77 % |
 | with stats_snapshot() every millisecond on both sides | 5.04 M (5.03..5.06) | +3 | 382 / 394 | 196 / 197 | poll_events 0.0078, send 1, stats_snapshot 0.00019 / receive 0.0071, stats_snapshot 0.00011 | 84 % |
-| the base with the settings that go further and tcmalloc | 5.19 M (5.18..5.23) | -3 | 367 / 382 | 188 / 191 | poll_events 0.0066, send 1 / receive 0.012 | 86 % |
+| the base with the settings that go further and tcmalloc *(a setting the library no longer has)* | 5.19 M (5.18..5.23) | -3 | 367 / 382 | 188 / 191 | poll_events 0.0066, send 1 / receive 0.012 | 86 % |
 | claim() and commit() of 62, outcomes by completed(), receive() as the first row | 5.28 M (5.24..5.35) | -6 | 353 / 377 | 174 / 189 | claim 0.016, commit 0.016, completed 0.0088 / receive 0.0061 | 88 % |
 | send() as the first row, receiving by take() and release() | 5.31 M (5.27..5.31) | -7 | 338 / 366 | 161 / 179 | poll_events 0.0039, send 1 / release 0.28, take 0.28 | 88 % |
 | claim(), commit(), completed(); take(), release() | 5.53 M (5.51..5.58) | -15 | 275 / 333 | 107 / 155 | claim 0.016, commit 0.016, completed 0.0084 / release 0.27, take 0.27 | 92 % |
@@ -476,18 +475,18 @@ The base has 4096 open on four CPUs.
 
 ## Settings that go further, and another allocator
 
-The keys are `send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call` (the last is the default); the allocator is the meson option of `mdp-bench`.
+The allocator is the meson option of `mdp-bench`.
 
 | What | Messages/s (least..most) | ns a message | Step, ns | CPU ns, sender / receiver | Busiest thread, ns |
 | --- | --- | --- | --- | --- | --- |
 | *read against:* one way, the peers neither write nor read the payload | 3.19 M (3.19..3.26) | 313 | - | 895 / 309 | sender peer-evt 305 |
-| send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call | 3.05 M (2.99..3.50) | 328 | +15 ~ | 935 / 329 | sender peer-evt 314 |
+| send_wait=gather_after_round;peer_traffic_counters=false;receive_clock=call *(a setting the library no longer has)* | 3.05 M (2.99..3.50) | 328 | +15 ~ | 935 / 329 | sender peer-evt 314 |
 | tcmalloc | 3.22 M (3.15..3.39) | 311 | -2 ~ | 872 / 329 | sender mdp-engine 297 |
 | jemalloc | 3.59 M (3.43..3.64) | 279 | -34 | 786 / 287 | sender peer-evt 267 |
 | mimalloc | 3.30 M (3.26..3.57) | 303 | -10 ~ | 822 / 317 | sender mdp-engine 288 |
-| the keys above and tcmalloc | 3.43 M (3.34..3.67) | 292 | -21 | 761 / 331 | sender peer-gen 275 |
-| the same, writing | 1.32 M (1.31..1.33) | 759 | +446 | 1810 / 1151 | receiver peer-rx 755 |
-| the same, request/response consuming (requests/s) | 1.70 M (1.64..1.73) | 587 | +274 | 1203 / 735 | sender mdp-engine 412 |
+| the keys above and tcmalloc *(a setting the library no longer has)* | 3.43 M (3.34..3.67) | 292 | -21 | 761 / 331 | sender peer-gen 275 |
+| the same, writing *(a setting the library no longer has)* | 1.32 M (1.31..1.33) | 759 | +446 | 1810 / 1151 | receiver peer-rx 755 |
+| the same, request/response consuming (requests/s) *(a setting the library no longer has)* | 1.70 M (1.64..1.73) | 587 | +274 | 1203 / 735 | sender mdp-engine 412 |
 
 ## Segmentation and coalescing off
 
@@ -505,13 +504,13 @@ Each alone against the defaults. The takes that chose the defaults are of other 
 | What | Messages/s (least..most) | ns a message | Step, ns | CPU ns, sender / receiver | Busiest thread, ns |
 | --- | --- | --- | --- | --- | --- |
 | *read against:* one way, the peers neither write nor read the payload | 3.19 M (3.19..3.26) | 313 | - | 895 / 309 | sender peer-evt 305 |
-| meson option sender_window=map (the default is ring) | 3.21 M (3.16..3.32) | 311 | -2 ~ | 876 / 309 | sender peer-evt 301 |
-| receive_clock=datagram (the default is call) | 3.17 M (2.97..3.23) | 316 | +3 ~ | 885 / 316 | sender peer-evt 300 |
-| peer_traffic_counters=false | 3.14 M (3.10..3.19) | 319 | +5 ~ | 910 / 316 | sender peer-evt 307 |
+| meson option sender_window=map (the default is ring) *(a setting the library no longer has)* | 3.21 M (3.16..3.32) | 311 | -2 ~ | 876 / 309 | sender peer-evt 301 |
+| receive_clock=datagram (the default is call) *(a setting the library no longer has)* | 3.17 M (2.97..3.23) | 316 | +3 ~ | 885 / 316 | sender peer-evt 300 |
+| peer_traffic_counters=false *(a setting the library no longer has)* | 3.14 M (3.10..3.19) | 319 | +5 ~ | 910 / 316 | sender peer-evt 307 |
 | send_wait=no_gather | 3.35 M (3.34..3.42) | 298 | -15 | 775 / 340 | sender peer-gen 273 |
-| send_wait=gather_after_short_wait, send_wait_interval=50us | 3.23 M (3.13..3.33) | 309 | -4 ~ | 861 / 324 | sender peer-evt 297 |
-| send_wait=gather_after_round | 3.09 M (3.04..3.31) | 324 | +11 ~ | 931 / 322 | sender peer-evt 314 |
-| send_wait=fixed_sleep, send_wait_pause=20us | 3.07 M (3.05..3.42) | 325 | +12 ~ | 725 / 295 | sender peer-gen 285 |
+| send_wait=gather_after_short_wait, send_wait_interval=50us *(a setting the library no longer has)* | 3.23 M (3.13..3.33) | 309 | -4 ~ | 861 / 324 | sender peer-evt 297 |
+| send_wait=gather_after_round *(a setting the library no longer has)* | 3.09 M (3.04..3.31) | 324 | +11 ~ | 931 / 322 | sender peer-evt 314 |
+| send_wait=fixed_sleep, send_wait_pause=20us *(a setting the library no longer has)* | 3.07 M (3.05..3.42) | 325 | +12 ~ | 725 / 295 | sender peer-gen 285 |
 | send_wait_pause=50us | 3.08 M (3.08..3.14) | 325 | +12 | 899 / 323 | sender peer-evt 311 |
 | send_wait_pause=500us | 3.17 M (3.14..3.48) | 316 | +2 ~ | 896 / 311 | sender peer-evt 303 |
 | send_wait_pause=2ms | 3.28 M (2.95..3.48) | 305 | -8 ~ | 806 / 321 | sender peer-gen 273 |

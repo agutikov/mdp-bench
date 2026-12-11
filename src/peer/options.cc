@@ -467,7 +467,7 @@ struct raw_args
 // The keys of the library configuration, as --help lists them.
 std::string config_key_names()
 {
-#define X(name, kind, def, status, desc) #name,
+#define X(name, kind, def, desc) #name,
     constexpr std::array keys{ MDP_CONFIG_KEYS(X) };
 #undef X
     std::string names;

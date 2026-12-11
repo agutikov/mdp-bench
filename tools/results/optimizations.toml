@@ -59,12 +59,12 @@ alone = ["line", "unoptimized", "sched-2-alone"]
 
 [[row]]
 id = "send-wait-variants"
-what = "the other ways of waiting before a send (builds of their own at first, now values of one key)"
+what = "the other ways of waiting before a send (builds of their own at first, then values of one key)"
 verdict = "rejected"
-form = "key `send_wait`, default `gather_by_rate`; the values `no_gather`, `gather_after_short_wait`, `gather_after_round`, `fixed_sleep`"
+form = "key `send_wait`, default `gather_by_rate`; of the other values `no_gather` is left, `gather_after_short_wait`, `gather_after_round` and `fixed_sleep` were removed after version 0.0.1"
 step = "in the step to `window-2`"
 alone = "the first builds changed a send thread that no longer exists; judged as the values of the key"
-reason = "No value was better at a throughput point beyond its threshold with the offloads on; the values stay selectable."
+reason = "No value was better at a throughput point beyond its threshold with the offloads on."
 retry = "a workload of few requests open, where `rr-1` and `rr-64` differ most between the values."
 
 [[row]]
@@ -79,7 +79,7 @@ reason = "Not the default."
 id = "send-wait-gather-after-short-wait"
 what = "value `gather_after_short_wait` on the final build"
 verdict = "rejected"
-form = "key `send_wait`"
+form = "was a value of key `send_wait`; removed after version 0.0.1"
 off = ["knockout", "optimized", "wait-short"]
 reason = "Not the default."
 
@@ -87,7 +87,7 @@ reason = "Not the default."
 id = "send-wait-gather-after-round"
 what = "value `gather_after_round` on the final build"
 verdict = "rejected"
-form = "key `send_wait`"
+form = "was a value of key `send_wait`; removed after version 0.0.1"
 off = ["knockout", "optimized", "wait-round"]
 reason = "Not the default."
 
@@ -95,7 +95,7 @@ reason = "Not the default."
 id = "send-wait-fixed-sleep"
 what = "value `fixed_sleep` on the final build"
 verdict = "rejected"
-form = "key `send_wait`"
+form = "was a value of key `send_wait`; removed after version 0.0.1"
 off = ["knockout", "optimized", "wait-sleep"]
 reason = "Not the default."
 
@@ -129,7 +129,7 @@ off = ["knockout", "off-coalescing", "optimized"]
 id = "sender-window-ring"
 what = "sender window: a ring and deadline lists for the map and set"
 verdict = "applied"
-form = "build option `sender_window`, `ring` (`map`: the old form)"
+form = "default, no switch; the old form was a build option, removed after version 0.0.1"
 step = ["line", "send-2", "window-2"]
 alone = "does not apply to the unoptimized library"
 off = ["knockout", "window-map", "optimized"]
@@ -138,7 +138,7 @@ off = ["knockout", "window-map", "optimized"]
 id = "peer-traffic-counters"
 what = "per-peer traffic counters can be switched off"
 verdict = "rejected"
-form = "key `peer_traffic_counters`, on"
+form = "was key `peer_traffic_counters`; removed after version 0.0.1: the counters are always kept"
 step = "in the step to `window-2`"
 off = ["knockout", "optimized", "counters-off"]
 reason = "The counters stay on: switching them off moved no rate beyond its threshold."
@@ -147,7 +147,7 @@ reason = "The counters stay on: switching them off moved no rate beyond its thre
 id = "receive-clock"
 what = "one clock read a receive call in place of one a datagram"
 verdict = "applied"
-form = "key `receive_clock`, default `call`"
+form = "default, no switch; was key `receive_clock`, removed after version 0.0.1"
 step = "in the step to `window-2`; the default since `datapath-1`"
 off = ["knockout", "clock-datagram", "optimized"]
 
