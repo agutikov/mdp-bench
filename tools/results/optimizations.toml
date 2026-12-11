@@ -1,0 +1,387 @@
+# The rows of results/0.0.1/optimizations.md (tools/results/optimizations.py): every change of the data path that was considered.
+# A number measured is never written here: the page computes them from the takes. `step`, `alone` and `off` are [take, build before,
+# build after]; a text where there is no take. `[line]` names every build of the cumulative take.
+
+[takes]
+line = "results/cumulative/line.json"
+knockout = "results/cumulative/knockout.json"
+headline-1k = "results/cumulative/headline-1k.json"
+histograms = "results/cumulative/histograms.json"
+
+# builds of a take whose commit of mdp is on no kept line: their numbers stay, they cannot be built again
+[gone]
+sched-1-alone = "line"
+sched-2-alone = "line"
+
+[line]
+unoptimized = "the library before any optimization, with the peer's `--consume-only` added"
+confirm-1 = "+ `one-confirmation`"
+sched-1 = "+ `small-between-blocks`"
+sched-2 = "+ `wait-for-work`"
+window-1 = "+ `receiver-window-ring`"
+send-1 = "+ `send-segmentation`"
+send-2 = "+ `receive-coalescing`"
+window-2 = "+ `sender-window-ring` and the optional settings (`receive-clock`, `peer-traffic-counters`, `confirmation-repeat-delay`, `send-wait-variants`, `send-from-payload`, a first `receive-gather-pause`)"
+pacing-1 = "+ the rate rules (`in-flight-limit`, `early-retransmission`, `confirmation-hold`, `watermark-announce`)"
+engine-1 = "+ `engine`"
+datapath-1 = "+ `datapath`, `no-shared-pointer`"
+batch-1 = "+ `batch-calls`, `datagrams-a-round`"
+memory-1 = "+ `memory-budget`"
+largemsg-1 = "+ `large-messages`, `receive-block-copy`"
+optimized = "+ `receive-gather-pause` for small data datagrams: the build the numbers of version 0.0.1 are of"
+sched-1-alone = "`small-between-blocks` alone on `unoptimized`"
+sched-2-alone = "`wait-for-work` alone on `unoptimized`"
+
+[[row]]
+id = "one-confirmation"
+what = "one confirmation per message: the second one and its repeats removed (the wire changed)"
+verdict = "applied"
+form = "default, no switch"
+step = ["line", "unoptimized", "confirm-1"]
+alone = ["line", "unoptimized", "confirm-1"]
+
+[[row]]
+id = "small-between-blocks"
+what = "small messages between the blocks of a large one"
+verdict = "applied"
+form = "key `block_share_percent`, 50 (100: the old order)"
+step = ["line", "confirm-1", "sched-1"]
+alone = ["line", "unoptimized", "sched-1-alone"]
+off = ["knockout", "share-100", "optimized"]
+
+[[row]]
+id = "wait-for-work"
+what = "the sending thread waits for work instead of sleeping 1 ms (now the engine's wait)"
+verdict = "applied"
+form = "default; keys `engine_idle`, `send_wait`"
+step = ["line", "sched-1", "sched-2"]
+alone = ["line", "unoptimized", "sched-2-alone"]
+
+[[row]]
+id = "send-wait-variants"
+what = "the other ways of waiting before a send (builds of their own at first, now values of one key)"
+verdict = "rejected"
+form = "key `send_wait`, default `gather_by_rate`; the values `no_gather`, `gather_after_short_wait`, `gather_after_round`, `fixed_sleep`"
+step = "in the step to `window-2`"
+alone = "the first builds changed a send thread that no longer exists; judged as the values of the key"
+reason = "No value was better at a throughput point beyond its threshold with the offloads on; the values stay selectable."
+retry = "a workload of few requests open, where `rr-1` and `rr-64` differ most between the values."
+
+[[row]]
+id = "send-wait-no-gather"
+what = "value `no_gather` on the final build"
+verdict = "rejected"
+form = "key `send_wait`"
+off = ["knockout", "optimized", "wait-no-gather"]
+reason = "Not the default."
+
+[[row]]
+id = "send-wait-gather-after-short-wait"
+what = "value `gather_after_short_wait` on the final build"
+verdict = "rejected"
+form = "key `send_wait`"
+off = ["knockout", "optimized", "wait-short"]
+reason = "Not the default."
+
+[[row]]
+id = "send-wait-gather-after-round"
+what = "value `gather_after_round` on the final build"
+verdict = "rejected"
+form = "key `send_wait`"
+off = ["knockout", "optimized", "wait-round"]
+reason = "Not the default."
+
+[[row]]
+id = "send-wait-fixed-sleep"
+what = "value `fixed_sleep` on the final build"
+verdict = "rejected"
+form = "key `send_wait`"
+off = ["knockout", "optimized", "wait-sleep"]
+reason = "Not the default."
+
+[[row]]
+id = "receiver-window-ring"
+what = "receiver window: a ring of records and lists of due ids for the map and set"
+verdict = "applied"
+form = "default, no switch"
+step = ["line", "sched-2", "window-1"]
+alone = "does not apply to the unoptimized library: it is written on the one confirmation"
+
+[[row]]
+id = "send-segmentation"
+what = "`UDP_SEGMENT`: equal datagrams to one peer as one send"
+verdict = "applied"
+form = "key `send_segmentation`, on"
+step = ["line", "window-1", "send-1"]
+alone = "does not apply to the unoptimized library: written on the sender that waits for work"
+off = ["knockout", "off-segmentation", "optimized"]
+
+[[row]]
+id = "receive-coalescing"
+what = "`UDP_GRO`: datagrams received coalesced"
+verdict = "applied"
+form = "key `receive_coalescing`, on"
+step = ["line", "send-1", "send-2"]
+alone = "does not apply to the unoptimized library: written on `send-segmentation`"
+off = ["knockout", "off-coalescing", "optimized"]
+
+[[row]]
+id = "sender-window-ring"
+what = "sender window: a ring and deadline lists for the map and set"
+verdict = "applied"
+form = "build option `sender_window`, `ring` (`map`: the old form)"
+step = ["line", "send-2", "window-2"]
+alone = "does not apply to the unoptimized library"
+off = ["knockout", "window-map", "optimized"]
+
+[[row]]
+id = "peer-traffic-counters"
+what = "per-peer traffic counters can be switched off"
+verdict = "rejected"
+form = "key `peer_traffic_counters`, on"
+step = "in the step to `window-2`"
+off = ["knockout", "optimized", "counters-off"]
+reason = "The counters stay on: switching them off moved no rate beyond its threshold."
+
+[[row]]
+id = "receive-clock"
+what = "one clock read a receive call in place of one a datagram"
+verdict = "applied"
+form = "key `receive_clock`, default `call`"
+step = "in the step to `window-2`; the default since `datapath-1`"
+off = ["knockout", "clock-datagram", "optimized"]
+
+[[row]]
+id = "confirmation-repeat-delay"
+what = "the delay of a repeated confirmation as a key of its own"
+verdict = "rejected"
+form = "key `confirmation_repeat_delay`, default the heartbeat delay"
+step = "in the step to `window-2`"
+reason = "No rate moved at 300 ms; not taken again: no point of the set has the loss that makes a repeat."
+retry = "a loss point where confirmations are repeated."
+
+[[row]]
+id = "receive-gather-pause"
+what = "the receiving side waits a little before it takes data, so that a call returns more"
+verdict = "applied"
+form = "key `receive_gather_pause`, 20 us"
+step = ["line", "largemsg-1", "optimized"]
+off = ["knockout", "off-gather", "optimized"]
+
+[[row]]
+id = "send-from-payload"
+what = "a block sent from the payload instead of copied into the send slot"
+verdict = "rejected"
+form = "was a key; removed: the sender's blocks are what the kernel is handed"
+step = "in the step to `window-2`"
+reason = "Moved no rate; the block lists of `large-messages` do what it did."
+
+[[row]]
+id = "payload-free-lists"
+what = "payload buffers from free lists by size class"
+verdict = "rejected"
+form = "not merged; the code is not kept"
+alone = "not judged on the final library"
+reason = "The lists were state of the process, which the library has none of; a message of one datagram is no `mdp::buffer` on the data path, so what they pooled is not there."
+retry = "a profile with the owned buffers of `receive()` above its threshold, and lists that belong to a context."
+
+[[row]]
+id = "pooled-payload-buffers"
+what = "pooled size-class payload buffers (considered before the memory budget)"
+verdict = "not built"
+reason = "Below the threshold of a change by construction; the library's slots and blocks took its place."
+
+[[row]]
+id = "receive-block-copy"
+what = "no copy of a received block out of the receive slot"
+verdict = "applied"
+form = "default (block lists, `take()` hands out views)"
+step = ["line", "memory-1", "largemsg-1"]
+alone = "does not exist without the pools"
+
+[[row]]
+id = "no-shared-pointer"
+what = "no shared pointer count a transmission"
+verdict = "applied"
+form = "default (message slots)"
+step = ["line", "engine-1", "datapath-1"]
+alone = "does not exist without the engine"
+
+[[row]]
+id = "in-flight-limit"
+what = "a limit of datagrams in flight a peer"
+verdict = "applied"
+form = "key `max_datagrams_in_flight`, 2048 (0: none)"
+step = ["line", "window-2", "pacing-1"]
+alone = "does not apply to the unoptimized library (written on the sender window ring)"
+off = ["knockout", "off-inflight", "optimized"]
+
+[[row]]
+id = "early-retransmission"
+what = "retransmission before the timer when a later id is confirmed"
+verdict = "applied"
+form = "key `early_retransmission_distance`, 64 (0: off)"
+step = ["line", "window-2", "pacing-1"]
+off = ["knockout", "off-early", "optimized"]
+
+[[row]]
+id = "confirmation-hold"
+what = "confirmations held while the delivery queue is full, in place of drops"
+verdict = "applied"
+form = "key `confirmation_hold_percent`, 50 (0: off)"
+step = ["line", "window-2", "pacing-1"]
+off = ["knockout", "off-hold", "optimized"]
+
+[[row]]
+id = "watermark-announce"
+what = "the watermark announced every so many ids"
+verdict = "applied"
+form = "key `watermark_announce_ids`, 1024 (0: off)"
+step = ["line", "window-2", "pacing-1"]
+off = ["knockout", "off-announce", "optimized"]
+
+[[row]]
+id = "engine"
+what = "one thread a context owns the socket and the state; queues to the application, no mutex a peer"
+verdict = "applied"
+form = "default, no switch; key `engine_idle`, default `spin_then_sleep`"
+step = ["line", "pacing-1", "engine-1"]
+alone = "does not exist without the rules above it"
+
+[[row]]
+id = "engine-idle-sleep"
+what = "`engine_idle=sleep` on the final build (no spinning)"
+verdict = "rejected"
+form = "key `engine_idle`"
+off = ["knockout", "optimized", "idle-sleep"]
+reason = "Not the default."
+
+[[row]]
+id = "engine-idle-spin"
+what = "`engine_idle=spin` on the final build"
+verdict = "rejected"
+form = "key `engine_idle`"
+off = ["knockout", "optimized", "idle-spin"]
+reason = "Not the default: holds a CPU."
+
+[[row]]
+id = "datapath"
+what = "no allocation, shared pointer, clock read or atomic add a message in the engine: message slots, delivery blocks, CRC-32C in three streams"
+verdict = "applied"
+form = "default, no switch"
+step = ["line", "engine-1", "datapath-1"]
+alone = "does not exist without the engine"
+
+[[row]]
+id = "batch-calls"
+what = "`claim` / `commit` / `completed`, `take` / `release`: no call, copy or allocation a message"
+verdict = "applied"
+form = "second API (`mdp/batch.h`) beside `send()` and `receive()`"
+step = ["line", "datapath-1", "batch-1"]
+alone = "does not exist without the message slots"
+off = "its own point of the take `headline-1k`, `oneway-1k-batch-consume`, against `oneway-1k-consume`: the same peers through `send()` and `receive()`"
+
+[[row]]
+id = "datagrams-a-round"
+what = "62 datagrams a peer a round and 2048 send slots in place of 32 and 1024"
+verdict = "applied"
+form = "key `max_data_datagrams_per_peer`, 62"
+step = ["line", "datapath-1", "batch-1"]
+off = ["knockout", "round-32", "optimized"]
+
+[[row]]
+id = "memory-budget"
+what = "all memory of the network taken at the start (`memory_limit`); a bound, not a rate"
+verdict = "applied"
+form = "keys `memory_limit` (1 GiB), `max_peers` (64)"
+step = ["line", "batch-1", "memory-1"]
+alone = "does not exist without the message slots"
+
+[[row]]
+id = "large-messages"
+what = "messages of several blocks as lists of blocks: no copy on the sending side, one on the receiving side"
+verdict = "applied"
+form = "default; second API `claim_message()`, `commit_message()`"
+step = ["line", "memory-1", "largemsg-1"]
+alone = "does not exist without the pools of the memory budget"
+
+[[row]]
+id = "allocator-jemalloc"
+what = "jemalloc in the application (an option of the benchmark build)"
+verdict = "open"
+form = "build option `allocator` of this repository, `system`; never a dependency of the library"
+off = ["knockout", "optimized", "alloc-jemalloc"]
+reason = "The application's choice."
+
+[[row]]
+id = "allocator-tcmalloc"
+what = "tcmalloc in the application"
+verdict = "open"
+form = "build option `allocator` of this repository"
+off = ["knockout", "optimized", "alloc-tcmalloc"]
+reason = "The application's choice."
+
+[[row]]
+id = "allocator-mimalloc"
+what = "mimalloc in the application"
+verdict = "open"
+form = "build option `allocator` of this repository"
+off = ["knockout", "optimized", "alloc-mimalloc"]
+reason = "The application's choice; preloaded under the unoptimized library, `bounded_memory` failed with it at many peers."
+
+[[row]]
+id = "more-threads"
+what = "the work split between more threads"
+verdict = "rejected"
+reason = "No thread of the unoptimized library was the bound at any point; a stripped program with the engine's design: each split alone loses about a tenth, both gain nothing."
+retry = "a profile with one engine full and several pairs or several cores to spend."
+
+[[row]]
+id = "synchronization"
+what = "non-blocking state, counters and clocks"
+verdict = "applied"
+form = "absorbed by the engine: one thread owns the state"
+step = ["line", "pacing-1", "engine-1"]
+
+[[row]]
+id = "build-lto"
+what = "link-time optimization"
+verdict = "rejected"
+reason = "Tried with the batch calls: no gain."
+
+[[row]]
+id = "build-march-native"
+what = "`-march=native`"
+verdict = "not built"
+reason = "No profile entry behind it, and the comparison with the competitors holds both sides to the same flags."
+retry = "as a row of both sides of the comparison."
+
+[[row]]
+id = "queue-layouts"
+what = "other layouts and publication of the queues and blocks, the delivery queue published in groups, 4096 in flight"
+verdict = "rejected"
+reason = "Tried with the batch calls: no gain; the code is not kept."
+
+[[row]]
+id = "send-side-small-costs"
+what = "the cost of the scheduler's round per peer, the filter's branch, the confirmation cadence, a second sender thread"
+verdict = "not built"
+reason = "Each below a tenth of the time of its thread."
+
+[[row]]
+id = "confirmation-ranges"
+what = "range entries in confirmations"
+verdict = "open"
+reason = "A change of the wire format."
+
+[[row]]
+id = "round-trip-timer"
+what = "a retransmission timeout from the round trip, and an entry that reports a gap"
+verdict = "open"
+reason = "A protocol change; early retransmission covers the loss that later ids reveal."
+
+[[row]]
+id = "single-message-calls"
+what = "the raw programs send one message by `sendmsg` in place of `sendmmsg` of one (a competitor's program, not the library)"
+verdict = "rejected"
+reason = "Within its threshold at every size (`results/cumulative/single-message-*.json`); it changes no program of the library."

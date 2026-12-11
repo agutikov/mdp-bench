@@ -7,7 +7,7 @@ Each side is the library and this repository at REV (a tag, as `tools/builds.py 
 `mdp_calls`. A round takes every API once on every side, side after side, the first side of the order moving one place each round,
 so that a drift of the host falls on every side alike; each run is `mdp_calls` pinned to the CPUs of the ladder's levels, with the host
 state read before and after and thrown away when mains power was offline. The runs, with their commands, are written to
-results/ladder/cumulative.json, which `tools/ladder.py` of the process repository turns into the table of the ladder page.
+results/ladder/cumulative.json, which `tools/results/ladder_page.py` turns into the table of the ladder page.
 
 The four pairs of calls are the ones the stages changed: send() and receive(); send() and take(); claim() and commit() with receive();
 claim(), commit() with take() and release(). Orientation only: three seconds a run.

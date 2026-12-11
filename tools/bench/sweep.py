@@ -304,14 +304,17 @@ def _need(*paths):
     return check
 
 
-def _tag(tag):
+def _recorded(name):
+    """The commit of mdp of a build of tools/builds.toml is in the source tree."""
     def check(root):
         src = mdp_tree.source()
         if src is None:
             return "the mdp source tree is not known (tools/mdp_tree.py)"
-        r = subprocess.run(["git", "-C", src, "rev-parse", "--verify", "--quiet", tag + "^{commit}"], capture_output=True)
+        import builds  # here: tools/builds.py reads lib/, which reads this module
+        commit = builds.rev(name, "mdp")
+        r = subprocess.run(["git", "-C", src, "rev-parse", "--verify", "--quiet", commit + "^{commit}"], capture_output=True)
         if r.returncode != 0:
-            return "mdp has no git tag %s" % tag
+            return "mdp has no commit %s (the build `%s` of tools/builds.toml)" % (commit[:12], name)
         return None
     return check
 
@@ -342,18 +345,14 @@ BENCH_NINJA = ["ninja", "-C", "build/bench-{buildtype}", "tools/bench/{exe}"]
 
 VARIANTS = {v.name: v for v in (
     Variant("original", "original",
-            "the preserved original (git tag mdp-original): positional arguments only, 1 KiB datagrams, no reliability, "
+            "the preserved original (the build `original` of tools/builds.toml): positional arguments only, 1 KiB datagrams, no reliability, "
             "packets/s as the peer prints them",
             {"cores"}, ("unreliable data", "packets per second only", "not verified"),
             fixed={"size": 1024, "pattern": "uni"}, patterns=("uni",),
-            build=["tools/build_original.sh"], build_check=_both(_need("tools/build_original.sh"), _tag("mdp-original"))),
-    Variant("unoptimized", "mdp", "this tree as it stands before any optimization, mdp_peer",
+            build=["tools/build_original.sh"], build_check=_both(_need("tools/build_original.sh"), _recorded("original"))),
+    Variant("unoptimized", "mdp", "this tree as it stands, mdp_peer (the name the committed tables carry)",
             COMMON_SUPPORT | NETWORK | MDP_ONLY | {"sockbuf"}, (),
             build=["tools/bench_build.sh"], build_check=_need("tools/bench_build.sh"), shim=True, library_filter=True),
-    Variant("optimized", "mdp", "the tree with the optimizations that measurements kept, mdp_peer (a tag mdp-optimized)",
-            COMMON_SUPPORT | NETWORK | MDP_ONLY | {"sockbuf"}, (),
-            build=["tools/bench_build.sh"], build_check=_both(_need("tools/bench_build.sh"), _tag("mdp-optimized")),
-            shim=True, library_filter=True),
     Variant("tcp_framed", "native", "length-prefixed messages over TCP, one connection per pair (tools/bench/tcp_framed)",
             COMMON_SUPPORT | NETWORK | {"tcp_buffer"}, ("goodput at the receiver",), patterns=("uni", "reqresp"),
             build=BENCH_NINJA, build_check=_native("tcp_framed")),
@@ -372,17 +371,6 @@ VARIANTS = {v.name: v for v in (
 )}
 MDP_VARIANTS = tuple(v.name for v in VARIANTS.values() if v.kind == "mdp")
 MOST_PEERS_AT_DEFAULT_MEMORY = 8  # more processes than this, each writing the library's default 1 GiB, are more than the host holds
-DELTA_VARIANT = re.compile(r"^opt-[a-z]+-[1-9][0-9]*$")
-
-
-def known_variant(name):
-    """The variant of a name, or None: a listed one, or a single change of the library on its way, `opt-<area>-<n>`, which a
-    sweep may list once mdp has its tag `mdp-opt-<area>-<n>` (variant_problem says so while it has not)."""
-    if name not in VARIANTS and DELTA_VARIANT.match(name):
-        VARIANTS[name] = Variant(name, "mdp", "the tree with the change %s, mdp_peer (a tag mdp-%s)" % (name, name),
-                                 COMMON_SUPPORT | NETWORK | MDP_ONLY | {"sockbuf"}, (), build=["tools/bench_build.sh"],
-                                 build_check=_both(_need("tools/bench_build.sh"), _tag("mdp-" + name)), shim=True, library_filter=True)
-    return VARIANTS.get(name)
 
 
 # --------------------------------------------------------------------------------------------------------- the size model
@@ -529,7 +517,7 @@ def validate(raw, where="<sweep>", root=ROOT, stem=None):
     else:
         seen = set()
         for name in s.variants:
-            if known_variant(name) is None:
+            if name not in VARIANTS:
                 errors.append("%s: variants: unknown variant %r (known: %s)" % (where, name, ", ".join(VARIANTS)))
             elif name in seen:
                 errors.append("%s: variants: %r listed twice" % (where, name))

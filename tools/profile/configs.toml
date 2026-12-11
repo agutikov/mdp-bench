@@ -14,21 +14,21 @@
 sweep = "reqresp_outstanding_mtu9000"
 variant = "unoptimized"
 value = "1"
-what = "4 KiB request/response with one request open: where the 1 ms of a round trip goes"
-issues = ["sender-loop"]
+what = "4 KiB request/response with one request open: where the time of one round trip goes"
+issues = []
 
 [reqresp_open64]
 sweep = "reqresp_outstanding_mtu9000"
 variant = "unoptimized"
 value = "64"
-what = "4 KiB request/response, 64 open: the primary workload's plateau (28.7 thousand requests/s)"
-issues = ["sender-loop"]
+what = "4 KiB request/response, 64 open: the primary workload at its plateau"
+issues = []
 
 [reqresp_open1024]
 sweep = "reqresp_outstanding_mtu9000"
 variant = "unoptimized"
 value = "1024"
-what = "4 KiB request/response, 1024 open: the library's own ceiling (0.92 of framed TCP), the confirmation traffic"
+what = "4 KiB request/response, 1024 open: the library's own ceiling, the confirmation traffic"
 issues = []
 
 [reqresp_mtu1500_open2048]
@@ -42,21 +42,21 @@ issues = []
 sweep = "reqresp_cores"
 variant = "unoptimized"
 value = "1"
-what = "4 KiB request/response, 64 open, 1 CPU for both processes (the library's best rate, 37.9 thousand/s)"
-issues = ["sender-loop"]
+what = "4 KiB request/response, 64 open, 1 CPU for both processes"
+issues = []
 
 [reqresp_cores4]
 sweep = "reqresp_cores"
 variant = "unoptimized"
 value = "4"
-what = "4 KiB request/response, 64 open, 4 CPUs (the rate falls to 28.4 thousand/s)"
-issues = ["sender-loop"]
+what = "4 KiB request/response, 64 open, 4 CPUs"
+issues = []
 
 [oneway_cores1]
 sweep = "cores_iops"
 variant = "unoptimized"
 value = "1"
-what = "one-way 1 KiB messages, 1 CPU for both processes (the CPU budget saturates at 0.91)"
+what = "one-way 1 KiB messages, 1 CPU for both processes"
 issues = []
 
 [oneway_4k_consume]
@@ -79,7 +79,7 @@ point_pins = { consume_only = '"on"' }
 sweep = "cores_iops"
 variant = "unoptimized"
 value = "4"
-what = "one-way 1 KiB messages, 4 CPUs (flat 335 to 349 thousand/s from 2 CPUs with the threads at most 0.51 busy)"
+what = "one-way 1 KiB messages, 4 CPUs"
 issues = []
 
 [oneway_senders16]
@@ -121,7 +121,7 @@ issues = []
 sweep = "msgsize_bulk"
 variant = "unoptimized"
 value = "4MiB"
-what = "one-way 4 MiB messages in 1 KiB blocks: the sender's resident memory grows by gigabytes (bounded_memory fails)"
+what = "one-way 4 MiB messages in 1 KiB blocks: the memory the sender holds"
 issues = ["bulk-sender-memory"]
 tail_s = 8
 

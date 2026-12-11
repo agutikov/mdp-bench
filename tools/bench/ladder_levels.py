@@ -90,7 +90,7 @@ def raw_mdp_cases():
         c("split-tx", "forms", "a third thread on the sender that only calls sendmmsg", "--form threads --split-tx"),
         c("split-rx", "forms", "a third thread on the receiver that only calls recvmmsg", "--form threads --split-rx"),
         c("split-both", "forms", "both of them", "--form threads --split-tx --split-rx"),
-        c("old-calls", "forms", "two threads and the costs of today's calls: bytes written and read, a mutex, a copy on send, an owned buffer on receive, events by batch", old),
+        c("old-calls", "forms", "two threads and the costs of the single-message calls: bytes written and read, a mutex, a copy on send, an owned buffer on receive, events by batch", old),
         c("old-calls-datagram", "forms", "the same with the clock and the statistics for every datagram", old + " --clock datagram --stats datagram"),
         c("segments8", "batch", "8 datagrams a message of the kernel", "--segments 8"),
         c("segments16", "batch", "16", "--segments 16"),
@@ -116,7 +116,7 @@ SLOW = ["--consume-ns", "1000", "--window", "16384", "--config", "max_rx_queue=8
 BATCH = ["--send", "claim", "--recv", "take"]
 
 
-# Messages of 4 KiB and more through every call of the data path (S28): (size, block_size, messages open at a time), and the rows of
+# Messages of 4 KiB and more through every call of the data path: (size, block_size, messages open at a time), and the rows of
 # the page: (key, what the application calls, the arguments, from which size on: a message of one datagram or of several blocks).
 LARGE = ((4096, 4096, 1024), (8192, 8192, 512), (65536, 8192, 64), (65536, 4096, 64), (1048576, 4096, 8), (1048576, 8192, 8))
 LARGE_CALLS = (
@@ -225,8 +225,6 @@ def peer_cases():
         c("early0", "keys", "early_retransmission_distance=0", config="early_retransmission_distance=0"),
         c("hold0", "keys", "confirmation_hold_percent=0", config="confirmation_hold_percent=0"),
         c("reports0", "keys", "blocks_per_progress_report=0", config="blocks_per_progress_report=0"),
-        c("probe-none", "probe", "the probe build as it is", build="probe"),
-        c("probe-no-counters", "probe", "its per-datagram counters dropped", build="probe", env={"MDP_PROBE": "no_counters=1"}),
     ]
     for key, label, consume, pattern in (("consume-4k", "one way, consuming", True, "uni"), ("writing-4k", "one way, writing and checking", False, "uni"),
                                          ("rr-consume-4k", "request/response, 4096 requests open, consuming (requests/s)", True, "reqresp"),
@@ -367,8 +365,7 @@ class Runner:
     def run_peer(self, case):
         how = case.how
         exe = self.program("mdp_peer", how["build"])
-        env = {k: v for k, v in os.environ.items() if k != "MDP_PROBE"}
-        env.update(how["env"])
+        env = dict(os.environ, **how["env"])
         block = how.get("block") or ("1KiB" if how["size"] == 1024 else "4KiB")
         common = ["taskset", "-c", how["cpus"], exe, "--log-level", "error", "--quiet", "--block-size", block, "--pattern", how["pattern"]]
         if how["config"]:

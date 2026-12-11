@@ -96,20 +96,15 @@ def accepts(name, change, what):
         check(False, "%s: rejected: %s" % (what, e.errors))
 
 
-def change_variant():
-    """A sweep lists `opt-<area>-<n>` or `optimized` once mdp has its tag; asked of a made-up source tree."""
-    with tempfile.TemporaryDirectory(prefix="test-sweep-tag-") as repo:
-        for argv in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "one"], ["tag", "mdp-opt-sched-1"]):
+def original_commit():
+    """The original is listable while the source tree has the commit tools/builds.toml records; asked of a made-up tree."""
+    with tempfile.TemporaryDirectory(prefix="test-sweep-commit-") as repo:
+        for argv in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "one"]):
             subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-C", repo] + argv, check=True, capture_output=True)
         real = sw.mdp_tree.source
         sw.mdp_tree.source = lambda: repo
         try:
-            s = accepts("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "opt-sched-1"]), "a change that has its tag")
-            check(s is not None and s.variants == ["unoptimized", "opt-sched-1"] and sw.VARIANTS["opt-sched-1"].kind == "mdp", "it is a variant of the library")
-            rejects("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized without its tag",
-                    "'optimized' cannot be built: mdp has no git tag mdp-optimized")
-            subprocess.run(["git", "-C", repo, "tag", "mdp-optimized"], check=True, capture_output=True)
-            accepts("reqresp_outstanding_mtu9000", lambda d: d.update(variants=["unoptimized", "optimized"]), "optimized with its tag")
+            check("tools/builds.toml" in (sw.variant_problem("original") or ""), "a tree without the commit says so")
         finally:
             sw.mdp_tree.source = real
 
@@ -172,7 +167,6 @@ def committed_files():
         check(s.status == "ready" or s.reason, "%s: a file that is not ready says why" % s.name)
         check(s.repeats >= 3 and s.spread and s.spread[1] > 0, "%s: repeats and spread" % s.name)
         check(all(sw.variant_problem(v) is None for v in s.variants), "%s: variants can be built" % s.name)
-        check("optimized" not in s.variants, "%s: no variant that does not exist yet" % s.name)
     # the primary workload comes first: its files exist and are what the decision asks
     by = {s.name: s for s in sweeps}
     o = by["reqresp_outstanding_mtu9000"]
@@ -223,9 +217,6 @@ def rejections():
     r(lambda d: d.update(variants=["unoptimized", "sctp"]), "unknown variant", "unknown variant 'sctp'")
     r(lambda d: d.update(variants=["unoptimized", "unoptimized"]), "variant twice", "listed twice")
     r(lambda d: d.update(variants=[]), "no variant", "variants: required")
-    r(lambda d: d.update(variants=["unoptimized", "opt-absent-9"]), "a change without its tag", "'opt-absent-9' cannot be built: mdp has no git tag mdp-opt-absent-9")
-    for name in ("opt-sched", "opt-1", "opt-sched-0", "opt-Sched-1"):
-        r(lambda d, n=name: d.update(variants=["unoptimized", n]), "not the name of a change: " + name, "unknown variant %r" % name)
     # one varied parameter
     r(lambda d: d["vary"].update(parameter=["outstanding", "size"]), "two parameters", "exactly one parameter")
     r(lambda d: d["vary"].update(parameter="colour"), "unknown parameter", "is not a parameter")
@@ -381,7 +372,7 @@ def plans(binaries):
     orig = [r for r in runs if r["variant"] == "original"][0]
     check(orig["labels"][:3] == ["unreliable data", "packets per second only", "not verified"], "the original is labelled unreliable, packets/s only")
     check(all(a and not a.startswith("--") for pr in orig["processes"] for a in pr["argv"][1:]), "the original takes positional arguments only")
-    check(orig["build"] == ["tools/build_original.sh"], "the original is built from its tag by tools/build_original.sh")
+    check(orig["build"] == ["tools/build_original.sh"], "the original is built from its recorded commit by tools/build_original.sh")
     check(all("--" not in " ".join(pr["argv"]) for pr in orig["processes"]), "no flags for the original")
     ip = [r for r in all_runs["msgsize_iops"] if r["variant"] == "iperf_tcp"][0]
     check("not eligible for goodput claims" in ip["labels"] and "wire rate" in ip["labels"], "iperf is labelled wire rate, not eligible")
@@ -570,7 +561,7 @@ def main():
     units()
     committed_files()
     rejections()
-    change_variant()
+    original_commit()
     plans(binaries)
     plan_cli()
     matrix()

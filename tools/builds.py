@@ -4,6 +4,7 @@
   tools/builds.py make NAME --mdp REV [--bench REV] [--mdp-option KEY=VALUE ...] [--bench-option KEY=VALUE ...] [--mutations]
                        [--root DIR] [--mdp-repo DIR] [--bench-repo DIR]
   tools/builds.py show BUILD_DIR
+  tools/builds.py rev NAME mdp|bench
   tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY [--root DIR]
   tools/builds.py config NAME --from BUILD_DIR --config KEYS [--root DIR]
 
@@ -34,6 +35,9 @@ setting of the library, as a side of a comparison.
 
 What a side was made with, beyond its revisions, is written to `side.json` in its build folder and is part of its name in the takes.
 
+`rev` prints a commit of a build recorded in tools/builds.toml. A --bench commit that is recorded there as `taken_as` and is
+not in the repository is made again: the recorded commit of the main line with the recorded patch, committed in the clone.
+
 A folder that exists is used again when its clones are at the revisions asked for and have no changed tracked file, else
 `make` stops: remove it or take another name. --mutations builds both with -Dmutations=true (a deliberately wrong build,
 switched on by the environment variable MDP_MUTATION; needs --bench).
@@ -46,6 +50,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -55,6 +60,10 @@ import mdp_tree  # noqa: E402
 from lib import sides  # noqa: E402
 
 DEFAULT_ROOT = os.path.join(ROOT, "build", "sides")
+RECORD = os.path.join(HERE, "builds.toml")
+# the author and the date of a commit made of a recorded patch: the same inputs give the same commit
+PATCHED_AS = {"GIT_AUTHOR_NAME": "builds.py", "GIT_AUTHOR_EMAIL": "builds@localhost", "GIT_COMMITTER_NAME": "builds.py",
+              "GIT_COMMITTER_EMAIL": "builds@localhost", "GIT_AUTHOR_DATE": "@0 +0000", "GIT_COMMITTER_DATE": "@0 +0000"}
 
 
 class BuildError(Exception):
@@ -76,13 +85,39 @@ def has(repo, commit, path):
     return subprocess.run(["git", "-C", repo, "cat-file", "-e", "%s:%s" % (commit, path)], capture_output=True).returncode == 0
 
 
-def clone(repo, commit, dest):
-    """A clone of `repo` at `commit`, detached, with no changed tracked file."""
+def recorded_builds(path=RECORD):
+    """{name: entry} of tools/builds.toml."""
+    with open(path, "rb") as f:
+        return tomllib.load(f)
+
+
+def rev(name, key, path=RECORD):
+    """The commit `key` (mdp or bench) of a recorded build."""
+    entry = recorded_builds(path).get(name)
+    if entry is None or key not in entry:
+        raise BuildError("%s records no %s commit of a build %r" % (path, key, name))
+    return entry[key]
+
+
+def patched(commit, path=RECORD):
+    """The recorded build whose `taken_as` begins with `commit` (7 characters or more), or None."""
+    for entry in recorded_builds(path).values():
+        if len(commit) >= 7 and entry.get("taken_as", "").startswith(commit):
+            return entry
+    return None
+
+
+def clone(repo, commit, dest, patch=None):
+    """A clone of `repo` at `commit`, detached, with no changed tracked file; with `patch`, one commit of it on top."""
     if not os.path.isdir(os.path.join(dest, ".git")):
         run(["git", "clone", "-q", "--no-checkout", repo, dest])
         git(dest, "fetch", "-q", repo, commit)
         git(dest, "checkout", "-q", "--detach", commit)
-    at = git(dest, "rev-parse", "HEAD")
+        if patch:
+            git(dest, "apply", "--index", patch)
+            run(["git", "-C", dest, "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify", "-m", os.path.basename(patch)],
+                env=dict(os.environ, **PATCHED_AS))
+    at = git(dest, "rev-parse", "HEAD^" if patch else "HEAD")
     if at != commit:
         raise BuildError("%s is at %s, not at %s: remove the folder or take another name" % (dest, at[:12], commit[:12]))
     unchanged(dest)
@@ -152,7 +187,14 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
         build = os.path.dirname(os.path.dirname(os.path.dirname(peer)))
         run(["ninja", "-C", build, "tests/helper_peer"])
     else:
-        bench_commit = git(bench_repo, "rev-parse", "--verify", bench_rev + "^{commit}")
+        patch = None
+        try:
+            bench_commit = git(bench_repo, "rev-parse", "--verify", bench_rev + "^{commit}")
+        except BuildError:
+            entry = patched(bench_rev)
+            if entry is None:
+                raise
+            bench_commit, patch = entry["bench"], os.path.join(HERE, entry["patch"])
         clone(mdp_repo, commit, lib_source)
         lib = os.path.join(top, "mdp-build")
         quiet = [] if own_peer else ["-Dtests=false", "-Dexamples=false"]
@@ -162,7 +204,7 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
         same_options(build, os.path.join(top, "bench-options"), bench_options, "--bench-option")
         configure(lib, lib_source, *quiet, *options, *["-D" + o for o in mdp_options])
         run(["ninja", "-C", lib] + (["src/mdp/libmdp.so"] if own_peer else []))
-        clone(bench_repo, bench_commit, source)
+        clone(bench_repo, bench_commit, source, patch)
         configure(build, source, "-Dmdp_build=" + lib, *options, *["-D" + o for o in bench_options])
         targets = ["src/peer/mdp_peer", "tests/helper_peer"]
         if has(bench_repo, bench_commit, "tools/invariance/driver.cc"):
@@ -278,6 +320,9 @@ def main(argv=None):
     c.add_argument("--root", default=DEFAULT_ROOT)
     s = sub.add_parser("show")
     s.add_argument("build_dir")
+    r = sub.add_parser("rev")
+    r.add_argument("name")
+    r.add_argument("repository", choices=("mdp", "bench"))
     a = ap.parse_args(argv)
     try:
         if a.command == "make":
@@ -287,6 +332,8 @@ def main(argv=None):
             print(line(a.name, config(a.name, a.source, a.config, os.path.abspath(a.root))))
         elif a.command == "preload":
             print(line(a.name, preload(a.name, a.source, a.lib, os.path.abspath(a.root))))
+        elif a.command == "rev":
+            print(rev(a.name, a.repository))
         else:
             print(line(os.path.basename(os.path.abspath(a.build_dir)), a.build_dir))
     except (BuildError, sides.SideError) as e:

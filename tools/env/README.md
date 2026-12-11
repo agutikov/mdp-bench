@@ -107,3 +107,16 @@ text `tc -s qdisc show` printed is the bug report: the parser is `netem_parse` i
 
 The loopback environment itself is `loopback.sh check`. The baselines `tcp_framed` and `iperf2` take
 loss, delay and rate only from netem.
+
+## Inventory
+
+| Entry | What it is |
+| --- | --- |
+| `netns.sh` | network namespaces and a veth pair |
+| `netem.sh` | loss, delay, rate on a device |
+| `offload.sh` | segmentation and receive offloads |
+| `sysctl.sh` | socket buffer limits and busy polling |
+| `cpu.sh` | governor, profile, AC, SMT: read, and print the commands |
+| `loopback.sh` | the loopback's state |
+| `mtu_netns.sh` | the MTU experiments over a veth pair |
+| `lib.sh` | shared helpers, sourced |

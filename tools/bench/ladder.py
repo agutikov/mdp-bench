@@ -460,14 +460,10 @@ def prepare(args, rungs, revs):
     mdp_rev, bench_rev = revs["mdp"].split("+")[0], revs["bench"].split("+")[0]
     tag = "ladder-%s-%s" % (mdp_rev[:8], bench_rev[:8])
     sides = {"jemalloc": {"bench_options": ["allocator=jemalloc"]}, "tcmalloc": {"bench_options": ["allocator=tcmalloc"]},
-             "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]},
-             "probe": {"mdp_rev": "experiment/profile-probes"}}
-    wanted = set(args.only.split(",")) if args.only else None
+             "mimalloc": {"bench_options": ["allocator=mimalloc"]}, "map": {"mdp_options": ["sender_window=map"]}}
     for name, how in sides.items() if "k" in rungs else ():
-        if name == "probe" and wanted is not None and "probe" not in wanted:
-            continue  # a library of an older shape: built only for the probe cases, which the bench peer is not always written for
         print("ladder: build %s" % name, file=sys.stderr, flush=True)
-        out[name] = side.make("%s-%s" % (tag, name), how.get("mdp_rev", mdp_rev), bench_rev, mdp_options=how.get("mdp_options", ()),
+        out[name] = side.make("%s-%s" % (tag, name), mdp_rev, bench_rev, mdp_options=how.get("mdp_options", ()),
                               bench_options=how.get("bench_options", ()))
     if "k" in rungs:
         shell(["ninja", "-C", out["tcmalloc"], "tools/mdp_calls/mdp_calls"], stdout=subprocess.DEVNULL)
@@ -566,7 +562,6 @@ def take_main(args):
         print_of = fingerprint()
         doc = ladder_levels.take(folders, sys.modules[__name__], rounds=args.rounds, only=only, checkpoint=checkpoint("levels"))
         doc["fingerprint"], doc["revisions"] = print_of, revs
-        doc["revisions"]["probe"] = git(mdp_source(), "rev-parse", "experiment/profile-probes")
         doc["state_end"] = host_state()
         path = os.path.join(args.out, "levels.json")
         if only and os.path.exists(path) and args.merge:

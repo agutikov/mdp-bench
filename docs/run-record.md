@@ -111,7 +111,7 @@ Header `run_peer,schema,t_ms,scope,peer,address,...`, then one row per sample of
 | `messages_datagram_exceeds_mtu` | messages | [`retry_count`](metrics/06-recovery.md#retry_count) | Messages ended because a datagram to the peer was larger than the path MTU (outcome unknown) |
 | `datagrams_refused_mtu` | datagrams |  | Datagrams the kernel refused as larger than the path MTU (EMSGSIZE): not sent, never fragmented |
 | `peers_refused_limit` | events |  | Datagrams from an address with no peer record dropped, and connect() calls refused, because max_peers peers exist or the memory of one more is not free (instance only) |
-| `messages_refused_memory` | messages |  | Messages send() or claim() refused with queue_full because the memory of the instance had no message slot, or no room for a larger message, for the peer |
+| `messages_refused_memory` | messages |  | Messages send() or claim_message() refused with queue_full because the memory of the instance had no message slot, or no room for a larger message, for the peer |
 | `window_span_dropped` | datagrams |  | Data datagrams dropped unconfirmed because their id is more above the peer's watermark than the window's span (memory.span) holds: the sender repeats them |
 | `peers_refused_mtu` | events |  | Times a peer was refused for data because the largest datagram does not fit the path to it (connect(), first contact, or a datagram refused by the kernel) |
 | `retransmissions_data` | datagrams | [`datagrams_retransmitted`](metrics/05-reliability.md#datagrams_retransmitted), [`retry_count`](metrics/06-recovery.md#retry_count) | Data message retransmissions |

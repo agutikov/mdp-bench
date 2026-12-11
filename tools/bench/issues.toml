@@ -1,6 +1,8 @@
-# The known issues of the library and of the benchmark tools that sweeps, the suite manifest and the annotations name.
+# The register of the known issues of the library and of the benchmark tools: every open defect is here, and the sweeps,
+# the suite manifest, the profile jobs and the pages name an issue by its id.
 # One [[issue]] each: id (a short description in words, never reused), status (open or closed), title.
 # `check` of the suite calls a note stale when the issue it rests on is not open here.
+# "not measured again" in a title: seen with an earlier build of the library, the code concerned is still in place.
 
 [[issue]]
 id = "global-state"
@@ -10,17 +12,17 @@ title = "Process-global state; load generator inside the library"
 [[issue]]
 id = "peer-lifecycle"
 status = "open"
-title = "Peers never removed; created by any packet"
+title = "Any well-formed datagram from a new address creates a peer record, up to `max_peers`: stray or forged datagrams can fill the table until idle records are evicted, and real peers are refused meanwhile (design limit)"
 
 [[issue]]
 id = "sender-loop"
 status = "open"
-title = "Sender thread sleeps 1 ms when idle; error handling spins"
+title = "A `sendmmsg` that fails with EAGAIN, EINTR or ECONNREFUSED is retried at once, without back-off or limit (read from the code, never reproduced)"
 
 [[issue]]
 id = "wire-format"
 status = "open"
-title = "Host-endian header, unused CRC, no version"
+title = "The datagram header has no magic or version field (design limit)"
 
 [[issue]]
 id = "throughput-regression-vs-original"
@@ -40,12 +42,12 @@ title = "Raw UDP rows of `loss_wide_shim` (unpaced sender, Python shim) fail by 
 [[issue]]
 id = "oneway-library-noise"
 status = "open"
-title = "The library's one-way 1 KiB point of `msgsize_iops` varies 21 % over nine repeats (sweep limit 10 %); the CPUs' frequency explains a third"
+title = "The library's one-way 1 KiB point of `msgsize_iops` varies 21 % over nine repeats (sweep limit 10 %); the CPUs' frequency explains a third (not measured again)"
 
 [[issue]]
 id = "stop-sequence-tsan-flaky"
 status = "open"
-title = "`context::stop()` leaves its network loop because `quiescent()` was true and asks it again for its answer: the second answer can be false, so `stop()` returns false after a clean network part; `stop_sequence` fails in about one run in thirty under TSan"
+title = "`context::stop()` leaves its network loop because `quiescent()` was true and asks it again for its answer: the second answer can be false, so `stop()` returns false after a clean network part (`stop_sequence` under TSan, rarely)"
 
 [[issue]]
 id = "cores-unrestricted-crash"
@@ -55,7 +57,7 @@ title = "The runner ends with a `TypeError` on a sweep point whose CPU budget is
 [[issue]]
 id = "bulk-sender-memory"
 status = "open"
-title = "The library's sender fails `bounded_memory` at 4 MiB messages (`msgsize_bulk`): unexplained resident memory grows by gigabytes over the last third of the run; the 1 MiB point passes"
+title = "At 4 MiB messages the library's sender failed `bounded_memory` while its queue was bounded by a count of messages. The memory of a context is now taken at the start (`memory_limit`) and `send()` refuses beyond it, but the 4 MiB point is not measured again: not triaged"
 
 [[issue]]
 id = "validate-power-label"
@@ -64,8 +66,8 @@ title = "The harness validation labels \"results\" a host (profile `performance`
 
 [[issue]]
 id = "series-above-collectors-peak"
-status = "open"
-title = "A run fails to build its record when the sender's own series of resident memory is above the collectors' peak by more than 2 % and a page (2.3 % and 2.9 % seen, with the validation's observer beside the collectors); the runner takes the run again, the validation's `noise` check ends with a traceback"
+status = "closed"
+title = "A run failed to build its record when the peer's series of resident memory read above the collectors' peak: the cross-check now allows the kernel's per-CPU counting error"
 
 [[issue]]
 id = "tcp-buffer-512-bimodal"
@@ -85,7 +87,7 @@ title = "The collectors' softirq count of a run is negative when one CPU's 32-bi
 [[issue]]
 id = "reassembly-bound-collapse"
 status = "open"
-title = "With the reassembly bound a few messages deep (`max_message_size` 4 MiB: 16 MiB), one-way 1 MiB messages in 4 KiB blocks collapse to a tenth of the rate (70 % of the bytes sent again)"
+title = "With the reassembly bound a few messages deep, one-way 1 MiB messages in 4 KiB blocks collapse to a tenth of the rate: blocks dropped at the bound come back on the retransmission timer (not measured again)"
 
 [[issue]]
 id = "high-loss-run-does-not-end"
@@ -105,7 +107,7 @@ title = "The responders of the baselines `tcp_framed` and `udp_mmsg` number thei
 [[issue]]
 id = "oneway-overload-goodput"
 status = "open"
-title = "Under one-way overload (150 % of the closed-loop rate) the library's goodput falls to 0.6 of its closed-loop rate: the generator spins on a full send queue (66 million retries) and 17 % of the data datagrams are sent again; the baselines hold their rate"
+title = "Under one-way overload (150 % of the closed-loop rate) the library's goodput falls to 0.6 of its closed-loop rate: the peer's generator spins on a full send queue and a sixth of the data datagrams are sent again; the baselines hold their rate (not measured again)"
 
 [[issue]]
 id = "baselines-no-corrected-latency"
@@ -125,22 +127,22 @@ title = "Raw UDP one-way with several unpaced senders never ends (an end marker 
 [[issue]]
 id = "oneway-many-senders-unfair-drops"
 status = "open"
-title = "One-way 1 KiB from several senders: the library's aggregate rate is flat from 4 senders, the shares unequal (jain 0.58 at 32) and the kernel drops a tenth of the datagrams, with the threads below 0.7 busy"
+title = "One-way 1 KiB from several senders: the aggregate rate is flat from 4 senders, the shares unequal and the kernel drops datagrams while the receiver's threads are not saturated (not measured again)"
 
 [[issue]]
 id = "reqresp-loop-stops-after-responder-restart"
 status = "open"
-title = "After the responder is killed and started again the request/response requester never sends another request (15 of 15 runs); the one-way form resumes in 0.05 to 0.2 s"
+title = "After the responder is killed and started again the request/response requester of `mdp_peer` never sends another request; the one-way form resumes (the test peer, not the library)"
 
 [[issue]]
 id = "held-request-stops-the-loop"
 status = "open"
-title = "One request held back longer than the sender's room (65 536 ids, about 6 s at 10 thousand requests/s) stops the whole loop until it completes: W-1 measured"
+title = "One message that stays unconfirmed stops everything after it to that peer once the id span (`max_enqueued_packets`, within what `memory_limit` gives) is used up (design limit)"
 
 [[issue]]
 id = "recovery-waits-for-the-timer"
 status = "open"
-title = "After a loss event or an outage the loop moves again only at the next resend of the doubling timer (idle 1.2 s after a 5 s outage, 3 s for a burst of 256): W-2 measured"
+title = "A loss that no later confirmation reveals (an outage, the loss of everything in flight) is repaired only by the next doubling timer: the path can stay idle for seconds after it is back (design limit)"
 
 [[issue]]
 id = "shim-reads-the-old-wire-format"
@@ -149,8 +151,8 @@ title = "`tools/udp_shim.py` reads the original little-endian format in its trac
 
 [[issue]]
 id = "confirmation-schedule-cost"
-status = "open"
-title = "The responder's send thread spends its time in the ordered containers of the confirmation schedule (96 % of its samples in `receiver_window::poll`)"
+status = "closed"
+title = "The responder's send thread spent its time in the ordered containers of the confirmation schedule: the containers and the thread are gone"
 
 [[issue]]
 id = "report-reads-profile-folder"
@@ -186,3 +188,33 @@ title = "A run whose load made no progress in the window (rate 0) is read as a d
 id = "retransmission-counted-before-sent"
 status = "open"
 title = "A retransmission is counted when it becomes due, not when its datagram goes out: with fewer datagrams in a round than are due, a message is given up (`timeout`) after fewer retransmissions than `retransmission_retry_limit`, or none"
+
+[[issue]]
+id = "eviction-callback-after-peer-count"
+status = "open"
+title = "The test `reliable` checks the count of `on_peer_evicted` calls as soon as `peer_count()` is 0; the callback runs later (flaky test)"
+
+[[issue]]
+id = "one-way-memory-step"
+status = "open"
+title = "A one-way 1 KiB run failed `bounded_memory` once: the receiver's resident size stepped up late in the run and stayed; library or verdict bound not established (not measured again)"
+
+[[issue]]
+id = "receiver-waits-for-a-sender-that-gave-up"
+status = "open"
+title = "A one-way receiver of `mdp_peer` waits without a limit for a sender whose drain ran out: the run ends only at the runner's limit, as a failure"
+
+[[issue]]
+id = "many-peers-memory"
+status = "open"
+title = "The receiver of 64 one-way 1 KiB senders fails `bounded_memory` in every run; library or verdict bound not established (not measured again)"
+
+[[issue]]
+id = "stop-receiver-message-lost-in-flight"
+status = "open"
+title = "The invariance scenario `stop-receiver` can fail under load: a message dropped as the receiver closes ends as `timeout`, which the stop sequence allows and the scenario does not (flaky test)"
+
+[[issue]]
+id = "collect-kernel-udp-sockets-race"
+status = "open"
+title = "`test_drop_counters_move` of `tests/collect/test_kernel.py` once did not find its own socket in `/proc/net/udp` (thread sanitizer, tests in parallel; not reproduced)"

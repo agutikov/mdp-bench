@@ -39,7 +39,10 @@ sources from the mdp source tree.
 | --- | --- | --- |
 | `libmdp.so`, the public headers | the mdp build folder | `mdp_peer`, the tests; the baselines take the headers only and link none of it |
 | the source tree (read from the build folder's record; `-Dmdp_source` overrides) | the checkout the build was configured from | the tests (shared test headers, `tests/oracle/`), `docs/stats-schema.json`, `include/mdp/stats.h`, `docs/config-keys.md` (generators and tests), one test that measures an internal structure, the microbenchmarks of internal functions (`tools/bench_timing`, `tools/bench_checksum`), the invariance command (`tests/oracle/`, shared test headers) |
-| the git history and tags | the same checkout | the commit a run records, the build of the original (`tools/build_original.sh`, tag `mdp-original`), `tools/baseline_builds.py` |
+| the git history | the same checkout | the commit a run records, the builds of earlier states (`tools/builds.toml`, `tools/build_original.sh`), `tools/baseline_builds.py`, the result pages (`tools/results/`: the headers and keys of the measured commit) |
+
+One file goes the other way: the library's `docs/performance.md` is written from the committed results here by
+`tools/results/performance_page.py`, and the check of the generators fails when the two differ.
 
 A tool run by hand finds the library the same way (`tools/mdp_tree.py`): the build folder it is given, `MDP_SOURCE` and
 `MDP_BUILD`, `build/` here, a checkout named `mdp` beside this one. A sanitizer or mutation build (`-Db_sanitize`,
@@ -53,6 +56,8 @@ Optional, only for `-Dallocator=`: jemalloc, tcmalloc (`libtcmalloc_minimal`), m
 
 ## Documentation
 
+The measurements of version 0.0.1 of the library are in [results/0.0.1](results/0.0.1/README.md) (orientation only: one host, the
+loopback; the full suite was not run on it). What a measurement has to be to count is [docs/specification.md](docs/specification.md).
 [docs/README.md](docs/README.md) lists the pages; [tools/bench/README.md](tools/bench/README.md) is the guide from
 nothing to a table and describes the suite. Generated files carry their generator's name; `tools/check_generators.sh`
 runs every generator of `tools/generators.list` with `--check`.

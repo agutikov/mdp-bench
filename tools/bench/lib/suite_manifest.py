@@ -357,7 +357,7 @@ def validate(m, root=ROOT):
         where = "derive %s" % d.get("id", "?")
         reader = d.get("reader", "")
         if not os.path.exists(os.path.join(root, reader)) and not d.get("new"):
-            err("%s: reader %s does not exist (a reader still to be written says `new = \"S12\"`)" % (where, reader))
+            err("%s: reader %s does not exist (a reader still to be written says `new = true`)" % (where, reader))
         runs = m.sweeps_run()
         for s in d.get("sweeps", []):
             if s not in runs:

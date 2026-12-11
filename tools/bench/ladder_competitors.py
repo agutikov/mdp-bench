@@ -6,16 +6,16 @@
 At each of 1 KiB, 4 KiB, 64 KiB and 1 MiB, one pair of processes over the loopback, one way:
 
   the library      mdp_calls through two pairs of calls, and mdp_peer consuming and writing the payload; both processes on CPUs 2,4,6,8
-  the competitors  tcp_framed, udp_mmsg and sctp_msg, as they were (the build of REV, default the tag mdp-ladder-raw) and as they are in
-                   this tree, in two forms: the consume form (--no-verify: neither side writes or reads the payload, as the library's
+  the competitors  tcp_framed, udp_mmsg and sctp_msg, as they were (the build of REV, default the build `competitors-before` of
+                   tools/builds.toml) and as they are in this tree, in two forms: the consume form (--no-verify: neither side writes or reads the payload, as the library's
                    consume-only rows) and the verified form (the peer's payload written and checked); the sender on CPU 2, the receiver on 4
   the raw ceiling raw_tcp and raw_mmsg (with segmentation and coalescing where a datagram fits), the programs of ladder.py
 
 The competitors' CPU a message is read the way the library's rows are: the on-CPU time of every thread of both processes inside the
 window (/proc/PID/task/*/schedstat), over the messages of the window. The whole list is taken `rounds` times, one round after the other,
 with a rest between two runs; before each run the host state is read (a run on which mains power went offline is thrown away and taken
-again) and the busy share of the ladder's CPUs is waited on. Writes results/ladder/competitors.json, which tools/ladder.py of the
-process repository turns into the section of the ladder page. Orientation only.
+again) and the busy share of the ladder's CPUs is waited on. Writes results/ladder/competitors.json, which
+tools/results/ladder_page.py turns into the section of the ladder page. Orientation only.
 """
 import argparse
 import json
@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import builds  # noqa: E402
 import ladder  # noqa: E402
 import ladder_levels as levels  # noqa: E402
 
@@ -81,7 +82,6 @@ def rows():
 
 
 def build_before(rev, mdp_rev):
-    import builds
     folder = builds.make("cmp-before", mdp_rev, bench_rev=rev)
     builds.run(["ninja", "-C", folder, "tools/bench/tcp_framed", "tools/bench/udp_mmsg"])
     return folder
@@ -176,7 +176,7 @@ def take(args):
     chosen = [r for r in rows() if not args.only or any(r.key.startswith(k) or r.group == k for k in args.only.split(","))]
     taker = Taker(folders)
     doc = {"schema": 1, "fingerprint": ladder.fingerprint(), "rounds": args.rounds, "seconds": taker.seconds, "warmup": taker.warmup, "sizes": list(SIZES), "revisions": revs,
-           "before": {"bench": ladder.git(ROOT, "rev-parse", args.before + "^{commit}"), "tag": args.before}, "library_cpus": levels.LIBRARY_CPUS,
+           "before": {"bench": ladder.git(ROOT, "rev-parse", args.before + "^{commit}")}, "library_cpus": levels.LIBRARY_CPUS,
            "baseline_cpus": "%d (sender), %d (receiver)" % (SEND_CPU, RECV_CPU),
            "cases": [{"key": r.key, "size": r.size, "group": r.group, "label": r.label, "kind": r.kind, "runs": [], "failed": []} for r in chosen]}
     out = args.out
@@ -217,8 +217,10 @@ def main():
     t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "competitors.json"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
     t.add_argument("--only", help="keys or groups (mdp, tcp, udp, sctp, raw), comma separated")
-    t.add_argument("--before", default="mdp-ladder-raw", help="the revision of this repository the competitors 'as they were' are built from")
-    t.add_argument("--before-mdp", default="mdp-opt-window-1", help="the revision of the library that build is configured with (the baselines link none of it; the tag of the bench revision still builds against it)")
+    t.add_argument("--before", default=builds.rev("competitors-before", "bench"),
+                   help="the revision of this repository the competitors 'as they were' are built from")
+    t.add_argument("--before-mdp", default=builds.rev("competitors-before", "mdp"),
+                   help="the revision of the library that build is configured with (the baselines link none of it; the bench revision still builds against it)")
     t.add_argument("--allow-dirty", action="store_true")
     args = p.parse_args()
     return {"take": take}[args.cmd](args)

@@ -249,7 +249,7 @@ manifest hash) is refused by `run --resume` (exit 2): take a new directory.
 
 ### 4b. The runs of the original implementation are off by default: `--with-original`
 
-The item `cores_iops-original` takes the preserved original implementation (the tag the sweep names) on the packets-per-second sweep. The original writes a rate line a second and no run record, so **no figure of the report is made of its runs**: the item is
+The item `cores_iops-original` takes the preserved original implementation (the build `original` of `tools/builds.toml`) on the packets-per-second sweep. The original writes a rate line a second and no run record, so **no figure of the report is made of its runs**: the item is
 `not run (off by default: --with-original)` unless asked for, with the flag or by naming it (`--item cores_iops-original`). Take it when the original's packets per second are to be compared by hand (`tools/compare_original/run.py` is the pinned comparison).
 
 ```sh guide-test
@@ -300,7 +300,6 @@ Notes and the BL checklist are written against one build. `--reference COMMIT` r
 
 To measure another build of the library: build it, commit, then run the suite with the variant `unoptimized` (the name the sweep files give the library under test) and a label for the directory, and
 compare the two directories. The baselines' rows (`tcp_framed`, `udp_mmsg`, iperf) are not taken again: `--variants unoptimized` runs the library's rows only, and `compare` reads the baselines from the directory it is given.
-(`sweep.py` also knows a variant `optimized`, the tree at a tag `mdp-optimized`; no sweep file lists it.)
 
 ```sh guide-test
 ./run_benchmarks.sh all --profile smoke                                       # the baseline build: FIRST
@@ -311,9 +310,9 @@ compare the two directories. The baselines' rows (`tcp_framed`, `udp_mmsg`, iper
 
 ```sh guide-owner
 tools/bench_build.sh                                                           # prints the benchmark build's mdp_peer path
-./run_benchmarks.sh run --variants unoptimized --label opt-sched-1 --peer <mdp_peer>
-./run_benchmarks.sh report runs/suite-opt-sched-1-<commit12>-1
-./run_benchmarks.sh compare runs/suite-opt-sched-1-<commit12>-1 runs/suite-unoptimized-<commit12>-1 --out /tmp/delta.md
+./run_benchmarks.sh run --variants unoptimized --label changed --peer <mdp_peer>
+./run_benchmarks.sh report runs/suite-changed-<commit12>-1
+./run_benchmarks.sh compare runs/suite-changed-<commit12>-1 runs/suite-unoptimized-<commit12>-1 --out /tmp/delta.md
 ```
 
 `compare A B` takes two data directories or a committed `results/` folder; it compares every point that exists on both sides **in the same power state** against the larger of the two sets' noise bounds and lists the points of another state
@@ -514,10 +513,8 @@ Reports and plots never share an axis across classes.
 
 | Variant | What | Builds with | Takes | Label |
 | --- | --- | --- | --- | --- |
-| `original` | the preserved original: positional arguments `LISTEN_ADDR PORT [PEER_ADDR PORT]` only, 1 KiB datagrams, killed when the duration is over | `tools/build_original.sh` (tag `mdp-original`) | `cores` only; size 1 KiB, pattern `uni` | unreliable data, packets per second only, not verified |
+| `original` | the preserved original: positional arguments `LISTEN_ADDR PORT [PEER_ADDR PORT]` only, 1 KiB datagrams, killed when the duration is over | `tools/build_original.sh` (the build `original` of `tools/builds.toml`) | `cores` only; size 1 KiB, pattern `uni` | unreliable data, packets per second only, not verified |
 | `unoptimized` | this tree, `mdp_peer` | `tools/bench_build.sh` | every parameter | |
-| `optimized` | the tree with the kept optimizations (tag `mdp-optimized`) | `tools/bench_build.sh` | as `unoptimized` | not listable until the tag exists |
-| `opt-<area>-<n>` | the tree with one change on its way (tag `mdp-opt-<area>-<n>`) | `tools/bench_build.sh` | as `unoptimized` | not listable until its tag exists |
 | `tcp_framed` | length-prefixed messages over TCP, one connection per pair | `tools/bench/tcp_framed` | no answer size, transfer, burst drop, restart; loss only from netem | goodput at the receiver |
 | `udp_mmsg`, `udp_raw` | raw UDP, 32 datagrams per call, or 1 | `tools/bench/udp_mmsg` | as `tcp_framed` plus socket buffers; loss by the shim | wire rate, no reliability |
 | `iperf_tcp`, `iperf_udp` | iperf2 pair driver `iperf.py` | none (iperf2 in PATH) | size, cores, socket buffer, offered load (UDP), network; one pair; UDP at most 65507 B | wire rate, not verified, not eligible |
@@ -637,11 +634,16 @@ measured alternately in one take. A shape of one internal structure can be tried
 ```
 python3 tools/builds.py make before --mdp REV --bench REV      # clean clones at the revisions, built release under build/sides/before/
 python3 tools/builds.py show BUILD_DIR                         # the commits a build folder was built from
+python3 tools/builds.py rev NAME mdp|bench                     # a commit of a recorded build
 python3 tools/builds.py preload NAME --from BUILD_DIR --lib LIBRARY   # the same build with an allocator in LD_PRELOAD, build/sides/NAME/
 python3 tools/builds.py config NAME --from BUILD_DIR --config KEYS    # the same build with library keys added to its peer, build/sides/NAME/
 python3 tools/builds.py make NAME --mdp REV --bench REV --mdp-option sender_window=map     # the library built with a Meson option
 python3 tools/builds.py make NAME --mdp REV --bench REV --bench-option allocator=tcmalloc  # the peer built with a Meson option of this tree
 ```
+
+The builds of earlier states that are built again or compared with are recorded by their commits in
+[`tools/builds.toml`](../builds.toml) (`tests/test_builds_record.py`). One of them is a commit of this repository with a
+committed patch; `make --bench` makes it again when asked for the commit its takes record.
 
 What a side was made with beyond its revisions (`side.json` in its build folder) is part of its name in the pages of the takes.
 
@@ -660,7 +662,7 @@ python3 tools/invariance/equal.py TEST_BUILD [--reference BUILD] [--part wire,pe
 
 The same seeded scenarios on both builds; the exit status is the answer: 0 `invariance: equal`, 1 a difference or a
 condition that did not hold (a line `part  scenario  DIFFERS  what`), 2 it could not run. Without `--reference` the build
-pinned in `tools/invariance/reference.toml` is made once under `build/sides/`, in a folder named by the pinned revisions.
+`invariance` of `tools/builds.toml` is made once under `build/sides/`, in a folder named by the pinned revisions.
 No timing is judged.
 
 | Part | Runs | Compared |
@@ -892,3 +894,64 @@ thread's CPU clock on every request before it answers, and records how many requ
 flag to the responder where the runner looks for the programs (`run.py --bench-dir`). `Watch` (`tools/bench/validate/vlib.py`) reads
 `/proc` of the processes of a run by itself, apart from the runner and the collectors. Every number of a check is labelled
 `ORIENTATION ONLY` unless the host is on mains power in the `performance` platform profile with the `performance` governor, as the runner reads it.
+
+## Inventory
+
+| Entry | What it is |
+| --- | --- |
+| `run.py` | runs a sweep and writes a folder for every run |
+| `sweep.py` | parses and validates sweep files; the variants |
+| `plan.py` | expands sweep files into run plans |
+| `sweeps/` | the sweep files |
+| `lib/` | the code behind the runner, the suite and the reports |
+| `validate/` | known-answer checks of the harness |
+| `suite.py` | the benchmark suite (`./run_benchmarks.sh`) |
+| `suite.toml` | the suite's manifest: what it measures and derives, in order |
+| `suite_cost.py` | what a run of the suite costs and the bound of a pass |
+| `coverage.py` | the benchmark plan's matrix against the committed sweep files |
+| `report.py` | raw runs to committed tables and plots |
+| `issues.toml` | the register of known issues |
+| `noise.py` | the noise bound from repeated takes |
+| `chain.py` | points of the quick set on several builds, interleaved in one take |
+| `quick.toml` | the points of the quick set |
+| `quick_1k.toml` | its points at 1 KiB with 1 KiB blocks |
+| `quick_batch.toml` | one point through the single-message and the batch calls |
+| `quick_datagram_sizes.toml` | points at 1 KiB and 8 KiB datagrams |
+| `quick_large.toml` | large messages through the calls |
+| `quick_peers_long.toml` | `peers-16` with a 30 s window |
+| `quick_thresholds.toml` | keep thresholds of the quick set |
+| `quick_thresholds_datagram_sizes.toml` | keep thresholds of the datagram-size points |
+| `operating_point.py` | where a quick-set point sits for the two builds of a take |
+| `ladder.py` | the ladder of raw limits and the A/B of two settings of a raw program |
+| `ladder_levels.py` | the levels of the ladder at 1 KiB and the library's rows |
+| `ladder_memory.py` | the memory rung of the ladder |
+| `ladder_examples.py` | the library's example programs, measured for the ladder |
+| `ladder_competitors.py` | the library against the baseline programs in one take |
+| `ladder_cumulative.py` | the one-way 1 KiB rate through four pairs of calls at several revisions |
+| `ladder_audit.toml` | the techniques of the raw programs, one row each |
+| `ladder_audit_competitors.toml` | the techniques of the baselines, one row each |
+| `baseline.py` | one run of a baseline pair written as a run record |
+| `iperf.py` | iperf2 as a baseline |
+| `tcp_framed.cc` | baseline: length-prefixed messages over TCP |
+| `udp_mmsg.cc` | baseline: raw UDP with `sendmmsg`/`recvmmsg`, no reliability |
+| `sctp_msg.cc` | baseline: messages over SCTP |
+| `bench_common.cc` `bench_common.h` | what the baselines share: flags, accounting, verification |
+| `stats_fields.h` | generated statistics fields of the baselines |
+| `schema_defaults.py` | the empty document of a generated schema |
+| `raw_mem.cc` | raw program: memory bandwidth |
+| `raw_mmsg.cc` | raw program: UDP over the loopback |
+| `raw_tcp.cc` | raw program: TCP without framing |
+| `raw_sctp.cc` | raw program: SCTP |
+| `raw_common.h` | what the raw programs share |
+| `delivery_ledger.h` | which message ids arrived: exactly-once accounting of `raw_mdp` and `mdp_calls` |
+| `meson.build` | builds the baseline and raw programs |
+| `ceilings.py` | reader: raw transport ceilings of runs |
+| `extras.py` | reader: figures the report's tables do not carry |
+| `overload.py` | reader: what an offered load did |
+| `scaling.py` | reader: how rate and CPU scale |
+| `recovery.py` | reader: the loop in time after loss, against the timer |
+| `stalls.py` | reader: how the request/response loop moves in time |
+| `unfinished.py` | reader: the runs that did not end |
+| `mixed_sizes.py` | small and large requests in the same queues |
+| `instances.py` | several independent pairs at once |
+| `eviction_probe.py` | what a responder's peer table does when peers fall silent |

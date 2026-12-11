@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Invariance harness: original build (tag mdp-original) vs the current build,
+"""Invariance harness: original build (`original` of tools/builds.toml) vs the current build,
 alone and with a second, idle instance in the same process.
 
 Scenario (loopback, 1:1): receiver Y listens; sender X sends exactly N data

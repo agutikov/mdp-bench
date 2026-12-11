@@ -4,7 +4,7 @@ is the answer. No timing is judged.
 
   TEST_BUILD, --reference   build folders that hold src/peer/mdp_peer, tests/helper_peer and tests/invariance_driver
                             (tools/builds.py makes them); without --reference the unoptimized build of
-                            tools/invariance/reference.toml is made once under build/sides/
+                            tools/builds.toml (`invariance`) is made once under build/sides/
   --test-env NAME=VALUE     set for the processes of the test build only (MDP_MUTATION=... on a mutation build: a build that
                             is deliberately wrong must be told apart)
   --test-config KEYS        library keys (key=value, separated by ;) of every context of the test build only: the same answer at
@@ -37,7 +37,6 @@ import re
 import subprocess
 import sys
 import tempfile
-import tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -45,7 +44,6 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import run as wire_harness  # noqa: E402  (tools/invariance/run.py)
 
-REFERENCE = os.path.join(HERE, "reference.toml")
 PARTS = ("wire", "peer", "api")
 CONFIG_ENV = "MDP_INVARIANCE_CONFIG"   # --test-config: read by tools/invariance/driver.cc, and by equal.py for the peers
 SIDES = ("reference", "test")
@@ -446,13 +444,12 @@ def api(builds, envs, out, only, quick):
 
 # ------------------------------------------------------------------------------------------------------------------- main
 def reference_build():
-    """The folder of the unoptimized build of reference.toml, made when it is not there. The folder is named by the pinned
-    revisions: a pin that moves gets a build of its own."""
+    """The folder of the build `invariance` of tools/builds.toml, made when it is not there. The folder is named by the
+    pinned revisions: a pin that moves gets a build of its own."""
     import builds as maker
-    with open(REFERENCE, "rb") as f:
-        pin = tomllib.load(f)
     try:
-        return maker.make("%s-%s-%s" % (pin["name"], pin["mdp"][:12], pin["bench"][:12]), pin["mdp"], pin["bench"])
+        mdp, bench = maker.rev("invariance", "mdp"), maker.rev("invariance", "bench")
+        return maker.make("reference-%s-%s" % (mdp[:12], bench[:12]), mdp, bench)
     except maker.BuildError as e:
         raise CannotRun("the reference build: %s" % e)
 

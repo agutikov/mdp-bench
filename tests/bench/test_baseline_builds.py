@@ -69,7 +69,7 @@ def test_builds(tmp):
     check(rc == 0 and "**identical**" in text, "the page is written when the library trees agree: " + out)
     check(c1 in text and c2 in text and "**Reference**: commit `%s`" % c2 in text, "both commits in full and the newer one as the reference")
     lines = [l for l in text.splitlines() if l.startswith("| `")]
-    check(len(lines) == 2 and lines[0].split("|")[3].strip() != lines[1].split("|")[3].strip(),
+    check(len(lines) == 2 and lines[0].split("|")[2].strip() != lines[1].split("|")[2].strip(),
           "two builds listed (the empty commit is none), and the baselines' sources differ between them")
     rc, out = run("baseline_builds.py", *args, "--check")
     check(rc == 0, "--check finds the page current: " + out)

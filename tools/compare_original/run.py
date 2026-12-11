@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controlled throughput comparison: the original (tag mdp-original) against
+"""Controlled throughput comparison: the original (`original` of tools/builds.toml) against
 this tree, 1:1 on loopback, 1 KiB messages, at maximum rate.
 
 Both builds have the same Meson build type (BUILDTYPE / --buildtype, default

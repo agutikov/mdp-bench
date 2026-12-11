@@ -107,6 +107,9 @@ test('ladder_memory', find_program('python3'), timeout : 120, args : [files('ben
 # The examples' part of the ladder (tools/bench/ladder_examples.py): the report of the blockfile client, the CPU window, the file kept in memory. No measurement.
 test('ladder_examples', find_program('python3'), timeout : 60, args : [files('bench/test_ladder_examples.py')])
 
+# The pages of tools/results over inputs of known numbers: which rows a table takes, what makes a take incomplete. No measurement.
+test('result_pages', find_program('python3'), timeout : 120, args : [files('results/test_pages.py')])
+
 # The interleaved take of several builds (tools/bench/chain.py): its order, its points, its summary, the tools a build of an older tree is judged by. No measurement.
 test('chain', find_program('python3'), timeout : 60, args : [files('bench/test_chain.py')])
 
@@ -142,6 +145,8 @@ test('peer_loss_heavy', find_program('python3'), timeout : 3600, suite : ['heavy
     depends : [mdp_peer_exe])
 
 # A build folder with an allocator preloaded (tools/builds.py preload): a stand-in peer, nothing compiled.
+test('builds_record', python, timeout : 120,
+    args : [files('test_builds_record.py')])
 test('builds_preload', python, timeout : 120,
     args : [files('test_builds_preload.py')])
 test('builds_config', python, timeout : 120,
