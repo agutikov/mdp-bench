@@ -13,7 +13,7 @@ most the memory gives and not against a model of something else:
 Placement: thread i on the i-th CPU of its list. The first 8 threads are on the 8 performance cores, one thread each (CPU 0, which takes
 the interrupts, last); 16 adds 8 of the 16 efficiency cores; 24 is every physical core; 32 every hardware thread, the performance cores'
 siblings included. The cells of a round are in one order, the next round in the reverse, three rounds; between two cells the host rests.
-The document (default results/ladder/memory.json) holds every run with its command, the pages that were huge pages, the busy share of its
+The document (default runs/ladder/memory.json) holds every run with its command, the pages that were huge pages, the busy share of its
 CPUs just before it, and the package temperature before and after.
 
   ladder.py take --rungs m [--seconds S]

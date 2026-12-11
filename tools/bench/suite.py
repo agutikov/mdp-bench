@@ -15,7 +15,7 @@
                         the processing phase: `check` first (its verdict heads the report), the noise bound, the tables and plots, the readers, the annotations;
                         writes <DATA>/report/ from the directory only; --check makes it again and compares byte for byte (exit 1 when different)
   compare A B [--out FILE] [--across-states] [--across-scales]
-                        two result sets (a data directory with a report, or a committed results/ folder) point by point against the noise bound; a quick-scale set
+                        two result sets (a data directory with a report, or a folder of report.py tables) point by point against the noise bound; a quick-scale set
                         or one taken in parallel is compared with a set taken another way only under --across-scales
   all                   preflight, run and report, in that order, in one new data directory (the options of run)
   quick BUILD [BUILD_B] the quick set (tools/bench/quick.toml, docs/quick-set.md): eleven points of existing sweeps with short windows, one pass of one build, or the two builds
@@ -139,7 +139,7 @@ def parser():
     p.add_argument("--only", metavar="IDS", help="a comma-separated part of the set (a test; a pass is the whole set)")
     p.add_argument("--target", action="append", default=[], metavar="POINT[:METRIC]", help="the point a change is for (its primary metric unless named): the keep rule is read on it")
     p.add_argument("--thresholds", metavar="FILE", help="the keep thresholds (default tools/bench/quick_thresholds.toml)")
-    p.add_argument("--noise", metavar="FILE", help="the noise bound whose class bounds are the floor of a threshold (default results/noise.json)")
+    p.add_argument("--noise", metavar="FILE", help="the noise bound whose class bounds are the floor of a threshold (default tools/bench/noise.json)")
     p.add_argument("--set", default=quickset.SET, help=argparse.SUPPRESS)
     p.add_argument("--report", metavar="DIR", help="make the page of a directory again and print it")
     p.add_argument("--derive", nargs="+", metavar="DIR", help="write the thresholds file (--out) from takes of a build against itself")

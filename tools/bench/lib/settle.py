@@ -13,7 +13,6 @@ The rule decides repeat k from the runs of the repeats before it and nothing els
 was taken is never discarded by it. What holds for a finished item, whatever happened on the way (`problems`): every planned repeat is complete, or the runs of the
 repeats before it settle the point.
 """
-import csv
 import os
 import statistics
 import sys
@@ -171,35 +170,3 @@ def replay(rule, run, values):
         if rule.judge(run, values[:k]).settled:
             return k
     return n
-
-
-# ------------------------------------------------------------------------------------------------- what committed runs would have done
-
-def committed(results_dir, sweep):
-    """{(variant, value text): {repeat: primary value or None (the run does not count)}} of `results_dir`/<sweep>.runs.csv (tools/bench/report.py writes it); empty when
-    there is no such file. A row counts as a run folder does (`counted_values`): complete, with the primary metric, a median's run, or iperf2 left out for nothing but its
-    missing collectors and the power state."""
-    path = os.path.join(results_dir, sweep + ".runs.csv")
-    out = {}
-    if not os.path.isfile(path):
-        return out
-    with open(path, newline="") as f:
-        for row in csv.DictReader(f):
-            if not row.get("repeat") or not row.get("variant"):
-                continue
-            counts = row["state"] == "complete" and row["kind"] == "used"
-            if row["state"] == "complete" and row["kind"] == "excluded" and row["variant"].startswith("iperf"):
-                counts = all(r.strip().startswith(("collector_missing", "power_state")) for r in row["reasons"].split("|") if r.strip())
-            out.setdefault((row["variant"], row["value"]), {})[int(row["repeat"])] = row if counts else None
-    return out
-
-
-def expected_taken(rule, run, table):
-    """Whether the planned run would be taken if the runs of its point went as the committed ones of `table` (`committed`) did: a point with no committed run takes
-    every repeat."""
-    have = table.get(point_of(run)[1:])
-    if not have:
-        return True
-    metric = ag.PRIMARY[run["class"]]
-    before = [float(have[k][metric]) for k in range(1, run["repeat"]) if have.get(k) is not None and have[k].get(metric)]
-    return not rule.judge(run, before).settled

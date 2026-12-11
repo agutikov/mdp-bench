@@ -8,7 +8,7 @@ Everything that builds, runs and reads measurements. Each folder has an inventor
 | `collect/` | what is recorded about a run beside the programs' own summaries: process, threads, kernel counters, environment |
 | `env/` | network and CPU conditions for the host's owner to set up and check |
 | `profile/` | profile jobs, flame graphs and the readers of a profile |
-| `results/` | the generators of the pages of `results/0.0.1/` and of the library's `docs/performance.md` |
+| `results/` | what holds the result pages: the model page and the check of the library's `docs/performance.md` |
 | `invariance/` | does a build still deliver what another build delivers |
 | `compare_original/` | the pinned comparison of the original implementation with this tree |
 | `microbench/` | microbenchmarks of one structure or operation each, on recorded inputs |
@@ -19,7 +19,6 @@ Everything that builds, runs and reads measurements. Each folder has an inventor
 | `probe_buffer_layout/` | probes of which buffer layouts the kernel accepts for direct I/O and UDP offloads |
 | `builds.toml` | the earlier builds of the library and of this repository that something builds again, by commit |
 | `builds.py` | builds of the library and its peer side by side from clean clones of given revisions |
-| `unoptimized-consume-only.patch` | the change that gives the peer of the unoptimized build `--consume-only` (used by `builds.toml`) |
 | `bench_build.sh` | the benchmark build (release by default) of the library and of this tree |
 | `mdp_build.sh` | builds the library alone for benchmarks |
 | `build_original.sh` | builds the build `original` of `builds.toml` and prints its peer's path |
@@ -36,7 +35,6 @@ Everything that builds, runs and reads measurements. Each folder has an inventor
 | `report_pair.sh` | runs two peers on loopback and prints their summaries |
 | `report_original_contrast.sh` | the original build directly and through the loss shim |
 | `overhead_timing.py` | what the library's histograms and trace cost on a loopback scenario |
-| `baseline_builds.py` | generator: the builds the committed baseline numbers were taken on |
 | `gen_baseline_stats.py` | generator: the statistics fields the baseline programs write |
 | `gen_peer_schema.py` | generator: the description of the peer's summary |
 | `gen_run_schema.py` | generator: the schema and field tables of the run record |

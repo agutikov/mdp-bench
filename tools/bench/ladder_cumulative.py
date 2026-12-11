@@ -7,7 +7,7 @@ Each side is the library and this repository at REV (a tag, as `tools/builds.py 
 `mdp_calls`. A round takes every API once on every side, side after side, the first side of the order moving one place each round,
 so that a drift of the host falls on every side alike; each run is `mdp_calls` pinned to the CPUs of the ladder's levels, with the host
 state read before and after and thrown away when mains power was offline. The runs, with their commands, are written to
-results/ladder/cumulative.json, which `tools/results/ladder_page.py` turns into the table of the ladder page.
+runs/ladder/cumulative.json.
 
 The four pairs of calls are the ones the stages changed: send() and receive(); send() and take(); claim() and commit() with receive();
 claim(), commit() with take() and release(). Orientation only: three seconds a run.
@@ -80,7 +80,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("take")
     t.add_argument("--rounds", type=int, default=6)
-    t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "cumulative.json"))
+    t.add_argument("--out", default=os.path.join(ROOT, "runs", "ladder", "cumulative.json"))
     t.add_argument("sides", nargs="+", metavar="NAME=REV")
     args = p.parse_args()
     return {"take": take}[args.cmd](args)

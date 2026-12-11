@@ -18,8 +18,9 @@ configuration keys, statistics) are in [mdp](https://github.com/agutikov/mdp/blo
 | 10 | [raw-programs.md](raw-programs.md) | whoever measures | the raw programs of the ladder of raw limits (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp`), `raw_mdp` (the protocol alone) and `mdp_calls` (the library's calls): options, counters, worked examples, how to measure with them |
 | 11 | [baselines.md](baselines.md) | whoever measures | the baselines `tcp_framed`, `udp_mmsg`, `sctp_msg`: what each gives and does not give, the flags, the techniques the defaults were judged on |
 | 12 | [specification.md](specification.md) | whoever measures | what a measurement has to be to count: goodput, the primary workload, builds, environment, methods and thresholds, fairness of the comparisons, blind spots, known issues |
-| 13 | [../results/0.0.1/README.md](../results/0.0.1/README.md) | whoever wants the numbers | the measurements of version 0.0.1: which build, under what conditions, what got worse (*generated* by `tools/results/headline.py`) |
-| 14 | [../results/0.0.1/headline.md](../results/0.0.1/headline.md) | whoever wants the numbers | the quick set before and after the data path was optimized; reference lines, histograms, busy threads, memory (*generated*) |
-| 15 | [../results/0.0.1/ladder.md](../results/0.0.1/ladder.md) | whoever wants the numbers | from a copy in memory to the library; the library against framed TCP, SCTP and raw UDP (*generated* by `tools/results/ladder_page.py`) |
-| 16 | [../results/0.0.1/optimizations.md](../results/0.0.1/optimizations.md) | whoever changes the library | every change of the data path considered, applied or not, with its effect (*generated* by `tools/results/optimizations.py`) |
-| 17 | [../results/0.0.1/memory-ceiling.md](../results/0.0.1/memory-ceiling.md) | whoever reads a rate | the ceiling the memory bus puts on the rate, by arithmetic (*generated* by `tools/results/memory_bound.py`) |
+| 13 | [../results/README.md](../results/README.md) | whoever wants the numbers | what is under `results/`: version 0.0.1, the other transports, the host's memory |
+| 14 | [../results/0.0.1/README.md](../results/0.0.1/README.md) | whoever wants the numbers | version 0.0.1, the reference: the quick set, memory, busy threads |
+| 15 | [../results/0.0.1/comparison.md](../results/0.0.1/comparison.md) | whoever wants the numbers | version 0.0.1 against framed TCP, raw UDP and SCTP; from a copy in memory to the library |
+| 16 | [../results/0.0.1/calls.md](../results/0.0.1/calls.md) | whoever uses the library | what each call and setting costs |
+| 17 | [../results/0.0.1/not-kept.md](../results/0.0.1/not-kept.md) | whoever changes the library | changes of the data path tried or considered and not made |
+| 18 | [../results/memory/ceiling.md](../results/memory/ceiling.md) | whoever reads a rate | the ceiling the memory bus puts on the rate, by arithmetic (*generated* by `tools/results/memory_bound.py`) |

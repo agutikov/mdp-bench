@@ -74,7 +74,7 @@ The defaults are the tuned set: the audit found none of the other flags better b
 ## What was tuned
 
 The audit of every technique, one row each with its base, its thresholds and its verdict, is a table taken by `tools/bench/ladder.py audit --table tools/bench/ladder_audit_competitors.toml` (the rules of
-the judge are the head of that file; the figures are in `results/ladder/competitors/audit/`). The techniques of the raw programs, which these three share in part, are in [raw-programs.md](raw-programs.md).
+the judge are the head of that file; the figures of version 0.0.1: [TCP](../results/tcp/README.md), [UDP](../results/udp/README.md), [SCTP](../results/sctp/README.md)). The techniques of the raw programs, which these three share in part, are in [raw-programs.md](raw-programs.md).
 Not built: a thread for the payload apart from the thread that does the I/O (the account of a run is one object read by the ticker), `MSG_ZEROCOPY` (on the loopback the packet is copied at
 delivery), busy polling (the loopback has no queue to poll), `io_uring` and kernel bypass.
 

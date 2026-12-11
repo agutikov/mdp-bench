@@ -107,8 +107,6 @@ def test_manifest(tmp):
     check(has(e, "not a configuration"), "a profile job that no configuration defines is found: %s" % e)
     e = errors_of(mutated(tmp, "check", 'check = "warmup"', 'check = "warm"'))
     check(has(e, "check"), "an unknown validation check is found: %s" % e)
-    e = errors_of(mutated(tmp, "producer", 'producer = ["noise-bound"]', 'producer = ["noise-bund"]'))
-    check(has(e, "is no item or derive"), "an artifact whose producer does not exist is found: %s" % e)
     e = errors_of(mutated(tmp, "reader", 'reader = "tools/bench/stalls.py"', 'reader = "tools/bench/stall.py"'))
     check(has(e, "does not exist"), "a derive whose reader does not exist and is not marked new is found: %s" % e)
     e = errors_of(mutated(tmp, "smoke", 'smoke = { only = ["variant=tcp_framed", "value=16", "repeat=1"] }', 'smoke = { only = ["variant=tcp_framed", "value=17"] }'))

@@ -8,10 +8,5 @@ tools/bench/coverage.py
 tools/bench/plan.py --all
 tests/bench/make_report_fixtures.py
 tools/bench/report.py tests/bench/fixtures/runs --out tests/bench/fixtures/results --orientation
-tools/profile/flamegraph.py results/profiles
-tools/baseline_builds.py
 tools/results/memory_bound.py
-tools/results/ladder_page.py
-tools/results/optimizations.py
-tools/results/headline.py
-tools/results/performance_page.py
+tools/results/performance_check.py

@@ -1,5 +1,5 @@
 # The audit of the baselines (tcp_framed, udp_mmsg, sctp_msg): one row per technique, each a setting B against the setting A of its base, taken by
-#   tools/bench/ladder.py audit --table tools/bench/ladder_audit_competitors.toml --out results/ladder/competitors/audit
+#   tools/bench/ladder.py audit --table tools/bench/ladder_audit_competitors.toml --out runs/ladder/competitors/audit
 #   tools/bench/ladder.py audit-report --compact --table ... --out ...        (the table: delta of the received rate, the threshold of the base, the verdict)
 # The same method as ladder_audit.toml: a "self" row is the base against itself, its rounds give the threshold of every delta that names it (twice the
 # largest spread of the pair ratios); a delta is judged on the medians of six interleaved rounds, the order flipping every round. A line holds the flags

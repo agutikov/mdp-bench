@@ -1,6 +1,6 @@
 """`suite.py compare A B`: two result sets side by side, point by point, against the noise bound.
 
-A result set is a suite data directory (its `report/tables/` and `report/noise.json`, made by `suite.py report`) or a committed results folder (`results/`: a
+A result set is a suite data directory (its `report/tables/` and `report/noise.json`, made by `suite.py report`) or a folder of tables (a
 `<sweep>.csv` per sweep and `noise.json`). The comparison needs no raw runs.
 
 Per point (sweep, variant, value) that both sets have with a counted median of the primary metric: the ratio of B's median to A's, against the bound of the point's

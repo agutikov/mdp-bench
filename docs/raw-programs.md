@@ -235,18 +235,18 @@ program**: a function the library gains fails the test until it has its run or i
 each allocator, with the probes of two costs, and with symbols for the profile), so that nothing is built while it measures; then
 
 * the rungs at 64 B, 1 KiB and 4 KiB (`raw_mem`, `raw_mmsg`, `raw_tcp`, `raw_sctp` with their grids of threads, iperf2 and iperf3 (TCP, SCTP) with the same sizes, `udp_mmsg` and `tcp_framed`):
-  `results/ladder/ladder.json`;
+  `runs/ladder/ladder.json`;
 * the **memory** at 1 KiB and above (`tools/bench/ladder_memory.py`, `ladder.py take --rungs m`): `raw_mem` copying blocks of 64 B to 1 MiB through pools far beyond the caches by 1 to 32
   threads (one per core, the performance cores first, then the efficiency cores, then the second hardware thread of each performance core), in cache, a pass that only reads and one that only
   writes, and what limits one thread at 1 KiB (order of the blocks, blocks fetched ahead, `rep movsb`, vector moves, stores around the cache, huge pages, a pool in the L3); three rounds,
-  the cells in the reverse order in the second: `results/ladder/memory.json`;
+  the cells in the reverse order in the second: `runs/ladder/memory.json`;
 * the **levels** at 1 KiB, and the library at 4 KiB: the raw path with segmentation and coalescing, `raw_mdp` with its switches, `mdp_calls`, `mdp_peer` over its settings, every case under the
-  same conditions, three rounds one after the other (the list and the conditions: `tools/bench/ladder_levels.py`): `results/ladder/levels.json`;
-* the totals of many pairs and of many senders into one receiver (`tools/profile/probe_pairs.py`): `results/ladder/pairs.json`;
+  same conditions, three rounds one after the other (the list and the conditions: `tools/bench/ladder_levels.py`): `runs/ladder/levels.json`;
+* the totals of many pairs and of many senders into one receiver (`tools/profile/probe_pairs.py`): `runs/ladder/pairs.json`;
 * where the library's time goes at one way 1 KiB: the profile `oneway_1k_consume_window4096_defaults` of `tools/profile/configs_1k.toml` with the waits of `tools/profile/send_side.py`,
-  under `results/profiles/`.
+  under `runs/ladder/profiles/`.
 
 Mains power is read before and after each cell and a cell that saw it offline is thrown away; before a cell of the levels the run waits while something else keeps the CPUs busy, and records the
-share. Nothing else should run meanwhile. `--rungs k --only s-reliable,keys --merge` takes chosen cases or groups again into the committed file.
+share. Nothing else should run meanwhile. `--rungs k --only s-reliable,keys --merge` takes chosen cases or groups again into the file of an earlier take.
 `ladder.py ab PROGRAM --a ARGS --b ARGS` takes two settings alternately and prints the delta of the medians, the ratios within the pairs and their spread; `ladder.py audit` runs the table of
 techniques of `tools/bench/ladder_audit.toml` (each against its base, six rounds, the threshold from the base against itself).

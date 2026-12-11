@@ -1,1 +1,0 @@
-The take of batch-calls-line has the same build, the one of the batch calls, as A and B: the two points of tools/bench/quick_batch.toml are the two things it reads.

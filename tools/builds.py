@@ -35,8 +35,7 @@ setting of the library, as a side of a comparison.
 
 What a side was made with, beyond its revisions, is written to `side.json` in its build folder and is part of its name in the takes.
 
-`rev` prints a commit of a build recorded in tools/builds.toml. A --bench commit that is recorded there as `taken_as` and is
-not in the repository is made again: the recorded commit of the main line with the recorded patch, committed in the clone.
+`rev` prints a commit of a build recorded in tools/builds.toml.
 
 A folder that exists is used again when its clones are at the revisions asked for and have no changed tracked file, else
 `make` stops: remove it or take another name. --mutations builds both with -Dmutations=true (a deliberately wrong build,
@@ -61,9 +60,7 @@ from lib import sides  # noqa: E402
 
 DEFAULT_ROOT = os.path.join(ROOT, "build", "sides")
 RECORD = os.path.join(HERE, "builds.toml")
-# the author and the date of a commit made of a recorded patch: the same inputs give the same commit
-PATCHED_AS = {"GIT_AUTHOR_NAME": "builds.py", "GIT_AUTHOR_EMAIL": "builds@localhost", "GIT_COMMITTER_NAME": "builds.py",
-              "GIT_COMMITTER_EMAIL": "builds@localhost", "GIT_AUTHOR_DATE": "@0 +0000", "GIT_COMMITTER_DATE": "@0 +0000"}
+
 
 
 class BuildError(Exception):
@@ -99,25 +96,13 @@ def rev(name, key, path=RECORD):
     return entry[key]
 
 
-def patched(commit, path=RECORD):
-    """The recorded build whose `taken_as` begins with `commit` (7 characters or more), or None."""
-    for entry in recorded_builds(path).values():
-        if len(commit) >= 7 and entry.get("taken_as", "").startswith(commit):
-            return entry
-    return None
-
-
-def clone(repo, commit, dest, patch=None):
-    """A clone of `repo` at `commit`, detached, with no changed tracked file; with `patch`, one commit of it on top."""
+def clone(repo, commit, dest):
+    """A clone of `repo` at `commit`, detached, with no changed tracked file."""
     if not os.path.isdir(os.path.join(dest, ".git")):
         run(["git", "clone", "-q", "--no-checkout", repo, dest])
         git(dest, "fetch", "-q", repo, commit)
         git(dest, "checkout", "-q", "--detach", commit)
-        if patch:
-            git(dest, "apply", "--index", patch)
-            run(["git", "-C", dest, "-c", "commit.gpgsign=false", "commit", "-q", "--no-verify", "-m", os.path.basename(patch)],
-                env=dict(os.environ, **PATCHED_AS))
-    at = git(dest, "rev-parse", "HEAD^" if patch else "HEAD")
+    at = git(dest, "rev-parse", "HEAD")
     if at != commit:
         raise BuildError("%s is at %s, not at %s: remove the folder or take another name" % (dest, at[:12], commit[:12]))
     unchanged(dest)
@@ -187,14 +172,7 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
         build = os.path.dirname(os.path.dirname(os.path.dirname(peer)))
         run(["ninja", "-C", build, "tests/helper_peer"])
     else:
-        patch = None
-        try:
-            bench_commit = git(bench_repo, "rev-parse", "--verify", bench_rev + "^{commit}")
-        except BuildError:
-            entry = patched(bench_rev)
-            if entry is None:
-                raise
-            bench_commit, patch = entry["bench"], os.path.join(HERE, entry["patch"])
+        bench_commit = git(bench_repo, "rev-parse", "--verify", bench_rev + "^{commit}")
         clone(mdp_repo, commit, lib_source)
         lib = os.path.join(top, "mdp-build")
         quiet = [] if own_peer else ["-Dtests=false", "-Dexamples=false"]
@@ -204,7 +182,7 @@ def make(name, mdp_rev, bench_rev=None, mutations=False, root=DEFAULT_ROOT, mdp_
         same_options(build, os.path.join(top, "bench-options"), bench_options, "--bench-option")
         configure(lib, lib_source, *quiet, *options, *["-D" + o for o in mdp_options])
         run(["ninja", "-C", lib] + (["src/mdp/libmdp.so"] if own_peer else []))
-        clone(bench_repo, bench_commit, source, patch)
+        clone(bench_repo, bench_commit, source)
         configure(build, source, "-Dmdp_build=" + lib, *options, *["-D" + o for o in bench_options])
         targets = ["src/peer/mdp_peer", "tests/helper_peer"]
         if has(bench_repo, bench_commit, "tools/invariance/driver.cc"):

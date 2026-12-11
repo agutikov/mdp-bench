@@ -28,7 +28,7 @@ the manifest lists with what exists). Exit status 0 identical, 1 different or da
 
 report.py --ab DIR [--orientation] [--noise FILE] [--out FILE]: the delta of the two builds of an interleaved take
 (run.py --ab; lib/ab_report.py has what it prints and its exit status). The page is printed, and written to --out when given;
-the noise bound is results/noise.json of this tree without --noise.
+the noise bound is tools/bench/noise.json without --noise.
 """
 import argparse
 import os
@@ -166,7 +166,7 @@ def main(argv=None):
         return ab_main(a)
     if not a.runs_dir:
         ap.error("RUNS_DIR or --ab DIR")
-    a.out = a.out or "results"
+    a.out = a.out or os.path.join("runs", "tables")
     version = plots.renderer_version()
     pinned = pinned_matplotlib()
     svg = (not a.no_plots) and version is not None
@@ -212,7 +212,7 @@ def ab_main(a):
     root = os.path.abspath(os.path.join(HERE, "..", ".."))
     shown = os.path.relpath(directory, root) if directory.startswith(root + os.sep) else os.path.basename(directory)
     try:
-        noise = nz.load(a.noise or os.path.join(root, "results", "noise.json"))
+        noise = nz.load(a.noise or os.path.join(root, "tools", "bench", "noise.json"))
         lines, status = ab_report.report(directory, shown, a.orientation, noise)
     except (ab.AbError, nz.NoiseError) as e:
         print("report.py: --ab: %s" % e, file=sys.stderr)

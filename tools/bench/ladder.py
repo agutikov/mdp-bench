@@ -4,8 +4,8 @@
   ladder.py take [--out DIR] [--build DIR] [--rungs LIST] [--seconds S]
         One take of everything the ladder is made of, each cell with the host state before and after it (a take on which mains
         power went offline is thrown away and taken again). Builds what it needs from the committed trees first, so that nothing is
-        built while it measures. Writes DIR/ladder.json, DIR/levels.json, DIR/memory.json and DIR/pairs.json (default results/ladder) and the
-        profile under results/profiles. The rungs:
+        built while it measures. Writes DIR/ladder.json, DIR/levels.json, DIR/memory.json and DIR/pairs.json (default runs/ladder) and the
+        profile under runs/ladder/profiles. The rungs:
           0   raw_mem: copy, read and write of blocks of 64 B, 1 KiB and 4 KiB, in memory and in cache, one thread and the best of 1..7
           m   the memory at 1 KiB and above: copy by 1 to 32 threads at 64 B to 1 MiB, in cache, a pass that reads and one that writes, and what
               limits one thread (raw_mem; the list and the placement: ladder_memory.py). Writes DIR/memory.json
@@ -24,7 +24,7 @@
         Rounds of two settings of raw_mmsg, raw_tcp, raw_sctp, udp_mmsg, tcp_framed or sctp_msg (ARGS is the command line after the program), one after the other, the
         order flipping every round; the delta of the medians, the ratios within the pairs and their spread. With the same ARGS on both
         sides it is the self-against-self take that gives the threshold: twice the largest spread seen.
-  ladder.py audit [--only NAMES] [--sizes LIST]    the rows of ladder_audit.toml, each against its base at every size, into results/ladder/audit
+  ladder.py audit [--only NAMES] [--sizes LIST]    the rows of ladder_audit.toml, each against its base at every size, into runs/ladder/audit
   ladder.py audit-report                           the table of those files, the verdict of each against the threshold of its base
   ladder.py show FILE      the one-line figures of a take or of an ab file
 
@@ -479,17 +479,17 @@ def write(path, doc):
 
 
 def take_profile(folders):
-    """The waits first (their runs are kept in runs/, which is not committed), then the profile, published, with the waits beside it.
+    """The waits first, then the profile, published, with the waits beside it.
     The runs of the waits are the quick runner's, which counts only runs of a tree with no changed tracked file: this is taken before
     anything of the take is written."""
     tap = os.path.join(ROOT, "runs", "ladder-tap")
-    published = os.path.join(ROOT, "results", "profiles", PROFILE)
+    published = os.path.join(ROOT, "runs", "ladder", "profiles", PROFILE)
     shutil.rmtree(tap, ignore_errors=True)
     tools = os.path.join(ROOT, "tools", "profile")
     shell([sys.executable, os.path.join(tools, "send_side.py"), "take", folders["nohist"], tap, "--set", os.path.join(tools, "probe_1k.toml"),
            "--points", TAP_POINT, "--rounds", "3"])
     shell([sys.executable, os.path.join(tools, "profile.py"), "run", PROFILE, "--configs", os.path.join(tools, "configs_1k.toml"),
-           "--out", os.path.join("runs", "profiles", PROFILE), "--force", "--publish", os.path.join("results", "profiles", PROFILE)])
+           "--out", os.path.join("runs", "profiles", PROFILE), "--force", "--publish", os.path.join("runs", "ladder", "profiles", PROFILE)])
     shell([sys.executable, os.path.join(tools, "send_side.py"), "report", tap, "--points", TAP_POINT, "--json", os.path.join(published, "tap.json")],
           stdout=subprocess.DEVNULL)
 
@@ -796,7 +796,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("take")
-    t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder"))
+    t.add_argument("--out", default=os.path.join(ROOT, "runs", "ladder"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
     t.add_argument("--rungs", default="0,m,1a,1b,1s,1i,2,k,p,f,e")
     t.add_argument("--seconds", type=float, default=2.0)
@@ -819,14 +819,14 @@ def main(argv=None):
     a.add_argument("--build-b", help="a build folder for the programs of side B (a change of the program itself against the build of side A)")
     u = sub.add_parser("audit")
     u.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
-    u.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
+    u.add_argument("--out", default=os.path.join(ROOT, "runs", "ladder", "audit"))
     u.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
     u.add_argument("--only")
     u.add_argument("--sizes")
     u.add_argument("--force", action="store_true")
     r = sub.add_parser("audit-report")
     r.add_argument("--table", default=os.path.join(HERE, "ladder_audit.toml"))
-    r.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "audit"))
+    r.add_argument("--out", default=os.path.join(ROOT, "runs", "ladder", "audit"))
     r.add_argument("--compact", action="store_true", help="one row per technique, the three sizes side by side")
     s = sub.add_parser("show")
     s.add_argument("file")

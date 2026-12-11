@@ -1,5 +1,0 @@
-mdp::context::stats_snapshot;mdp::mdp_peer::stats_snapshot;mdp::latency_set::summary;mdp::concurrent_histogram::snapshot 7
-mdp::context::stats_snapshot;mdp::mdp_peer::stats_snapshot;mdp::recovery_set::summary;mdp::concurrent_histogram::snapshot 3
-peer::run;peer::{anon}::runner::run;await_load_end;peer::{anon}::runner::tick;peer::{anon}::runner::sample_series 4
-peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::latency_set::summary;mdp::concurrent_histogram::snapshot 9
-peer::{anon}::runner::tick;mdp::context::stats_snapshot;mdp::recovery_set::summary;mdp::concurrent_histogram::snapshot 3

@@ -238,7 +238,7 @@ def test_real(tmp, peer):
     for side in "ab":
         found = [d for d in os.listdir(os.path.join(take, side, "msgsize_iops")) if os.path.exists(os.path.join(take, side, "msgsize_iops", d, "run.json"))]
         check(len(found) == 1, "side %s has one run record" % side)
-    r = report(take, os.path.join(ROOT, "results", "noise.json"), "--orientation")
+    r = report(take, os.path.join(ROOT, "tools", "bench", "noise.json"), "--orientation")
     check(r.returncode in (0, 1, 2) and "msgsize_iops 64B" in r.stdout, "its page names the point (exit %d): %s" % (r.returncode, r.stdout[-600:] + r.stderr[-600:]))
 
 

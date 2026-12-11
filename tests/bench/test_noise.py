@@ -6,7 +6,7 @@
   * the drifts between takes enter the bound; the confirming takes do not: their differences are counted, the one above its bound is named
   * the file reads back; a missing class, a bound that is not a number, a point listed twice and an unknown class are each refused
   * the bound a comparison gets: the class's, or the larger of a listed point's
-  * the committed results/noise.json (when the results are committed) is a valid file with a bound for every class
+  * the committed tools/bench/noise.json is a valid file with a bound for every class
   * ceilings.py reads the runs the reports leave out (iperf2's flags) and none that has another flag or a failed verdict;
   * the command line writes the file and --check finds it the same, or changed
   * extras.py counts the runs as ceilings.py does, and its rate of a point is the report's median of the same runs
@@ -229,7 +229,7 @@ def test_calibrations(tmp):
 
 
 def test_committed():
-    path = os.path.join(ROOT, "results", "noise.json")
+    path = os.path.join(ROOT, "tools", "bench", "noise.json")
     if not os.path.exists(path):
         return
     try:

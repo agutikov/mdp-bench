@@ -27,7 +27,6 @@
 # [[root_step]] what the owner runs as root (the suite prints them, never runs them) and the items they enable.
 # [[out]]       what is not in the suite, with the reason and the command that takes it by hand.
 # [[derive]]    the report phase: one reader or table maker over collected data; its output file is under <DATA>/report/.
-# [[artifact]]  files of results/ that are not a sweep's table, with what produces them.
 # [[probe_pair]] a base job and its probe: the report ranks the pairs by the measured ratio.
 # [[hypothesis]] [[section]] what the report's sections and hypothesis tables read.
 # [[bl]]        a number of the first, hand-taken baseline whose command names no sweep, and what produces it.
@@ -41,7 +40,7 @@ retries = 1                      # an item that exits with failure is run once m
 # When a point stops being repeated (tools/bench/lib/settle.py): at `min_repeats` or more counted runs whose spread, (largest - smallest) / median of the primary metric,
 # is within the point's bound of `noise` (a path from the root of the tree). A directory copies the file when it is started and stops its points by the copy.
 [settle]
-noise = "results/noise.json"
+noise = "tools/bench/noise.json"
 min_repeats = 3
 
 # The budget of the full scale: `plan` prints the upper bound of the pass and the expected one beside it, and by how much each exceeds this.
@@ -1131,12 +1130,12 @@ command = "python3 tools/compare_original/run.py --repeats 3"
 [[out]]
 id = "send-side-readings"
 reason = "the readings of what bounds the one-way points, of the kernel's datagram path alone and of long messages against a receiver's memory preload a tap, run a raw program or change a process of the run: tools of their own, none a sweep of the suite"
-command = "python3 tools/profile/send_side.py take BUILD runs/diagnosis; python3 tools/profile/send_side.py report runs/diagnosis --json results/send-side/diagnosis.json > results/send-side/diagnosis.md (results/send-side/diagnosis-after.json and results/send-side/diagnosis-after.md: the same of a later build); python3 tools/profile/raw_reference.py BUILD results/send-side/raw-reference.json; python3 tools/profile/large_transfer.py BUILD results/send-side/large-transfer.json; python3 tools/profile/large_transfer.py BUILD results/send-side/large-transfer-coalescing.json --settings default,apart,all,all-apart"
+command = "python3 tools/profile/send_side.py take BUILD runs/diagnosis; python3 tools/profile/send_side.py report runs/diagnosis --json runs/diagnosis/diagnosis.json > runs/diagnosis/diagnosis.md; python3 tools/profile/raw_reference.py BUILD runs/diagnosis/raw-reference.json; python3 tools/profile/large_transfer.py BUILD runs/diagnosis/large-transfer.json; python3 tools/profile/large_transfer.py BUILD runs/diagnosis/large-transfer-coalescing.json --settings default,apart,all,all-apart"
 
 [[out]]
 id = "oneway-1k-profiles"
 reason = "the profiles of the one-way 1 KiB points and the readings beside them take builds of their own (a tap on the system calls, a build with debug information): taken by hand, no sweep or item of the suite"
-command = "python3 tools/profile/profile.py run NAME --configs tools/profile/configs_1k.toml --publish results/profiles/NAME, NAME of results/profiles/oneway_1k_consume, results/profiles/oneway_1k, results/profiles/oneway_1k_consume_window4096; beside them python3 tools/profile/send_side.py take and report, tools/profile/cost_split.py and tools/profile/probe_pairs.py, whose readings are the .json files of those folders; results/profiles/oneway_1k_consume_window4096_defaults and its tap.json: python3 tools/bench/ladder.py take --rungs f; the same jobs on the assembled build, with --publish: results/profiles/oneway_1k.assembled and results/profiles/oneway_1k_batch_consume_window4096.assembled"
+command = "python3 tools/profile/profile.py run NAME --configs tools/profile/configs_1k.toml --publish runs/profiles/published/NAME, NAME of oneway_1k_consume, oneway_1k, oneway_1k_consume_window4096; beside them python3 tools/profile/send_side.py take and report, tools/profile/cost_split.py and tools/profile/probe_pairs.py; python3 tools/bench/ladder.py take --rungs f takes the profile of the defaults with its tap"
 
 [[out]]
 id = "not-tested"
@@ -1152,7 +1151,7 @@ reader = "tools/bench/report.py"
 args = ["{D}", "--out", "{R}/tables"]
 sweeps = []
 sections = ["state", "ceilings", "primary", "sizes", "loss", "load", "scale", "recovery"]
-note = "the committed tables of results/ (a page, csv, runs csv and compare csv per sweep, plots, the class pages and the index); --orientation exactly when preflight labelled the state"
+note = "the tables (a page, csv, runs csv and compare csv per sweep, plots, the class pages and the index); --orientation exactly when preflight labelled the state"
 
 [[derive]]
 id = "noise-bound"
@@ -1362,42 +1361,6 @@ args = ["crossovers", "{D}"]
 sweeps = ["msgsize_iops", "reqresp_outstanding_mtu9000", "reqresp_size", "reqresp_incast", "msgsize_bulk", "msgsize_bulk_8k"]
 sections = ["ceilings", "primary", "sizes", "scale"]
 note = "where the library's curve crosses a baseline's, interpolated between the two points around the crossing, with the interval the two noise bounds allow"
-
-# ---------------------------------------------------------------------------------------------- committed files that are not a sweep's
-
-[[artifact]]
-file = "README.md"
-producer = ["report-tables"]
-
-[[artifact]]
-file = "report-files.txt"
-producer = ["report-tables"]
-
-[[artifact]]
-file = "class-bulk.md"
-producer = ["report-tables"]
-
-[[artifact]]
-file = "class-iops.md"
-producer = ["report-tables"]
-
-[[artifact]]
-file = "class-reqresp.md"
-producer = ["report-tables"]
-
-[[artifact]]
-file = "noise.json"
-producer = ["noise-bound"]
-
-[[artifact]]
-file = "env.md"
-producer = ["env-capture", "validate-placement", "validate-calibrate", "validate-loss", "validate-warmup", "validate-repro", "validate-noise", "noise-bound", "calibration", "ceilings-iops", "ceilings-bulk", "ceilings-cores"]
-note = "the environment page: the captures, the validation, the ceilings, the noise method and the calibrated rates"
-
-[[artifact]]
-file = "baseline-builds.md"
-producer = ["build"]
-note = "the builds the numbers were taken on, from the run tables (tools/baseline_builds.py)"
 
 # ---------------------------------------------------------------------------------------------------- probe pairs and hypotheses
 

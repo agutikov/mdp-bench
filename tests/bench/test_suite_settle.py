@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """test_suite_settle.py: what shortens a full pass of the benchmark suite without measuring less of it, against inputs built here (no assertion reads a clock).
 
-  * the stop rule (tools/bench/lib/settle.py): a point that settles early, late and never, a run that does not count, the counting of runs, the committed runs the
-    expected pass is taken from
+  * the stop rule (tools/bench/lib/settle.py): a point that settles early, late and never, a run that does not count, the counting of runs
   * the runner: `run.py --settle` over folders that are there takes nothing more of a settled point (the real runner; no process is started), and its dry run says so
   * the suite with the stand-in runner (tests/bench/fake_runner.py, which asks the runner's own decision): points of three, four and five repeats in one directory,
     the state file, the commands, `check`, `report` and `compare` over it, a flagged run taken again, a resume, a copy of the bound that changed; the seeded defects
     `check` says no to: a repeat that is missing from a point that never settled, and an early one from a point that did
   * the runs the report never reads (tools/bench/lib/suite_reads.py): the committed manifest plans none; a manifest that puts one back is told; the verdicts held
     against the report itself: the numbers of such a run change no byte of a report, the numbers of an iperf2 run of `runs` do
-  * `plan` and the budget: the upper bound, the expected pass and by how much each exceeds the budget of the manifest
+  * `plan` and the budget: the upper bound and whether it fits the budget of the manifest
 """
 import contextlib
 import copy
@@ -124,19 +123,6 @@ def test_rule(tmp):
     doc["points"] = [{"sweep": "msgsize_iops", "variant": "unoptimized", "value": "64B", "bound_percent": 50.0}]
     json.dump(doc, open(os.path.join(tmp, "b50.json"), "w"))
     check(settle.replay(settle.Rule.load(os.path.join(tmp, "b50.json")), run, [100.0, 140.0, 101.0, 139.0, 102.0]) == 3, "a point the noise file lists is held to its own bound")
-    # the committed runs of the expected pass
-    results = os.path.join(tmp, "results")
-    os.makedirs(results)
-    with open(os.path.join(results, "msgsize_iops.runs.csv"), "w") as f:
-        f.write("sweep,run_id,variant,parameter,value,repeat,state,kind,orientation_only,commit,reasons,messages_per_s,payload_gbytes_per_s\n")
-        for k, v in enumerate((100, 101, 102, 103, 104), 1):
-            f.write("msgsize_iops,a%d,unoptimized,size,64B,%d,complete,used,yes,c,,%d,0.1\n" % (k, k, v))
-            f.write("msgsize_iops,b%d,tcp_framed,size,64B,%d,complete,excluded,yes,c,dirty_tree: x,100,0.1\n" % (k, k))
-            f.write("msgsize_iops,c%d,iperf_tcp,size,64B,%d,complete,excluded,yes,c,collector_missing: a | collector_missing: b,100,0.1\n" % (k, k))
-    table = settle.committed(results, "msgsize_iops")
-    for variant, want in (("unoptimized", [1, 2, 3]), ("tcp_framed", [1, 2, 3, 4, 5]), ("iperf_tcp", [1, 2, 3]), ("udp_mmsg", [1, 2, 3, 4, 5])):
-        got = [k for k in range(1, 6) if settle.expected_taken(rule, planned("msgsize_iops", variant, "64B", k), table)]
-        check(got == want, "expected pass, %s (steady, all left out, iperf2, no committed run): repeats %s, got %s" % (variant, want, got))
 
 
 # ------------------------------------------------------------------------------------------------------------------- the real runner
@@ -184,7 +170,7 @@ def test_suite(tmp):
     data = only_data(f.out)
     doc = json.load(open(os.path.join(data, "suite.json")))
     check(doc.get("settle", {}).get("min_repeats") == 3 and os.path.isfile(os.path.join(data, "settle-noise.json"))
-          and open(os.path.join(data, "settle-noise.json"), "rb").read() == open(os.path.join(ROOT, "results", "noise.json"), "rb").read(),
+          and open(os.path.join(data, "settle-noise.json"), "rb").read() == open(os.path.join(ROOT, "tools", "bench", "noise.json"), "rb").read(),
           "the directory holds a copy of the committed bound and its state says so: %s" % doc.get("settle"))
     cmd = open(os.path.join(data, "items", "reqresp_size", "command.txt")).read()
     check("--settle %s --settle-min 3" % os.path.join(data, "settle-noise.json") in cmd, "an item whose points may stop is given the copy: %s" % cmd)
@@ -363,25 +349,18 @@ def test_budget(tmp):
     st = dict(sm.EXAMPLE_STATE)
     running = [i for i in m.items if sm.item_status(m, i, st)[0] == sm.RAN]
     per, upper = suite_budget.sequential(m, running)
-    eper, expected = suite_budget.sequential(m, running, expected=suite_budget.Expected(m))
-    check(expected < upper and sum(v[1] for v in eper.values()) < sum(v[1] for v in per.values()), "the expected pass is shorter than the upper bound: %.0f %.0f" % (expected, upper))
-    check(all(eper[i["id"]] == per[i["id"]] for i in running if i.get("all_repeats") or i["kind"] != "sweep"), "an item that takes every repeat is expected to")
-    check(all(eper[i["id"]][1] * 5 >= per[i["id"]][1] * 3 for i in running if i["kind"] == "sweep"), "no point is expected to stop before three repeats")
-    for kept, total in ((None, upper), (suite_budget.Expected(m), expected)):
-        apart = suite_budget.taken_apart(m, running, expected=kept)
-        check(abs(sum(s for _, s in apart) - total - suite_budget.auto_seconds(m, running)[1]) < 1e-6 and all(s > 0 for _, s in apart),
-              "the parts the pass is taken apart into add up to its seconds: %s" % apart)
-    none = suite_budget.sequential(m, running, expected=suite_budget.Expected(m, os.path.join(tmp, "no-results")))[1]
-    check(abs(none - upper) < 1e-6, "without committed runs the expected pass is the upper bound")
-    for budget, words in ((1, "the upper bound EXCEEDS it by"), (10 ** 7, "the upper bound fits it, the expected pass fits it")):
+    apart = suite_budget.taken_apart(m, running)
+    check(abs(sum(s for _, s in apart) - upper - suite_budget.auto_seconds(m, running)[1]) < 1e-6 and all(s > 0 for _, s in apart),
+          "the parts the pass is taken apart into add up to its seconds: %s" % apart)
+    for budget, words in ((1, "the upper bound EXCEEDS it by"), (10 ** 7, "the upper bound fits it")):
         other = sm.Manifest(m.path, dict(m.raw, full={"budget_s": budget}), open(m.path, "rb").read())
         text = sm.format_plan(other, st)
         check(words in text, "plan holds both bounds to the budget (%d s): %s" % (budget, text[-1500:]))
     text = sm.format_plan(m, st)
-    check("upper bound of the pass, every point at its largest number of repeats" in text and "expected, a point that may stop doing as its committed runs did" in text
-          and "budget of the full scale: 4.0 h (`[full] budget_s`)" in text, "plan prints the two bounds and the budget: %s" % text[-1500:])
+    check("upper bound of the pass, every point at its largest number of repeats" in text and "budget of the full scale: 4.0 h (`[full] budget_s`)" in text,
+          "plan prints the bound and the budget: %s" % text[-1500:])
     quick = sm.format_plan(m, st, scale="quick")
-    check("expected, a point" not in quick and "budget of the full scale" not in quick, "the quick plan has neither")
+    check("budget of the full scale" not in quick, "the quick plan has no budget of the full scale")
 
 
 def test_cost_tool(tmp):
@@ -392,8 +371,6 @@ def test_cost_tool(tmp):
         return rc, out.getvalue()
     rc, text = say("reads")
     check(rc == 0 and "read by nothing: 0" in text, "reads: every class of the committed manifest is read: %d %s" % (rc, text[-300:]))
-    rc, text = say("replay")
-    check(rc == 0 and "points whose difference exceeds their bound: 0" in text, "replay: no point the rule stops has a median beyond its bound of the median of all committed runs: %s" % text[-400:])
     m = sm.load()
     got = [(i, form, "--cpus" in argv, "--no-allocs" in argv, have) for i, form, argv, have in suite_cost.take_commands(m, "oneway_overload", "full")]
     check([g[:4] for g in got] == [("profile-oneway_overload", "full", False, False), ("profile-oneway_overload.cpus8", "short", True, True)] and all(g[4] for g in got),

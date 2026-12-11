@@ -12,9 +12,8 @@ A pass is a list of items; each costs, at most:
   linger it is given (default 12 s) and `probe_overhead_s`; a profile job: the `seconds` of its `quick` table at the quick scale (one take, short windows; `suite_cost.py profile JOB` takes it), else its `take_s`, the seconds a full take
   and a short one may take (`suite_cost.py profile --scale full JOB`); an `auto-` job, which has none, `profile_full_s` and `profile_short_s`. The `auto-` jobs are decided from the data of a run: a full pass that
   profiles is counted with one full take for each sweep of the selection rule.
-* every point is counted with its largest number of repeats (the sweep file's): that is the upper bound. At the full scale `lines` also prints the **expected** pass,
-  in which a point that may stop (suite_manifest.settles) is repeated as far as the stop rule (lib/settle.py, the manifest's noise file) would have taken the committed
-  runs of that point (`results/<sweep>.runs.csv`; a point with no committed run takes every repeat), and holds both to `[full] budget_s`;
+* every point is counted with its largest number of repeats (the sweep file's): that is the upper bound, which `lines` holds to `[full] budget_s` at the full scale (a
+  point that stops early, lib/settle.py, costs less);
 * the validation checks have no bound here (they judge at their own windows and are off by default): a pass that takes them says so.
 
 A run that does not end by itself costs more (the runner declares it stuck 60 s after its window and the suite takes it again once);
@@ -28,9 +27,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, BENCH)
-from lib import runner, settle, suite_manifest as sm, suite_schedule  # noqa: E402
+from lib import runner, suite_manifest as sm, suite_schedule  # noqa: E402
 planner = sm.planner
-RESULTS = os.path.join(sm.ROOT, "results")
 
 PROBE_LOAD_S = 2.0   # eviction_probe.py: the requesters run 2 s
 PROBE_LINGER_S = 12.0
@@ -47,44 +45,25 @@ def window_of(run, scale):
     return runner.QUICK["duration_s"] if scale == "quick" else run["duration_s"]
 
 
-def runs_of(item, variants=None, scale="full", smoke=False, keep=None):
-    """The planned runs of a sweep or drift item, as the suite takes them at `scale`; `keep(entry, run)` False leaves a run out."""
+def runs_of(item, variants=None, scale="full", smoke=False):
+    """The planned runs of a sweep or drift item, as the suite takes them at `scale`."""
     out = []
     for r in item.get("runs", []):
         if smoke and item.get("smoke", {}).get("only") is not None:
             r = dict(r, only=item["smoke"]["only"])
         got = sm.selected_runs(sm.quick_entry(r) if scale == "quick" else r) or []
-        out += [x for x in got if (not variants or x["variant"] in variants) and (keep is None or keep(r, x))]
+        out += [x for x in got if not variants or x["variant"] in variants]
     return out
-
-
-class Expected:
-    """Which runs the expected full pass takes: all of an entry whose points take every repeat; else those the stop rule would not have left out of the committed runs."""
-
-    def __init__(self, m, results=RESULTS):
-        self.rule = settle.Rule.load(os.path.join(sm.ROOT, m.settle["noise"]), m.settle["min_repeats"])
-        self.results = results
-        self.tables = {}
-
-    def table(self, sweep):
-        if sweep not in self.tables:
-            self.tables[sweep] = settle.committed(self.results, sweep)
-        return self.tables[sweep]
-
-    def keep(self, item):
-        def keep(entry, run):
-            return not sm.settles(item, entry) or settle.expected_taken(self.rule, run, self.table(run["sweep"]))
-        return keep
 
 
 PARTS = ("windows", "fixed", "tails")   # what the seconds of a run are made of: its load windows (a calibration's too), the fixed cost beyond them, the shim and restart tails
 
 
-def sweep_item_seconds(m, item, variants=None, scale="full", keep=None, parts=None):
-    """(seconds, runs): the bound of a sweep or drift item; with `keep` (Expected.keep) of the runs it keeps; `parts` (a dict) collects the seconds of each of PARTS."""
+def sweep_item_seconds(m, item, variants=None, scale="full", parts=None):
+    """(seconds, runs): the bound of a sweep or drift item; `parts` (a dict) collects the seconds of each of PARTS."""
     c = m.cost
     got, calibrated = dict.fromkeys(PARTS, 0.0), set()
-    runs = runs_of(item, variants, scale, keep=keep)
+    runs = runs_of(item, variants, scale)
     for run in runs:
         d = window_of(run, scale)
         got["windows"] += d
@@ -106,13 +85,13 @@ def sweep_item_seconds(m, item, variants=None, scale="full", keep=None, parts=No
     return sum(got.values()), len(runs)
 
 
-def taken_apart(m, running, variants=None, scale="full", expected=None):
+def taken_apart(m, running, variants=None, scale="full"):
     """The seconds of a pass by what they are spent on, [(name, seconds)]: they add up to the sequential bound (with the `auto-` jobs)."""
     parts, other = dict.fromkeys(PARTS, 0.0), 0.0
     profile = 0.0
     for item in running:
         if item["kind"] in ("sweep", "drift"):
-            sweep_item_seconds(m, item, variants, scale, keep=expected.keep(item) if expected else None, parts=parts)
+            sweep_item_seconds(m, item, variants, scale, parts=parts)
         elif item["kind"] == "profile":
             profile += profile_seconds(m, item, scale)
         else:
@@ -148,11 +127,11 @@ def auto_seconds(m, running, scale="full"):
     return n, n * m.cost["profile_full_s"]
 
 
-def item_seconds(m, item, variants=None, scale="full", expected=None):
-    """(seconds, sweep runs) one item takes at most, or, with `expected` (Expected), in the expected pass; None for an item that has no bound (a validation check)."""
+def item_seconds(m, item, variants=None, scale="full"):
+    """(seconds, sweep runs) one item takes at most; None for an item that has no bound (a validation check)."""
     kind = item["kind"]
     if kind in ("sweep", "drift"):
-        return sweep_item_seconds(m, item, variants, scale, keep=expected.keep(item) if expected else None)
+        return sweep_item_seconds(m, item, variants, scale)
     if kind == "build":
         return m.cost["build_s"], 0
     if kind == "env":
@@ -164,9 +143,9 @@ def item_seconds(m, item, variants=None, scale="full", expected=None):
     return None, 0
 
 
-def sequential(m, items, variants=None, scale="full", expected=None):
-    """{id: (seconds, runs)} of the items, and the total seconds (an item with no bound adds nothing); with `expected` (Expected) of the expected pass."""
-    per = {i["id"]: item_seconds(m, i, variants, scale, expected) for i in items}
+def sequential(m, items, variants=None, scale="full"):
+    """{id: (seconds, runs)} of the items, and the total seconds (an item with no bound adds nothing)."""
+    per = {i["id"]: item_seconds(m, i, variants, scale) for i in items}
     return per, sum(v[0] for v in per.values() if v[0] is not None)
 
 
@@ -227,15 +206,9 @@ def lines(m, running, variants, scale, jobs, pool, reserved, own_original_build)
     out.append("  not in the bound: %s; a run that does not end by itself (stuck 60 s after its window, then taken again once); an item that fails in a lane and is taken again alone; "
                "building the programs; the host being slower than the one `[cost]` was measured on" % COST_NOTE)
     if scale == "full":
-        eper, etotal = sequential(m, running, variants, scale, Expected(m))
-        etotal += autos
-        out.insert(1, "  expected, a point that may stop doing as its committed runs did (`results/<sweep>.runs.csv`; a point with none takes every repeat; the items with "
-                   "`all_repeats` take every repeat): sequential %s (%d sweep runs)" % (minutes(etotal), sum(v[1] for v in eper.values())))
         budget = m.full["budget_s"]
-
-        def held(seconds):
-            return "fits it" if seconds <= budget else "EXCEEDS it by %s" % minutes(seconds - budget)
-        out.insert(2, "  budget of the full scale: %s (`[full] budget_s`): the upper bound %s, the expected pass %s" % (minutes(budget), held(total), held(etotal)))
+        out.insert(1, "  budget of the full scale: %s (`[full] budget_s`): the upper bound %s" % (
+            minutes(budget), "fits it" if total <= budget else "EXCEEDS it by %s" % minutes(total - budget)))
     if scale == "quick":
         budget = m.quick["budget_s"]
         bound = par if jobs > 1 and par is not None else total

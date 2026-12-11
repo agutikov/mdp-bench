@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """ladder_competitors.py: the library against the competitors, one take, every cell under the same conditions.
 
-  ladder_competitors.py take [--rounds N] [--out FILE] [--only KEYS] [--before REV]
+  ladder_competitors.py take [--rounds N] [--out FILE] [--only KEYS]
 
 At each of 1 KiB, 4 KiB, 64 KiB and 1 MiB, one pair of processes over the loopback, one way:
 
   the library      mdp_calls through two pairs of calls, and mdp_peer consuming and writing the payload; both processes on CPUs 2,4,6,8
-  the competitors  tcp_framed, udp_mmsg and sctp_msg, as they were (the build of REV, default the build `competitors-before` of
-                   tools/builds.toml) and as they are in this tree, in two forms: the consume form (--no-verify: neither side writes or reads the payload, as the library's
-                   consume-only rows) and the verified form (the peer's payload written and checked); the sender on CPU 2, the receiver on 4
+  the competitors  tcp_framed, udp_mmsg and sctp_msg, tuned (ladder_audit_competitors.toml), in two forms: the consume form (--no-verify: neither side writes or
+                   reads the payload, as the library's consume-only rows) and the verified form (the peer's payload written and checked); the sender on CPU 2, the receiver on 4
   the raw ceiling raw_tcp and raw_mmsg (with segmentation and coalescing where a datagram fits), the programs of ladder.py
 
 The competitors' CPU a message is read the way the library's rows are: the on-CPU time of every thread of both processes inside the
 window (/proc/PID/task/*/schedstat), over the messages of the window. The whole list is taken `rounds` times, one round after the other,
 with a rest between two runs; before each run the host state is read (a run on which mains power went offline is thrown away and taken
-again) and the busy share of the ladder's CPUs is waited on. Writes results/ladder/competitors.json, which
-tools/results/ladder_page.py turns into the section of the ladder page. Orientation only.
+again) and the busy share of the ladder's CPUs is waited on. Writes runs/ladder/competitors.json. Orientation only.
 """
 import argparse
 import json
@@ -28,15 +26,13 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-import builds  # noqa: E402
 import ladder  # noqa: E402
 import ladder_levels as levels  # noqa: E402
 
 ROUNDS = 3
 REST = 3.0
 SIZES = (1024, 4096, 65536, 1048576)
-# messages open at a time and the library's block, by size (the rows of ladder.md, "Messages of 4 KiB and more")
+# messages open at a time and the library's block, by size (as the take of the large messages, ladder_levels.py)
 LIBRARY = {1024: (4096, "1KiB", None), 4096: (1024, "4KiB", 4096), 65536: (64, "8KiB", 8192), 1048576: (8, "8KiB", 8192)}
 SEND_CPU, RECV_CPU = 2, 4
 
@@ -58,16 +54,15 @@ def rows():
                 Row("mdp-peer-consume-%d" % size, size, "mdp", "MDP, mdp_peer consuming (neither side writes or reads the payload)", "peer", consume=True, window=window, block=block),
                 Row("mdp-peer-writing-%d" % size, size, "mdp", "MDP, mdp_peer writing and checking the payload", "peer", consume=False, window=window, block=block)]
         chunk = min(size, 8192)
-        tuned_udp = ["--batch", "248", "--gso", "62", "--gro", "true"]  # the kept techniques (ladder_audit_competitors.toml), flags and not defaults: the earlier takes keep their meaning
+        tuned_udp = ["--batch", "248", "--gso", "62", "--gro", "true"]  # the kept techniques (ladder_audit_competitors.toml), flags and not defaults
         # a datagram of 64 000 B: the receive buffer (4 MiB) holds 65 of them, so a call of more loses datagrams and no segmentation applies
         tuned_tcp = ["--batch", "512", "--batch-bytes", "1MiB", "--one-iov", "true"]
         for form, flags in (("consume", ["--no-verify"]), ("verified", [])):
-            for build, tag in (("before", "as it was"), ("main", "tuned")):
-                out.append(Row("tcp-%s-%s-%d" % (build, form, size), size, "tcp", "tcp_framed %s, %s" % (tag, form), "bench", program="tcp_framed", build=build, args=flags + (tuned_tcp if build == "main" else [])))
-                udp_flags = ["--chunk", str(chunk)] + (tuned_udp if build == "main" else [])
-                out.append(Row("udp-%s-%s-%d" % (build, form, size), size, "udp", "udp_mmsg %s, %s, datagrams of %s" % (tag, form, "%d B" % chunk), "bench", program="udp_mmsg", build=build, args=flags + udp_flags))
+            out.append(Row("tcp-%s-%d" % (form, size), size, "tcp", "tcp_framed tuned, %s" % form, "bench", program="tcp_framed", build="main", args=flags + tuned_tcp))
+            out.append(Row("udp-%s-%d" % (form, size), size, "udp", "udp_mmsg tuned, %s, datagrams of %d B" % (form, chunk), "bench", program="udp_mmsg", build="main",
+                           args=flags + ["--chunk", str(chunk)] + tuned_udp))
             if size > 8192:
-                out.append(Row("udp-main-max-%s-%d" % (form, size), size, "udp", "udp_mmsg tuned, %s, datagrams of 64000 B" % form, "bench", program="udp_mmsg", build="main",
+                out.append(Row("udp-max-%s-%d" % (form, size), size, "udp", "udp_mmsg tuned, %s, datagrams of 64000 B" % form, "bench", program="udp_mmsg", build="main",
                                args=flags + ["--chunk", "64000", "--batch", "16"]))
             out.append(Row("sctp-%s-%d" % (form, size), size, "sctp", "sctp_msg, %s" % form, "bench", program="sctp_msg", build="main", args=flags))
         out.append(Row("raw-tcp-%d" % size, size, "raw", "raw_tcp: a stream, no framing, no payload (the ceiling of a stream)", "raw", program="raw_tcp", args=["--iov", str(size)]))
@@ -79,12 +74,6 @@ def rows():
         elif size == 65536:
             out.append(Row("raw-mmsg-%d" % size, size, "raw", "raw_mmsg: one datagram of 65000 B a message of the kernel, no payload (the ceiling of UDP)", "raw", program="raw_mmsg", args=["--iov", "65000"]))
     return out
-
-
-def build_before(rev, mdp_rev):
-    folder = builds.make("cmp-before", mdp_rev, bench_rev=rev)
-    builds.run(["ninja", "-C", folder, "tools/bench/tcp_framed", "tools/bench/udp_mmsg"])
-    return folder
 
 
 class Taker:
@@ -172,14 +161,14 @@ def take(args):
     folders = {"main": os.path.abspath(args.build)}
     revs = ladder.revisions(args.allow_dirty)
     ladder.shell(["ninja", "-C", folders["main"]], stdout=subprocess.DEVNULL)
-    folders["before"] = build_before(args.before, args.before_mdp)
     chosen = [r for r in rows() if not args.only or any(r.key.startswith(k) or r.group == k for k in args.only.split(","))]
     taker = Taker(folders)
     doc = {"schema": 1, "fingerprint": ladder.fingerprint(), "rounds": args.rounds, "seconds": taker.seconds, "warmup": taker.warmup, "sizes": list(SIZES), "revisions": revs,
-           "before": {"bench": ladder.git(ROOT, "rev-parse", args.before + "^{commit}")}, "library_cpus": levels.LIBRARY_CPUS,
+           "library_cpus": levels.LIBRARY_CPUS,
            "baseline_cpus": "%d (sender), %d (receiver)" % (SEND_CPU, RECV_CPU),
            "cases": [{"key": r.key, "size": r.size, "group": r.group, "label": r.label, "kind": r.kind, "runs": [], "failed": []} for r in chosen]}
     out = args.out
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     for n in range(1, args.rounds + 1):
         # the first row of a round moves one place a round, so that a drift of the host does not fall on one row alone
         shift = (n - 1) * 7 % len(chosen) if chosen else 0
@@ -214,13 +203,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("take")
     t.add_argument("--rounds", type=int, default=ROUNDS)
-    t.add_argument("--out", default=os.path.join(ROOT, "results", "ladder", "competitors.json"))
+    t.add_argument("--out", default=os.path.join(ROOT, "runs", "ladder", "competitors.json"))
     t.add_argument("--build", default=os.path.join(ROOT, "build", "bench-release"))
     t.add_argument("--only", help="keys or groups (mdp, tcp, udp, sctp, raw), comma separated")
-    t.add_argument("--before", default=builds.rev("competitors-before", "bench"),
-                   help="the revision of this repository the competitors 'as they were' are built from")
-    t.add_argument("--before-mdp", default=builds.rev("competitors-before", "mdp"),
-                   help="the revision of the library that build is configured with (the baselines link none of it; the bench revision still builds against it)")
     t.add_argument("--allow-dirty", action="store_true")
     args = p.parse_args()
     return {"take": take}[args.cmd](args)

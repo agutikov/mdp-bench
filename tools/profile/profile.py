@@ -1029,7 +1029,7 @@ def main(argv):
     r = sub.add_parser("run")
     r.add_argument("config")
     r.add_argument("--out", help="the job's folder (default runs/profiles/CONFIG, git-ignored)")
-    r.add_argument("--publish", help="copy the small derived files here (results/profiles/CONFIG)")
+    r.add_argument("--publish", help="copy the small derived files here (a folder outside runs/profiles/CONFIG)")
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--force", action="store_true", help="replace a non-empty folder")
     r.add_argument("--cpus", help="CPU list instead of the runner's choice")

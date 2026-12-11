@@ -67,7 +67,6 @@ class Manifest:
         self.root_steps = raw.get("root_step", [])
         self.outs = raw.get("out", [])
         self.derives = raw.get("derive", [])
-        self.artifacts = raw.get("artifact", [])
         self.pairs = raw.get("probe_pair", [])
         self.hypotheses = raw.get("hypothesis", [])
         self.bls = raw.get("bl", [])
@@ -367,10 +366,6 @@ def validate(m, root=ROOT):
                 err("%s: section %r is not defined" % (where, s))
     if len(derive_ids) != len(m.derives):
         err("derive ids are not unique")
-    for a in m.artifacts:
-        for p in a.get("producer", []):
-            if p not in item_ids and p not in derive_ids:
-                err("artifact %s: producer %s is no item or derive" % (a.get("file"), p))
     names = {i.get("name", i.get("job")) for i in m.items if i.get("kind") == "profile"}
     for p in m.pairs:
         for k in ("base", "probe"):

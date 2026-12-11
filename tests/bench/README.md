@@ -22,7 +22,6 @@ The benchmark tools on constructed inputs and counted runs.
 | `test_suite_settle.py` | what shortens a pass |
 | `test_suite_guide.py` | the commands of the bench guide run as written |
 | `test_validate.py` | the harness validation |
-| `test_baseline_builds.py` | `baseline_builds.py` |
 | `test_ladder.py` | `ladder.py` |
 | `test_ladder_examples.py` | `ladder_examples.py` |
 | `test_ladder_memory.py` | `ladder_memory.py` |

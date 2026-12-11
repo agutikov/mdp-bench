@@ -107,9 +107,6 @@ test('ladder_memory', find_program('python3'), timeout : 120, args : [files('ben
 # The examples' part of the ladder (tools/bench/ladder_examples.py): the report of the blockfile client, the CPU window, the file kept in memory. No measurement.
 test('ladder_examples', find_program('python3'), timeout : 60, args : [files('bench/test_ladder_examples.py')])
 
-# The pages of tools/results over inputs of known numbers: which rows a table takes, what makes a take incomplete. No measurement.
-test('result_pages', find_program('python3'), timeout : 120, args : [files('results/test_pages.py')])
-
 # The interleaved take of several builds (tools/bench/chain.py): its order, its points, its summary, the tools a build of an older tree is judged by. No measurement.
 test('chain', find_program('python3'), timeout : 60, args : [files('bench/test_chain.py')])
 
@@ -247,7 +244,7 @@ foreach t : [
     # the readers of the loss, overload, scaling and recovery runs, each on synthetic records by hand
     'loss_tools', 'overload_tools', 'scaling_tools', 'recovery_tools',
     # harness validation, the deterministic part only: the runs that read the clock are by name (tools/bench/validate)
-    'validate', 'baseline_builds',
+    'validate',
     # the suite: its manifest and the states of its items, collection, report and compare, the guide's marked commands
     'suite_manifest', 'suite', 'suite_report', 'suite_guide',
     # what shortens a full pass: the stop rule, the runs the report never reads, the budget

@@ -87,7 +87,6 @@ Its numbers mean nothing and every file it writes says `SMOKE: not results`; it 
 ./run_benchmarks.sh report DATA --check             # the report is the same bytes as the directory gives; nothing written
 ./run_benchmarks.sh run --resume DATA --profile smoke   # does nothing: every item `ran before`
 ./run_benchmarks.sh compare DATA DATA               # a data directory against itself (smoke has no medians: `no median on a side`)
-./run_benchmarks.sh compare DATA results            # against the committed baseline: the points that exist on one side only are counted
 ```
 
 ## 4. The full run
@@ -110,24 +109,24 @@ A resume refuses (exit 2) a directory whose commit, dirty flag, manifest, profil
 
 ### How long it can take: the bound and the budget
 
-`plan` ends with three lines for the full scale: the **upper bound** of the pass (every point at its largest number of repeats), the **expected** pass (below) and by how much each exceeds the budget of the manifest (`[full] budget_s`). Both are computed from
-the manifest and the sweep files, and from the committed runs of `results/`; no clock is read. `python3 tools/bench/suite_cost.py bound` prints the same per item.
+`plan` ends with the **upper bound** of the full pass (every point at its largest number of repeats) and, if it does, by how much that exceeds the budget of the manifest (`[full] budget_s`). It is computed from
+the manifest and the sweep files; no clock is read. `python3 tools/bench/suite_cost.py bound` prints the same per item.
 
 ```sh guide-test
-./run_benchmarks.sh plan --group mdp-size           # ends with the upper bound, the expected pass and the budget
+./run_benchmarks.sh plan --group mdp-size           # ends with the upper bound and the budget
 ```
 
 ### A point stops being repeated once its spread is inside the noise bound
 
 At the full scale a repeat above the third is **not taken** when the counted runs of the repeats before it are at least three and their spread, (largest - smallest) / median of the primary metric, is within the point's bound of a noise file
-(`tools/bench/lib/settle.py` states the rule; a run counts when the report would put its number into a median). The directory holds the file it is stopped by, `settle-noise.json`, a copy of the committed `results/noise.json` made when the directory
+(`tools/bench/lib/settle.py` states the rule; a run counts when the report would put its number into a median). The directory holds the file it is stopped by, `settle-noise.json`, a copy of the committed `tools/bench/noise.json` made when the directory
 is started (`[settle] noise`), so a resumed pass decides what the interrupted one would have; its hash is in `suite.json` and a resume refuses a copy that changed. The smallest number of repeats is `[settle] min_repeats`, the largest the sweep file's.
 A run that was taken is never discarded. An item whose points are read for something the spread of a rate says nothing about (the noise takes and the sweeps the bound is derived from, the drift guard, loads, recovery, stalls, unfinished runs) takes
 every repeat and says why in the manifest (`all_repeats`); the manifest is refused when such an item does not.
 
 The runner says which run it did not take and why (`not taken: settled by 3 counted runs (spread 1.98 % within 6 %)`), the item's record counts them, `check` fails with a `REPEATS` line when a planned repeat is missing that the runs before it do not
 account for, and the report's noise section has the table "Repeats a point took", with every point that took all its repeats without getting within the bound. Medians of a point that stopped are of fewer runs (`n` is a column of the tables).
-`python3 tools/bench/suite_cost.py replay` applies the rule to the committed runs and prints, per sweep, how many runs it would take and how far the median of those is from the median of all of them. A sweep run by hand takes every repeat unless
+A sweep run by hand takes every repeat unless
 `run.py --settle NOISE.json` is given; the quick scale and the smoke profile take one.
 
 ### No run the report never reads
@@ -180,7 +179,7 @@ What the scale changes in the data and the report: the label of every number is 
 results) in `suite.json`, `preflight.txt`, the captures and every page of the report; the directory name ends `-quick-<n>`; each item records in `suite.json` how it was shortened. The tables of a quick directory
 hold the runs as orientation numbers (the runner's own marking on every table and plot: `ORIENTATION ONLY ... --quick override`). **No noise bound is derived** from a quick directory (its takes B and C are
 runs of one repeat of 1 s and say nothing of the noise of full runs): the report says `not derived: QUICK SCALE`, the tables use the sweeps' own spread limits, and a bound taken from a full directory
-can be given with `report DATA --noise FILE`. The notes written against full numbers are not shown. `compare` refuses a quick set against a full one (and against the committed `results/`) unless `--across-scales`
+can be given with `report DATA --noise FILE`. The notes written against full numbers are not shown. `compare` refuses a quick set against a full one unless `--across-scales`
 is given, and then marks the comparison. `--profile smoke` and `--scale quick` are exclusive (two shortenings of the same runs); `--group`, `--item` and `--variants` combine with the scale. A resume of a directory
 at another scale is refused.
 
@@ -292,10 +291,10 @@ command that takes each `not run` item; a problem line says what is wrong (`FAIL
 ## 7. `--reference`, another build, `compare`
 
 Notes and the BL checklist are written against one build. `--reference COMMIT` records that this run is that build (or one whose library tree, `src/` and `include/` of mdp, is the same:
-`git -C <mdp> diff --quiet 5ad1091fd181 HEAD -- src include`); without it no note is shown and none is checked, which is what you want for any other build (it gets its own notes with `report --annotations DIR`, or none).
+`git -C <mdp> diff --quiet 7467788882a2 HEAD -- src include`); without it no note is shown and none is checked, which is what you want for any other build (it gets its own notes with `report --annotations DIR`, or none).
 
 ```sh guide-test
-./run_benchmarks.sh all --profile smoke --reference 5ad1091fd181949ea313d01b187d5c60195a03c4
+./run_benchmarks.sh all --profile smoke --reference 7467788882a2a502ee454e6b656f9a4650c22cc8
 ```
 
 To measure another build of the library: build it, commit, then run the suite with the variant `unoptimized` (the name the sweep files give the library under test) and a label for the directory, and
@@ -315,7 +314,7 @@ tools/bench_build.sh                                                           #
 ./run_benchmarks.sh compare runs/suite-changed-<commit12>-1 runs/suite-unoptimized-<commit12>-1 --out /tmp/delta.md
 ```
 
-`compare A B` takes two data directories or a committed `results/` folder; it compares every point that exists on both sides **in the same power state** against the larger of the two sets' noise bounds and lists the points of another state
+`compare A B` takes two data directories (or two folders of `report.py` tables); it compares every point that exists on both sides **in the same power state** against the larger of the two sets' noise bounds and lists the points of another state
 under "Not compared: the states differ" (`--across-states` compares them too, each marked). Exit 1 means at least one point is outside the bound: it is the answer, not a failure of the suite. A difference between two builds on a state that
 `orientation only` labels is orientation too.
 
@@ -326,15 +325,12 @@ Nothing needs root; commit first.
 ```sh guide-owner
 ./run_benchmarks.sh preflight                                                  # 1. decide the state (section 9 turns more on); it cannot change during the run
 ./run_benchmarks.sh plan                                                       # 2. what will run on this state; more after the namespace steps
-./run_benchmarks.sh all --reference 5ad1091fd181949ea313d01b187d5c60195a03c4 2>&1 | tee logs/suite-all.txt    # 3.
+./run_benchmarks.sh all 2>&1 | tee logs/suite-all.txt    # 3.
 ./run_benchmarks.sh check runs/suite-unoptimized-<commit12>-1                 # 4. read FAILED, GAP, DATA, ANNOTATION lines
 ./run_benchmarks.sh report runs/suite-unoptimized-<commit12>-1 --check        # 5. stable
-./run_benchmarks.sh compare runs/suite-unoptimized-<commit12>-1 results --out runs/suite-unoptimized-<commit12>-1/compare-manual.md                              # 6. agreement with the manual baseline
-./run_benchmarks.sh compare runs/suite-unoptimized-<commit12>-1 results --across-states --out runs/suite-unoptimized-<commit12>-1/compare-manual-across-states.md
 ```
 
-On a state other than the manual baseline's (each page of `results/` records the state its runs were taken in) `ANNOTATION` lines and differences are expected and are reasons, not issues: that is what the
-two `compare` files separate. A difference that nothing explains is a known issue first (`tools/bench/issues.toml`), then a fix.
+`ANNOTATION` lines are reasons, not issues, on a host whose state differs from the one the notes were written on. A difference that nothing explains is a known issue first (`tools/bench/issues.toml`), then a fix.
 
 ## 9. Not in the suite, and what turns skipped items on
 
@@ -360,21 +356,12 @@ sudo sysctl -w kernel.perf_event_paranoid=1
 ```
 
 `tools/env/README.md` ("The owner's cycle") says what each does and how to undo it. After a step, `./run_benchmarks.sh preflight` shows the need as `ready`, and `run --resume DATA` takes the items it enables. Every row that was not run
-by the state the suite found is in the report's not-run list; the manual baseline's list is the same eleven plus four issues.
+by the state the suite found is in the report's not-run list.
 
 ## 10. Keeping a run
 
-A run you want to keep is copied into its own folder of `results/suite/`, never mixed with the manual baseline's files of `results/`:
-
-```sh guide-owner
-N=suite-unoptimized-<commit12>-1                                               # the name of DATA
-mkdir -p results/suite/$N
-cp runs/$N/suite.json runs/$N/preflight.txt results/suite/$N/ && cp -r runs/$N/report results/suite/$N/report
-cp runs/$N/compare-manual*.md results/suite/$N/ 2>/dev/null
-```
-
-Commit `results/suite/$N`. `compare DATA2 results/suite/$N` reads it later as a result set. The raw runs stay in `runs/` (git-ignored); without them the report cannot be derived again, only read:
-`report DATA --check` is the proof that a kept report is the run's. A copy of the raw directory outside the repository is your step (`tar -C runs -cf - suite-... | zstd -T0 -o <path>`).
+The data directory stays in `runs/` (git-ignored), and `compare DATA2 DATA` reads it later; `report DATA --check` is the proof that a report is the run's. A copy of it outside the repository is your step
+(`tar -C runs -cf - suite-... | zstd -T0 -o <path>`). [`results/`](../../results/README.md) holds pages, not data: what is to be quoted from a run is written there as a page that says the build, the conditions and the command.
 
 # Baselines
 
@@ -433,8 +420,8 @@ the rules are written. Exit status: 0 written and no verdict failed, 1 a verdict
 
 The ladder: `ladder.py take` takes everything the ladder of raw limits is made of in one command (the raw programs and the baselines, `raw_mdp`, `mdp_calls`, `mdp_peer` over its
 settings, a profile; what and under which conditions: [raw-programs.md](../../docs/raw-programs.md#the-ladder)), each cell with the host state before and after it (a cell on which mains
-power went offline is thrown away and taken again) into `results/ladder/`; `ladder.py ab` and `ladder.py audit` compare two settings of a raw program alternately, six rounds, and judge
-the delta against twice the largest spread of the same setting against itself (`ladder_audit.toml`). The page that reads the takes is made in the repository that holds the memory model.
+power went offline is thrown away and taken again) into `runs/ladder/`; `ladder.py ab` and `ladder.py audit` compare two settings of a raw program alternately, six rounds, and judge
+the delta against twice the largest spread of the same setting against itself (`ladder_audit.toml`). What the takes of version 0.0.1 gave is in [`results/`](../../results/README.md).
 
 Numbers from a laptop on the `balanced` profile are orientation only.
 
@@ -612,7 +599,7 @@ average is recorded for information), `quick_override` (environment), `parallel_
 dirty state go into the run ids, the record's fingerprint and the flags, so two builds of `unoptimized` are told apart by their
 build id. Give it a clean clone at the commit with the programs it built, and a runs folder per build; the sweep files, the runner
 and the collectors stay this tree's, so one harness measures both. `report.py` on each folder and `suite.py compare` on the two
-report folders put them side by side (`results/build-pair/neutrality.py` does this with the two builds' runs taken alternately).
+report folders put them side by side.
 
 ```
 git clone -q . /tmp/other && git -C /tmp/other checkout -q --detach COMMIT && /tmp/other/tools/bench_build.sh
@@ -642,8 +629,8 @@ python3 tools/builds.py make NAME --mdp REV --bench REV --bench-option allocator
 ```
 
 The builds of earlier states that are built again or compared with are recorded by their commits in
-[`tools/builds.toml`](../builds.toml) (`tests/test_builds_record.py`). One of them is a commit of this repository with a
-committed patch; `make --bench` makes it again when asked for the commit its takes record.
+[`tools/builds.toml`](../builds.toml) (`tests/test_builds_record.py`); `0.0.1` is the build that
+[`results/0.0.1`](../../results/0.0.1/README.md) holds the numbers of and that later builds are compared with.
 
 What a side was made with beyond its revisions (`side.json` in its build folder) is part of its name in the pages of the takes.
 
@@ -688,7 +675,7 @@ state (AC, platform profile, governor, load) before and after and the pairs with
 an incomplete one is taken again as a pair. `--no-build` takes the folders as they are.
 
 The page: per point and metric the median of B's counted runs over A's, the least and largest ratio within a pair, the
-noise bound of `results/noise.json` (a round-trip percentile not less than 12.5 %, the width of a histogram bucket) and
+noise bound of `tools/bench/noise.json` (a round-trip percentile not less than 12.5 %, the width of a histogram bucket) and
 `within`, `better` or `worse`; a change is also said to be beyond the keep threshold or not: the bound, and twice the
 bound while any run is orientation only. Then the runs left out, and verdicts that failed on one side only. Without
 `--orientation` orientation-only runs are in no median. Exit status: 0 the primary metric of every point is within its
@@ -718,11 +705,11 @@ and the schema of the source tree its folder was built from (`lib/older.py`); th
 section are this tree's for every build. The summary has one entry a run (rate, CPU a unit, round-trip percentiles, the peak resident
 memory of all processes), and a run that does not count stays in it with its reason.
 
-A summary can be taken again: every build of it is made at its recorded revisions, options and keys, the recorded `take` commands run
+A summary file can be taken again: every build of it is made at its recorded revisions, options and keys, the recorded `take` commands run
 into a new folder, and the file is written back. On mains power, with nothing else running:
 
 ```
-tools/bench/chain.py again results/cumulative/headline-1k.json
+tools/bench/chain.py again chain.json
 ```
 
 ## Microbenchmarks
@@ -771,13 +758,13 @@ arrives once and in order. Output is one JSON record per run with the power stat
 # Report
 
 `tools/bench/report.py RUNS_DIR --out DIR` turns the raw runs of the runner (`runs/<sweep>/<run-id>/`, git-ignored) into tables and
-plots that are committed. The code is `tools/bench/lib/` (`aggregate.py` reads the runs and says what each is worth, `render.py`
+plots. The code is `tools/bench/lib/` (`aggregate.py` reads the runs and says what each is worth, `render.py`
 the tables, `plots.py` the plots).
 
 ```
-python3 tools/bench/report.py runs --out results                       # results: only runs that count
+python3 tools/bench/report.py runs --out runs/tables                   # results: only runs that count
 python3 tools/bench/report.py runs --out /tmp/res --orientation        # runs taken off the performance host, labelled
-python3 tools/bench/report.py runs --out results --check               # nothing written; fails when results/ is not what these runs give
+python3 tools/bench/report.py runs --out runs/tables --check           # nothing written; fails when the folder is not what these runs give
 python3 tests/bench/test_report.py                                     # one of the tests; fixtures in tests/bench/fixtures/
 ```
 
@@ -825,13 +812,13 @@ generator; every record says "not a measurement") with each case on purpose, `re
 
 # Noise bound and ceilings
 
-`tools/bench/noise.py` turns repeated runs into the file the report reads (`results/noise.json`), `tools/bench/ceilings.py` prints the
+`tools/bench/noise.py` turns repeated runs into the file the report reads (`tools/bench/noise.json`), `tools/bench/ceilings.py` prints the
 raw-transport ceilings and the runner's calibrated reference rates of the runs. The method is in the first lines of each program and in
 `noise.json` itself.
 
 ```
-python3 tools/bench/noise.py TAKE_A TAKE_B --confirm TAKE_C --state TEXT --source TEXT --out results/noise.json    # TAKE: a runs folder of one invocation
-python3 tools/bench/noise.py TAKE_A TAKE_B --confirm TAKE_C --state TEXT --source TEXT --out results/noise.json --check   # derived again, byte for byte
+python3 tools/bench/noise.py TAKE_A TAKE_B --confirm TAKE_C --state TEXT --source TEXT --out tools/bench/noise.json    # TAKE: a runs folder of one invocation
+python3 tools/bench/noise.py TAKE_A TAKE_B --confirm TAKE_C --state TEXT --source TEXT --out tools/bench/noise.json --check   # derived again, byte for byte
 python3 tools/bench/ceilings.py runs msgsize_iops cores_iops --variants tcp_framed,udp_mmsg,iperf_tcp,iperf_udp   # ceilings, iperf2 included
 python3 tools/bench/ceilings.py runs reqresp_offered_load offered_load_iops --calibration                          # the calibrate driver's references
 python3 tests/bench/test_noise.py                       # one of the tests: known spreads and drifts, the confirming take, the file's refusals

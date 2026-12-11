@@ -1,5 +1,5 @@
 # The audit of the raw programs: one row per technique, each a setting B against the setting A of its base, taken by
-#   tools/bench/ladder.py audit          (results go to results/ladder/audit/NAME.SIZE.json)
+#   tools/bench/ladder.py audit          (results go to runs/ladder/audit/NAME.SIZE.json)
 #   tools/bench/ladder.py audit-report   (the table: delta of the received rate, the threshold of the base, the verdict)
 # A "self" row is the base against itself: its rounds give the threshold of every delta that names it (twice the largest spread of the
 # pair ratios, as the keep rule of the quick set reads it). In a line, {size} is the payload, {rest} is {size} - 20, {size8} is 8 x {size}.

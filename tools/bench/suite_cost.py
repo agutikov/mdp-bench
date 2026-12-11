@@ -8,9 +8,6 @@
                                             folder: its runs and their median cost beyond the window, to set two directories of the same points side by side
   suite_cost.py reads               every class of planned run of the pass (item, directory, sweep, variant) with what of the report reads it, from the report's own
                                             readers (lib/suite_reads.py); exit 1 when some class is read by nothing
-  suite_cost.py replay                      the rule that stops a point early (lib/settle.py) applied to the committed runs (`results/<sweep>.runs.csv`, repeats in order),
-                                            per sweep: the runs the pass plans, the runs expected to be taken, the points that take every repeat without getting within
-                                            their bound, and the largest difference between the median of the runs kept and the median of all committed runs of a point
   suite_cost.py profile [--scale quick|full] [--check] JOB...
                                             the wall seconds of the takes of each job as the suite's commands make them, into a scratch folder: at the quick scale (default) the one
                                             take with the short windows (`--smoke`), what the manifest's `quick = { seconds = N }` must be at least; at the full scale one take of
@@ -33,7 +30,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lib import aggregate as ag, settle, suite_budget, suite_manifest as sm, suite_reads, suite_schedule  # noqa: E402
+from lib import suite_budget, suite_manifest as sm, suite_reads, suite_schedule  # noqa: E402
 
 
 def read(path):
@@ -146,21 +143,19 @@ def cmd_bound(a):
     state["ready"].update({"perf": True})
     items = [i for i in m.items if sm.item_status(m, i, state, "full", None, (), (), a.scale)[0] == sm.RAN]
     per, total = suite_budget.sequential(m, items, None, a.scale)
-    eper = suite_budget.sequential(m, items, None, a.scale, suite_budget.Expected(m))[0] if a.scale == "full" else None
-    print("%-40s %6s %10s%s" % ("item", "runs", "seconds", "  expected runs  seconds" if eper else ""))
+    print("%-40s %6s %10s" % ("item", "runs", "seconds"))
     for i in items:
         s, n = per[i["id"]]
-        print("%-40s %6d %10.0f%s" % (i["id"], n, s or 0, "  %13d %8.0f" % (eper[i["id"]][1], eper[i["id"]][0] or 0) if eper else ""))
+        print("%-40s %6d %10.0f" % (i["id"], n, s or 0))
     pool, reserved = suite_schedule.host_cores() if a.scale == "quick" or (a.jobs or 1) > 1 else (None, None)
     jobs = a.jobs if a.jobs is not None else (suite_schedule.default_jobs(pool) if a.scale == "quick" else 1)   # the quick scale's default, as `plan` takes it
     autos = suite_budget.auto_seconds(m, items, a.scale)
     if autos[0]:
         print("%-40s %6d %10.0f" % ("(auto- profile jobs, at most %d)" % autos[0], 0, autos[1]))
-    print("\n| the pass taken apart | upper bound | %s" % ("expected |\n| --- | --- | --- |" if eper else "|\n| --- | --- |"))
+    print("\n| the pass taken apart | upper bound |\n| --- | --- |")
     upper = suite_budget.taken_apart(m, items, None, a.scale)
-    expect = suite_budget.taken_apart(m, items, None, a.scale, suite_budget.Expected(m)) if eper else None
-    for i, (name, s) in enumerate(upper):
-        print("| %s | %s |%s" % (name, suite_budget.minutes(s), " %s |" % suite_budget.minutes(expect[i][1]) if expect else ""))
+    for name, s in upper:
+        print("| %s | %s |" % (name, suite_budget.minutes(s)))
     print()
     for line in suite_budget.lines(m, items, None, a.scale, jobs, pool, reserved, not a.no_build):
         print(line)
@@ -179,63 +174,6 @@ def cmd_reads(a):
     for c in bad:
         print(suite_reads.problem_text(c))
     return 1 if bad else 0
-
-
-def replay(m, results):
-    """{sweep: {"points", "committed", "planned", "expected", "never", "diff", "at", "beyond"}} of the entries of the pass whose points may stop (see the module's text)."""
-    rule = suite_budget.Expected(m, results).rule
-    out = {}
-    for item in m.items:
-        if item.get("skip") or item.get("switch"):
-            continue
-        for entry in item["runs"] if item["kind"] == "sweep" else []:
-            if not sm.settles(item, entry):
-                continue
-            table = settle.committed(results, entry["sweep"])
-            points = {}
-            for run in sm.selected_runs(entry) or []:
-                points.setdefault(settle.point_of(run), []).append(run)
-            row = out.setdefault(entry["sweep"], {"points": 0, "committed": 0, "planned": 0, "expected": 0, "never": 0, "diff": None, "at": "", "beyond": 0})
-            for name, runs in points.items():
-                runs = sorted(runs, key=lambda r: r["repeat"])
-                taken = [r["repeat"] for r in runs if settle.expected_taken(rule, r, table)]
-                row["points"] += 1
-                row["planned"] += len(runs)
-                row["expected"] += len(taken)
-                have = table.get(name[1:], {})
-                metric = ag.PRIMARY[runs[0]["class"]]
-                values = {r["repeat"]: float(have[r["repeat"]][metric]) for r in runs if have.get(r["repeat"]) is not None and have[r["repeat"]].get(metric)}
-                if not values:
-                    continue
-                row["committed"] += 1
-                if len(taken) == len(runs) and not rule.judge(runs[0], list(values.values())).settled:
-                    row["never"] += 1
-                kept = [values[k] for k in taken if k in values]
-                whole = statistics.median(values.values())
-                if kept and whole:
-                    d = abs(statistics.median(kept) / whole - 1) * 100
-                    if row["diff"] is None or d > row["diff"]:
-                        row["diff"], row["at"] = d, "%s %s" % name[1:]
-                    if d > rule.bound(runs[0]):
-                        row["beyond"] += 1
-    return out
-
-
-def cmd_replay(a):
-    m = sm.load()
-    got = replay(m, a.results)
-    print("| sweep | points | with committed runs | planned runs | expected runs | take every repeat, not within | largest median difference % | at |")
-    print("| --- | --- | --- | --- | --- | --- | --- | --- |")
-    for name in sorted(got):
-        r = got[name]
-        print("| %s | %d | %d | %d | %d | %d | %s | %s |" % (name, r["points"], r["committed"], r["planned"], r["expected"], r["never"],
-                                                           "-" if r["diff"] is None else "%.2f" % r["diff"], r["at"] or "-"))
-    total = {k: sum(r[k] for r in got.values()) for k in ("points", "committed", "planned", "expected", "never", "beyond")}
-    diffs = [r["diff"] for r in got.values() if r["diff"] is not None]
-    print("\n%d points (%d with committed runs), %d planned runs, %d expected; %d points take every repeat without getting within their bound; largest median difference %s, "
-          "points whose difference exceeds their bound: %d" % (total["points"], total["committed"], total["planned"], total["expected"], total["never"],
-                                                             "-" if not diffs else "%.2f %%" % max(diffs), total["beyond"]))
-    return 0
 
 
 def take_commands(m, job, scale):
@@ -297,15 +235,13 @@ def main(argv=None):
     pr.add_argument("--out", help="where the scratch folders of the takes are made (default: the system's temporary directory; the raw files of a full take may be large)")
     pr.add_argument("--check", action="store_true")
     sub.add_parser("reads")
-    rp = sub.add_parser("replay")
-    rp.add_argument("--results", default=suite_budget.RESULTS, help="the directory of the committed runs (default %(default)s)")
     bo = sub.add_parser("bound")
     bo.add_argument("--scale", choices=sm.SCALES, default="full")
     bo.add_argument("--jobs", type=int, default=None)
     bo.add_argument("--ready", choices=("none", "all"), default="none")
     bo.add_argument("--no-build", action="store_true", help="the programs are given: an item that runs the original does not build it, so it may run in a lane")
     a = ap.parse_args(argv)
-    return {"measure": cmd_measure, "reads": cmd_reads, "replay": cmd_replay, "profile": cmd_profile, "bound": cmd_bound}[a.cmd](a)
+    return {"measure": cmd_measure, "reads": cmd_reads, "profile": cmd_profile, "bound": cmd_bound}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # tools/profile
 
-A profile is one job: the command is the whole of it; raw data stay in `runs/profiles/`, derived files in `results/profiles/`.
+A profile is one job: the command is the whole of it; raw data stay in `runs/profiles/`, `--publish DIR` copies the small derived files.
 
 | Entry | What it is |
 | --- | --- |

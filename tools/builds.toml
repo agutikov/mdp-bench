@@ -2,40 +2,16 @@
 # compares with, each by its full commits. `tools/builds.py rev NAME mdp|bench` prints one of them;
 # tests/test_builds_record.py holds them to the checkouts.
 #
-# A commit is on the main line of its repository. A state that is not (`patch`) is the commit `bench` with the committed
-# patch applied: `tree` is the tree that gives, `taken_as` the commit under which the committed takes record it
-# (tools/builds.py makes it again when asked for that commit).
+# Every commit is on the main line of its repository.
 
 [original]
 what = "the implementation the library was rewritten from; its tree holds its own mdp_peer"
 mdp = "6e0204dcb07c2008ee251adf98f75afaebf02160"
 
-[baseline]
-what = "the library of the baseline tables of results/*.csv and the build the suite is compared with (`--reference`)"
-mdp = "5ad1091fd181949ea313d01b187d5c60195a03c4"
-
-[unoptimized]
-what = "the library before its data path was optimized, with the revision of this repository whose peer it was measured with"
-mdp = "3c08667c8b4cf565bfd490758259bdd0f5406f8e"
-bench = "6651d6776ab3c4d7abec87670ede473af3f4a271"
-
-[unoptimized-consume]
-what = "`unoptimized` with the peer's `--consume-only` added: the `before` side of the comparisons of results/0.0.1"
-mdp = "3c08667c8b4cf565bfd490758259bdd0f5406f8e"
-bench = "6651d6776ab3c4d7abec87670ede473af3f4a271"
-patch = "unoptimized-consume-only.patch"
-tree = "3a57c39e629b12fd2275eddfb3496eac3447cf63"
-taken_as = "c9866f0106a223858bfa57ecd658a7896f1902f3"
-
-[optimized]
-what = "the build the numbers of version 0.0.1 were taken with (results/0.0.1)"
+["0.0.1"]
+what = "version 0.0.1 as it was measured (results/0.0.1): the build later builds are compared with"
 mdp = "7467788882a2a502ee454e6b656f9a4650c22cc8"
 bench = "8ebc148ce3a4d5dd5f5e78f44174e7b3f89cad2e"
-
-[competitors-before]
-what = "the state results/ladder/competitors.json compares the baselines and the library with (tools/bench/ladder_competitors.py)"
-mdp = "c0e21d622570868c67a3feafb57390e99611bc8f"
-bench = "d0026b9205fb627a5fdaab840c2e33f6331a9cb5"
 
 [invariance]
 what = "the reference side of tools/invariance/equal.py when --reference is not given: the library before any optimization and the revision of this repository whose peer and driver it is compared with; a change of what the driver or a scenario prints needs a new pin"

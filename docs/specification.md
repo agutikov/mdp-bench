@@ -1,7 +1,7 @@
 # Specification of the benchmarks
 
 What a measurement here has to be to count, what is compared with what, and what the measurements cannot see. The details are in
-the pages this one links; the numbers are under [`results/`](../results/0.0.1/README.md).
+the pages this one links; the numbers are under [`results/`](../results/README.md).
 
 ## The question
 
@@ -40,8 +40,10 @@ every request answered; `--answer-size` gives the read form (small request) and 
   them. `tools/builds.py make` builds any pair of commits of `mdp` and this repository side by side.
 - Benchmarks are release builds from `tools/bench_build.sh` (`-O3`; no link-time optimization, no `-march=native`), so that
   neither the library nor a comparison program has a flag the other has not.
-- The sweep variant `unoptimized` is **the tree as it stands**, not an unoptimized build: the name is the one the committed tables
-  carry. The build before the data path was optimized is `unoptimized` of `tools/builds.toml`.
+- Later builds are compared with version 0.0.1: the build `0.0.1` of `tools/builds.toml`, whose numbers are
+  [results/0.0.1](../results/0.0.1/README.md).
+- The sweep variant `unoptimized` is **the tree as it stands**, whatever its optimization: it is the name the sweep files give the
+  library under test.
 - The allocator is the system's; another one is the application's choice and the build option `allocator` here, never a
   dependency of the library.
 - A build under test records the commits it was made from; a directory of a suite run refuses to mix two.
@@ -64,16 +66,15 @@ every request answered; `--answer-size` gives the read form (small request) and 
 | The suite (`./run_benchmarks.sh all`) | **results**: every sweep with repeats, a noise bound from repeated takes, a drift guard at both ends, profiles, a generated report | [tools/bench/README.md](../tools/bench/README.md) |
 | The quick set (`./run_benchmarks.sh quick A B`) | judging a change: a dozen short points, two builds interleaved | [quick-set.md](quick-set.md) |
 | Several builds in one take (`tools/bench/chain.py`) | a line of builds, or one build with each setting switched | [the bench guide](../tools/bench/README.md) |
-| The ladder (`tools/bench/ladder.py`) | what each layer costs, from a copy in memory to the library; the competitors | [raw-programs.md](raw-programs.md), [results](../results/0.0.1/ladder.md) |
+| The ladder (`tools/bench/ladder.py`) | what each layer costs, from a copy in memory to the library; the competitors | [raw-programs.md](raw-programs.md), [results](../results/0.0.1/comparison.md) |
 | Profiles (`tools/profile/profile.py`) | which thread is busy and where | `tools/profile/` |
 
 **Repeats and noise.** The suite takes three to five repeats a point and judges "within noise" by the bound of the point's class,
-derived from three takes of the same points ([`results/noise.json`](../results/noise.json)).
+derived from three takes of the same points ([`tools/bench/noise.json`](../tools/bench/noise.json)).
 
 **Judging a change by the quick set.** Rounds alternate which build runs first. A metric moved when its medians differ by more than
 the point's threshold ([`tools/bench/quick_thresholds.toml`](../tools/bench/quick_thresholds.toml): twice the largest spread of a
-build against itself, never below the class's noise bound); for the pages of [results/0.0.1](../results/0.0.1/optimizations.md) every
-round must also have moved the same way. A change is kept when it raises a rate beyond its threshold and lowers no rate of a
+build against itself, never below the class's noise bound). A change is kept when it raises a rate beyond its threshold and lowers no rate of a
 throughput point beyond its own. A change judged to have a worse result at one point is retaken before it is believed. Every
 quick-set number is orientation only.
 
@@ -92,7 +93,7 @@ quick-set number is orientation only.
 
 - One host, the loopback: no real MTU, adapter, offload, round trip, congestion or loss that is not injected. The sweeps over network
   namespaces and `netem` need root and have not been run.
-- The full suite has not been run on version 0.0.1. The sweeps committed under `results/` are of a much earlier build.
+- The full suite has not been run on version 0.0.1.
 - `perf` sees user space only unless `kernel.perf_event_paranoid` is lowered: the kernel's share is a thread's system time.
 - With receive coalescing and send segmentation the kernel's datagram and drop counters count a joined message once
   ([metrics/10-kernel.md](metrics/10-kernel.md)).
